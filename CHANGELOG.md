@@ -20,7 +20,7 @@ Fixes:
   while paging, so results are no longer cut short or repeated when only
   part of `pageInfo` was selected. The returned object and the query keep
   only the fields the caller selected, a caller's `after` cursor is kept,
-  and count-only queries don't request `pageInfo`.
+  and count-only queries don't request `pageInfo`. (#284)
 
 - `GcpRegion` enum members whose name is an all-caps run ending in a digit
   no longer carry a spurious off-by-one underscore from a code-generation
