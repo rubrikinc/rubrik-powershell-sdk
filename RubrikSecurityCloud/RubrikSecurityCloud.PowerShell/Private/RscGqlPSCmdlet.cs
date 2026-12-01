@@ -322,7 +322,7 @@ namespace RubrikSecurityCloud.PowerShell.Private
                 fieldProf == Autofield.Profile.DETAIL ||
                 fieldProf == Autofield.Profile.CUSTOM)
             {
-                string f = Path.Combine(
+                string f = System.IO.Path.Combine(
                     this.GetOperationsDir(), opName + ".patch");
                 Autofield.PatchSet.ReadFromFile(patchFile: f, missingOk: true);
             }

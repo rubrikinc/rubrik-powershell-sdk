@@ -365,7 +365,7 @@ namespace RubrikSecurityCloud.PowerShell.Private
             // if not defined, use default
             if (string.IsNullOrEmpty(profPath))
             {
-                profPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
+                profPath = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
             }
             // if not defined, use cwd
             if (string.IsNullOrEmpty(profPath))
@@ -375,18 +375,18 @@ namespace RubrikSecurityCloud.PowerShell.Private
             // if it's a file, get its directory
             if (File.Exists(profPath))
             {
-                profPath = Path.GetDirectoryName(profPath);
+                profPath = System.IO.Path.GetDirectoryName(profPath);
             }
             else if (!Directory.Exists(profPath))
             {
                 // see if parent directory exists
-                profPath = Path.GetDirectoryName(profPath);
+                profPath = System.IO.Path.GetDirectoryName(profPath);
                 if (!Directory.Exists(profPath))
                 {
                     throw new DirectoryNotFoundException("Could not find: " + profPath);
                 }
             }
-            profPath = Path.Combine(profPath, "rubrik-powershell-sdk");
+            profPath = System.IO.Path.Combine(profPath, "rubrik-powershell-sdk");
             // if it doesn't exist, create it
             if (!Directory.Exists(profPath))
             {

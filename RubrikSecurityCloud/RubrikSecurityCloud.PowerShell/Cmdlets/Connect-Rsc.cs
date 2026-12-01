@@ -226,7 +226,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                                 //Set the default service account file now
 
                                 string psProfileDir = this.GetProfileDir();
-                                ServiceAccountFile = Path.Combine(
+                                ServiceAccountFile = System.IO.Path.Combine(
                                     psProfileDir,
                                     Files.DefaultServiceAccountFileName
                                 );

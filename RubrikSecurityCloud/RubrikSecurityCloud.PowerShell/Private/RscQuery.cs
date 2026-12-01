@@ -274,7 +274,7 @@ namespace RubrikSecurityCloud
                 return query;
             }
 
-            string overrideFile = Path.Combine(
+            string overrideFile = System.IO.Path.Combine(
                 this.OperationsDir, _gqlOperation.Name + ".gql");
             string overrideQuery = Files.ReadFileIfExists(overrideFile);
 
