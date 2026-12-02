@@ -161,7 +161,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 
                 // if the content of sQuery is an existing file, read it
                 try {
-                    var _asPathString = Path.GetFullPath(sQuery);
+                    var _asPathString = System.IO.Path.GetFullPath(sQuery);
                     if (File.Exists(_asPathString))
                     {
                         sQuery = File.ReadAllText(_asPathString);
