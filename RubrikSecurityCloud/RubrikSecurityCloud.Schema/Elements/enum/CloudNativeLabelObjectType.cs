@@ -28,7 +28,10 @@ namespace RubrikSecurityCloud.Types
         GCP_DISK,
 
         [EnumMember(Value = "GCP_GCE_INSTANCE")]
-        GCP_GCE_INSTANCE
+        GCP_GCE_INSTANCE,
+
+        [EnumMember(Value = "GCP_GCS_BUCKET")]
+        GCP_GCS_BUCKET
 
 
     } // enum CloudNativeLabelObjectType

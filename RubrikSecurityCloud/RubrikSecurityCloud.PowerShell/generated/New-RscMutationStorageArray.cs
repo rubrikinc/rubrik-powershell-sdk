@@ -108,6 +108,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 				username = $someString
     /// 				# OPTIONAL
     /// 				certificateId = $someString
+    /// 				# OPTIONAL
+    /// 				certificateSource = $someStorageArrayCertificateSource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.StorageArrayCertificateSource]) for enum values.
     /// 			}
     /// 			# REQUIRED
     /// 			clusterUuid = $someString
@@ -156,6 +158,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 		caCerts = $someString
     /// 		# OPTIONAL
     /// 		certificateId = $someString
+    /// 		# OPTIONAL
+    /// 		certificateSource = $someStorageArrayCertificateSource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.StorageArrayCertificateSource]) for enum values.
     /// 		# OPTIONAL
     /// 		isIrisdbProtectionEnabled = $someBoolean
     /// 		# OPTIONAL
@@ -289,6 +293,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 				username = $someString
     /// 				# OPTIONAL
     /// 				certificateId = $someString
+    /// 				# OPTIONAL
+    /// 				certificateSource = $someStorageArrayCertificateSource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.StorageArrayCertificateSource]) for enum values.
     /// 			}
     /// 			# REQUIRED
     /// 			clusterUuid = $someString
@@ -341,6 +347,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 		caCerts = $someString
     /// 		# OPTIONAL
     /// 		certificateId = $someString
+    /// 		# OPTIONAL
+    /// 		certificateSource = $someStorageArrayCertificateSource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.StorageArrayCertificateSource]) for enum values.
     /// 		# OPTIONAL
     /// 		isIrisdbProtectionEnabled = $someBoolean
     /// 		# REQUIRED
@@ -520,6 +528,8 @@ $query.Var.input = @{
 				username = $someString
 				# OPTIONAL
 				certificateId = $someString
+				# OPTIONAL
+				certificateSource = $someStorageArrayCertificateSource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.StorageArrayCertificateSource]) for enum values.
 			}
 			# REQUIRED
 			clusterUuid = $someString
@@ -560,6 +570,8 @@ $query.Var.input = @{
 		caCerts = $someString
 		# OPTIONAL
 		certificateId = $someString
+		# OPTIONAL
+		certificateSource = $someStorageArrayCertificateSource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.StorageArrayCertificateSource]) for enum values.
 		# OPTIONAL
 		isIrisdbProtectionEnabled = $someBoolean
 		# OPTIONAL
@@ -669,6 +681,8 @@ $query.Var.input = @{
 				username = $someString
 				# OPTIONAL
 				certificateId = $someString
+				# OPTIONAL
+				certificateSource = $someStorageArrayCertificateSource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.StorageArrayCertificateSource]) for enum values.
 			}
 			# REQUIRED
 			clusterUuid = $someString
@@ -713,6 +727,8 @@ $query.Var.input = @{
 		caCerts = $someString
 		# OPTIONAL
 		certificateId = $someString
+		# OPTIONAL
+		certificateSource = $someStorageArrayCertificateSource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.StorageArrayCertificateSource]) for enum values.
 		# OPTIONAL
 		isIrisdbProtectionEnabled = $someBoolean
 		# REQUIRED

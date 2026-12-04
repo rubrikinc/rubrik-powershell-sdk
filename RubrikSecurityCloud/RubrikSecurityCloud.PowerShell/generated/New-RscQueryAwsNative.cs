@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 23
+    /// Create a new RscQuery object for any of the 29
     /// operations in the 'AWS Native' API domain:
-    /// Account, Accounts, AmiTypeForArchivedSnapshotExport, DynamoDbTable, DynamoDbTablePointInTimeRestoreWindow, EbsVolume, EbsVolumes, EbsVolumesByName, Ec2Instance, Ec2Instances, Ec2InstancesByName, IsEbsVolumeSnapshotRestorable, IsRdsInstanceLaunchConfigurationValid, RdsExportDefaults, RdsExportS3Buckets, RdsInstance, RdsInstances, RdsPointInTimeRestoreWindow, Root, S3Bucket, ValidateDynamoDbTableNameForRecovery, ValidateRdsClusterNameForExport, or ValidateRdsInstanceNameForExport.
+    /// Account, Accounts, AmiTypeForArchivedSnapshotExport, CidrMappings, DynamoDbTable, DynamoDbTablePointInTimeRestoreWindow, EbsVolume, EbsVolumes, EbsVolumesByName, Ec2Instance, Ec2Instances, Ec2InstancesByName, IsEbsVolumeSnapshotRestorable, IsRdsInstanceLaunchConfigurationValid, LambdaFunctionsByRegionFromAws, Outposts, RdsExportDefaults, RdsExportS3Buckets, RdsInstance, RdsInstances, RdsPointInTimeRestoreWindow, Regions, Root, S3Bucket, ValidateDynamoDbTableNameForRecovery, ValidateRdsClusterNameForExport, ValidateRdsInstanceNameForExport, ValidateVpcForRecovery, or VpcInfoFromSnapshot.
     /// </summary>
     /// <description>
     /// New-RscQueryAwsNative creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 23 operations
+    /// There are 29 operations
     /// in the 'AWS Native' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: Account, Accounts, AmiTypeForArchivedSnapshotExport, DynamoDbTable, DynamoDbTablePointInTimeRestoreWindow, EbsVolume, EbsVolumes, EbsVolumesByName, Ec2Instance, Ec2Instances, Ec2InstancesByName, IsEbsVolumeSnapshotRestorable, IsRdsInstanceLaunchConfigurationValid, RdsExportDefaults, RdsExportS3Buckets, RdsInstance, RdsInstances, RdsPointInTimeRestoreWindow, Root, S3Bucket, ValidateDynamoDbTableNameForRecovery, ValidateRdsClusterNameForExport, or ValidateRdsInstanceNameForExport.
+    /// one of: Account, Accounts, AmiTypeForArchivedSnapshotExport, CidrMappings, DynamoDbTable, DynamoDbTablePointInTimeRestoreWindow, EbsVolume, EbsVolumes, EbsVolumesByName, Ec2Instance, Ec2Instances, Ec2InstancesByName, IsEbsVolumeSnapshotRestorable, IsRdsInstanceLaunchConfigurationValid, LambdaFunctionsByRegionFromAws, Outposts, RdsExportDefaults, RdsExportS3Buckets, RdsInstance, RdsInstances, RdsPointInTimeRestoreWindow, Regions, Root, S3Bucket, ValidateDynamoDbTableNameForRecovery, ValidateRdsClusterNameForExport, ValidateRdsInstanceNameForExport, ValidateVpcForRecovery, or VpcInfoFromSnapshot.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -213,6 +213,40 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: AmiTypeForAwsNativeArchivedSnapshotExportReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CidrMappings operation
+    /// of the 'AWS Native' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    AwsNative
+    /// # API Operation: CidrMappings
+    /// 
+    /// $query = New-RscQueryAwsNative -Operation CidrMappings
+    /// 
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # REQUIRED
+    /// $query.Var.sourceVpcName = $someString
+    /// # REQUIRED
+    /// $query.Var.sourceCidr = $someString
+    /// # REQUIRED
+    /// $query.Var.targetCidr = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GenerateCidrMappingsReply
     /// 
     /// 
     /// 
@@ -899,6 +933,64 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the LambdaFunctionsByRegionFromAws operation
+    /// of the 'AWS Native' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    AwsNative
+    /// # API Operation: LambdaFunctionsByRegionFromAws
+    /// 
+    /// $query = New-RscQueryAwsNative -Operation LambdaFunctionsByRegionFromAws
+    /// 
+    /// # REQUIRED
+    /// $query.Var.awsAccountRubrikId = $someString
+    /// # REQUIRED
+    /// $query.Var.region = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;AwsNativeLambdaFunctionInfo&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the Outposts operation
+    /// of the 'AWS Native' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    AwsNative
+    /// # API Operation: Outposts
+    /// 
+    /// $query = New-RscQueryAwsNative -Operation Outposts
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.awsAccountRubrikId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;AwsNativeOutpost&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the RdsExportDefaults operation
     /// of the 'AWS Native' API domain.
     /// <code>
@@ -1247,6 +1339,87 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the Regions operation
+    /// of the 'AWS Native' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    AwsNative
+    /// # API Operation: Regions
+    /// 
+    /// $query = New-RscQueryAwsNative -Operation Regions
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someAwsNativeRegionSortFields # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegionSortFields]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.regionFilters = @{
+    /// 	# OPTIONAL
+    /// 	nameSubstringFilter = @{
+    /// 		# REQUIRED
+    /// 		nameSubstring = $someString
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	accountFilter = @{
+    /// 		# REQUIRED
+    /// 		accountIds = @(
+    /// 			$someString
+    /// 		)
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	regionFilter = @{
+    /// 		# REQUIRED
+    /// 		regions = @(
+    /// 			$someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
+    /// 		)
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	orgFilter = @{
+    /// 		# REQUIRED
+    /// 		orgIds = @(
+    /// 			$someString
+    /// 		)
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	effectiveSlaFilter = @{
+    /// 		# REQUIRED
+    /// 		effectiveSlaIds = @(
+    /// 			$someString
+    /// 		)
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	nonEmptyFilter = @{
+    /// 		# REQUIRED
+    /// 		nonEmpty = $someBoolean
+    /// 	}
+    /// }
+    /// # OPTIONAL
+    /// $query.Var.workloadLevelHierarchy = $someWorkloadLevelHierarchy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.WorkloadLevelHierarchy]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AwsNativeRegionHierarchyObjectConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the Root operation
     /// of the 'AWS Native' API domain.
     /// <code>
@@ -1399,6 +1572,70 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     ///
     /// </example>
     ///
+    /// <example>
+    /// Runs the ValidateVpcForRecovery operation
+    /// of the 'AWS Native' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    AwsNative
+    /// # API Operation: ValidateVpcForRecovery
+    /// 
+    /// $query = New-RscQueryAwsNative -Operation ValidateVpcForRecovery
+    /// 
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # REQUIRED
+    /// $query.Var.sourceVpcId = $someString
+    /// # REQUIRED
+    /// $query.Var.targetVpcId = $someString
+    /// # REQUIRED
+    /// $query.Var.awsAccountRubrikId = $someString
+    /// # REQUIRED
+    /// $query.Var.region = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ValidateVpcForRecoveryReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the VpcInfoFromSnapshot operation
+    /// of the 'AWS Native' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    AwsNative
+    /// # API Operation: VpcInfoFromSnapshot
+    /// 
+    /// $query = New-RscQueryAwsNative -Operation VpcInfoFromSnapshot
+    /// 
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;AwsNativeVpcInfo&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
     [CmdletBinding()]
     [Cmdlet(
         "New",
@@ -1418,6 +1655,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "Account",
                 "Accounts",
                 "AmiTypeForArchivedSnapshotExport",
+                "CidrMappings",
                 "DynamoDbTable",
                 "DynamoDbTablePointInTimeRestoreWindow",
                 "EbsVolume",
@@ -1428,16 +1666,21 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "Ec2InstancesByName",
                 "IsEbsVolumeSnapshotRestorable",
                 "IsRdsInstanceLaunchConfigurationValid",
+                "LambdaFunctionsByRegionFromAws",
+                "Outposts",
                 "RdsExportDefaults",
                 "RdsExportS3Buckets",
                 "RdsInstance",
                 "RdsInstances",
                 "RdsPointInTimeRestoreWindow",
+                "Regions",
                 "Root",
                 "S3Bucket",
                 "ValidateDynamoDbTableNameForRecovery",
                 "ValidateRdsClusterNameForExport",
                 "ValidateRdsInstanceNameForExport",
+                "ValidateVpcForRecovery",
+                "VpcInfoFromSnapshot",
                 IgnoreCase = true)]
         public string Operation { get; set; } = "";
 
@@ -1461,6 +1704,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "AmiTypeForArchivedSnapshotExport":
                         this.ProcessRecord_AmiTypeForArchivedSnapshotExport();
+                        break;
+                    case "CidrMappings":
+                        this.ProcessRecord_CidrMappings();
                         break;
                     case "DynamoDbTable":
                         this.ProcessRecord_DynamoDbTable();
@@ -1492,6 +1738,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "IsRdsInstanceLaunchConfigurationValid":
                         this.ProcessRecord_IsRdsInstanceLaunchConfigurationValid();
                         break;
+                    case "LambdaFunctionsByRegionFromAws":
+                        this.ProcessRecord_LambdaFunctionsByRegionFromAws();
+                        break;
+                    case "Outposts":
+                        this.ProcessRecord_Outposts();
+                        break;
                     case "RdsExportDefaults":
                         this.ProcessRecord_RdsExportDefaults();
                         break;
@@ -1507,6 +1759,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "RdsPointInTimeRestoreWindow":
                         this.ProcessRecord_RdsPointInTimeRestoreWindow();
                         break;
+                    case "Regions":
+                        this.ProcessRecord_Regions();
+                        break;
                     case "Root":
                         this.ProcessRecord_Root();
                         break;
@@ -1521,6 +1776,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "ValidateRdsInstanceNameForExport":
                         this.ProcessRecord_ValidateRdsInstanceNameForExport();
+                        break;
+                    case "ValidateVpcForRecovery":
+                        this.ProcessRecord_ValidateVpcForRecovery();
+                        break;
+                    case "VpcInfoFromSnapshot":
+                        this.ProcessRecord_VpcInfoFromSnapshot();
                         break;
                     default:
                         throw new Exception("Unknown Operation " + this.GetOp().OpName());
@@ -1557,6 +1818,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -AmiTypeForArchivedSnapshotExport";
             // Create new graphql operation amiTypeForAwsNativeArchivedSnapshotExport
             InitQueryAmiTypeForAwsNativeArchivedSnapshotExport();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // awsNativeCidrMappings.
+        internal void ProcessRecord_CidrMappings()
+        {
+            this._logger.name += " -CidrMappings";
+            // Create new graphql operation awsNativeCidrMappings
+            InitQueryAwsNativeCidrMappings();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1650,6 +1920,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // allAwsNativeLambdaFunctionsByRegionFromAws.
+        internal void ProcessRecord_LambdaFunctionsByRegionFromAws()
+        {
+            this._logger.name += " -LambdaFunctionsByRegionFromAws";
+            // Create new graphql operation allAwsNativeLambdaFunctionsByRegionFromAws
+            InitQueryAllAwsNativeLambdaFunctionsByRegionFromAws();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // allAwsNativeOutposts.
+        internal void ProcessRecord_Outposts()
+        {
+            this._logger.name += " -Outposts";
+            // Create new graphql operation allAwsNativeOutposts
+            InitQueryAllAwsNativeOutposts();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // awsNativeRdsExportDefaults.
         internal void ProcessRecord_RdsExportDefaults()
         {
@@ -1695,6 +1983,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // awsNativeRegions.
+        internal void ProcessRecord_Regions()
+        {
+            this._logger.name += " -Regions";
+            // Create new graphql operation awsNativeRegions
+            InitQueryAwsNativeRegions();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // awsNativeRoot.
         internal void ProcessRecord_Root()
         {
@@ -1737,6 +2034,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -ValidateRdsInstanceNameForExport";
             // Create new graphql operation validateAwsNativeRdsInstanceNameForExport
             InitQueryValidateAwsNativeRdsInstanceNameForExport();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // awsNativeValidateVpcForRecovery.
+        internal void ProcessRecord_ValidateVpcForRecovery()
+        {
+            this._logger.name += " -ValidateVpcForRecovery";
+            // Create new graphql operation awsNativeValidateVpcForRecovery
+            InitQueryAwsNativeValidateVpcForRecovery();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // allAwsNativeVpcInfoFromSnapshot.
+        internal void ProcessRecord_VpcInfoFromSnapshot()
+        {
+            this._logger.name += " -VpcInfoFromSnapshot";
+            // Create new graphql operation allAwsNativeVpcInfoFromSnapshot
+            InitQueryAllAwsNativeVpcInfoFromSnapshot();
         }
 
 
@@ -1881,6 +2196,40 @@ $query.Var.input = @{
 	# REQUIRED
 	destinationAwsAccountRubrikId = $someString
 }"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // awsNativeCidrMappings(
+        //     snapshotId: UUID!
+        //     sourceVpcName: String!
+        //     sourceCidr: String!
+        //     targetCidr: String!
+        //   ): GenerateCidrMappingsReply!
+        internal void InitQueryAwsNativeCidrMappings()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("sourceVpcName", "String!"),
+                Tuple.Create("sourceCidr", "String!"),
+                Tuple.Create("targetCidr", "String!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAwsNativeCidrMappings",
+                "($snapshotId: UUID!,$sourceVpcName: String!,$sourceCidr: String!,$targetCidr: String!)",
+                "GenerateCidrMappingsReply",
+                Query.AwsNativeCidrMappings,
+                Query.AwsNativeCidrMappingsFieldSpec,
+                @"# REQUIRED
+$query.Var.snapshotId = $someString
+# REQUIRED
+$query.Var.sourceVpcName = $someString
+# REQUIRED
+$query.Var.sourceCidr = $someString
+# REQUIRED
+$query.Var.targetCidr = $someString"
             );
         }
 
@@ -2572,6 +2921,49 @@ $query.Var.iops = $someInt"
         }
 
         // Create new GraphQL Query:
+        // allAwsNativeLambdaFunctionsByRegionFromAws(awsAccountRubrikId: UUID!, region: AwsNativeRegion!): [AwsNativeLambdaFunctionInfo!]!
+        internal void InitQueryAllAwsNativeLambdaFunctionsByRegionFromAws()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("awsAccountRubrikId", "UUID!"),
+                Tuple.Create("region", "AwsNativeRegion!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllAwsNativeLambdaFunctionsByRegionFromAws",
+                "($awsAccountRubrikId: UUID!,$region: AwsNativeRegion!)",
+                "List<AwsNativeLambdaFunctionInfo>",
+                Query.AllAwsNativeLambdaFunctionsByRegionFromAws,
+                Query.AllAwsNativeLambdaFunctionsByRegionFromAwsFieldSpec,
+                @"# REQUIRED
+$query.Var.awsAccountRubrikId = $someString
+# REQUIRED
+$query.Var.region = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // allAwsNativeOutposts(awsAccountRubrikId: UUID): [AwsNativeOutpost!]!
+        internal void InitQueryAllAwsNativeOutposts()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("awsAccountRubrikId", "UUID"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllAwsNativeOutposts",
+                "($awsAccountRubrikId: UUID)",
+                "List<AwsNativeOutpost>",
+                Query.AllAwsNativeOutposts,
+                Query.AllAwsNativeOutpostsFieldSpec,
+                @"# OPTIONAL
+$query.Var.awsAccountRubrikId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
         // awsNativeRdsExportDefaults(
         //     rdsInstanceRubrikId: UUID!
         //     snapshotId: String
@@ -2914,6 +3306,95 @@ $query.Var.rdsDatabaseRubrikId = $someString"
         }
 
         // Create new GraphQL Query:
+        // awsNativeRegions(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     sortBy: AwsNativeRegionSortFields
+        //     sortOrder: SortOrder
+        //     regionFilters: AwsNativeRegionFilters
+        //     workloadLevelHierarchy: WorkloadLevelHierarchy
+        //   ): AwsNativeRegionHierarchyObjectConnection!
+        internal void InitQueryAwsNativeRegions()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("sortBy", "AwsNativeRegionSortFields"),
+                Tuple.Create("sortOrder", "SortOrder"),
+                Tuple.Create("regionFilters", "AwsNativeRegionFilters"),
+                Tuple.Create("workloadLevelHierarchy", "WorkloadLevelHierarchy"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAwsNativeRegions",
+                "($first: Int,$after: String,$last: Int,$before: String,$sortBy: AwsNativeRegionSortFields,$sortOrder: SortOrder,$regionFilters: AwsNativeRegionFilters,$workloadLevelHierarchy: WorkloadLevelHierarchy)",
+                "AwsNativeRegionHierarchyObjectConnection",
+                Query.AwsNativeRegions,
+                Query.AwsNativeRegionsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.sortBy = $someAwsNativeRegionSortFields # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegionSortFields]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+# OPTIONAL
+$query.Var.regionFilters = @{
+	# OPTIONAL
+	nameSubstringFilter = @{
+		# REQUIRED
+		nameSubstring = $someString
+	}
+	# OPTIONAL
+	accountFilter = @{
+		# REQUIRED
+		accountIds = @(
+			$someString
+		)
+	}
+	# OPTIONAL
+	regionFilter = @{
+		# REQUIRED
+		regions = @(
+			$someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
+		)
+	}
+	# OPTIONAL
+	orgFilter = @{
+		# REQUIRED
+		orgIds = @(
+			$someString
+		)
+	}
+	# OPTIONAL
+	effectiveSlaFilter = @{
+		# REQUIRED
+		effectiveSlaIds = @(
+			$someString
+		)
+	}
+	# OPTIONAL
+	nonEmptyFilter = @{
+		# REQUIRED
+		nonEmpty = $someBoolean
+	}
+}
+# OPTIONAL
+$query.Var.workloadLevelHierarchy = $someWorkloadLevelHierarchy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.WorkloadLevelHierarchy]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
         // awsNativeRoot: AwsNativeRoot!
         internal void InitQueryAwsNativeRoot()
         {
@@ -3029,6 +3510,64 @@ $query.Var.awsAccountRubrikId = $someString
 $query.Var.region = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
 # REQUIRED
 $query.Var.rdsInstanceName = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // awsNativeValidateVpcForRecovery(
+        //     snapshotId: UUID!
+        //     sourceVpcId: String!
+        //     targetVpcId: String!
+        //     awsAccountRubrikId: UUID!
+        //     region: AwsNativeRegion!
+        //   ): ValidateVpcForRecoveryReply!
+        internal void InitQueryAwsNativeValidateVpcForRecovery()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("sourceVpcId", "String!"),
+                Tuple.Create("targetVpcId", "String!"),
+                Tuple.Create("awsAccountRubrikId", "UUID!"),
+                Tuple.Create("region", "AwsNativeRegion!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAwsNativeValidateVpcForRecovery",
+                "($snapshotId: UUID!,$sourceVpcId: String!,$targetVpcId: String!,$awsAccountRubrikId: UUID!,$region: AwsNativeRegion!)",
+                "ValidateVpcForRecoveryReply",
+                Query.AwsNativeValidateVpcForRecovery,
+                Query.AwsNativeValidateVpcForRecoveryFieldSpec,
+                @"# REQUIRED
+$query.Var.snapshotId = $someString
+# REQUIRED
+$query.Var.sourceVpcId = $someString
+# REQUIRED
+$query.Var.targetVpcId = $someString
+# REQUIRED
+$query.Var.awsAccountRubrikId = $someString
+# REQUIRED
+$query.Var.region = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // allAwsNativeVpcInfoFromSnapshot(snapshotId: UUID!): [AwsNativeVpcInfo!]!
+        internal void InitQueryAllAwsNativeVpcInfoFromSnapshot()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("snapshotId", "UUID!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllAwsNativeVpcInfoFromSnapshot",
+                "($snapshotId: UUID!)",
+                "List<AwsNativeVpcInfo>",
+                Query.AllAwsNativeVpcInfoFromSnapshot,
+                Query.AllAwsNativeVpcInfoFromSnapshotFieldSpec,
+                @"# REQUIRED
+$query.Var.snapshotId = $someString"
             );
         }
 

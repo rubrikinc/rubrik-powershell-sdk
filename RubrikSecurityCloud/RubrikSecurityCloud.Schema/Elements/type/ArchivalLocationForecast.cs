@@ -30,6 +30,16 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("currentBytes")]
         public System.Single? CurrentBytes { get; set; }
 
+        //      C# -> System.Single? ForecastedBytes
+        // GraphQL -> forecastedBytes: Float (scalar)
+        [JsonProperty("forecastedBytes")]
+        public System.Single? ForecastedBytes { get; set; }
+
+        //      C# -> System.Single? GrowthPct
+        // GraphQL -> growthPct: Float (scalar)
+        [JsonProperty("growthPct")]
+        public System.Single? GrowthPct { get; set; }
+
         //      C# -> DateTime? LastRefreshedAt
         // GraphQL -> lastRefreshedAt: DateTime (scalar)
         [JsonProperty("lastRefreshedAt")]
@@ -67,6 +77,8 @@ namespace RubrikSecurityCloud.Types
     public ArchivalLocationForecast Set(
         ArchivalForecastConfidenceType? Confidence = null,
         System.Single? CurrentBytes = null,
+        System.Single? ForecastedBytes = null,
+        System.Single? GrowthPct = null,
         DateTime? LastRefreshedAt = null,
         System.String? LocationId = null,
         System.Single? RunwayWeeks = null,
@@ -79,6 +91,12 @@ namespace RubrikSecurityCloud.Types
         }
         if ( CurrentBytes != null ) {
             this.CurrentBytes = CurrentBytes;
+        }
+        if ( ForecastedBytes != null ) {
+            this.ForecastedBytes = ForecastedBytes;
+        }
+        if ( GrowthPct != null ) {
+            this.GrowthPct = GrowthPct;
         }
         if ( LastRefreshedAt != null ) {
             this.LastRefreshedAt = LastRefreshedAt;
@@ -125,6 +143,24 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "currentBytes\n" ;
             } else {
                 s += ind + "currentBytes\n" ;
+            }
+        }
+        //      C# -> System.Single? ForecastedBytes
+        // GraphQL -> forecastedBytes: Float (scalar)
+        if (this.ForecastedBytes != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "forecastedBytes\n" ;
+            } else {
+                s += ind + "forecastedBytes\n" ;
+            }
+        }
+        //      C# -> System.Single? GrowthPct
+        // GraphQL -> growthPct: Float (scalar)
+        if (this.GrowthPct != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "growthPct\n" ;
+            } else {
+                s += ind + "growthPct\n" ;
             }
         }
         //      C# -> DateTime? LastRefreshedAt
@@ -215,6 +251,40 @@ namespace RubrikSecurityCloud.Types
         else if (this.CurrentBytes != null && ec.Excludes("currentBytes",true))
         {
             this.CurrentBytes = null;
+        }
+        //      C# -> System.Single? ForecastedBytes
+        // GraphQL -> forecastedBytes: Float (scalar)
+        if (ec.Includes("forecastedBytes",true))
+        {
+            if(this.ForecastedBytes == null) {
+
+                this.ForecastedBytes = new System.Single();
+
+            } else {
+
+
+            }
+        }
+        else if (this.ForecastedBytes != null && ec.Excludes("forecastedBytes",true))
+        {
+            this.ForecastedBytes = null;
+        }
+        //      C# -> System.Single? GrowthPct
+        // GraphQL -> growthPct: Float (scalar)
+        if (ec.Includes("growthPct",true))
+        {
+            if(this.GrowthPct == null) {
+
+                this.GrowthPct = new System.Single();
+
+            } else {
+
+
+            }
+        }
+        else if (this.GrowthPct != null && ec.Excludes("growthPct",true))
+        {
+            this.GrowthPct = null;
         }
         //      C# -> DateTime? LastRefreshedAt
         // GraphQL -> lastRefreshedAt: DateTime (scalar)

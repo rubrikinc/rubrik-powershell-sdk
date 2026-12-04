@@ -24,6 +24,12 @@ each activity.
     - includeRemediationTypes - System.Boolean: Whether to include available remediation
 types for each activity.
 - Returns ActivityEntryConnection.
+### adforestrestorechildjobstatuses
+Returns the standalone host-promotion child jobs parented to the given forest-restore taskchain, ordered by start
+time.
+
+- There is a single argument of type System.String.
+- Returns GetAdForestRestoreChildJobStatusesReply.
 ### adgroupmembers
 Returns members matching an AD group spec, in a given org.
 
@@ -36,7 +42,7 @@ Returns members matching an AD group spec, in a given org.
     - adGroupSpec - AdGroupSpecInput: The Azure Active Directory group spec.
 - Returns O365AdGroupMemberConnection.
 ### advolumeexports
-Active Directory volume export connection.
+Lists the volume exports created by Live Mounts of Active Directory domain controller snapshots.
 
 - There are 6 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -46,6 +52,28 @@ Active Directory volume export connection.
     - filters - list of AdVolumeExportFilters: Filter for Active Directory volume exports.
     - sortBy - AdVolumeExportSortByInput: Sort by argument for Active Directory volume exports.
 - Returns AdVolumeExportConnection.
+### agentcloudagents
+List the agents discovered in the account, with their authorization
+status. Sorted by name. Their IDs are the ones a policy scope names.
+
+- There are 5 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - filter - AgentCloudAgentFilter: Filter to narrow the list of agents.
+- Returns AgentCloudAgentConnection.
+### agentcloudtools
+List the tools discovered in the account, with their authorization status
+and use. Their IDs are the ones a policy scope names.
+
+- There are 5 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - filter - AgentCloudToolFilter: Filter to narrow the list of tools.
+- Returns AgentCloudToolConnection.
 ### agentdeploymentsetting
 Get Rubrik Backup Service deployment setting
 
@@ -60,7 +88,7 @@ Get all agent deployment settings.
 - There is a single argument of type list of System.Strings.
 - Returns list of AgentDeploymentSettingsInfos.
 ### allowedorgadminoperations
-Returns privileges that are allowed to be asssigned to org admin roles.
+Returns the privileges that can be assigned to organization administrator roles.
 
 - The allowedorgadminoperations subcommand takes no arguments.
 - Returns list of Operations.
@@ -235,6 +263,11 @@ request order. OBJECT_NAME orders by the managed object name, which
 is resolved server-side and is not part of the reply.
     - sortOrder - SortOrder: Direction to apply to `sortBy`. Defaults to ASC.
 - Returns BackupWindowsForObjectsReply.
+### brandlogo
+Returns the brand logo for the account.
+
+- The brandlogo subcommand takes no arguments.
+- Returns GetBrandLogoReply.
 ### browsecalendar
 BrowseCalendarFolderItems returns the contents (calendar folders +
 events) of a calendar folder inside a single snapshot. Encapsulates
@@ -373,6 +406,9 @@ Get all cdm guest credentials.
 - There is a single argument of type list of System.Strings.
 - Returns list of CdmGuestCredentials.
 ### cdminventorysubhierarchyroot
++ Serves cdmInventorySubHierarchyRoot: the root of one workload's inventory hierarchy, listing CDM objects. V1
++ declares no field description, so every line here is hidden.
+
 - There is a single argument of type InventorySubHierarchyRootEnum.
 - Returns CdmInventorySubHierarchyRoot.
 ### cdmovadetails
@@ -380,6 +416,45 @@ The Rubrik CDM OVA details.
 
 - The cdmovadetails subcommand takes no arguments.
 - Returns list of CdmOvaDetails.
+### cdmrbacmigrationstatuses
+Returns the status of migrating each given Rubrik cluster's role-based access control
+(RBAC) configuration to Rubrik Security Cloud.
+
+- There is a single argument of type list of System.Strings.
+- Returns list of CdmMigrationStatuss.
+### cdmrolesformigration
+Lists the roles copied from a Rubrik cluster into Rubrik Security Cloud that can be migrated.
+The list is empty until the cluster's configuration has been copied.
+
+- There are 5 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - clusterId - System.String: ID of the Rubrik cluster whose role-based access control configuration to read.
+- Returns CdmRoleConnection.
+### cdmssogroupsformigration
+Lists the SSO groups copied from a Rubrik cluster into Rubrik Security Cloud that can be
+migrated. The list is empty until the cluster's configuration has been copied.
+
+- There are 5 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - clusterId - System.String: ID of the Rubrik cluster whose role-based access control configuration to read.
+- Returns CdmSSOGroupConnection.
+### cdmusersformigration
+Lists the users copied from a Rubrik cluster into Rubrik Security Cloud that can be migrated.
+The list is empty until the cluster's configuration has been copied.
+
+- There are 5 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - clusterId - System.String: ID of the Rubrik cluster whose role-based access control configuration to read.
+- Returns CdmUserConnection.
 ### cdmversioncheck
 Check supported feature for cluster version.
 
@@ -397,10 +472,7 @@ Details of all the virtual machines with Continuous Data Protection (CDP) SLA Do
     - allCdpVmInfoFilter - list of CdpPerfDashboardFilterParams: Filter Type for getting all CDP VMs for CDP performance dashboard.
 - Returns CdpVmInfoConnection.
 ### checkcloudcomputeconnectivityjobprogress
-Get details of the cloud compute connectivity check request
-
-Supported in v6.0+
-Gets the details of the request that was triggered to check the cloud compute connectivity of an archival location.
+Returns the status of a cloud compute connectivity check started by triggerCloudComputeConnectivityCheck.
 
 - There is a single argument of type GetCloudComputeConnectivityCheckRequestStatusInput.
 - Returns AsyncRequestStatus.
@@ -525,6 +597,18 @@ Retrieve systems managed by the Cloud Direct site.
 
 - There is a single argument of type CloudDirectSystemsInput.
 - Returns CloudDirectSystems.
+### compliancetimeseries
+Returns daily counts of protected objects in each SLA compliance state for
+the most recent days, oldest first. Filter by Rubrik cluster, object type,
+organization, or object.
+
+- There are 5 arguments.
+    - lookbackPeriod - LookbackPeriod: The compliance lookback period.
+    - clusterUuid - System.String: Filter by cluster UUID.
+    - objectTypes - list of ObjectTypeEnums: Filter by object types.
+    - orgIds - list of System.Strings: Filter by organization IDs.
+    - objectIds - list of System.Strings: Filter by specific object IDs.
+- Returns list of DailyComplianceStatss.
 ### configresourcecount
 Get count of config resources matching filters.
 Returns total count and optional breakdown by resource type.
@@ -619,6 +703,12 @@ Get CrowdStrike ingestion status.
 
 - The crowdstrikeingestionstatus subcommand takes no arguments.
 - Returns CrowdStrikeIngestionStatus.
+### csrkeyconfig
+Lists the key types and key strengths RSC supports when generating a certificate signing request with
+generateCsr.
+
+- The csrkeyconfig subcommand takes no arguments.
+- Returns CsrKeyConfig.
 ### currentipaddress
 The IP address of the client making the request.
 
@@ -681,6 +771,29 @@ Returns permissions associated with a path.
     - skipResolveSids - System.Boolean: Skip converting SIDs in response to friendly names
     - filters - SddlRequestFiltersInput: Filter for resolving security descriptor.
 - Returns QuerySDDLReply.
+### datalocationsperkmipserver
+Get all data locations assigned to this KMIP Server.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - sortOrder - SortOrder: Sorts the order of results.
+    - kmipServerKeyAssignmentInfoSortBy - KmipServerKeyAssignmentInfoSortBy: The order to sort the KMIP server information.
+    - serverAddressArg - System.String: The URL address of the KMIP server.
+    - entityType - KmipProtectedEntityType: Lists only the CDM clusters or only the RSC-P cluster on the KMIP server; omit to list both.
+- Returns DataLocationsPerKmipServerConnection.
+### datalocationsperkmskeyvault
+Lists the data locations assigned to the given key manager (KMS instance).
+
+- There are 5 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - kmsKeyVaultId - System.String: The ID of the KMS server instance.
+- Returns DataLocationsPerKmsKeyVaultConnection.
 ### datapreview
 Retrieve the list of data previews.
 
@@ -807,16 +920,53 @@ Retrieve the list of document types and their details.
 
 - There is a single argument of type DocumentTypeStatusFilter.
 - Returns ListDocumentTypesDetailsReply.
+### doesemaildomainallowlistentryexist
+Returns whether a domain or email address is already on the email domain allowlist. Matching ignores case
+and surrounding spaces.
+
+- There is a single argument of type DoesEmailDomainAllowlistEntryExistReq.
+- Returns DoesEmailDomainAllowlistEntryExistReply.
 ### edgewindowstoollink
 Download link for Rubrik Edge Deployment Tool for Microsoft Windows.
 
 - The edgewindowstoollink subcommand takes no arguments.
 - Returns EdgeWindowsToolLink.
+### effectivegpo
+Computes the effective Group Policy (Resultant Set of Policy, planning
+mode) that applies to a user and/or computer, evaluated live on a domain
+controller. At least one of userId or computerId must be provided.
+
+- There are 5 arguments.
+    - userId - System.String: Identifier of the Active Directory user principal.
+    - computerId - System.String: Identifier of the Active Directory computer principal.
+    - shouldReturnXml - System.Boolean: Whether to return the raw RSoP XML report.
+    - shouldReturnUniformJson - System.Boolean: Whether to also return the report as a
+uniform JSON tree.
+    - shouldReturnDisplayFieldsOnly - System.Boolean: Whether to return only display fields
+in the uniform JSON tree.
+- Returns EffectiveGpoReport.
 ### effectiverbacpermissions
 Permissions assigned to the role that are in effect.
 
 - There is a single argument of type System.String.
 - Returns list of RbacPermissions.
+### effectivesessiontimeouts
+Returns the session timeout and inactivity timeout, in seconds, that apply to the calling user across all
+their organizations, with each organization's own settings.
+
+- The effectivesessiontimeouts subcommand takes no arguments.
+- Returns GetEffectiveSessionTimeoutsReply.
+### emaildomainallowlistconfig
+Retrieve the email domain allowlist configuration and entries.
+
+- There are 6 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - filter - EmailDomainAllowlistEntriesFilter: Filter criteria for email domain allowlist entries.
+    - sortBy - EmailDomainAllowlistEntriesSortByParam: Parameters for sorting email domain allowlist entries.
+- Returns EmailDomainAllowlistEntryConnection.
 ### entityinsights
 List entity insights.
 
@@ -828,7 +978,7 @@ List entity insights.
     - filter - ListEntityInsightsFilterInput: Filter to be applied when retrieving entity insights.
 - Returns NotificationConnection.
 ### eventdigests
-Retrieve event digests for specific recipients.
+Returns the event digests, periodic email summaries of events, for the given recipient users.
 
 - There is a single argument of type AllEventDigestsInput.
 - Returns list of EventDigests.
@@ -849,15 +999,18 @@ object types.
     - sortByField - ActivitySeriesSortField: Sort field for the event series.
     - sortOrder - SortOrder: Sort order of the event series.
 - Returns EventSeriesOfWorkloadGroupConnection.
+### eventseriespermissioninfo
+Returns the permissions needed to view an activity series: the operations required on its activity type and on its object, and whether that object is still in the managed hierarchy. The caller must already be able to view the series, or the query returns an access error.
+
+- There is a single argument of type ActivitySeriesInput.
+- Returns GetEventSeriesPermissionInfoReply.
 ### exocomputegetsupportedhealthchecks
-ExocomputeGetSupportedHealthChecks returns the supported health check
-details for the given cloud type for Exocompute.
+Lists the Exocompute health checks available for a cloud provider.
 
 - There is a single argument of type ExocomputeGetSupportedHealthChecksReq.
 - Returns ExocomputeGetSupportedHealthChecksReply.
 ### exocomputehealthchecks
-ExocomputeHealthChecks returns the health checks for the
-Exocompute configuration.
+Returns the health check results for an Exocompute configuration.
 
 - There is a single argument of type ExocomputeHealthChecksReq.
 - Returns ExocomputeHealthChecksReply.
@@ -894,6 +1047,13 @@ Status of the federated login.
 
 - The federatedloginstatus subcommand takes no arguments.
 - Returns FederatedLoginStatus.
+### fetchedcdmrbacconfigsummarystats
+Returns counts from the role-based access control (RBAC) configuration retrieved from a
+Rubrik cluster into Rubrik Security Cloud. The counts are zero until the configuration has
+been retrieved.
+
+- There is a single argument of type System.String.
+- Returns CdmRbacConfigSummaryStats.
 ### fileactivities
 List user activity for a specific file on a specific snapshot.
 
@@ -1078,6 +1238,12 @@ Geo locations of Rubrik clusters, grouped by location.
 
 - The geolocationlist subcommand takes no arguments.
 - Returns list of GroupCounts.
+### getadforesttransitionaccountsetting
+Returns whether the account uses the forest-based Active Directory inventory instead of the domain-based one.
+Returns the default when the account never set it.
+
+- The getadforesttransitionaccountsetting subcommand takes no arguments.
+- Returns System.Boolean.
 ### getallrolesinorglist
 Get all roles in the current organization with filtering, sorting, and
 pagination support.
@@ -1150,8 +1316,7 @@ Retrieve the status of the Laminar feature enablement for various cloud types.
 - The getlaminarfeaturestatus subcommand takes no arguments.
 - Returns GetLaminarFeatureStatusReply.
 ### getmountdetails
-GetMountDetails returns the details of mounted disk for a particular mount.
-Returns the details of mount disks.
+Returns the details of the disks mounted by one mount.
 
 - There is a single argument of type GetMountDetailsInput.
 - Returns GetMountDetailsReply.
@@ -1175,7 +1340,8 @@ Get roles by IDs.
     - syncedClustersFilter - System.String: Name to filter the synced clusters for role.
 - Returns list of Roles.
 ### getuserdownloads
-GetUserDownloads returns downloads of a user in the last 24 hours.
+Lists the calling user's file downloads that are pending or active, and those that completed in the last
+24 hours. Get a file's link with getDownloadUrl.
 
 - There are 4 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -1184,8 +1350,7 @@ GetUserDownloads returns downloads of a user in the last 24 hours.
     - before - System.String: Returns the elements in the list that occur before the specified cursor.
 - Returns list of UserDownloads.
 ### githubconnectionstatussummary
-GitHubConnectionStatusSummary returns the connection status of all the
-GitHub cloud accounts.
+Returns the connection status of every GitHub cloud account.
 
 - The githubconnectionstatussummary subcommand takes no arguments.
 - Returns GitHubConnectionStatusSummaryReply.
@@ -1252,7 +1417,25 @@ Get global multifactor authentication (MFA) for an account.
 
 - The globalmfasetting subcommand takes no arguments.
 - Returns GetMfaSettingReply.
+### globalobjectlocations
+Lists the locations of report objects, with each location's name, type,
+protecting Rubrik cluster, and whether it is a managed object.
+
+- There are 7 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - reportRoom - ReportRoomType: Room of the report view.
+    - globalObjectLocationsFilters - list of GlobalObjectLocationsFilterInputs: Filters on the locations returned.
+    - shouldIncludePath - System.Boolean: When true, also returns the physical path of
+managed locations; if the path lookup fails, paths are left empty and
+the call still succeeds.
+- Returns GlobalObjectLocationConnection.
 ### globalsearchresults
++ Serves globalSearchResults: one page of the objects under the inventory root that the caller may view, of the
++ account's searchable workload types. V1 declares no field description, so every line here is hidden.
+
 - There are 8 arguments.
     - first - System.Int32: Returns the first n elements from the list.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
@@ -1272,13 +1455,24 @@ counts are scoped to what the caller can see.
 - The glueiceberginventorystats subcommand takes no arguments.
 - Returns GlueIcebergInventoryStatsReply.
 ### glueicebergtable
-GetGlueIcebergTable returns the hierarchy details for a single AWS
-Glue Iceberg table.
+Returns an AWS Glue Iceberg table protected by Rubrik, by its Rubrik ID.
 
 - There are 2 arguments.
     - glueIcebergTableRubrikId - System.String: Rubrik ID of the Glue Iceberg table.
     - includeSecurityMetadata - System.Boolean: Whether to include security metadata on the returned object.
 - Returns GlueIcebergTable.
+### gpoalertdetails
+Returns details of a Group Policy Object (GPO) change event: the GPO ID, source domain, enabled status, and linked
+organizational units.
+
+- There is a single argument of type GpoAlertDetailsReq.
+- Returns GpoAlertDetailsReply.
+### gposettingschangedata
+Returns the Group Policy Object (GPO) settings changed by a change event, from the backup before the event to the
+backup after it.
+
+- There is a single argument of type GpoSettingsChangeDataReq.
+- Returns GpoSettingsChangeDataRes.
 ### groupsincurrentanddescendantorganization
 Retrieve groups from current and descendant organizations based on the specified filters.
 
@@ -1310,6 +1504,12 @@ Get Guest OS credentials.
     - filter - list of GuestOsCredentialFilterInputs: Filter for Guest OS credentials.
     - sortBy - GuestOsCredentialSortBy: Sort Guest OS credentials.
 - Returns GuestOsCredentialConnection.
+### hasanyinventoryitems
+Returns true if the caller has access to at least one
+inventory item matching any of the specified object types.
+
+- There is a single argument of type IsAuthorizedOnDescendantsRequest.
+- Returns System.Boolean.
 ### hasidpconfigured
 Determine whether the current organization has configured identity providers.
 
@@ -1326,11 +1526,15 @@ Paginated list of help content snippets.
     - filter - HelpContentSnippetsFilterInput: Filter for help content snippets.
 - Returns HelpContentSnippetConnection.
 ### hierarchyobject
+Returns a single hierarchy object. Permission checks are performed against the ViewInventory operation.
+
 - There are 2 arguments.
     - fid - System.String: Rubrik UUID for the object.
     - workloadHierarchy - WorkloadLevelHierarchy: Each enumeration value represents the hierarchy of a specific workload type for RBAC and SLA Domain assignments.  A value of 'None' represents the hierarchy of all workload types.
 - Returns HierarchyObject.
 ### hierarchyobjects
+Returns the hierarchy objects for the specified IDs. Permission checks are performed against the ViewInventory operation.
+
 - There are 2 arguments.
     - fids - list of System.Strings: The Rubrik UUIDs for the objects.
     - filter - list of Filters: Hierarchy object filter.
@@ -1360,9 +1564,15 @@ the cluster count for each version and whether an upgrade is recommended.
 - The installedversionlist subcommand takes no arguments.
 - Returns list of InstalledVersionGroupCounts.
 ### inventoryroot
++ Serves inventoryRoot: the root of the whole inventory hierarchy. The root has no state of its own; its
++ descendant connection is a separate field. V1 declares no field description, so every line here is hidden.
+
 - The inventoryroot subcommand takes no arguments.
 - Returns InventoryRoot.
 ### inventorysubhierarchyroot
++ Serves inventorySubHierarchyRoot: the root of one workload's inventory hierarchy. V1 declares no field
++ description, so every line here is hidden.
+
 - There is a single argument of type InventorySubHierarchyRootEnum.
 - Returns InventorySubHierarchyRoot.
 ### inventoryworkloads
@@ -1423,6 +1633,13 @@ accessible on the specified system.
 
 - There is a single argument of type CloudDirectValidateSharePathReq.
 - Returns CloudDirectValidateSharePathResp.
+### isemailallowedbydomainallowlist
+Check whether a given email is permitted by the email domain allowlist
+for the caller's account. Returns isAllowed=true when the allowlist is
+not enforced for the account.
+
+- There is a single argument of type System.String.
+- Returns IsEmailAllowedByDomainAllowlistReply.
 ### isidentitysecurityroleassignmentcomplete
 If IR room is configured.
 
@@ -1492,14 +1709,27 @@ Checks if Zone Redundant Storage (ZRS) is available for a given combination of a
     - subscriptionId - System.String: Subscription ID.
 - Returns ZrsAvailabilityReply.
 ### jobinfo
-Information about a job running on CDM.
-Note that some types of jobs cannot be queries using this
-field. Refer to `JobType` enum to see which jobs types
-are available. Only users with Admin or Owner roles are
-allowed to access the field.
+Returns the status of an asynchronous job on a Rubrik cluster: in progress, succeeded, or failed. Supported job
+types are listed in the JobType enum. Only users with Admin or Owner roles are allowed to access the field.
 
 - There is a single argument of type JobInfoRequest.
 - Returns JobInfo.
+### kmsinstances
+Get all KMS instances.
+
+- There are 11 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - sortOrder - SortOrder: Sorts the order of results.
+    - kmsSortBy - KmsInstancesSortBy: The order to sort the KMS instances.
+    - kmsName - System.String: The prefix of the name of the KMS instance.
+    - kmsTypeFilter - list of KmsTypes: The type of KMS instance to filter.
+    - provisioningMethodFilter - list of ProvisioningMethods: The provisioning method to filter.
+    - azureRegionFilter - list of AzureCloudAccountRegions: The Azure regions to filter.
+    - excludeRscConnectivityRestricted - System.Boolean: Whether to exclude KMS instances with RSC connectivity restricted.
+- Returns KmsInstanceConnection.
 ### knowledgebasearticle
 Retrieves the contents of a single knowledge base article.
 
@@ -1578,11 +1808,22 @@ linked to a specific GPO, along with GPO link details.
     - filter - ListLinkedEntitiesForGpoFilterInput: Optional filter criteria for linked entities.
     - gpoId - System.String: Identifies the GPO whose linked entities to list.
 - Returns LinkedEntityConnection.
+### listnasautomigrationtasks
+Lists the IDs of the NAS migration jobs running now for the caller's account.
+
+- The listnasautomigrationtasks subcommand takes no arguments.
+- Returns NasAutomigrationTaskList.
 ### lockoutconfig
 Get the lockout configurations of the current organization.
 
 - The lockoutconfig subcommand takes no arguments.
 - Returns LockoutConfig.
+### mandatorytotpgraceperiod
+Returns when time-based one-time password (TOTP) sign-in becomes mandatory for the account, and whether
+the grace-period warning is hidden.
+
+- The mandatorytotpgraceperiod subcommand takes no arguments.
+- Returns mandatoryTotpGracePeriod.
 ### mfasetting
 Get multifactor authentication (MFA) settings for an account.
 
@@ -1694,7 +1935,7 @@ Returns a paginated list of MySQL instances visible to the caller.
     - filter - list of Filters: Hierarchy object filter.
 - Returns MysqldbInstanceConnection.
 ### networkthrottle
-Network Throttle Information.
+Returns the network throttle settings on a Rubrik cluster, optionally only for archival or replication egress.
 
 - There is a single argument of type QueryNetworkThrottleInput.
 - Returns NetworkThrottleSummaryListResponse.
@@ -1723,6 +1964,22 @@ Results for Non-Filesystem Anomaly Investigations grouped by an argument.
     - filter - NfAnomalyResultFilterInput: Filter non-filesystem anomaly results by input.
     - timezoneOffset - System.Single: Offset based on the customer timezone.
 - Returns NfAnomalyResultGroupedDataConnection.
+### nodekeyrotation
+Lists the latest encryption key rotation for each node of a Rubrik cluster, filterable by
+node and rotation state.
+
+- There are 10 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - sortOrder - SortOrder: Sorts the order of results.
+    - clusterID - System.String: The ID of the cluster.
+    - nodeID - System.String: The name of the node.
+    - rotationStates - list of CdmKeyRotationStates: The state of the rotation.
+    - nodeSortBy - NodeKeyRotationSortBy: The order to sort the nodes.
+    - clusterProductType - ClusterProductType: The product type of the cluster.
+- Returns NodeKeyRotationConnection.
 ### noderemovalcancelpermission
 Check if the running node-removal job is cancelable.
 
@@ -1754,7 +2011,8 @@ Support-tunnel status of every node in a Rubrik cluster. The status remains avai
     - tunnelFilter - NodeTunnelFilter: Restrict the result to nodes whose support tunnel is open or closed. When omitted, every node is returned.
 - Returns NodeTunnelStatusConnection.
 ### oauthcodesforedgereg
-Reply for request to download Rubrik Edge from Rubrik Security Cloud.
+Returns OAuth registration codes for registering the given number of Rubrik Edge instances
+with Rubrik Security Cloud, along with the OVA download link.
 
 - There are 2 arguments.
     - numberOfEdges - System.Int32: Input to enter the number of Rubrik Edge installations.
@@ -1807,13 +2065,153 @@ Returns total sensitive hits grouped by object type and also gives policy level 
     - sort - ObjectTypeAccessSummarySortBy: Field on which to perform the sorting operation.
     - groupBy - ObjectTypeAccessSummaryGroupBy: Field on which to perform the grouping operation.
 - Returns ObjectTypeAccessSummaryConnection.
+### oktaapplicationschemas
+Retrieves a paginated list of the application and identity provider
+schemas in an Okta tenant snapshot.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve application schemas from.
+    - filters - list of OktaApplicationSchemaFilters: Filters to apply.
+    - sortBy - OktaApplicationSchemaSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaApplicationSchemaConnection.
+### oktaauthenticators
+Retrieves a paginated list of Okta authenticators from a tenant
+snapshot.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve authenticators from.
+    - filters - list of OktaAuthenticatorFilters: Filters to apply.
+    - sortBy - OktaAuthenticatorSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaAuthenticatorConnection.
+### oktabehaviordetections
+Retrieves a paginated list of Okta behavior detections from a tenant
+snapshot.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve behavior detections from.
+    - filters - list of OktaBehaviorDetectionFilters: Filters to apply.
+    - sortBy - OktaBehaviorDetectionSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaBehaviorDetectionConnection.
+### oktaconfigurationrules
+ListOktaConfigurationRules returns the rules of an Okta policy in the
+order Okta evaluates them.
+
+- There is a single argument of type OktaConfigurationRulesInput.
+- Returns OktaConfigurationRules.
+### oktaconfigurationsettings
+GetOktaConfigurationSettings returns the settings of an Okta policy or
+policy rule: where it sits among the other objects and a tree of its
+conditions and actions.
+
+- There is a single argument of type OktaConfigurationSettingsInput.
+- Returns OktaConfigurationSettings.
+### oktageneralsecuritysettings
+OktaGeneralSecuritySettings returns the backed-up org-wide security
+settings, such as ThreatInsight, in a snapshot, for browsing before
+recovery. Bounded result, at most one entry per setting type.
+
+- There are 2 arguments.
+    - snapshotId - System.String: ID of the snapshot.
+    - settingTypes - list of OktaGeneralSecuritySettingTypes: Setting types to return. Empty returns all of them.
+- Returns OktaGeneralSecuritySettingsResp.
+### oktagroupschemas
+Retrieves the group schema of an Okta tenant snapshot. The org has one, so
+the list holds at most one.
+
+- There are 5 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve the group schema from.
+- Returns OktaGroupSchemaConnection.
+### oktaidentityproviders
+OktaIdentityProviders returns the paginated list of
+identity providers in a snapshot for the granular-recovery object
+picker (RPC 1 of the Okta MVP API contract).
+
+The per-feature UFF REL_ENABLE_OKTA_IDENTITY_PROVIDER_RECOVERY
+is the sole gating tag -- multiple UFF tags compose with OR
+semantics in the V2 framework, which would broaden the gate, so do
+NOT add additional UFF tags here.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to browse.
+    - filters - list of OktaIdentityProviderFilters: Filters (name_search, object_type_filter).
+    - sortBy - OktaIdentityProviderSortByField: Sort options (Name only per UI contract).
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaIdentityProviderConnection.
+### oktaidproutingrules
+OktaIdpRoutingRules returns the paginated list of IdP Discovery
+Policy routing rules that reference a specific identity provider
+(RPC 3 of the Okta MVP API contract).
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot.
+    - filters - list of OktaIdpRoutingRuleFilters: Filters to apply (identity_provider_id_filter is required).
+    - sortBy - OktaIdpRoutingRuleSortByField: Sort options (Name or Priority).
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaIdpRoutingRuleConnection.
+### oktaschemaattributes
+Retrieves a paginated list of the attributes of a user, group,
+application or identity provider schema in an Okta tenant snapshot.
+
+- There are 9 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve schema attributes from.
+    - schemaId - System.String: ID of the schema whose attributes to return.
+    - schemaType - OktaObjectType: Type of the schema.
+    - sortBy - OktaSchemaAttributeSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaSchemaAttributeConnection.
+### oktauserschemas
+Retrieves a paginated list of the user schemas in an Okta tenant
+snapshot, one per user type.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve user schemas from.
+    - filters - list of OktaUserSchemaFilters: Filters to apply.
+    - sortBy - OktaUserSchemaSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaUserSchemaConnection.
 ### org
 Org details of the given org ID.
 
 - There is a single argument of type System.String.
 - Returns Org.
 ### orgs
-All orgs.
+Lists the organizations visible to the caller, filterable by name, MFA status, and
+cross-account access.
 
 - There are 11 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -1829,7 +2227,7 @@ All orgs.
     - crossAccountEnabledFilter - System.Boolean: Filter organizations based on their cross-account enablement status. When the field is not used, all organizations are returned. When set to true, only organizations with cross-account enabled are returned. When set to false, only organizations without cross-account enabled are returned.
 - Returns OrgConnection.
 ### orgsbyids
-Orgs of given IDs.
+Returns the organizations with the given IDs.
 
 - There is a single argument of type list of System.Strings.
 - Returns list of Orgs.
@@ -1838,6 +2236,15 @@ Returns the list of organizations to which the principal has access.
 
 - There is a single argument of type System.String.
 - Returns OrgsForPrincipalReply.
+### overlapsfororgadminpermissions
+Returns objects already assigned to other organizations, with the existing access rules
+that cause each overlap. Overlaps are checked for the view-inventory permission only.
+
+- There are 3 arguments.
+    - objectIdsForHierarchyTypes - list of ObjectIdsForHierarchyTypeInputs: Objects for each workload type.
+    - allowedClusters - list of System.Strings: Allowed clusters in the org.
+    - targetOrgId - System.String: The ID of the target organization to compare the rules of the current organization.
+- Returns list of OrgRuleOverlaps.
 ### ownersfiltervalues
 GetOwnersFilterValues returns potential owners for identity filters.
 
@@ -1853,6 +2260,12 @@ Information about passkey config and current user's passkeys.
 
 - The passkeyinfo subcommand takes no arguments.
 - Returns GetPasskeyInfoReply.
+### patconfigurations
+Returns the personal access token settings for the caller's organization: session limit, inactivity timeout in
+days, and maximum session length in minutes. Defaults are returned when the organization never set them.
+
+- The patconfigurations subcommand takes no arguments.
+- Returns PatConfigurationsReply.
 ### pausedobjects
 Retrieves a list of directly paused objects based on the provided filters and arguments.
 
@@ -1882,6 +2295,31 @@ Pending actions.
     - historyOnly - System.Boolean: History only.
     - limit - System.Int64: Limit.
 - Returns list of pendingActions.
+### permissionversiondescriptions
+Returns human-readable descriptions of what changed in each permission
+version for the specified features, permission groups, and version
+ranges.
+
+- There is a single argument of type PermissionVersionDescriptionsInput.
+- Returns PermissionVersionDescriptions.
+### personalaccesstoken
+Returns the caller's active personal access token: its ID, owner email, last login, and last update. The secret
+is not returned, and the call fails when the caller has no active token.
+
+- The personalaccesstoken subcommand takes no arguments.
+- Returns GetPersonalAccessTokenReply.
+### personalaccesstokens
+Lists the active personal access tokens of every user in the caller's organization, with owner email, ID, last
+login, and last update. Secrets are not returned.
+
+- There are 6 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - filter - PersonalAccessTokenFilter: Matches tokens whose owner email contains the given text.
+    - sortBy - PersonalAccessTokenSortByParam: Sorts by owner email, the only sort field.
+- Returns PersonalAccessTokenConnection.
 ### phoenixrolloutprogress
 Retrieve Phoenix rollout progress.
 
@@ -1895,6 +2333,9 @@ Get the health metric for the radar pipeline covering the backup, indexing, and 
     - endTime - DateTime: Filters results that started before this time.
 - Returns GetPipelineHealthReply.
 ### polarisinventorysubhierarchyroot
++ Serves polarisInventorySubHierarchyRoot: the root of one workload's inventory hierarchy, listing Polaris
++ objects. V1 declares no field description, so every line here is hidden.
+
 - There is a single argument of type InventorySubHierarchyRootEnum.
 - Returns PolarisInventorySubHierarchyRoot.
 ### policiesmaxlastevaluatedat
@@ -2107,6 +2548,32 @@ filters.
     - sortOrder - SortOrder: Sorts the order of results.
     - filter - list of Filters: Hierarchy object filter.
 - Returns PostgreSQLDatabaseConnection.
+### powerplatformapps
+The apps in the Power Platform environment.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - orgId - System.String: The Rubrik ID of the SaaS organization.
+    - sortBy - HierarchySortByField: Sort hierarchy objects according to the hierarchy field.
+    - filter - list of Filters: The hierarchy object filter.
+    - sortOrder - SortOrder: Sorts the order of results.
+- Returns PowerPlatformAppConnection.
+### powerplatformflows
+The flows in the Power Platform environment.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - orgId - System.String: The Rubrik ID of the SaaS organization.
+    - sortBy - HierarchySortByField: Sort hierarchy objects according to the hierarchy field.
+    - filter - list of Filters: The hierarchy object filter.
+    - sortOrder - SortOrder: Sorts the order of results.
+- Returns PowerPlatformFlowConnection.
 ### prechecksstatus
 Gets status of last prechecks job.
 
@@ -2346,9 +2813,8 @@ Query datastore threshold configurations.
 - There is a single argument of type list of QueryDatastoreFreespaceThresholdInputs.
 - Returns QueryDatastoreFreespaceThresholdsReply.
 ### recoveries
-Return a paginated list of recoveries corresponding to the filter passed.
-RSC prioritizes recovery_ids if they are passed in the filter. All the filters, if passed, will work as AND logic.
-A maximum of 50 objects per page is supported.
+Lists recoveries that match every given filter, up to 50 per page. When
+recoveryIds is set, it takes priority over the other filters.
 
 - There are 19 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -2366,16 +2832,17 @@ A maximum of 50 objects per page is supported.
     - recoveryNames - list of System.Strings: Filter by recovery names.
     - recoveryTriggeredFrom - list of RecoveryTriggeredFroms: Filter by how the recovery was triggered.
     - recoveryPlanIds - list of System.Strings: Filter by recovery plan IDs.
-    - workloadTypeFilter - ManagedObjectType: Filter by workload type.
+    - workloadTypeFilter - ManagedObjectType: Workload type to return. Defaults to
+VSPHERE_VIRTUAL_MACHINE, so set it to see recoveries of other workload types.
     - recoveryNameSubstring - System.String: Filter by recovery name substring.
     - sortParam - RecoverySortParamInput: Sorting parameters for the recovery list.
     - recoveryTags - list of RecoveryTagClauses: Filter by tag clauses. A recovery matches if it has all the tags in at least
 one clause. Empty clauses are ignored.
 - Returns RecoveryConnection.
 ### recoveryplansbasicinfo
-Retrieves basic information for recovery plans with pagination support.
-RSC prioritizes recovery_plan_ids if they are passed in the filter. All
-filters are combined using AND logic.
+Lists basic information for recovery plans that match every given filter,
+with pagination. When recoveryPlanIds is set, it takes priority over the
+other filters.
 
 - There are 22 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -2385,7 +2852,8 @@ filters are combined using AND logic.
     - recoveryPlanIds - list of System.Strings: List of recovery plan IDs to filter the results.
     - sortParam - RecoveryPlanSortParamInput: Sort parameters for the results.
     - recoveryPlanTypes - list of RecoveryPlanTypes: Optional filter for recovery plan types.
-    - workloadTypes - list of ManagedObjectTypes: Filter for workload types.
+    - workloadTypes - list of ManagedObjectTypes: Workload types to return. Defaults to
+VSPHERE_VIRTUAL_MACHINE, so set it to see plans for other workload types.
     - sourceLocationIds - list of System.Strings: Optional filter for source location IDs.
     - nameSubstring - System.String: Optional filter for recovery plan name substring.
     - targetLocationIds - list of System.Strings: Optional filter for target location IDs.
@@ -2416,6 +2884,17 @@ List of regions.
 
 - There is a single argument of type System.String.
 - Returns list of System.Strings.
+### rehydratedlocationsoncdm
+Lists the rehydrated archival locations on a Rubrik cluster that the caller can view, sorted by name.
+
+- There are 6 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - sortOrder - SortOrder: Sorts the order of results.
+    - cdmClusterUUID - System.String: UUID of the Rubrik cluster. Required.
+- Returns CdmLocationBasicInfoConnection.
 ### remediationtypes
 Get the list of possible remediation types for targets.
 
@@ -2431,6 +2910,13 @@ Get the information for removed nodes.
 
 - There is a single argument of type RemovedNodeDetailsInput.
 - Returns RemoveNodeDetailsReply.
+### replicatedobjects
+Lists the copies of an object across replicated Rubrik clusters: each
+copy's ID, its cluster's UUID and name, and its ID on that cluster. Only
+clusters whose replication settings the caller can view are included.
+
+- There is a single argument of type GetReplicatedObjectsRequest.
+- Returns list of ReplicatedObjectInfos.
 ### resettypeofremovaljob
 Get the reset type of a node removal job.
 
@@ -2442,10 +2928,9 @@ List of resource groups.
 - There is a single argument of type System.String.
 - Returns list of ResourceGroupInfos.
 ### resourcespecs
-Lists resource specifications for the specified Recovery Plan or recovery.
-If both a recovery ID and a Recovery Plan ID are provided, we return the
-resource specifications used by that recovery and ignore the Recovery
-Plan ID.
+Lists resource specifications for a recovery plan or for one recovery.
+When both IDs are given, returns the specifications that recovery used
+and ignores the recovery plan ID.
 
 - There is a single argument of type ListResourceSpecsReq.
 - Returns list of WorkloadResourceSpecs.
@@ -2476,6 +2961,27 @@ Retrieves the upgrade status of the RSC-P appliance.
 
 - The rscpupgradestatus subcommand takes no arguments.
 - Returns RscpUpgradeStatus.
+### rsctagbyid
+Get tags by ID.
+
+- There is a single argument of type GetRscTagByIdReq.
+- Returns GetRscTagByIdReply.
+### rsctags
+List of RSC tags.
+
+- There are 6 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - filters - list of TagFilters: Filters for RSC tags.
+    - sortBy - RscTagSortByParam: Parameters used for sorting RSC tags.
+- Returns RscTagConnection.
+### rsctaguniqueness
+Checks whether an RSC tag name or key-value combination is unique.
+
+- There is a single argument of type RscTagUniquenessInput.
+- Returns RscTagUniquenessReply.
 ### rvcdeploymenttoollink
 Download links for the Rubrik Virtual Cluster Deployment Tool (Linux/Windows/MacOS).
 Shared by both RVC LS and RVC SS wizards because the RVCDT binaries are product-agnostic.
@@ -2498,6 +3004,14 @@ Scoped to the caller's visible objects.
 
 - The s3tablesiceberginventorystats subcommand takes no arguments.
 - Returns S3TablesIcebergInventoryStatsReply.
+### s3tablesicebergtable
+Returns an Amazon S3 Tables Iceberg table protected by Rubrik, by its
+Rubrik ID.
+
+- There are 2 arguments.
+    - s3TablesIcebergTableRubrikId - System.String: Rubrik ID of the S3 Tables Iceberg table.
+    - includeSecurityMetadata - System.Boolean: Whether to include security metadata on the returned object.
+- Returns S3TablesIcebergTable.
 ### saasappcascadingimpact
 Returns the object types, and their record counts, that may be impacted or restored when restoring the selected objects. These object types and record counts are used to build the cascade selection tree. With cascadingImpactResolutionMode SYNCHRONOUS, the analysis is computed and returned inline; with ASYNCHRONOUS, it runs as a background job and returns an operationId, which is passed to saasAppCascadingImpactJobResult to poll for the result.
 
@@ -2541,8 +3055,8 @@ The objects in the Salesforce organization.
     - sortOrder - SortOrder: Sorts the order of results.
 - Returns SalesforceObjectConnection.
 ### scriptsformanualpermissionvalidation
-GetScriptsForManualPermissionValidation returns the bash and powershell
-scripts for non-OAuth permissions validation.
+Returns the bash and PowerShell scripts that check permissions for
+accounts added without OAuth.
 
 - There is a single argument of type GetScriptsForManualPermissionValidationReq.
 - Returns GetScriptsForManualPermissionValidationReply.
@@ -2569,14 +3083,6 @@ Search file under given folder and with given prefix.
     - searchFolderPath - System.String: Root path to search file inside FMD.
     - filenamePrefix - System.String: Filename prefix that should match.
 - Returns DiffResult.
-### securityfeaturesstatuses
-Returns, for each given object, whether it is muted for Threat Monitoring
-and Anomaly Detection notifications and whether each feature is enabled
-for the entity that owns it. Objects the caller cannot view are omitted.
-The result is empty when object mute is off for the account.
-
-- There is a single argument of type list of System.Strings.
-- Returns list of SecurityFeaturesStatusEntrys.
 ### securityfeaturesupportedobjecttypes
 Returns the managed object types a Data Threat Analytics product
 supports, so a client can decide whether to render that product's
@@ -2600,6 +3106,12 @@ Retrieve the details of a file.
 
 - There is a single argument of type SensitiveFileMetadataInput.
 - Returns SensitiveFileDetailsReply.
+### serviceprovidermetadatafields
+Returns Rubrik's SAML service provider details for the caller's organization: entity ID, callback URL,
+and signing and encryption certificates, for configuring your identity provider.
+
+- The serviceprovidermetadatafields subcommand takes no arguments.
+- Returns GetSPExplicitReply.
 ### signinlogdetails
 Get details for a specific sign-in event.
 
@@ -2665,9 +3177,8 @@ the list of object IDs.
 - There is a single argument of type GetSqlServerSetupScriptsReqBulk.
 - Returns GetSqlServerSetupScriptsReplyBulk.
 ### ssmdocumentforec2
-GetSSMDocumentForEC2 retrieves the SSM document that allows RSC to
-trigger scripts on EC2 instances. This will be used for triggering post
-recovery script for application resilience.
+Returns the AWS Systems Manager (SSM) document that lets Rubrik run
+post-recovery scripts on EC2 instances.
 
 - The ssmdocumentforec2 subcommand takes no arguments.
 - Returns SsmDocumentForEc2Reply.
@@ -2746,14 +3257,30 @@ All support user access objects that satisfy the query criteria.
     - filters - list of SupportUserAccessFilterInputs: Specifies how to filter the list of targets.
 - Returns SupportUserAccessConnection.
 ### tablefilters
+Deprecated and no longer supported; do not use in new integrations.
+
 - The tablefilters subcommand takes no arguments.
 - Returns TableFilters.
+### taggedobjectsbytagid
+Retrieves tagged objects using their tag ID with pagination.
+
+- There are 7 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - tagId - System.String: ID of the tag used to retrieve tagged objects.
+    - filters - list of TaggedObjectFilters: Filters for tagged objects.
+    - sortBy - TaggedObjectSortByParam: Parameters used for sorting tagged objects.
+- Returns TaggedObjectConnection.
 ### taskchain
 Details of a taskchain.
 
 - There is a single argument of type System.String.
 - Returns Taskchain.
 ### taskdetailgroupbylist
+Deprecated: use the count field of taskDetailConnection instead. Groups task details by one field and returns each group.
+
 - There are 7 arguments.
     - first - System.Int32: Returns the first n elements from the list.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
@@ -2808,12 +3335,12 @@ Specifies the publicly available two-person rule (TPR) configuration for an orga
 - There is a single argument of type System.String.
 - Returns TprPublicConfiguration.
 ### tprrequestdetail
-Details for a TPR request.
+Returns the details of one quorum authorization (two-person rule) request.
 
 - There is a single argument of type System.String.
 - Returns TprRequestDetailReply.
 ### tprrequestsummaries
-Details of TPR requests.
+Lists quorum authorization (two-person rule) requests, with filters.
 
 - There are 5 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -2823,14 +3350,15 @@ Details of TPR requests.
     - filter - TprRequestFilterInput: Specifies the TPR request filters.
 - Returns TprRequestSummaryConnection.
 ### tprroleeligibility
-Checks if a user can be assigned a TPR role.
+Checks whether a user can be assigned a quorum authorization (two-person rule) role in an organization.
 
 - There are 2 arguments.
     - orgId - System.String: Specifies the organization ID.
     - email - System.String: Specifies the user's email.
 - Returns TprRoleEligibilityType.
 ### tprrulesmap
-Map of TPR policy types to TPR rules.
+Previews which protected actions each quorum authorization (two-person rule) policy type covers for the
+given rules and scope.
 
 - There are 2 arguments.
     - policyRules - list of TprPolicyRuleInputs: The policy rules for which to preview protected actions.
@@ -2850,8 +3378,8 @@ To be used by Admin to check status of the support tunnel.
 - There is a single argument of type GetTunnelStatusInput.
 - Returns SupportTunnelInfo.
 ### unifiedunregistereddomaincontrollers
-Lists auto-discovered AD domain controllers without RBS, deduplicated
-across all Rubrik clusters in the account.
+Lists Active Directory domain controllers discovered on Rubrik clusters that do not have the Rubrik Backup Service
+installed, deduplicated across clusters.
 
 - There are 7 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -2954,7 +3482,7 @@ usage for the anchored day.
     - limit - System.Int32: Maximum number of entries in the response.
 - Returns AnalyzerAccessUsageConnection.
 ### userauditlist
-Paginated list of user audit data. Each page of the results will include at most 50 entries unless otherwise specified using the first parameter. Query the pageInfo.hasNextPage field to know whether all audits were returned.
+Paginated list of user audit entries, newest first by default, up to 1,000 per page (also the default when first is omitted). Returns an empty list without permission to view the audit log.
 
 - There are 7 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -2974,6 +3502,12 @@ and an overview of their data access for the anchored day.
     - startDay - System.String: Day to anchor the summary, in YYYY-MM-DD format.
     - timezone - System.String: Official IANA timezone name.
 - Returns GetUserDetailReply.
+### userdevices
+Lists the devices the calling user has signed in from, with operating system, browser, location,
+IP address, device name, and last sign-in time.
+
+- The userdevices subcommand takes no arguments.
+- Returns list of UserDevices.
 ### userfile
 A single file that can be downloaded.
 
@@ -2990,6 +3524,8 @@ All files the user has access to.
     - filenamePrefix - System.String: Optional prefix to filter files by filename.
 - Returns list of GetCustomerFacingDownloadsReplys.
 ### usergroups
+Deprecated; use groupsInCurrentAndDescendantOrganization. Lists the user groups in the account, optionally filtered by role.
+
 - There are 5 arguments.
     - first - System.Int32: Returns the first n elements from the list.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
@@ -3020,6 +3556,8 @@ Retrieve users from current and descendant organizations based on the specified 
     - shouldIncludeUserWithoutRole - System.Boolean: Specifies whether we should include users without any roles assigned either in current or descendant orgs. If roleIdsFilter is not empty and this field is set to true, users without any roles will be included as well.
 - Returns UserConnection.
 ### usersonaccountlist
+Deprecated; use usersInCurrentAndDescendantOrganization. Lists the users in the account, filtered by lockout state, hidden state, and sign-in domain.
+
 - There are 12 arguments.
     - first - System.Int32: Returns the first n elements from the list.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
@@ -3043,39 +3581,54 @@ Returns the count of secure and insecure users.
     - filter - UsersSummaryFilterInput: Filter for users summary.
 - Returns GetUsersSummaryReply.
 ### validateadforesttransition
-Validates if given account is ready to transition from Active Directory domain inventory page to Active Directory forest inventory page.
+Checks whether the account can switch from the domain-based to the forest-based Active Directory inventory.
+Returns OK, INTERNAL_ERROR, or CLUSTER_UNSUPPORTED when some clusters do not support it.
 
 - The validateadforesttransition subcommand takes no arguments.
 - Returns ValidateAdForestTransition.
+### validategithubrepositoryname
+ValidateGitHubRepositoryName validates the name of the GitHub repository.
+
+- There are 2 arguments.
+    - orgId - System.String: The ID of the organization.
+    - repositoryName - System.String: The name of the repository to validate.
+- Returns ValidateGitHubRepositoryNameReply.
 ### validateiocentry
 Validates IOC entry.
 
 - There is a single argument of type ValidateIocEntryInput.
 - Returns ValidateEntryReply.
+### validatekmslist
+Tests whether Rubrik Security Cloud can reach a key manager with the given connection
+details. The reply's error string is empty on success.
+
+- There is a single argument of type ValidateKmsConnectionReq.
+- Returns ValidateKmsConnectionReply.
 ### validateorgname
 Checks whether the tenant org name is valid and unique.
 
 - There is a single argument of type ValidateOrgNameInput.
 - Returns ValidateOrgNameReply.
 ### validateoutpostaccountnetwork
-ValidateOutpostNetwork validates the network configuration of an outpost
-account.
+Checks the network configuration of an AWS Outpost account.
 
 - There is a single argument of type ValidateOutpostAccountNetworkInput.
 - Returns ValidateOutpostAccountNetworkReply.
 ### validaterdsexportexocomputeport
-ValidateRdsExportExocomputePort checks if the exocompute worker node security group used for RDS export allows outbound traffic on a port.
+Checks whether the security group of the Exocompute worker nodes used
+for RDS export allows outbound traffic on a port.
 
 - There is a single argument of type ValidateRdsExportExocomputePortReq.
 - Returns ValidateRdsExportExocomputePortReply.
 ### validaterolename
-Validate a role name.
+Checks whether a role name can be used in the caller's organization and returns a validity
+status.
 
 - There is a single argument of type ValidateRoleNameReq.
 - Returns ValidateRoleNameReply.
 ### validatescriptoutputformanualpermissionvalidation
-ValidateScriptOutputForManualPermissionValidation validates the script
-output provided by the customer for the manual permission validation.
+Checks the output of the permission scripts from
+scriptsForManualPermissionValidation that you ran.
 
 - There is a single argument of type ValidateScriptOutputForManualPermissionValidationReq.
 - Returns ValidateScriptOutputForManualPermissionValidationReply.
@@ -3135,6 +3688,12 @@ Paginated list of virtual machines under vCloud Director hiearchy.
     - sortOrder - SortOrder: Sorts the order of results.
     - filter - list of Filters: The hierarchy object filter.
 - Returns VsphereVmConnection.
+### verifykmsname
+Checks whether a key manager name is still available in the account; returns true when no
+existing KMS instance uses it.
+
+- There is a single argument of type System.String.
+- Returns KmsNameVerification.
 ### verifytotp
 Verify TOTP for current user.
 
@@ -3197,7 +3756,7 @@ Get whether alerts for a given workload are enabled.
 ### workloadanomalies
 Specifies workloads that have an anomalous snapshot.
 
-- There are 21 arguments.
+- There are 22 arguments.
     - first - System.Int32: Returns the first n elements from the list.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
     - last - System.Int32: Returns the last n elements from the list.
@@ -3219,14 +3778,27 @@ Specifies workloads that have an anomalous snapshot.
     - resolutionStatusFilter - list of ResolutionStatuss: Filter by anomaly resolution.
     - riskLevelTypesFilter - list of RiskLevelTypes: Filter by risk level type.
     - anomalyCategoryFilter - list of WorkloadAnomalyCategorys: Filter by the category the anomaly is grouped under.
+    - skipBlueprintGrouping - System.Boolean: Return one row per anomalous object instead of grouping objects under Recovery Plans.
 - Returns WorkloadAnomalyConnection.
 ### workloadforeverid
-Returns the RSC forever ID of a workload.
+Returns the Rubrik Security Cloud ID of a workload, given the Rubrik
+cluster ID and the workload's ID on that cluster.
 
 - There are 2 arguments.
     - clusterUuid - System.String: The Rubrik cluster ID.
     - managedId - System.String: Workload managed ID.
 - Returns System.String.
+### workloadgroupbyatspecifiedtime
+Returns workload counts and aggregates grouped by one or two fields as of a
+given time. Times older than 7 days use daily summaries, and older than 30
+days monthly summaries.
+
+- There are 4 arguments.
+    - filters - WorkloadFilter: Filters of workloads.
+    - primaryGroupBy - WorkloadGroupByEnum: Primary Group workloads by field.
+    - secondaryGroupBy - WorkloadGroupByEnum: Secondary Group workloads by field.
+    - specifiedTime - DateTime: UTC time to report on; omit for current data.
+- Returns WorkloadGroupByReply.
 ### workloadresourcespecs
 Lists resource specifications for the specified workloads of a particular
 type.
@@ -3234,14 +3806,14 @@ type.
 - There is a single argument of type ListWorkloadResourceSpecsInput.
 - Returns list of WorkloadResourceSpecs.
 ### workloadsprotectiondetails
-GetWorkloadsProtectionDetails returns list of recoveries and recovery plans
-information around each workload provided.
+For each given workload, lists the recoveries and recovery plans it
+belongs to.
 
 - There is a single argument of type GetWorkloadsProtectionDetailsReq.
 - Returns GetWorkloadsProtectionDetailsResp.
 ### workloadsrecoveryinfo
-GetAllWorkloadsRecoveryInfo returns information regarding all
-workloads that are part of a specific recovery.
+Returns the recovery status and details of every workload in one
+recovery.
 
 - There is a single argument of type AllWorkloadsRecoveryInfoInput.
 - Returns AllWorkloadsRecoveryInfoReply.

@@ -177,6 +177,8 @@ Represents all the object types for which we expect to see audits.
 - PROXMOX_VIRTUAL_MACHINE - Proxmox virtual machine.
 - CLI - Cli object.
 - RSC_CHILD_ACCOUNT - RSC Child Account (Dedicated Tenant).
+- WEBHOOK - Webhook object.
+- VMWARE_HOST - VMware host.
 - AGENT_CLOUD_POLICY - Agent Cloud policy object.
 - AWS_NATIVE_CONFIG - AWS configuration.
 - FUSION_COMPUTE_VRM - FusionCompute VRM (Virtual Resource Manager).
@@ -242,6 +244,7 @@ Represents all the object types for which we expect to see audits.
 - AZURE_COSMOS_NOSQL_ACCOUNT - Azure Cosmos NoSQL account.
 - AZURE_COSMOS_NOSQL_DATABASE - Azure Cosmos NoSQL database.
 - AZURE_COSMOS_NOSQL_CONTAINER - Azure Cosmos NoSQL container.
+- AGENT_CLOUD_MCP_SERVER - Agent Cloud governed MCP server object.
 - ORACLE_FAILOVER_CLUSTER - Oracle Failover Cluster object.
 - ORACLE_FAILOVER_SERVICE - Oracle Failover Service object.
 - AZURE_DEVOPS_PROJECT_ARTIFACTS_FIXED_OBJECT - Azure DevOps project artifacts (feeds, packages) per project.
@@ -257,6 +260,7 @@ Represents all the object types for which we expect to see audits.
 - VCFA_ORG - VMware Cloud Foundation Automation (VCFA) organization. An inventory hierarchy level under a VCFA appliance, not a protectable object.
 - VCFA_REGION - VMware Cloud Foundation Automation (VCFA) region. An inventory hierarchy level under a VCFA appliance, not a protectable object.
 - VCFA_PROJECT - VMware Cloud Foundation Automation (VCFA) project. An inventory hierarchy level under a VCFA organization, not a protectable object.
+- GCP_GCS_BUCKET - GCP GCS Bucket.
 - ANTHROPIC_ORG_LOCAL_SESSIONS - Claude local sessions of an Anthropic org.
 - M365_CONFIGS_EXCHANGE - M365 Configurations Exchange Online settings.
 - M365_CONFIGS_DEFENDER - M365 Configurations Defender for Office 365 settings.
@@ -265,3 +269,16 @@ Represents all the object types for which we expect to see audits.
 - M365_CONFIGS_ONEDRIVE - M365 Configurations OneDrive settings.
 - M365_CONFIGS_TEAMS - M365 Configurations Teams settings.
 - M365_JOURNAL_VAULT - M365 Journal Vault.
+- CLOUD_NATIVE_APPLICATION - Cloud-native application. A user-defined group of cloud resources that is protected and recovered together.
+- SANGFOR_SCP - Sangfor Cloud Platform (SCP) manager.
+- SANGFOR_AVAILABILITY_ZONE - Sangfor availability zone (resource pool).
+- SANGFOR_CLUSTER - Sangfor cluster.
+- SANGFOR_HOST - Sangfor host.
+- SANGFOR_VIRTUAL_MACHINE - Sangfor virtual machine.
+- SANGFOR_NETWORK - Sangfor network.
+- SANGFOR_DATASTORE - Sangfor datastore.
+- VMWARE_TAG - VMware vSphere tag.
+- VMWARE_TAG_CATEGORY - VMware vSphere tag category.
+- VMWARE_SUPERVISOR - VMware vSphere Supervisor, the Kubernetes control plane that runs virtual machines.
+- VMWARE_NAMESPACE - VMware vSphere Namespace on a Supervisor.
+- AD_OBJECT_LOCK_POLICY - Active Directory Object Lock policy.

@@ -5,3 +5,5 @@ Union type for different Hypervisor environment details.
   - Proxmox environment details.
 - hpeVme: HpeVmeEnvironmentDetails
   - HPE Virtual Machine Essentials environment details.
+- sangfor: SangforEnvironmentDetails
+  - Sangfor Cloud Platform environment details.

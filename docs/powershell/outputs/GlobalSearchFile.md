@@ -11,9 +11,11 @@ Filename of the file.
   - Required. Supported in v5.1+
 True if the returned path is not a directory.
 - snappableId: System.String
-  - Required. Supported in v5.1+ Managed ID of the workload containing the file.
+  - Required. Supported in v5.1+
+Managed ID of the workload containing the file.
 - snappableName: System.String
-  - Required. Supported in v5.1+ Name of the workload containing the file.
+  - Required. Supported in v5.1+
+Name of the workload containing the file.
 - modifiedTime: System.Int64
   - Supported in v7.0+
 Last time, in seconds, this file was modified since epoch.

@@ -11,7 +11,7 @@ Retrieve webhook message template according to ID.
 - There is a single argument of type System.Int32.
 - Returns WebhookMessageTemplate.
 ### messagetemplates
-Retrieve webhook message templates.
+Returns all webhook message templates in the account, both Rubrik defaults and custom templates.
 
 - There is a single argument of type WebhookMessageTemplatesReqInput.
 - Returns list of WebhookMessageTemplates.

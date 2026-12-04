@@ -60,6 +60,9 @@ certificate management framework.
   - MongoDB processes of the source, one entry per mongod, including config
 server replica set members. Excludes arbiters, ignored and removed
 members, mongos routers, and members whose host has no live Rubrik agent.
+- nodePreference: MongoNodePreference
+  - Node-role preference for selecting the replica-set member that logical
+backups read from. Null when the Rubrik cluster has not reported one.
 - descendantConnection: MongoSourceDescendantTypeConnection
   - List of descendants.
 - physicalChildConnection: MongoSourcePhysicalChildTypeConnection

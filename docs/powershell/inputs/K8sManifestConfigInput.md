@@ -40,7 +40,7 @@ Specifies whether to enable automatic protection set creation for the Kubernetes
 The namespace to which the network attachment definition object belongs.
 - maxConcurrentAgents: System.Int32
   - Supported in v9.6+
-Maximum number of kupr backup agents allowed to run concurrently against this Kubernetes cluster. Set to 0 (or omit) to leave the throttle unlimited.
+Maximum number of kupr backup agents allowed to run concurrently against this Kubernetes cluster. A positive value is required for the batched PVC workflow. Set to 0 (or omit) to disable the batched PVC workflow. This field then sets no limit on agents, but other throttle configs may still apply.
 - dataPathTransport: System.String
   - Supported in v9.6+
 The transport type used for the RBA data movers. Set to pernodeproxy to include the per-node backup proxy DaemonSet in the generated manifest.

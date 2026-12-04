@@ -19,10 +19,10 @@ namespace RubrikSecurityCloud.Types
         UNKNOWN,
 
         [EnumMember(Value = "RAID0")]
-        RAI_D0,
+        RAID0,
 
         [EnumMember(Value = "RAID1")]
-        RAI_D1
+        RAID1
 
 
     } // enum ClusterRaidType

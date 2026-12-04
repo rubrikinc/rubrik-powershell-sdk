@@ -36,3 +36,4 @@ User audit type.
 - IDENTITY_ACTIVITY - Audit type for identity activities.
 - THREAT_MONITORING - Audit type for Threat Monitoring enable/disable on a cluster, cloud
 account, subscription, project, or M365 organization.
+- TPR - Audit type for Quorum Authorization requests, policies and configuration.

@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 54
+    /// Create a new RscQuery object for any of the 66
     /// operations in the 'Azure' API domain:
-    /// AddCloudAccount, AddCloudAccountExocomputeConfigurations, AddCloudAccountWithoutOauth, AddDevOpsCloudAccount, BackupAdDirectory, CloudAccountAddWithCustomerAppInitiate, CompleteAdAppSetup, CompleteAdAppUpdate, CompleteCloudAccountOauth, CompleteDevOpsOauth, CreateAccount, CreateAutomaticTargetMapping, CreateCloudNativeRcvStorageSetting, CreateCloudNativeStorageSetting, CreateCluster, CreateReaderTarget, CreateSaasAppAad, CreateTarget, DeleteAdDirectory, DeleteCloudAccount, DeleteCloudAccountExocomputeConfigurations, DeleteCloudAccountWithoutOauth, DeleteDevOpsCloudAccount, ExcludeStorageAccountContainers, GetOrCreateByokApp, MapCloudAccountExocomputeSubscription, MapCloudAccountToPersistentStorageLocation, OauthConsentComplete, OauthConsentKickoff, RestoreAdObjectsWithPasswords, SetCloudAccountCustomerAppCredentials, StartAdAppSetup, StartAdAppUpdate, StartCloudAccountOauth, StartDisableCloudAccountJob, StartExportLocalVirtualMachineJob, StartExportSqlDatabaseDbJob, StartExportSqlManagedInstanceDbJob, StartRefreshLocalSubscriptionJob, UnmapCloudAccountExocomputeSubscription, UnmapPersistentStorageSubscription, UpdateAccount, UpdateAutomaticTargetMapping, UpdateCloudAccount, UpdateCloudNativeRcvStorageSetting, UpdateCloudNativeStorageSetting, UpdateClusterStorageAccountRedundancy, UpdateCustomerAppPermissionForSql, UpdateDevOpsCloudAccount, UpdateTarget, UpdateTenantForSubscription, UpgradeCloudAccount, UpgradeCloudAccountPermissionsWithoutOauth, or UpgradeDevOpsCloudAccount.
+    /// AddCloudAccount, AddCloudAccountExocomputeConfigurations, AddCloudAccountWithoutOauth, AddDevOpsCloudAccount, AddDevOpsCloudAccountWithoutOauth, AddKeyVaultKms, AddSecureAuthKeyVault, BackupAdDirectory, CloudAccountAddWithCustomerAppInitiate, CompleteAdAppSetup, CompleteAdAppUpdate, CompleteCloudAccountOauth, CompleteDevOpsOauth, CreateAccount, CreateAutomaticTargetMapping, CreateCloudNativeRcvStorageSetting, CreateCloudNativeStorageSetting, CreateCluster, CreateOrGetKmsAppId, CreateReaderTarget, CreateSaasAppAad, CreateTarget, DeleteAdDirectory, DeleteCloudAccount, DeleteCloudAccountExocomputeConfigurations, DeleteCloudAccountWithoutOauth, DeleteDataCenterCloudAccount, DeleteDevOpsCloudAccount, DeleteDevOpsCloudAccountWithoutOauth, ExcludeStorageAccountContainers, GetOrCreateByokApp, MapCloudAccountExocomputeSubscription, MapCloudAccountToPersistentStorageLocation, OauthConsentComplete, OauthConsentKickoff, RekeyArchivalLocationMasterKeyWithKeyVaultKey, RestoreAdObjectsWithPasswords, SetCloudAccountCustomerAppCredentials, SetRubrikCustomerAppForAzureDevops, StartAdAppSetup, StartAdAppUpdate, StartCloudAccountOauth, StartDisableCloudAccountJob, StartExportLocalVirtualMachineJob, StartExportSqlDatabaseDbJob, StartExportSqlManagedInstanceDbJob, StartRefreshLocalSubscriptionJob, UnmapCloudAccountExocomputeSubscription, UnmapPersistentStorageSubscription, UpdateAccount, UpdateAutomaticTargetMapping, UpdateCloudAccount, UpdateCloudNativeRcvStorageSetting, UpdateCloudNativeStorageSetting, UpdateClusterStorageAccountRedundancy, UpdateCustomerAppPermissionForSql, UpdateDevOpsCloudAccount, UpdateKeyVaultKms, UpdateRcvChildCnpLocation, UpdateReaderLocationMasterKeyWithKeyVaultKey, UpdateTarget, UpdateTenantForSubscription, UpgradeCloudAccount, UpgradeCloudAccountPermissionsWithoutOauth, UpgradeDevOpsCloudAccount, or UpgradeDevOpsCloudAccountWithoutOauth.
     /// </summary>
     /// <description>
     /// New-RscMutationAzure creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 54 operations
+    /// There are 66 operations
     /// in the 'Azure' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AddCloudAccount, AddCloudAccountExocomputeConfigurations, AddCloudAccountWithoutOauth, AddDevOpsCloudAccount, BackupAdDirectory, CloudAccountAddWithCustomerAppInitiate, CompleteAdAppSetup, CompleteAdAppUpdate, CompleteCloudAccountOauth, CompleteDevOpsOauth, CreateAccount, CreateAutomaticTargetMapping, CreateCloudNativeRcvStorageSetting, CreateCloudNativeStorageSetting, CreateCluster, CreateReaderTarget, CreateSaasAppAad, CreateTarget, DeleteAdDirectory, DeleteCloudAccount, DeleteCloudAccountExocomputeConfigurations, DeleteCloudAccountWithoutOauth, DeleteDevOpsCloudAccount, ExcludeStorageAccountContainers, GetOrCreateByokApp, MapCloudAccountExocomputeSubscription, MapCloudAccountToPersistentStorageLocation, OauthConsentComplete, OauthConsentKickoff, RestoreAdObjectsWithPasswords, SetCloudAccountCustomerAppCredentials, StartAdAppSetup, StartAdAppUpdate, StartCloudAccountOauth, StartDisableCloudAccountJob, StartExportLocalVirtualMachineJob, StartExportSqlDatabaseDbJob, StartExportSqlManagedInstanceDbJob, StartRefreshLocalSubscriptionJob, UnmapCloudAccountExocomputeSubscription, UnmapPersistentStorageSubscription, UpdateAccount, UpdateAutomaticTargetMapping, UpdateCloudAccount, UpdateCloudNativeRcvStorageSetting, UpdateCloudNativeStorageSetting, UpdateClusterStorageAccountRedundancy, UpdateCustomerAppPermissionForSql, UpdateDevOpsCloudAccount, UpdateTarget, UpdateTenantForSubscription, UpgradeCloudAccount, UpgradeCloudAccountPermissionsWithoutOauth, or UpgradeDevOpsCloudAccount.
+    /// one of: AddCloudAccount, AddCloudAccountExocomputeConfigurations, AddCloudAccountWithoutOauth, AddDevOpsCloudAccount, AddDevOpsCloudAccountWithoutOauth, AddKeyVaultKms, AddSecureAuthKeyVault, BackupAdDirectory, CloudAccountAddWithCustomerAppInitiate, CompleteAdAppSetup, CompleteAdAppUpdate, CompleteCloudAccountOauth, CompleteDevOpsOauth, CreateAccount, CreateAutomaticTargetMapping, CreateCloudNativeRcvStorageSetting, CreateCloudNativeStorageSetting, CreateCluster, CreateOrGetKmsAppId, CreateReaderTarget, CreateSaasAppAad, CreateTarget, DeleteAdDirectory, DeleteCloudAccount, DeleteCloudAccountExocomputeConfigurations, DeleteCloudAccountWithoutOauth, DeleteDataCenterCloudAccount, DeleteDevOpsCloudAccount, DeleteDevOpsCloudAccountWithoutOauth, ExcludeStorageAccountContainers, GetOrCreateByokApp, MapCloudAccountExocomputeSubscription, MapCloudAccountToPersistentStorageLocation, OauthConsentComplete, OauthConsentKickoff, RekeyArchivalLocationMasterKeyWithKeyVaultKey, RestoreAdObjectsWithPasswords, SetCloudAccountCustomerAppCredentials, SetRubrikCustomerAppForAzureDevops, StartAdAppSetup, StartAdAppUpdate, StartCloudAccountOauth, StartDisableCloudAccountJob, StartExportLocalVirtualMachineJob, StartExportSqlDatabaseDbJob, StartExportSqlManagedInstanceDbJob, StartRefreshLocalSubscriptionJob, UnmapCloudAccountExocomputeSubscription, UnmapPersistentStorageSubscription, UpdateAccount, UpdateAutomaticTargetMapping, UpdateCloudAccount, UpdateCloudNativeRcvStorageSetting, UpdateCloudNativeStorageSetting, UpdateClusterStorageAccountRedundancy, UpdateCustomerAppPermissionForSql, UpdateDevOpsCloudAccount, UpdateKeyVaultKms, UpdateRcvChildCnpLocation, UpdateReaderLocationMasterKeyWithKeyVaultKey, UpdateTarget, UpdateTenantForSubscription, UpgradeCloudAccount, UpgradeCloudAccountPermissionsWithoutOauth, UpgradeDevOpsCloudAccount, or UpgradeDevOpsCloudAccountWithoutOauth.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -466,6 +466,183 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the AddDevOpsCloudAccountWithoutOauth operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: AddDevOpsCloudAccountWithoutOauth
+    /// 
+    /// $query = New-RscMutationAzure -Operation AddDevOpsCloudAccountWithoutOauth
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	organizationNativeId = $someString
+    /// 	# REQUIRED
+    /// 	tenantId = $someString
+    /// 	# REQUIRED
+    /// 	cloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	backupLocationId = $someString
+    /// 	# OPTIONAL
+    /// 	exocomputeCloudAccountId = $someString
+    /// 	# REQUIRED
+    /// 	featuresWithPermissionsGroups = @(
+    /// 		@{
+    /// 			# OPTIONAL
+    /// 			featureType = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+    /// 			# OPTIONAL
+    /// 			permissionsGroups = @(
+    /// 				$somePermissionsGroup # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PermissionsGroup]) for enum values.
+    /// 			)
+    /// 			# OPTIONAL
+    /// 			tagBindings = @(
+    /// 				@{
+    /// 					# OPTIONAL
+    /// 					scopeId = $someString
+    /// 					# OPTIONAL
+    /// 					conditions = @(
+    /// 						@{
+    /// 							# OPTIONAL
+    /// 							keyPrefix = $someTagConditionKeyPrefix # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagConditionKeyPrefix]) for enum values.
+    /// 							# OPTIONAL
+    /// 							key = $someString
+    /// 							# OPTIONAL
+    /// 							operator = $someTagConditionOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagConditionOperator]) for enum values.
+    /// 							# OPTIONAL
+    /// 							values = @(
+    /// 								$someString
+    /// 							)
+    /// 						}
+    /// 					)
+    /// 				}
+    /// 			)
+    /// 		}
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	hostType = $someDevopsHostType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DevopsHostType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	storageType = $someDevOpsStorageType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DevOpsStorageType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	exocomputeRegion = $someString
+    /// 	# OPTIONAL
+    /// 	organizationNativeIds = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the AddKeyVaultKms operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: AddKeyVaultKms
+    /// 
+    /// $query = New-RscMutationAzure -Operation AddKeyVaultKms
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	azureKeyVault = @{
+    /// 		# REQUIRED
+    /// 		instanceName = $someString
+    /// 		# OPTIONAL
+    /// 		description = $someString
+    /// 		# REQUIRED
+    /// 		tenantId = $someString
+    /// 		# REQUIRED
+    /// 		clientId = $someString
+    /// 		# REQUIRED
+    /// 		clientSecret = $someString
+    /// 		# REQUIRED
+    /// 		vaultUrl = $someString
+    /// 		# OPTIONAL
+    /// 		isRscConnectivityRestricted = $someBoolean
+    /// 		# OPTIONAL
+    /// 		kmsSubscriptionId = $someString
+    /// 		# OPTIONAL
+    /// 		resourceGroupName = $someString
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AddAzureKeyVaultKmsReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the AddSecureAuthKeyVault operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: AddSecureAuthKeyVault
+    /// 
+    /// $query = New-RscMutationAzure -Operation AddSecureAuthKeyVault
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	instanceName = $someString
+    /// 	# OPTIONAL
+    /// 	description = $someString
+    /// 	# REQUIRED
+    /// 	tenantId = $someString
+    /// 	# REQUIRED
+    /// 	vaultUrl = $someString
+    /// 	# REQUIRED
+    /// 	clientId = $someString
+    /// 	# OPTIONAL
+    /// 	isRscConnectivityRestricted = $someBoolean
+    /// 	# OPTIONAL
+    /// 	kmsSubscriptionId = $someString
+    /// 	# OPTIONAL
+    /// 	resourceGroupName = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AddSecureAuthAzureKeyVaultReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the BackupAdDirectory operation
     /// of the 'Azure' API domain.
     /// <code>
@@ -710,28 +887,28 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 	authorizationCode = $someString
     /// 	# REQUIRED
     /// 	redirectUrl = $someString
-    /// 	# REQUIRED
-    /// 	features = @(
-    /// 		$someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
-    /// 	)
+    /// 	# OPTIONAL
+    /// 	azureCloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
     /// 	# OPTIONAL
     /// 	appId = $someString
     /// 	# OPTIONAL
     /// 	appSecretKey = $someString
     /// 	# REQUIRED
     /// 	shouldSkipPermissionChecks = $someBoolean
-    /// 	# OPTIONAL
-    /// 	isEntraIdInitiatedOnboarding = $someBoolean
-    /// 	# OPTIONAL
-    /// 	workloadId = $someString
-    /// 	# OPTIONAL
-    /// 	azureCloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
+    /// 	# REQUIRED
+    /// 	features = @(
+    /// 		$someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+    /// 	)
     /// 	# OPTIONAL
     /// 	resource = $someAzureOauthResource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureOauthResource]) for enum values.
     /// 	# OPTIONAL
     /// 	performBasicOauth = $someBoolean
     /// 	# OPTIONAL
     /// 	shouldKeepRefreshToken = $someBoolean
+    /// 	# OPTIONAL
+    /// 	isEntraIdInitiatedOnboarding = $someBoolean
+    /// 	# OPTIONAL
+    /// 	workloadId = $someString
     /// }
     /// 
     /// # Execute the query
@@ -1284,6 +1461,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the CreateOrGetKmsAppId operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: CreateOrGetKmsAppId
+    /// 
+    /// $query = New-RscMutationAzure -Operation CreateOrGetKmsAppId
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CreateOrGetKmsAzureAppIdReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the CreateReaderTarget operation
     /// of the 'Azure' API domain.
     /// <code>
@@ -1717,6 +1921,37 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the DeleteDataCenterCloudAccount operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: DeleteDataCenterCloudAccount
+    /// 
+    /// $query = New-RscMutationAzure -Operation DeleteDataCenterCloudAccount
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	cloudAccountId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the DeleteDevOpsCloudAccount operation
     /// of the 'Azure' API domain.
     /// <code>
@@ -1737,6 +1972,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 	deleteSnapshots = $someBoolean
     /// 	# OPTIONAL
     /// 	sessionId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the DeleteDevOpsCloudAccountWithoutOauth operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: DeleteDevOpsCloudAccountWithoutOauth
+    /// 
+    /// $query = New-RscMutationAzure -Operation DeleteDevOpsCloudAccountWithoutOauth
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	organizationId = $someString
+    /// 	# OPTIONAL
+    /// 	deleteSnapshots = $someBoolean
     /// }
     /// 
     /// # Execute the query
@@ -1948,6 +2216,48 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: AzureOauthConsentKickoffReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the RekeyArchivalLocationMasterKeyWithKeyVaultKey operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: RekeyArchivalLocationMasterKeyWithKeyVaultKey
+    /// 
+    /// $query = New-RscMutationAzure -Operation RekeyArchivalLocationMasterKeyWithKeyVaultKey
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	locationId = $someString
+    /// 	# OPTIONAL
+    /// 	existingRsaKey = $someString
+    /// 	# REQUIRED
+    /// 	newAzureKeyIdentifier = @{
+    /// 		# REQUIRED
+    /// 		kmsKeyVaultId = $someString
+    /// 		# REQUIRED
+    /// 		keyName = $someString
+    /// 		# REQUIRED
+    /// 		keyVersion = $someString
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: RekeyArchivalLocationReply
     /// 
     /// 
     /// 
@@ -2190,20 +2500,20 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 
     /// # REQUIRED
     /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	appTenantId = $someString
+    /// 	# OPTIONAL
+    /// 	appName = $someString
     /// 	# REQUIRED
     /// 	appId = $someString
     /// 	# REQUIRED
     /// 	appSecretKey = $someString
     /// 	# OPTIONAL
-    /// 	appTenantId = $someString
-    /// 	# OPTIONAL
-    /// 	appName = $someString
-    /// 	# OPTIONAL
     /// 	tenantDomainName = $someString
     /// 	# REQUIRED
-    /// 	shouldReplace = $someBoolean
-    /// 	# REQUIRED
     /// 	azureCloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
+    /// 	# REQUIRED
+    /// 	shouldReplace = $someBoolean
     /// }
     /// 
     /// # Execute the query
@@ -2211,6 +2521,47 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: System.Boolean
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the SetRubrikCustomerAppForAzureDevops operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: SetRubrikCustomerAppForAzureDevops
+    /// 
+    /// $query = New-RscMutationAzure -Operation SetRubrikCustomerAppForAzureDevops
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	tenantDomain = $someString
+    /// 	# REQUIRED
+    /// 	cloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	appName = $someString
+    /// 	# REQUIRED
+    /// 	clientId = $someString
+    /// 	# REQUIRED
+    /// 	clientSecret = $someString
+    /// 	# OPTIONAL
+    /// 	shouldReplace = $someBoolean
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -2344,17 +2695,17 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 	# OPTIONAL
     /// 	tenantDomainName = $someString
     /// 	# OPTIONAL
-    /// 	isEntraIdInitiatedOnboarding = $someBoolean
-    /// 	# OPTIONAL
-    /// 	shouldEnsureDefaultApp = $someBoolean
-    /// 	# OPTIONAL
-    /// 	workloadId = $someString
-    /// 	# OPTIONAL
     /// 	azureCloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
     /// 	# OPTIONAL
     /// 	azureRubrikAppUseCase = $someAzureRubrikAppUseCase # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureRubrikAppUseCase]) for enum values.
     /// 	# OPTIONAL
+    /// 	shouldEnsureDefaultApp = $someBoolean
+    /// 	# OPTIONAL
+    /// 	isEntraIdInitiatedOnboarding = $someBoolean
+    /// 	# OPTIONAL
     /// 	resource = $someAzureOauthResource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureOauthResource]) for enum values.
+    /// 	# OPTIONAL
+    /// 	workloadId = $someString
     /// }
     /// 
     /// # Execute the query
@@ -2385,15 +2736,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// # REQUIRED
     /// $query.Var.input = @{
     /// 	# REQUIRED
-    /// 	feature = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
-    /// 	# REQUIRED
     /// 	cloudAccountIds = @(
     /// 		$someString
     /// 	)
-    /// 	# OPTIONAL
-    /// 	sessionId = $someString
+    /// 	# REQUIRED
+    /// 	feature = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
     /// 	# OPTIONAL
     /// 	deleteSnapshots = $someBoolean
+    /// 	# OPTIONAL
+    /// 	sessionId = $someString
     /// }
     /// 
     /// # Execute the query
@@ -3109,6 +3460,122 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the UpdateKeyVaultKms operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: UpdateKeyVaultKms
+    /// 
+    /// $query = New-RscMutationAzure -Operation UpdateKeyVaultKms
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	kmsKeyVaultId = $someString
+    /// 	# OPTIONAL
+    /// 	instanceName = $someString
+    /// 	# OPTIONAL
+    /// 	description = $someString
+    /// 	# OPTIONAL
+    /// 	clientId = $someString
+    /// 	# OPTIONAL
+    /// 	clientSecret = $someString
+    /// 	# OPTIONAL
+    /// 	kmsSubscriptionId = $someString
+    /// 	# OPTIONAL
+    /// 	resourceGroupName = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the UpdateRcvChildCnpLocation operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: UpdateRcvChildCnpLocation
+    /// 
+    /// $query = New-RscMutationAzure -Operation UpdateRcvChildCnpLocation
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	id = $someString
+    /// 	# OPTIONAL
+    /// 	redundancy = $someRcvRedundancy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcvRedundancy]) for enum values.
+    /// 	# OPTIONAL
+    /// 	rcvTierOpt = $someRcsTierEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsTierEnumType]) for enum values.
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: Target
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the UpdateReaderLocationMasterKeyWithKeyVaultKey operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: UpdateReaderLocationMasterKeyWithKeyVaultKey
+    /// 
+    /// $query = New-RscMutationAzure -Operation UpdateReaderLocationMasterKeyWithKeyVaultKey
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	locationId = $someString
+    /// 	# REQUIRED
+    /// 	newAzureKeyIdentifier = @{
+    /// 		# REQUIRED
+    /// 		kmsKeyVaultId = $someString
+    /// 		# REQUIRED
+    /// 		keyName = $someString
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the UpdateTarget operation
     /// of the 'Azure' API domain.
     /// <code>
@@ -3538,6 +4005,70 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     ///
     /// </example>
     ///
+    /// <example>
+    /// Runs the UpgradeDevOpsCloudAccountWithoutOauth operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: UpgradeDevOpsCloudAccountWithoutOauth
+    /// 
+    /// $query = New-RscMutationAzure -Operation UpgradeDevOpsCloudAccountWithoutOauth
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	organizationId = $someString
+    /// 	# REQUIRED
+    /// 	featuresToUpgrade = @(
+    /// 		@{
+    /// 			# OPTIONAL
+    /// 			featureType = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+    /// 			# OPTIONAL
+    /// 			permissionsGroups = @(
+    /// 				$somePermissionsGroup # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PermissionsGroup]) for enum values.
+    /// 			)
+    /// 			# OPTIONAL
+    /// 			tagBindings = @(
+    /// 				@{
+    /// 					# OPTIONAL
+    /// 					scopeId = $someString
+    /// 					# OPTIONAL
+    /// 					conditions = @(
+    /// 						@{
+    /// 							# OPTIONAL
+    /// 							keyPrefix = $someTagConditionKeyPrefix # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagConditionKeyPrefix]) for enum values.
+    /// 							# OPTIONAL
+    /// 							key = $someString
+    /// 							# OPTIONAL
+    /// 							operator = $someTagConditionOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagConditionOperator]) for enum values.
+    /// 							# OPTIONAL
+    /// 							values = @(
+    /// 								$someString
+    /// 							)
+    /// 						}
+    /// 					)
+    /// 				}
+    /// 			)
+    /// 		}
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: UpgradeAzureDevOpsCloudAccountWithoutOauthReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
     [CmdletBinding()]
     [Cmdlet(
         "New",
@@ -3558,6 +4089,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "AddCloudAccountExocomputeConfigurations",
                 "AddCloudAccountWithoutOauth",
                 "AddDevOpsCloudAccount",
+                "AddDevOpsCloudAccountWithoutOauth",
+                "AddKeyVaultKms",
+                "AddSecureAuthKeyVault",
                 "BackupAdDirectory",
                 "CloudAccountAddWithCustomerAppInitiate",
                 "CompleteAdAppSetup",
@@ -3569,6 +4103,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "CreateCloudNativeRcvStorageSetting",
                 "CreateCloudNativeStorageSetting",
                 "CreateCluster",
+                "CreateOrGetKmsAppId",
                 "CreateReaderTarget",
                 "CreateSaasAppAad",
                 "CreateTarget",
@@ -3576,15 +4111,19 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "DeleteCloudAccount",
                 "DeleteCloudAccountExocomputeConfigurations",
                 "DeleteCloudAccountWithoutOauth",
+                "DeleteDataCenterCloudAccount",
                 "DeleteDevOpsCloudAccount",
+                "DeleteDevOpsCloudAccountWithoutOauth",
                 "ExcludeStorageAccountContainers",
                 "GetOrCreateByokApp",
                 "MapCloudAccountExocomputeSubscription",
                 "MapCloudAccountToPersistentStorageLocation",
                 "OauthConsentComplete",
                 "OauthConsentKickoff",
+                "RekeyArchivalLocationMasterKeyWithKeyVaultKey",
                 "RestoreAdObjectsWithPasswords",
                 "SetCloudAccountCustomerAppCredentials",
+                "SetRubrikCustomerAppForAzureDevops",
                 "StartAdAppSetup",
                 "StartAdAppUpdate",
                 "StartCloudAccountOauth",
@@ -3603,11 +4142,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "UpdateClusterStorageAccountRedundancy",
                 "UpdateCustomerAppPermissionForSql",
                 "UpdateDevOpsCloudAccount",
+                "UpdateKeyVaultKms",
+                "UpdateRcvChildCnpLocation",
+                "UpdateReaderLocationMasterKeyWithKeyVaultKey",
                 "UpdateTarget",
                 "UpdateTenantForSubscription",
                 "UpgradeCloudAccount",
                 "UpgradeCloudAccountPermissionsWithoutOauth",
                 "UpgradeDevOpsCloudAccount",
+                "UpgradeDevOpsCloudAccountWithoutOauth",
                 IgnoreCase = true)]
         public string Operation { get; set; } = "";
 
@@ -3634,6 +4177,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "AddDevOpsCloudAccount":
                         this.ProcessRecord_AddDevOpsCloudAccount();
+                        break;
+                    case "AddDevOpsCloudAccountWithoutOauth":
+                        this.ProcessRecord_AddDevOpsCloudAccountWithoutOauth();
+                        break;
+                    case "AddKeyVaultKms":
+                        this.ProcessRecord_AddKeyVaultKms();
+                        break;
+                    case "AddSecureAuthKeyVault":
+                        this.ProcessRecord_AddSecureAuthKeyVault();
                         break;
                     case "BackupAdDirectory":
                         this.ProcessRecord_BackupAdDirectory();
@@ -3668,6 +4220,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "CreateCluster":
                         this.ProcessRecord_CreateCluster();
                         break;
+                    case "CreateOrGetKmsAppId":
+                        this.ProcessRecord_CreateOrGetKmsAppId();
+                        break;
                     case "CreateReaderTarget":
                         this.ProcessRecord_CreateReaderTarget();
                         break;
@@ -3689,8 +4244,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "DeleteCloudAccountWithoutOauth":
                         this.ProcessRecord_DeleteCloudAccountWithoutOauth();
                         break;
+                    case "DeleteDataCenterCloudAccount":
+                        this.ProcessRecord_DeleteDataCenterCloudAccount();
+                        break;
                     case "DeleteDevOpsCloudAccount":
                         this.ProcessRecord_DeleteDevOpsCloudAccount();
+                        break;
+                    case "DeleteDevOpsCloudAccountWithoutOauth":
+                        this.ProcessRecord_DeleteDevOpsCloudAccountWithoutOauth();
                         break;
                     case "ExcludeStorageAccountContainers":
                         this.ProcessRecord_ExcludeStorageAccountContainers();
@@ -3710,11 +4271,17 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "OauthConsentKickoff":
                         this.ProcessRecord_OauthConsentKickoff();
                         break;
+                    case "RekeyArchivalLocationMasterKeyWithKeyVaultKey":
+                        this.ProcessRecord_RekeyArchivalLocationMasterKeyWithKeyVaultKey();
+                        break;
                     case "RestoreAdObjectsWithPasswords":
                         this.ProcessRecord_RestoreAdObjectsWithPasswords();
                         break;
                     case "SetCloudAccountCustomerAppCredentials":
                         this.ProcessRecord_SetCloudAccountCustomerAppCredentials();
+                        break;
+                    case "SetRubrikCustomerAppForAzureDevops":
+                        this.ProcessRecord_SetRubrikCustomerAppForAzureDevops();
                         break;
                     case "StartAdAppSetup":
                         this.ProcessRecord_StartAdAppSetup();
@@ -3770,6 +4337,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "UpdateDevOpsCloudAccount":
                         this.ProcessRecord_UpdateDevOpsCloudAccount();
                         break;
+                    case "UpdateKeyVaultKms":
+                        this.ProcessRecord_UpdateKeyVaultKms();
+                        break;
+                    case "UpdateRcvChildCnpLocation":
+                        this.ProcessRecord_UpdateRcvChildCnpLocation();
+                        break;
+                    case "UpdateReaderLocationMasterKeyWithKeyVaultKey":
+                        this.ProcessRecord_UpdateReaderLocationMasterKeyWithKeyVaultKey();
+                        break;
                     case "UpdateTarget":
                         this.ProcessRecord_UpdateTarget();
                         break;
@@ -3784,6 +4360,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "UpgradeDevOpsCloudAccount":
                         this.ProcessRecord_UpgradeDevOpsCloudAccount();
+                        break;
+                    case "UpgradeDevOpsCloudAccountWithoutOauth":
+                        this.ProcessRecord_UpgradeDevOpsCloudAccountWithoutOauth();
                         break;
                     default:
                         throw new Exception("Unknown Operation " + this.GetOp().OpName());
@@ -3829,6 +4408,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -AddDevOpsCloudAccount";
             // Create new graphql operation addAzureDevOpsCloudAccount
             InitMutationAddAzureDevOpsCloudAccount();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // addAzureDevOpsCloudAccountWithoutOauth.
+        internal void ProcessRecord_AddDevOpsCloudAccountWithoutOauth()
+        {
+            this._logger.name += " -AddDevOpsCloudAccountWithoutOauth";
+            // Create new graphql operation addAzureDevOpsCloudAccountWithoutOauth
+            InitMutationAddAzureDevOpsCloudAccountWithoutOauth();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // addAzureKeyVaultKms.
+        internal void ProcessRecord_AddKeyVaultKms()
+        {
+            this._logger.name += " -AddKeyVaultKms";
+            // Create new graphql operation addAzureKeyVaultKms
+            InitMutationAddAzureKeyVaultKms();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // addSecureAuthAzureKeyVault.
+        internal void ProcessRecord_AddSecureAuthKeyVault()
+        {
+            this._logger.name += " -AddSecureAuthKeyVault";
+            // Create new graphql operation addSecureAuthAzureKeyVault
+            InitMutationAddSecureAuthAzureKeyVault();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -3931,6 +4537,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // createOrGetKmsAzureAppId.
+        internal void ProcessRecord_CreateOrGetKmsAppId()
+        {
+            this._logger.name += " -CreateOrGetKmsAppId";
+            // Create new graphql operation createOrGetKmsAzureAppId
+            InitMutationCreateOrGetKmsAzureAppId();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // createAzureReaderTarget.
         internal void ProcessRecord_CreateReaderTarget()
         {
@@ -3994,12 +4609,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // deleteAzureDataCenterCloudAccount.
+        internal void ProcessRecord_DeleteDataCenterCloudAccount()
+        {
+            this._logger.name += " -DeleteDataCenterCloudAccount";
+            // Create new graphql operation deleteAzureDataCenterCloudAccount
+            InitMutationDeleteAzureDataCenterCloudAccount();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // deleteAzureDevOpsCloudAccount.
         internal void ProcessRecord_DeleteDevOpsCloudAccount()
         {
             this._logger.name += " -DeleteDevOpsCloudAccount";
             // Create new graphql operation deleteAzureDevOpsCloudAccount
             InitMutationDeleteAzureDevOpsCloudAccount();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // deleteAzureDevOpsCloudAccountWithoutOauth.
+        internal void ProcessRecord_DeleteDevOpsCloudAccountWithoutOauth()
+        {
+            this._logger.name += " -DeleteDevOpsCloudAccountWithoutOauth";
+            // Create new graphql operation deleteAzureDevOpsCloudAccountWithoutOauth
+            InitMutationDeleteAzureDevOpsCloudAccountWithoutOauth();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -4057,6 +4690,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey.
+        internal void ProcessRecord_RekeyArchivalLocationMasterKeyWithKeyVaultKey()
+        {
+            this._logger.name += " -RekeyArchivalLocationMasterKeyWithKeyVaultKey";
+            // Create new graphql operation rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey
+            InitMutationRekeyArchivalLocationMasterKeyWithAzureKeyVaultKey();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // restoreAzureAdObjectsWithPasswords.
         internal void ProcessRecord_RestoreAdObjectsWithPasswords()
         {
@@ -4072,6 +4714,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -SetCloudAccountCustomerAppCredentials";
             // Create new graphql operation setAzureCloudAccountCustomerAppCredentials
             InitMutationSetAzureCloudAccountCustomerAppCredentials();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // azureSetRubrikCustomerAppForAzureDevops.
+        internal void ProcessRecord_SetRubrikCustomerAppForAzureDevops()
+        {
+            this._logger.name += " -SetRubrikCustomerAppForAzureDevops";
+            // Create new graphql operation azureSetRubrikCustomerAppForAzureDevops
+            InitMutationAzureSetRubrikCustomerAppForAzureDevops();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -4237,6 +4888,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // updateAzureKeyVaultKms.
+        internal void ProcessRecord_UpdateKeyVaultKms()
+        {
+            this._logger.name += " -UpdateKeyVaultKms";
+            // Create new graphql operation updateAzureKeyVaultKms
+            InitMutationUpdateAzureKeyVaultKms();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // updateRcvAzureChildCnpLocation.
+        internal void ProcessRecord_UpdateRcvChildCnpLocation()
+        {
+            this._logger.name += " -UpdateRcvChildCnpLocation";
+            // Create new graphql operation updateRcvAzureChildCnpLocation
+            InitMutationUpdateRcvAzureChildCnpLocation();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // updateReaderLocationMasterKeyWithAzureKeyVaultKey.
+        internal void ProcessRecord_UpdateReaderLocationMasterKeyWithKeyVaultKey()
+        {
+            this._logger.name += " -UpdateReaderLocationMasterKeyWithKeyVaultKey";
+            // Create new graphql operation updateReaderLocationMasterKeyWithAzureKeyVaultKey
+            InitMutationUpdateReaderLocationMasterKeyWithAzureKeyVaultKey();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // updateAzureTarget.
         internal void ProcessRecord_UpdateTarget()
         {
@@ -4279,6 +4957,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -UpgradeDevOpsCloudAccount";
             // Create new graphql operation upgradeAzureDevOpsCloudAccount
             InitMutationUpgradeAzureDevOpsCloudAccount();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // upgradeAzureDevOpsCloudAccountWithoutOauth.
+        internal void ProcessRecord_UpgradeDevOpsCloudAccountWithoutOauth()
+        {
+            this._logger.name += " -UpgradeDevOpsCloudAccountWithoutOauth";
+            // Create new graphql operation upgradeAzureDevOpsCloudAccountWithoutOauth
+            InitMutationUpgradeAzureDevOpsCloudAccountWithoutOauth();
         }
 
 
@@ -4640,6 +5327,159 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // addAzureDevOpsCloudAccountWithoutOauth(input: AddAzureDevOpsCloudAccountWithoutOauthInput!): Void
+        internal void InitMutationAddAzureDevOpsCloudAccountWithoutOauth()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "AddAzureDevOpsCloudAccountWithoutOauthInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationAddAzureDevOpsCloudAccountWithoutOauth",
+                "($input: AddAzureDevOpsCloudAccountWithoutOauthInput!)",
+                "System.String",
+                Mutation.AddAzureDevOpsCloudAccountWithoutOauth,
+                Mutation.AddAzureDevOpsCloudAccountWithoutOauthFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	organizationNativeId = $someString
+	# REQUIRED
+	tenantId = $someString
+	# REQUIRED
+	cloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
+	# OPTIONAL
+	backupLocationId = $someString
+	# OPTIONAL
+	exocomputeCloudAccountId = $someString
+	# REQUIRED
+	featuresWithPermissionsGroups = @(
+		@{
+			# OPTIONAL
+			featureType = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+			# OPTIONAL
+			permissionsGroups = @(
+				$somePermissionsGroup # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PermissionsGroup]) for enum values.
+			)
+			# OPTIONAL
+			tagBindings = @(
+				@{
+					# OPTIONAL
+					scopeId = $someString
+					# OPTIONAL
+					conditions = @(
+						@{
+							# OPTIONAL
+							keyPrefix = $someTagConditionKeyPrefix # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagConditionKeyPrefix]) for enum values.
+							# OPTIONAL
+							key = $someString
+							# OPTIONAL
+							operator = $someTagConditionOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagConditionOperator]) for enum values.
+							# OPTIONAL
+							values = @(
+								$someString
+							)
+						}
+					)
+				}
+			)
+		}
+	)
+	# OPTIONAL
+	hostType = $someDevopsHostType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DevopsHostType]) for enum values.
+	# OPTIONAL
+	storageType = $someDevOpsStorageType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DevOpsStorageType]) for enum values.
+	# OPTIONAL
+	exocomputeRegion = $someString
+	# OPTIONAL
+	organizationNativeIds = @(
+		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // addAzureKeyVaultKms(input: AddAzureKeyVaultKmsInput!): AddAzureKeyVaultKmsReply!
+        internal void InitMutationAddAzureKeyVaultKms()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "AddAzureKeyVaultKmsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationAddAzureKeyVaultKms",
+                "($input: AddAzureKeyVaultKmsInput!)",
+                "AddAzureKeyVaultKmsReply",
+                Mutation.AddAzureKeyVaultKms,
+                Mutation.AddAzureKeyVaultKmsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	azureKeyVault = @{
+		# REQUIRED
+		instanceName = $someString
+		# OPTIONAL
+		description = $someString
+		# REQUIRED
+		tenantId = $someString
+		# REQUIRED
+		clientId = $someString
+		# REQUIRED
+		clientSecret = $someString
+		# REQUIRED
+		vaultUrl = $someString
+		# OPTIONAL
+		isRscConnectivityRestricted = $someBoolean
+		# OPTIONAL
+		kmsSubscriptionId = $someString
+		# OPTIONAL
+		resourceGroupName = $someString
+	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // addSecureAuthAzureKeyVault(input: AddSecureAuthAzureKeyVaultInput!): AddSecureAuthAzureKeyVaultReply!
+        internal void InitMutationAddSecureAuthAzureKeyVault()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "AddSecureAuthAzureKeyVaultInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationAddSecureAuthAzureKeyVault",
+                "($input: AddSecureAuthAzureKeyVaultInput!)",
+                "AddSecureAuthAzureKeyVaultReply",
+                Mutation.AddSecureAuthAzureKeyVault,
+                Mutation.AddSecureAuthAzureKeyVaultFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	instanceName = $someString
+	# OPTIONAL
+	description = $someString
+	# REQUIRED
+	tenantId = $someString
+	# REQUIRED
+	vaultUrl = $someString
+	# REQUIRED
+	clientId = $someString
+	# OPTIONAL
+	isRscConnectivityRestricted = $someBoolean
+	# OPTIONAL
+	kmsSubscriptionId = $someString
+	# OPTIONAL
+	resourceGroupName = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // backupAzureAdDirectory(input: BackupAzureAdDirectoryInput!): [CreateOnDemandJobReply!]!
         internal void InitMutationBackupAzureAdDirectory()
         {
@@ -4854,28 +5694,28 @@ $query.Var.input = @{
 	authorizationCode = $someString
 	# REQUIRED
 	redirectUrl = $someString
-	# REQUIRED
-	features = @(
-		$someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
-	)
+	# OPTIONAL
+	azureCloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
 	# OPTIONAL
 	appId = $someString
 	# OPTIONAL
 	appSecretKey = $someString
 	# REQUIRED
 	shouldSkipPermissionChecks = $someBoolean
-	# OPTIONAL
-	isEntraIdInitiatedOnboarding = $someBoolean
-	# OPTIONAL
-	workloadId = $someString
-	# OPTIONAL
-	azureCloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
+	# REQUIRED
+	features = @(
+		$someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+	)
 	# OPTIONAL
 	resource = $someAzureOauthResource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureOauthResource]) for enum values.
 	# OPTIONAL
 	performBasicOauth = $someBoolean
 	# OPTIONAL
 	shouldKeepRefreshToken = $someBoolean
+	# OPTIONAL
+	isEntraIdInitiatedOnboarding = $someBoolean
+	# OPTIONAL
+	workloadId = $someString
 }"
             );
         }
@@ -5370,6 +6210,24 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // createOrGetKmsAzureAppId: CreateOrGetKmsAzureAppIdReply!
+        internal void InitMutationCreateOrGetKmsAzureAppId()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationCreateOrGetKmsAzureAppId",
+                "",
+                "CreateOrGetKmsAzureAppIdReply",
+                Mutation.CreateOrGetKmsAzureAppId,
+                Mutation.CreateOrGetKmsAzureAppIdFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // createAzureReaderTarget(input: CreateAzureReaderTargetInput!): Target!
         internal void InitMutationCreateAzureReaderTarget()
         {
@@ -5746,6 +6604,29 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // deleteAzureDataCenterCloudAccount(input: DeleteAzureDataCenterAccountInput!): Void
+        internal void InitMutationDeleteAzureDataCenterCloudAccount()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DeleteAzureDataCenterAccountInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDeleteAzureDataCenterCloudAccount",
+                "($input: DeleteAzureDataCenterAccountInput!)",
+                "System.String",
+                Mutation.DeleteAzureDataCenterCloudAccount,
+                Mutation.DeleteAzureDataCenterCloudAccountFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	cloudAccountId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // deleteAzureDevOpsCloudAccount(input: DeleteAzureDevOpsCloudAccountInput!): Void
         internal void InitMutationDeleteAzureDevOpsCloudAccount()
         {
@@ -5768,6 +6649,31 @@ $query.Var.input = @{
 	deleteSnapshots = $someBoolean
 	# OPTIONAL
 	sessionId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // deleteAzureDevOpsCloudAccountWithoutOauth(input: DeleteAzureDevOpsCloudAccountWithoutOauthInput!): Void
+        internal void InitMutationDeleteAzureDevOpsCloudAccountWithoutOauth()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DeleteAzureDevOpsCloudAccountWithoutOauthInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDeleteAzureDevOpsCloudAccountWithoutOauth",
+                "($input: DeleteAzureDevOpsCloudAccountWithoutOauthInput!)",
+                "System.String",
+                Mutation.DeleteAzureDevOpsCloudAccountWithoutOauth,
+                Mutation.DeleteAzureDevOpsCloudAccountWithoutOauthFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	organizationId = $someString
+	# OPTIONAL
+	deleteSnapshots = $someBoolean
 }"
             );
         }
@@ -5923,6 +6829,40 @@ $query.Var.input = @{
                 Mutation.AzureOauthConsentKickoff,
                 Mutation.AzureOauthConsentKickoffFieldSpec,
                 @""
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey(input: RekeyArchivalLocationMasterKeyWithAzureKeyVaultKeyInput!): RekeyArchivalLocationReply!
+        internal void InitMutationRekeyArchivalLocationMasterKeyWithAzureKeyVaultKey()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "RekeyArchivalLocationMasterKeyWithAzureKeyVaultKeyInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationRekeyArchivalLocationMasterKeyWithAzureKeyVaultKey",
+                "($input: RekeyArchivalLocationMasterKeyWithAzureKeyVaultKeyInput!)",
+                "RekeyArchivalLocationReply",
+                Mutation.RekeyArchivalLocationMasterKeyWithAzureKeyVaultKey,
+                Mutation.RekeyArchivalLocationMasterKeyWithAzureKeyVaultKeyFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	locationId = $someString
+	# OPTIONAL
+	existingRsaKey = $someString
+	# REQUIRED
+	newAzureKeyIdentifier = @{
+		# REQUIRED
+		kmsKeyVaultId = $someString
+		# REQUIRED
+		keyName = $someString
+		# REQUIRED
+		keyVersion = $someString
+	}
+}"
             );
         }
 
@@ -6155,20 +7095,53 @@ $query.Var.input = @{
                 Mutation.SetAzureCloudAccountCustomerAppCredentialsFieldSpec,
                 @"# REQUIRED
 $query.Var.input = @{
+	# OPTIONAL
+	appTenantId = $someString
+	# OPTIONAL
+	appName = $someString
 	# REQUIRED
 	appId = $someString
 	# REQUIRED
 	appSecretKey = $someString
 	# OPTIONAL
-	appTenantId = $someString
-	# OPTIONAL
-	appName = $someString
-	# OPTIONAL
 	tenantDomainName = $someString
 	# REQUIRED
-	shouldReplace = $someBoolean
-	# REQUIRED
 	azureCloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
+	# REQUIRED
+	shouldReplace = $someBoolean
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // azureSetRubrikCustomerAppForAzureDevops(input: AzureSetRubrikCustomerAppForAzureDevopsInput!): Void
+        internal void InitMutationAzureSetRubrikCustomerAppForAzureDevops()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "AzureSetRubrikCustomerAppForAzureDevopsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationAzureSetRubrikCustomerAppForAzureDevops",
+                "($input: AzureSetRubrikCustomerAppForAzureDevopsInput!)",
+                "System.String",
+                Mutation.AzureSetRubrikCustomerAppForAzureDevops,
+                Mutation.AzureSetRubrikCustomerAppForAzureDevopsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	tenantDomain = $someString
+	# REQUIRED
+	cloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
+	# OPTIONAL
+	appName = $someString
+	# REQUIRED
+	clientId = $someString
+	# REQUIRED
+	clientSecret = $someString
+	# OPTIONAL
+	shouldReplace = $someBoolean
 }"
             );
         }
@@ -6285,17 +7258,17 @@ $query.Var.input = @{
 	# OPTIONAL
 	tenantDomainName = $someString
 	# OPTIONAL
-	isEntraIdInitiatedOnboarding = $someBoolean
-	# OPTIONAL
-	shouldEnsureDefaultApp = $someBoolean
-	# OPTIONAL
-	workloadId = $someString
-	# OPTIONAL
 	azureCloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
 	# OPTIONAL
 	azureRubrikAppUseCase = $someAzureRubrikAppUseCase # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureRubrikAppUseCase]) for enum values.
 	# OPTIONAL
+	shouldEnsureDefaultApp = $someBoolean
+	# OPTIONAL
+	isEntraIdInitiatedOnboarding = $someBoolean
+	# OPTIONAL
 	resource = $someAzureOauthResource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureOauthResource]) for enum values.
+	# OPTIONAL
+	workloadId = $someString
 }"
             );
         }
@@ -6318,15 +7291,15 @@ $query.Var.input = @{
                 @"# REQUIRED
 $query.Var.input = @{
 	# REQUIRED
-	feature = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
-	# REQUIRED
 	cloudAccountIds = @(
 		$someString
 	)
-	# OPTIONAL
-	sessionId = $someString
+	# REQUIRED
+	feature = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
 	# OPTIONAL
 	deleteSnapshots = $someBoolean
+	# OPTIONAL
+	sessionId = $someString
 }"
             );
         }
@@ -6919,6 +7892,98 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // updateAzureKeyVaultKms(input: UpdateAzureKeyVaultKmsInput!): Void
+        internal void InitMutationUpdateAzureKeyVaultKms()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateAzureKeyVaultKmsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateAzureKeyVaultKms",
+                "($input: UpdateAzureKeyVaultKmsInput!)",
+                "System.String",
+                Mutation.UpdateAzureKeyVaultKms,
+                Mutation.UpdateAzureKeyVaultKmsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	kmsKeyVaultId = $someString
+	# OPTIONAL
+	instanceName = $someString
+	# OPTIONAL
+	description = $someString
+	# OPTIONAL
+	clientId = $someString
+	# OPTIONAL
+	clientSecret = $someString
+	# OPTIONAL
+	kmsSubscriptionId = $someString
+	# OPTIONAL
+	resourceGroupName = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // updateRcvAzureChildCnpLocation(input: UpdateRcvAzureChildCnpLocationInput!): Target!
+        internal void InitMutationUpdateRcvAzureChildCnpLocation()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateRcvAzureChildCnpLocationInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateRcvAzureChildCnpLocation",
+                "($input: UpdateRcvAzureChildCnpLocationInput!)",
+                "Target",
+                Mutation.UpdateRcvAzureChildCnpLocation,
+                Mutation.UpdateRcvAzureChildCnpLocationFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	id = $someString
+	# OPTIONAL
+	redundancy = $someRcvRedundancy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcvRedundancy]) for enum values.
+	# OPTIONAL
+	rcvTierOpt = $someRcsTierEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsTierEnumType]) for enum values.
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // updateReaderLocationMasterKeyWithAzureKeyVaultKey(input: UpdateReaderLocationMasterKeyWithAzureKeyVaultKeyInput!): Void
+        internal void InitMutationUpdateReaderLocationMasterKeyWithAzureKeyVaultKey()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateReaderLocationMasterKeyWithAzureKeyVaultKeyInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateReaderLocationMasterKeyWithAzureKeyVaultKey",
+                "($input: UpdateReaderLocationMasterKeyWithAzureKeyVaultKeyInput!)",
+                "System.String",
+                Mutation.UpdateReaderLocationMasterKeyWithAzureKeyVaultKey,
+                Mutation.UpdateReaderLocationMasterKeyWithAzureKeyVaultKeyFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	locationId = $someString
+	# REQUIRED
+	newAzureKeyIdentifier = @{
+		# REQUIRED
+		kmsKeyVaultId = $someString
+		# REQUIRED
+		keyName = $someString
+	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // updateAzureTarget(input: UpdateAzureTargetInput!): Target!
         internal void InitMutationUpdateAzureTarget()
         {
@@ -7272,6 +8337,62 @@ $query.Var.input = @{
 	# REQUIRED
 	sessionId = $someString
 	# OPTIONAL
+	featuresToUpgrade = @(
+		@{
+			# OPTIONAL
+			featureType = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+			# OPTIONAL
+			permissionsGroups = @(
+				$somePermissionsGroup # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PermissionsGroup]) for enum values.
+			)
+			# OPTIONAL
+			tagBindings = @(
+				@{
+					# OPTIONAL
+					scopeId = $someString
+					# OPTIONAL
+					conditions = @(
+						@{
+							# OPTIONAL
+							keyPrefix = $someTagConditionKeyPrefix # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagConditionKeyPrefix]) for enum values.
+							# OPTIONAL
+							key = $someString
+							# OPTIONAL
+							operator = $someTagConditionOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagConditionOperator]) for enum values.
+							# OPTIONAL
+							values = @(
+								$someString
+							)
+						}
+					)
+				}
+			)
+		}
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // upgradeAzureDevOpsCloudAccountWithoutOauth(input: UpgradeAzureDevOpsCloudAccountWithoutOauthInput!): UpgradeAzureDevOpsCloudAccountWithoutOauthReply!
+        internal void InitMutationUpgradeAzureDevOpsCloudAccountWithoutOauth()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpgradeAzureDevOpsCloudAccountWithoutOauthInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpgradeAzureDevOpsCloudAccountWithoutOauth",
+                "($input: UpgradeAzureDevOpsCloudAccountWithoutOauthInput!)",
+                "UpgradeAzureDevOpsCloudAccountWithoutOauthReply",
+                Mutation.UpgradeAzureDevOpsCloudAccountWithoutOauth,
+                Mutation.UpgradeAzureDevOpsCloudAccountWithoutOauthFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	organizationId = $someString
+	# REQUIRED
 	featuresToUpgrade = @(
 		@{
 			# OPTIONAL

@@ -1,7 +1,49 @@
 # New-RscQueryPolicy
 ## Subcommands
+### agentcloudpolicies
+List the policies configured in the account. Archived policies are not
+included.
+
+- There are 6 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - filter - AgentCloudPolicyFilter: Filter to narrow the list of policies.
+    - sortOrder - SortOrder: Sort direction by last update. Defaults to descending.
+- Returns AgentCloudPolicyConnection.
+### agentcloudpolicy
+Get one policy by ID. A built-in policy from a pack the account has not
+added is returned read-only, with isAddedToAccount set to false.
+
+- There is a single argument of type System.String.
+- Returns AgentCloudPolicy.
+### agentcloudpolicycategories
+List the policy categories. The names are the valid values for a
+policy's categories.
+
+- The agentcloudpolicycategories subcommand takes no arguments.
+- Returns list of AgentCloudPolicyCategorys.
+### agentcloudpolicydrafts
+Generate draft custom policies from a document, such as a compliance
+policy, without saving them. Generation can take a while and is not
+retried. Review or edit the drafts, then send the ones to keep to
+createAgentCloudPolicies.
+
+- There is a single argument of type AgentCloudDocumentInput.
+- Returns list of AgentCloudPolicyDrafts.
+### agentcloudpolicypacks
+List the built-in policy packs, with whether the account has added each.
+
+- There are 5 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - filter - AgentCloudPolicyPackFilter: Filter to narrow the list of packs.
+- Returns AgentCloudPolicyPackConnection.
 ### customtprpolicies
-All unarchived custom TPR policies.
+Lists the custom quorum authorization (two-person rule) policies that are not archived.
 
 - There are 7 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -23,22 +65,50 @@ Queries high-availability policies for managing failover groups.
     - filter - HaPolicyFilter: Filters to apply to the query.
 - Returns HaPolicyConnection.
 ### harmfullifecyclepolicies
-Customer-managed lifecycle rules detected on datacenter archival
-locations that would tier or delete Rubrik-owned objects.
+Lists customer-managed lifecycle rules on AWS S3 and Azure archival
+locations that would tier or delete objects Rubrik wrote.
 
 - There are 5 arguments.
     - first - System.Int32: Returns the first n elements from the list.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
     - last - System.Int32: Returns the last n elements from the list.
     - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
-    - filter - HarmfulLifecyclePolicyFilter: The filters restricting which lifecycle policies are
-returned.
+    - filter - HarmfulLifecyclePolicyFilter: Archival location IDs and location types to include. An
+empty list includes all.
 - Returns HarmfulLifecyclePolicyConnection.
 ### isvalidtprpolicyname
-Validate the name of a TPR policy.
+Checks whether a name can be used for a new quorum authorization (two-person rule) policy.
 
 - There is a single argument of type System.String.
 - Returns System.Boolean.
+### oktadeviceassurancepolicies
+Retrieves a paginated list of Okta device assurance policies from a tenant
+snapshot.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve device assurance policies from.
+    - filters - list of OktaDeviceAssurancePolicyFilters: Filters to apply.
+    - sortBy - OktaDeviceAssurancePolicySortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaDeviceAssurancePolicyConnection.
+### oktadeviceassurancepolicyconditions
+Retrieves a paginated list of the conditions of an Okta device assurance
+policy from a tenant snapshot.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve device assurance policy conditions from.
+    - deviceAssurancePolicyId - System.String: ID of the device assurance policy whose conditions to return.
+    - sortBy - OktaDeviceAssurancePolicyConditionListSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaDeviceAssurancePolicyConditionConnection.
 ### orgsecuritypolicy
 Organization security policy.
 
@@ -203,7 +273,7 @@ Retrieve most risky policies.
     - workloadTypes - list of DataGovObjectTypes: Types of workloads that can be used for filtering query results.
 - Returns list of PolicySummarys.
 ### tprpolicydetail
-Details for a TPR policy.
+Returns the details of one quorum authorization (two-person rule) policy.
 
 - There is a single argument of type System.String.
 - Returns TprPolicyDetail.

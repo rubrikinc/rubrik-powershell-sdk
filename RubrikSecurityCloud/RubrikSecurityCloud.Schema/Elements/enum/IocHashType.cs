@@ -22,10 +22,10 @@ namespace RubrikSecurityCloud.Types
         MD5,
 
         [EnumMember(Value = "SHA1")]
-        SH_A1,
+        SHA1,
 
         [EnumMember(Value = "SHA256")]
-        SH_A256,
+        SHA256,
 
         [EnumMember(Value = "UNKNOWN_HASH_TYPE")]
         UNKNOWN_HASH_TYPE

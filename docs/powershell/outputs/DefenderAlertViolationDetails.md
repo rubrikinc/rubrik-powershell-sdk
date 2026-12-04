@@ -25,3 +25,8 @@ Microsoft Defender for Identity alert violation details.
   - Link to the Microsoft Security portal.
 - detectorId: System.String
   - Microsoft Defender detector ID (the Graph detectorId).
+- actorIdpType: IdpType
+  - Identity provider of the actor identity when the alert was ingested.
+- actorDomainFid: System.String
+  - Rubrik's identifier for the domain or tenant the actor identity belonged to
+when the alert was ingested.

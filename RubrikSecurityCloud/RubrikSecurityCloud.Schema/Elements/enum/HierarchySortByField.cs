@@ -369,6 +369,18 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "GCP_PROJECT_ORG_NAME")]
         GCP_PROJECT_ORG_NAME,
 
+        [EnumMember(Value = "GCP_SPANNER_DATABASE_DIALECT")]
+        GCP_SPANNER_DATABASE_DIALECT,
+
+        [EnumMember(Value = "GCP_SPANNER_DATABASE_INSTANCE_NAME")]
+        GCP_SPANNER_DATABASE_INSTANCE_NAME,
+
+        [EnumMember(Value = "GCP_SPANNER_DATABASE_NATIVE_ID")]
+        GCP_SPANNER_DATABASE_NATIVE_ID,
+
+        [EnumMember(Value = "GCP_SPANNER_DATABASE_PROJECT_NAME")]
+        GCP_SPANNER_DATABASE_PROJECT_NAME,
+
         [EnumMember(Value = "GITHUB_REPO_SIZE")]
         GITHUB_REPO_SIZE,
 
@@ -398,6 +410,12 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "K8S_CLUSTER_NAME")]
         K8S_CLUSTER_NAME,
+
+        [EnumMember(Value = "K8S_POSTGRES_DB_CLUSTER_LAST_REFRESH")]
+        K8S_POSTGRES_DB_CLUSTER_LAST_REFRESH,
+
+        [EnumMember(Value = "K8S_POSTGRES_DB_CLUSTER_STATUS")]
+        K8S_POSTGRES_DB_CLUSTER_STATUS,
 
         [EnumMember(Value = "MANAGED_VOLUME_LAST_RESET_REASON")]
         MANAGED_VOLUME_LAST_RESET_REASON,
@@ -524,6 +542,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "VMWARE_VM_AGENT_STATUS")]
         VMWARE_VM_AGENT_STATUS,
+
+        [EnumMember(Value = "VMWARE_VM_HOST_NAME")]
+        VMWARE_VM_HOST_NAME,
 
         [EnumMember(Value = "VSPHERE_DATASTORE_CAPACITY")]
         VSPHERE_DATASTORE_CAPACITY,

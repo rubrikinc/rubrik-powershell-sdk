@@ -278,6 +278,13 @@ Operations defined in the RBAC system.
 - MANAGE_AGENT_CLOUD_POLICIES - Manage Agent Cloud policies, violations, alerts, and insights.
 - SET_AGENT_CLOUD_POLICY_ENFORCEMENT - Set the enforcement type of Agent Cloud policies.
 - MANAGE_MAINTENANCE_MODE - Manage maintenance mode.
+- VIEW_ALERT_POLICY - View alert policies.
+- EDIT_ALERT_POLICY - Create, edit, and delete alert policies.
+- VIEW_CDM_KERBEROS_REALM - View Kerberos realms.
+- MANAGE_CDM_KERBEROS_REALM - Register Kerberos realms and join Active Directory.
+- DELETE_CDM_KERBEROS_REALM - Delete Kerberos realms.
+- VIEW_M365_JOURNAL_MIGRATION - View M365 Journal Vault historical archive migration runs, batches and exceptions.
+- MANAGE_M365_JOURNAL_MIGRATION - Start, control and close M365 Journal Vault historical archive migration runs.
 - CATEGORY_VIEW_DATA_SOURCE - View data source.
 - CATEGORY_MANAGE_DATA_SOURCE - Manage data source.
 - CATEGORY_PROTECTION - Manage protection.

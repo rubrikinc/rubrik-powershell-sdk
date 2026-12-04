@@ -70,6 +70,21 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("customTags")]
         public TagsInput? CustomTags { get; set; }
 
+        //      C# -> System.Boolean? ShouldDeleteOriginalVolumes
+        // GraphQL -> shouldDeleteOriginalVolumes: Boolean (scalar)
+        [JsonProperty("shouldDeleteOriginalVolumes")]
+        public System.Boolean? ShouldDeleteOriginalVolumes { get; set; }
+
+        //      C# -> System.Int32? OriginalVolumesDeletionDelayHours
+        // GraphQL -> originalVolumesDeletionDelayHours: Int (scalar)
+        [JsonProperty("originalVolumesDeletionDelayHours")]
+        public System.Int32? OriginalVolumesDeletionDelayHours { get; set; }
+
+        //      C# -> List<System.String>? RecoveryVolumeIds
+        // GraphQL -> recoveryVolumeIds: [String!] (scalar)
+        [JsonProperty("recoveryVolumeIds")]
+        public List<System.String>? RecoveryVolumeIds { get; set; }
+
 
         #endregion
 

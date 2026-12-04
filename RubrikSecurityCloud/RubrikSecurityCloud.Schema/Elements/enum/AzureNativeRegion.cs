@@ -123,6 +123,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "MEXICO_CENTRAL")]
         MEXICO_CENTRAL,
 
+        [EnumMember(Value = "NEW_ZEALAND_NORTH")]
+        NEW_ZEALAND_NORTH,
+
         [EnumMember(Value = "NORTH_CENTRAL_US")]
         NORTH_CENTRAL_US,
 
@@ -173,6 +176,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "SWITZERLAND_WEST")]
         SWITZERLAND_WEST,
+
+        [EnumMember(Value = "TAIWAN_NORTH")]
+        TAIWAN_NORTH,
 
         [EnumMember(Value = "UAE_CENTRAL")]
         UAE_CENTRAL,

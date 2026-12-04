@@ -30,12 +30,12 @@ Paginated list of NAS Cloud Direct systems.
     - filter - list of Filters: Hierarchy object filter.
 - Returns CloudDirectNasSystemConnection.
 ### fileset
-A NAS Fileset.
+Returns one NAS fileset, a protected set of files on a NAS share, by its ID.
 
 - There is a single argument of type System.String.
 - Returns NasFileset.
 ### namespace
-A NAS Namespace.
+Returns one NAS namespace, a grouping of volumes and shares on a NAS system, by its ID.
 
 - There is a single argument of type System.String.
 - Returns NasNamespace.
@@ -47,12 +47,13 @@ Paginated list of NAS Namespaces.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
     - last - System.Int32: Returns the last n elements from the list.
     - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
-    - sortBy - HierarchySortByField: Sort hierarchy objects according to the hierarchy field.
+    - sortBy - HierarchySortByField: Field to sort the results by.
     - sortOrder - SortOrder: Sorts the order of results.
-    - filter - list of Filters: Hierarchy object filter.
+    - filter - list of Filters: Conditions that narrow the results. Supported fields are name, relic state, ghost
+state, the parent NAS system's vendor type and the parent NAS system's name.
 - Returns NasNamespaceConnection.
 ### share
-A NAS Share.
+Returns one NAS share, an NFS export or SMB share, by its ID.
 
 - There is a single argument of type System.String.
 - Returns NasShare.
@@ -64,12 +65,13 @@ Paginated list of NAS Shares.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
     - last - System.Int32: Returns the last n elements from the list.
     - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
-    - sortBy - HierarchySortByField: Sort hierarchy objects according to the hierarchy field.
+    - sortBy - HierarchySortByField: Field to sort the results by.
     - sortOrder - SortOrder: Sorts the order of results.
-    - filter - list of Filters: Hierarchy object filter.
+    - filter - list of Filters: Conditions that narrow the results. Supported fields are name, relic state, ghost
+state, share type, hidden state, stale state, the parent NAS system's name and vendor type.
 - Returns NasShareConnection.
 ### system
-A NAS System.
+Returns one registered NAS system, such as a NetApp or Isilon cluster, by its ID.
 
 - There is a single argument of type System.String.
 - Returns NasSystem.
@@ -81,25 +83,28 @@ Paginated list of NAS Systems.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
     - last - System.Int32: Returns the last n elements from the list.
     - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
-    - sortBy - HierarchySortByField: Sort hierarchy objects according to the hierarchy field.
+    - sortBy - HierarchySortByField: Field to sort the results by.
     - sortOrder - SortOrder: Sorts the order of results.
-    - filter - list of Filters: Hierarchy object filter.
+    - filter - list of Filters: Conditions that narrow the results. Supported fields are name, relic state, ghost
+state and NAS vendor type.
 - Returns NasSystemConnection.
 ### topleveldescendants
-Paginated list of the highest-level NAS Objects accessible by the current user.
+Lists the highest-level NAS objects the caller can access: NAS systems, namespaces, volumes, shares,
+filesets, or SnapMirror Cloud workloads.
 
 - There are 8 arguments.
     - first - System.Int32: Returns the first n elements from the list.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
     - last - System.Int32: Returns the last n elements from the list.
     - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
-    - sortBy - HierarchySortByField: Sort hierarchy objects according to the hierarchy field.
+    - sortBy - HierarchySortByField: Field to sort the results by.
     - sortOrder - SortOrder: Sorts the order of results.
-    - typeFilter - list of HierarchyObjectTypeEnums: Types of objects to include.
-    - filter - list of Filters: Hierarchy object filter.
+    - typeFilter - list of HierarchyObjectTypeEnums: Object types to include, from the six above.
+    - filter - list of Filters: Conditions that narrow the results. Supported fields are name, relic state and ghost
+state.
 - Returns CdmHierarchyObjectConnection.
 ### volume
-A NAS Volume.
+Returns one NAS volume on a NAS system by its ID.
 
 - There is a single argument of type System.String.
 - Returns NasVolume.

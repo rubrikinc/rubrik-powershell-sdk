@@ -80,6 +80,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("slaAssignable")]
         public SlaAssignable? SlaAssignable { get; set; }
 
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        [JsonProperty("slaProtection")]
+        public SlaProtection? SlaProtection { get; set; }
+
         //      C# -> SapHanaSslInfo? SslInfo
         // GraphQL -> sslInfo: SapHanaSslInfo (type)
         [JsonProperty("sslInfo")]
@@ -112,6 +117,7 @@ namespace RubrikSecurityCloud.Types
         System.String? Username = null,
         List<SapHanaHost>? Hosts = null,
         SlaAssignable? SlaAssignable = null,
+        SlaProtection? SlaProtection = null,
         SapHanaSslInfo? SslInfo = null,
         SapHanaSystemInfo? SystemInfo = null
     ) 
@@ -151,6 +157,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( SlaAssignable != null ) {
             this.SlaAssignable = SlaAssignable;
+        }
+        if ( SlaProtection != null ) {
+            this.SlaProtection = SlaProtection;
         }
         if ( SslInfo != null ) {
             this.SslInfo = SslInfo;
@@ -283,6 +292,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "slaAssignable" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        if (this.SlaProtection != null) {
+            var fspec = this.SlaProtection.AsFieldSpec(conf.Child("slaProtection"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "slaProtection" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -524,6 +545,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.SlaAssignable != null && ec.Excludes("slaAssignable",false))
         {
             this.SlaAssignable = null;
+        }
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        if (ec.Includes("slaProtection",false))
+        {
+            if(this.SlaProtection == null) {
+
+                this.SlaProtection = new SlaProtection();
+                this.SlaProtection.ApplyExploratoryFieldSpec(ec.NewChild("slaProtection"));
+
+            } else {
+
+                this.SlaProtection.ApplyExploratoryFieldSpec(ec.NewChild("slaProtection"));
+
+            }
+        }
+        else if (this.SlaProtection != null && ec.Excludes("slaProtection",false))
+        {
+            this.SlaProtection = null;
         }
         //      C# -> SapHanaSslInfo? SslInfo
         // GraphQL -> sslInfo: SapHanaSslInfo (type)

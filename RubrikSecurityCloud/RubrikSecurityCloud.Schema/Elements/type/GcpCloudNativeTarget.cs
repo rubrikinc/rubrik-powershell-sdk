@@ -25,15 +25,30 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("cloudNativeLocTemplateType")]
         public CloudNativeLocTemplateType? CloudNativeLocTemplateType { get; set; }
 
+        //      C# -> GcpBucketLocationType? LocationType
+        // GraphQL -> locationType: GcpBucketLocationType (enum)
+        [JsonProperty("locationType")]
+        public GcpBucketLocationType? LocationType { get; set; }
+
         //      C# -> CloudAccount? CloudAccount
         // GraphQL -> cloudAccount: CloudAccount! (interface)
         [JsonProperty("cloudAccount")]
         public CloudAccount? CloudAccount { get; set; }
 
+        //      C# -> System.String? LocationId
+        // GraphQL -> locationId: String (scalar)
+        [JsonProperty("locationId")]
+        public System.String? LocationId { get; set; }
+
         //      C# -> List<GcpCmk>? CmkInfo
         // GraphQL -> cmkInfo: [GcpCmk!]! (type)
         [JsonProperty("cmkInfo")]
         public List<GcpCmk>? CmkInfo { get; set; }
+
+        //      C# -> GcpCustomPlacement? CustomPlacement
+        // GraphQL -> customPlacement: GcpCustomPlacement (type)
+        [JsonProperty("customPlacement")]
+        public GcpCustomPlacement? CustomPlacement { get; set; }
 
         //      C# -> List<TagObject>? Labels
         // GraphQL -> labels: [TagObject!]! (type)
@@ -51,19 +66,31 @@ namespace RubrikSecurityCloud.Types
 
     public GcpCloudNativeTarget Set(
         CloudNativeLocTemplateType? CloudNativeLocTemplateType = null,
+        GcpBucketLocationType? LocationType = null,
         CloudAccount? CloudAccount = null,
+        System.String? LocationId = null,
         List<GcpCmk>? CmkInfo = null,
+        GcpCustomPlacement? CustomPlacement = null,
         List<TagObject>? Labels = null
     ) 
     {
         if ( CloudNativeLocTemplateType != null ) {
             this.CloudNativeLocTemplateType = CloudNativeLocTemplateType;
         }
+        if ( LocationType != null ) {
+            this.LocationType = LocationType;
+        }
         if ( CloudAccount != null ) {
             this.CloudAccount = CloudAccount;
         }
+        if ( LocationId != null ) {
+            this.LocationId = LocationId;
+        }
         if ( CmkInfo != null ) {
             this.CmkInfo = CmkInfo;
+        }
+        if ( CustomPlacement != null ) {
+            this.CustomPlacement = CustomPlacement;
         }
         if ( Labels != null ) {
             this.Labels = Labels;
@@ -91,6 +118,15 @@ namespace RubrikSecurityCloud.Types
                 s += ind + "cloudNativeLocTemplateType\n" ;
             }
         }
+        //      C# -> GcpBucketLocationType? LocationType
+        // GraphQL -> locationType: GcpBucketLocationType (enum)
+        if (this.LocationType != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "locationType\n" ;
+            } else {
+                s += ind + "locationType\n" ;
+            }
+        }
         //      C# -> CloudAccount? CloudAccount
         // GraphQL -> cloudAccount: CloudAccount! (interface)
         if (this.CloudAccount != null) {
@@ -104,6 +140,15 @@ namespace RubrikSecurityCloud.Types
                 }
             }
         }
+        //      C# -> System.String? LocationId
+        // GraphQL -> locationId: String (scalar)
+        if (this.LocationId != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "locationId\n" ;
+            } else {
+                s += ind + "locationId\n" ;
+            }
+        }
         //      C# -> List<GcpCmk>? CmkInfo
         // GraphQL -> cmkInfo: [GcpCmk!]! (type)
         if (this.CmkInfo != null) {
@@ -113,6 +158,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "cmkInfo" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> GcpCustomPlacement? CustomPlacement
+        // GraphQL -> customPlacement: GcpCustomPlacement (type)
+        if (this.CustomPlacement != null) {
+            var fspec = this.CustomPlacement.AsFieldSpec(conf.Child("customPlacement"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "customPlacement" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -152,6 +209,23 @@ namespace RubrikSecurityCloud.Types
         {
             this.CloudNativeLocTemplateType = null;
         }
+        //      C# -> GcpBucketLocationType? LocationType
+        // GraphQL -> locationType: GcpBucketLocationType (enum)
+        if (ec.Includes("locationType",true))
+        {
+            if(this.LocationType == null) {
+
+                this.LocationType = new GcpBucketLocationType();
+
+            } else {
+
+
+            }
+        }
+        else if (this.LocationType != null && ec.Excludes("locationType",true))
+        {
+            this.LocationType = null;
+        }
         //      C# -> CloudAccount? CloudAccount
         // GraphQL -> cloudAccount: CloudAccount! (interface)
         if (ec.Includes("cloudAccount",false))
@@ -176,6 +250,23 @@ namespace RubrikSecurityCloud.Types
         {
             this.CloudAccount = null;
         }
+        //      C# -> System.String? LocationId
+        // GraphQL -> locationId: String (scalar)
+        if (ec.Includes("locationId",true))
+        {
+            if(this.LocationId == null) {
+
+                this.LocationId = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.LocationId != null && ec.Excludes("locationId",true))
+        {
+            this.LocationId = null;
+        }
         //      C# -> List<GcpCmk>? CmkInfo
         // GraphQL -> cmkInfo: [GcpCmk!]! (type)
         if (ec.Includes("cmkInfo",false))
@@ -194,6 +285,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.CmkInfo != null && ec.Excludes("cmkInfo",false))
         {
             this.CmkInfo = null;
+        }
+        //      C# -> GcpCustomPlacement? CustomPlacement
+        // GraphQL -> customPlacement: GcpCustomPlacement (type)
+        if (ec.Includes("customPlacement",false))
+        {
+            if(this.CustomPlacement == null) {
+
+                this.CustomPlacement = new GcpCustomPlacement();
+                this.CustomPlacement.ApplyExploratoryFieldSpec(ec.NewChild("customPlacement"));
+
+            } else {
+
+                this.CustomPlacement.ApplyExploratoryFieldSpec(ec.NewChild("customPlacement"));
+
+            }
+        }
+        else if (this.CustomPlacement != null && ec.Excludes("customPlacement",false))
+        {
+            this.CustomPlacement = null;
         }
         //      C# -> List<TagObject>? Labels
         // GraphQL -> labels: [TagObject!]! (type)

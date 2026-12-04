@@ -34,6 +34,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("orgs")]
         public List<System.String>? Orgs { get; set; }
 
+        //      C# -> List<TprRule>? TprRules
+        // GraphQL -> tprRules: [TprRule!] (enum)
+        [JsonProperty("tprRules")]
+        public List<TprRule>? TprRules { get; set; }
+
 
         #endregion
 

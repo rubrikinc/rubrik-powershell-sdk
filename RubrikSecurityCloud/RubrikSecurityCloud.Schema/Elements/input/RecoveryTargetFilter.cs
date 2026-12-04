@@ -24,6 +24,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("sourceOrganizationId")]
         public System.String? SourceOrganizationId { get; set; }
 
+        //      C# -> System.String? SourceWorkloadId
+        // GraphQL -> sourceWorkloadId: String (scalar)
+        [JsonProperty("sourceWorkloadId")]
+        public System.String? SourceWorkloadId { get; set; }
+
 
         #endregion
 

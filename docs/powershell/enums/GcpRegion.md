@@ -57,3 +57,13 @@ See https://docs.cloud.google.com/storage/docs/locations.
 - EUR5 - Dual-region: St. Ghislain, Belgium + London, England.
 - EUR7 - Dual-region: London, England + Frankfurt, Germany.
 - EUR8 - Dual-region: Frankfurt, Germany + Zurich, Switzerland.
+- AU - Australia dual-region (Sydney and Melbourne). Requires customPlacement with
+both regions.
+- CA - Canada dual-region (Montreal and Toronto). Requires customPlacement with
+both regions.
+- DE - Germany dual-region (Frankfurt and Berlin). Requires customPlacement with
+both regions.
+- IN - India dual-region (Mumbai and Delhi). Requires customPlacement with both
+regions.
+- IT - Italy dual-region (Milan and Turin). Requires customPlacement with both
+regions.

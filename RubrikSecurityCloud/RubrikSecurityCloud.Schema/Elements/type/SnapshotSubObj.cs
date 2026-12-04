@@ -50,6 +50,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("pureStorageProtectionGroupSubObj")]
         public PureStorageProtectionGroupSubObject? PureStorageProtectionGroupSubObj { get; set; }
 
+        //      C# -> SangforVmSubObject? SangforVmSubObj
+        // GraphQL -> sangforVmSubObj: SangforVmSubObject (type)
+        [JsonProperty("sangforVmSubObj")]
+        public SangforVmSubObject? SangforVmSubObj { get; set; }
+
         //      C# -> VmwareVmSubObject? VmwareVmSubObj
         // GraphQL -> vmwareVmSubObj: VmwareVmSubObject (type)
         [JsonProperty("vmwareVmSubObj")]
@@ -76,6 +81,7 @@ namespace RubrikSecurityCloud.Types
         OpenstackVmSubObject? OpenstackVmSubObj = null,
         ProxmoxVmSubObject? ProxmoxVmSubObj = null,
         PureStorageProtectionGroupSubObject? PureStorageProtectionGroupSubObj = null,
+        SangforVmSubObject? SangforVmSubObj = null,
         VmwareVmSubObject? VmwareVmSubObj = null,
         VolumeGroupSubObject? VolumeGroupSubObj = null
     ) 
@@ -97,6 +103,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( PureStorageProtectionGroupSubObj != null ) {
             this.PureStorageProtectionGroupSubObj = PureStorageProtectionGroupSubObj;
+        }
+        if ( SangforVmSubObj != null ) {
+            this.SangforVmSubObj = SangforVmSubObj;
         }
         if ( VmwareVmSubObj != null ) {
             this.VmwareVmSubObj = VmwareVmSubObj;
@@ -187,6 +196,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "pureStorageProtectionGroupSubObj" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> SangforVmSubObject? SangforVmSubObj
+        // GraphQL -> sangforVmSubObj: SangforVmSubObject (type)
+        if (this.SangforVmSubObj != null) {
+            var fspec = this.SangforVmSubObj.AsFieldSpec(conf.Child("sangforVmSubObj"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "sangforVmSubObj" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -334,6 +355,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.PureStorageProtectionGroupSubObj != null && ec.Excludes("pureStorageProtectionGroupSubObj",false))
         {
             this.PureStorageProtectionGroupSubObj = null;
+        }
+        //      C# -> SangforVmSubObject? SangforVmSubObj
+        // GraphQL -> sangforVmSubObj: SangforVmSubObject (type)
+        if (ec.Includes("sangforVmSubObj",false))
+        {
+            if(this.SangforVmSubObj == null) {
+
+                this.SangforVmSubObj = new SangforVmSubObject();
+                this.SangforVmSubObj.ApplyExploratoryFieldSpec(ec.NewChild("sangforVmSubObj"));
+
+            } else {
+
+                this.SangforVmSubObj.ApplyExploratoryFieldSpec(ec.NewChild("sangforVmSubObj"));
+
+            }
+        }
+        else if (this.SangforVmSubObj != null && ec.Excludes("sangforVmSubObj",false))
+        {
+            this.SangforVmSubObj = null;
         }
         //      C# -> VmwareVmSubObject? VmwareVmSubObj
         // GraphQL -> vmwareVmSubObj: VmwareVmSubObject (type)

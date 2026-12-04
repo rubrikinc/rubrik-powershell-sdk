@@ -29,6 +29,12 @@ cluster. Null when the source cluster is unknown.
   - Specifies whether the Oracle failover cluster is archived.
 - descendantConnection: OracleFailoverClusterDescendantTypeConnection
   - List of descendants.
+- hosts: list of OracleHosts
+  - Oracle hosts in the failover cluster that the user can view, in cluster order.
+- osType: HostOsType
+  - Operating system of the first host in the failover cluster, in cluster order. UNKNOWN when that host reports no operating system or an unrecognized one. Null when that host cannot be resolved.
+- status: HostConnectionStatus
+  - Connection status of the failover cluster: connected when any host the user can view is connected, otherwise the status of the first such host in cluster order. Null when the user cannot view any of its hosts.
 - slaPauseStatus: System.Boolean
   - Pause status of the effective SLA Domain of the hierarchy object.
 - effectiveSlaDomain: SlaDomain

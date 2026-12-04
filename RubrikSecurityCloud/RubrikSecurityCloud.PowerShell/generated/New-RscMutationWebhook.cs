@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 12
+    /// Create a new RscQuery object for any of the 9
     /// operations in the 'Webhook' API domain:
-    /// Create, CreateV2, Delete, DeleteV2, GeneratePreviewMessageForTemplate, SendTestMessageTo, SendTestMessageToExisting, Test, TestExisting, Update, UpdateStatus, or UpdateV2.
+    /// CreateV2, DeleteV2, GeneratePreviewMessageForTemplate, SendTestMessageTo, SendTestMessageToExisting, TestExisting, Update, UpdateStatus, or UpdateV2.
     /// </summary>
     /// <description>
     /// New-RscMutationWebhook creates a new
@@ -35,15 +35,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 12 operations
+    /// There are 9 operations
     /// in the 'Webhook' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: Create, CreateV2, Delete, DeleteV2, GeneratePreviewMessageForTemplate, SendTestMessageTo, SendTestMessageToExisting, Test, TestExisting, Update, UpdateStatus, or UpdateV2.
+    /// one of: CreateV2, DeleteV2, GeneratePreviewMessageForTemplate, SendTestMessageTo, SendTestMessageToExisting, TestExisting, Update, UpdateStatus, or UpdateV2.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscMutationWebhook -Create).Info().
+    /// (New-RscMutationWebhook -CreateV2).Info().
     /// Each operation also has its own set of fields that can be
     /// selected for retrieval. If you do not specify any fields,
     /// a set of default fields will be selected. The selection is
@@ -70,105 +70,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// To know what [RubrikSecurityCloud.Types] object to use
     /// for a specific operation,
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscMutationWebhook -Create).Info().
+    /// (New-RscMutationWebhook -CreateV2).Info().
     /// You can combine a -Field parameter with patching parameters.
     /// -Field is applied first, then -FilePatch, -AddField and -RemoveField.
     ///
     /// </description>
-    ///
-    /// <example>
-    /// Runs the Create operation
-    /// of the 'Webhook' API domain.
-    /// <code>
-    /// PS &gt;
-    ///
-    /// 
-    /// # Create an RscQuery object for:
-    /// # API Domain:    Webhook
-    /// # API Operation: Create
-    /// 
-    /// $query = New-RscMutationWebhook -Operation Create
-    /// 
-    /// # REQUIRED
-    /// $query.Var.input = @{
-    /// 	# OPTIONAL
-    /// 	description = $someString
-    /// 	# OPTIONAL
-    /// 	serverCertificate = $someString
-    /// 	# OPTIONAL
-    /// 	serviceAccountId = $someString
-    /// 	# REQUIRED
-    /// 	name = $someString
-    /// 	# REQUIRED
-    /// 	url = $someString
-    /// 	# REQUIRED
-    /// 	subscriptionType = @{
-    /// 		# OPTIONAL
-    /// 		eventTypes = @(
-    /// 			$someActivityTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivityTypeEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		auditTypes = @(
-    /// 			$someUserAuditTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UserAuditTypeEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		objectTypes = @(
-    /// 			$someEventObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.EventObjectType]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		isSubscribedToAllEvents = $someBoolean
-    /// 		# OPTIONAL
-    /// 		isSubscribedToAllAudits = $someBoolean
-    /// 		# OPTIONAL
-    /// 		isSubscribedToAllObjectTypes = $someBoolean
-    /// 	}
-    /// 	# REQUIRED
-    /// 	subscriptionSeverity = @{
-    /// 		# OPTIONAL
-    /// 		eventSeverities = @(
-    /// 			$someActivitySeverityEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivitySeverityEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		auditSeverities = @(
-    /// 			$someUserAuditSeverityEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UserAuditSeverityEnum]) for enum values.
-    /// 		)
-    /// 	}
-    /// 	# REQUIRED
-    /// 	providerType = $someProviderType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ProviderType]) for enum values.
-    /// 	# OPTIONAL
-    /// 	authInfo = @{
-    /// 		# REQUIRED
-    /// 		authType = $someAuthenticationType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AuthenticationType]) for enum values.
-    /// 		# OPTIONAL
-    /// 		token = $someString
-    /// 		# OPTIONAL
-    /// 		userCredentials = @{
-    /// 			# REQUIRED
-    /// 			username = $someString
-    /// 			# REQUIRED
-    /// 			password = $someString
-    /// 		}
-    /// 		# OPTIONAL
-    /// 		customHeader = @{
-    /// 			# REQUIRED
-    /// 			headerKey = $someString
-    /// 			# REQUIRED
-    /// 			headerValue = $someString
-    /// 		}
-    /// 	}
-    /// }
-    /// 
-    /// # Execute the query
-    /// 
-    /// $result = $query | Invoke-Rsc
-    /// 
-    /// Write-Host $result.GetType().Name # prints: CreateWebhookReply
-    /// 
-    /// 
-    /// 
-    /// </code>
-    ///
-    /// </example>
     ///
     /// <example>
     /// Runs the CreateV2 operation
@@ -366,37 +272,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: CreateWebhookV2Reply
-    /// 
-    /// 
-    /// 
-    /// </code>
-    ///
-    /// </example>
-    ///
-    /// <example>
-    /// Runs the Delete operation
-    /// of the 'Webhook' API domain.
-    /// <code>
-    /// PS &gt;
-    ///
-    /// 
-    /// # Create an RscQuery object for:
-    /// # API Domain:    Webhook
-    /// # API Operation: Delete
-    /// 
-    /// $query = New-RscMutationWebhook -Operation Delete
-    /// 
-    /// # REQUIRED
-    /// $query.Var.input = @{
-    /// 	# REQUIRED
-    /// 	id = $someInt
-    /// }
-    /// 
-    /// # Execute the query
-    /// 
-    /// $result = $query | Invoke-Rsc
-    /// 
-    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -613,62 +488,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: SendTestMessageToExistingWebhookReply
-    /// 
-    /// 
-    /// 
-    /// </code>
-    ///
-    /// </example>
-    ///
-    /// <example>
-    /// Runs the Test operation
-    /// of the 'Webhook' API domain.
-    /// <code>
-    /// PS &gt;
-    ///
-    /// 
-    /// # Create an RscQuery object for:
-    /// # API Domain:    Webhook
-    /// # API Operation: Test
-    /// 
-    /// $query = New-RscMutationWebhook -Operation Test
-    /// 
-    /// # REQUIRED
-    /// $query.Var.input = @{
-    /// 	# OPTIONAL
-    /// 	serverCertificate = $someString
-    /// 	# REQUIRED
-    /// 	providerType = $someProviderType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ProviderType]) for enum values.
-    /// 	# OPTIONAL
-    /// 	authInfo = @{
-    /// 		# REQUIRED
-    /// 		authType = $someAuthenticationType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AuthenticationType]) for enum values.
-    /// 		# OPTIONAL
-    /// 		token = $someString
-    /// 		# OPTIONAL
-    /// 		userCredentials = @{
-    /// 			# REQUIRED
-    /// 			username = $someString
-    /// 			# REQUIRED
-    /// 			password = $someString
-    /// 		}
-    /// 		# OPTIONAL
-    /// 		customHeader = @{
-    /// 			# REQUIRED
-    /// 			headerKey = $someString
-    /// 			# REQUIRED
-    /// 			headerValue = $someString
-    /// 		}
-    /// 	}
-    /// 	# REQUIRED
-    /// 	url = $someString
-    /// }
-    /// 
-    /// # Execute the query
-    /// 
-    /// $result = $query | Invoke-Rsc
-    /// 
-    /// Write-Host $result.GetType().Name # prints: TestWebhookReply
     /// 
     /// 
     /// 
@@ -1065,14 +884,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             ValueFromPipelineByPropertyName = true,
             ValueFromPipeline = true)]
             [ValidateSet(
-                "Create",
                 "CreateV2",
-                "Delete",
                 "DeleteV2",
                 "GeneratePreviewMessageForTemplate",
                 "SendTestMessageTo",
                 "SendTestMessageToExisting",
-                "Test",
                 "TestExisting",
                 "Update",
                 "UpdateStatus",
@@ -1092,14 +908,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             {
                 switch(this.GetOp().OpName())
                 {
-                    case "Create":
-                        this.ProcessRecord_Create();
-                        break;
                     case "CreateV2":
                         this.ProcessRecord_CreateV2();
-                        break;
-                    case "Delete":
-                        this.ProcessRecord_Delete();
                         break;
                     case "DeleteV2":
                         this.ProcessRecord_DeleteV2();
@@ -1112,9 +922,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "SendTestMessageToExisting":
                         this.ProcessRecord_SendTestMessageToExisting();
-                        break;
-                    case "Test":
-                        this.ProcessRecord_Test();
                         break;
                     case "TestExisting":
                         this.ProcessRecord_TestExisting();
@@ -1139,30 +946,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
-        // createWebhook.
-        internal void ProcessRecord_Create()
-        {
-            this._logger.name += " -Create";
-            // Create new graphql operation createWebhook
-            InitMutationCreateWebhook();
-        }
-
-        // This parameter set invokes a single graphql operation:
         // createWebhookV2.
         internal void ProcessRecord_CreateV2()
         {
             this._logger.name += " -CreateV2";
             // Create new graphql operation createWebhookV2
             InitMutationCreateWebhookV2();
-        }
-
-        // This parameter set invokes a single graphql operation:
-        // deleteWebhook.
-        internal void ProcessRecord_Delete()
-        {
-            this._logger.name += " -Delete";
-            // Create new graphql operation deleteWebhook
-            InitMutationDeleteWebhook();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1202,15 +991,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
-        // testWebhook.
-        internal void ProcessRecord_Test()
-        {
-            this._logger.name += " -Test";
-            // Create new graphql operation testWebhook
-            InitMutationTestWebhook();
-        }
-
-        // This parameter set invokes a single graphql operation:
         // testExistingWebhook.
         internal void ProcessRecord_TestExisting()
         {
@@ -1246,92 +1026,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             InitMutationUpdateWebhookV2();
         }
 
-
-        // Create new GraphQL Mutation:
-        // createWebhook(input: CreateWebhookInput!): CreateWebhookReply!
-        internal void InitMutationCreateWebhook()
-        {
-            Tuple<string, string>[] argDefs = {
-                Tuple.Create("input", "CreateWebhookInput!"),
-            };
-            Initialize(
-                argDefs,
-                "mutation",
-                "MutationCreateWebhook",
-                "($input: CreateWebhookInput!)",
-                "CreateWebhookReply",
-                Mutation.CreateWebhook,
-                Mutation.CreateWebhookFieldSpec,
-                @"# REQUIRED
-$query.Var.input = @{
-	# OPTIONAL
-	description = $someString
-	# OPTIONAL
-	serverCertificate = $someString
-	# OPTIONAL
-	serviceAccountId = $someString
-	# REQUIRED
-	name = $someString
-	# REQUIRED
-	url = $someString
-	# REQUIRED
-	subscriptionType = @{
-		# OPTIONAL
-		eventTypes = @(
-			$someActivityTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivityTypeEnum]) for enum values.
-		)
-		# OPTIONAL
-		auditTypes = @(
-			$someUserAuditTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UserAuditTypeEnum]) for enum values.
-		)
-		# OPTIONAL
-		objectTypes = @(
-			$someEventObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.EventObjectType]) for enum values.
-		)
-		# OPTIONAL
-		isSubscribedToAllEvents = $someBoolean
-		# OPTIONAL
-		isSubscribedToAllAudits = $someBoolean
-		# OPTIONAL
-		isSubscribedToAllObjectTypes = $someBoolean
-	}
-	# REQUIRED
-	subscriptionSeverity = @{
-		# OPTIONAL
-		eventSeverities = @(
-			$someActivitySeverityEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivitySeverityEnum]) for enum values.
-		)
-		# OPTIONAL
-		auditSeverities = @(
-			$someUserAuditSeverityEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UserAuditSeverityEnum]) for enum values.
-		)
-	}
-	# REQUIRED
-	providerType = $someProviderType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ProviderType]) for enum values.
-	# OPTIONAL
-	authInfo = @{
-		# REQUIRED
-		authType = $someAuthenticationType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AuthenticationType]) for enum values.
-		# OPTIONAL
-		token = $someString
-		# OPTIONAL
-		userCredentials = @{
-			# REQUIRED
-			username = $someString
-			# REQUIRED
-			password = $someString
-		}
-		# OPTIONAL
-		customHeader = @{
-			# REQUIRED
-			headerKey = $someString
-			# REQUIRED
-			headerValue = $someString
-		}
-	}
-}"
-            );
-        }
 
         // Create new GraphQL Mutation:
         // createWebhookV2(input: CreateWebhookV2Input!): CreateWebhookV2Reply!
@@ -1529,29 +1223,6 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
-        // deleteWebhook(input: DeleteWebhookInput!): Void
-        internal void InitMutationDeleteWebhook()
-        {
-            Tuple<string, string>[] argDefs = {
-                Tuple.Create("input", "DeleteWebhookInput!"),
-            };
-            Initialize(
-                argDefs,
-                "mutation",
-                "MutationDeleteWebhook",
-                "($input: DeleteWebhookInput!)",
-                "System.String",
-                Mutation.DeleteWebhook,
-                Mutation.DeleteWebhookFieldSpec,
-                @"# REQUIRED
-$query.Var.input = @{
-	# REQUIRED
-	id = $someInt
-}"
-            );
-        }
-
-        // Create new GraphQL Mutation:
         // deleteWebhookV2(input: DeleteWebhookV2Input!): Void
         internal void InitMutationDeleteWebhookV2()
         {
@@ -1731,54 +1402,6 @@ $query.Var.input = @{
 $query.Var.input = @{
 	# REQUIRED
 	id = $someInt
-}"
-            );
-        }
-
-        // Create new GraphQL Mutation:
-        // testWebhook(input: TestWebhookInput!): TestWebhookReply!
-        internal void InitMutationTestWebhook()
-        {
-            Tuple<string, string>[] argDefs = {
-                Tuple.Create("input", "TestWebhookInput!"),
-            };
-            Initialize(
-                argDefs,
-                "mutation",
-                "MutationTestWebhook",
-                "($input: TestWebhookInput!)",
-                "TestWebhookReply",
-                Mutation.TestWebhook,
-                Mutation.TestWebhookFieldSpec,
-                @"# REQUIRED
-$query.Var.input = @{
-	# OPTIONAL
-	serverCertificate = $someString
-	# REQUIRED
-	providerType = $someProviderType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ProviderType]) for enum values.
-	# OPTIONAL
-	authInfo = @{
-		# REQUIRED
-		authType = $someAuthenticationType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AuthenticationType]) for enum values.
-		# OPTIONAL
-		token = $someString
-		# OPTIONAL
-		userCredentials = @{
-			# REQUIRED
-			username = $someString
-			# REQUIRED
-			password = $someString
-		}
-		# OPTIONAL
-		customHeader = @{
-			# REQUIRED
-			headerKey = $someString
-			# REQUIRED
-			headerValue = $someString
-		}
-	}
-	# REQUIRED
-	url = $someString
 }"
             );
         }

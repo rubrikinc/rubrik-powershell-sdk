@@ -108,21 +108,21 @@ Status on the clusters where global SLA is synced.
     - SlaId - System.String: SLA ID for global SLAs.
 - Returns GlobalSlaStatusConnection.
 ### managedvolume
-Details of a SLA Managed Volume object.
+Returns one SLA Managed Volume by its ID.
 
 - There is a single argument of type System.String.
 - Returns ManagedVolume.
 ### managedvolumes
-Paginated list of SLA Managed Volumes.
+Lists SLA Managed Volumes, one page at a time.
 
 - There are 7 arguments.
     - first - System.Int32: Returns the first n elements from the list.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
     - last - System.Int32: Returns the last n elements from the list.
     - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
-    - sortBy - HierarchySortByField: Sort hierarchy objects according to the hierarchy field.
+    - sortBy - HierarchySortByField: Field to sort the results by.
     - sortOrder - SortOrder: Sorts the order of results.
-    - filter - list of Filters: Hierarchy object filter.
+    - filter - list of Filters: Filters the results.
 - Returns ManagedVolumeConnection.
 ### ncdcompliancedata
 NAS Cloud Direct SLA Domain compliance data for the requested clusters.

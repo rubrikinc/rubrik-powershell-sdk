@@ -37,6 +37,10 @@ cluster. Null when the source cluster is unknown.
   - The metadata field of MariaDB instance.
 - advancedConfig: MariadbInstanceAdvancedConfig
   - Advanced configuration for the MariaDB instance.
+- clusterMode: KosmosClusterMode
+  - Whether this is a standalone or HA MariaDB instance.
+- mariadbHaClusterInfo: MariadbHaClusterInfo
+  - HA cluster configuration and replica topology for this instance. Null for standalone instances.
 - descendantConnection: KosmosParentHierarchyObjectDescendantTypeConnection
   - List of descendants.
 - physicalChildConnection: KosmosParentHierarchyObjectPhysicalChildTypeConnection

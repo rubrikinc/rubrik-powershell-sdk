@@ -53,3 +53,7 @@ Type of user authentication used when recovering to a target MongoDB cluster. If
 - versionTime: DateTime
   - Supported in v9.6+
 Timestamp of the snapshot version used to restore the user databases. Omit this field to skip user database recovery.
+- targetShardToSourceShardMap: MongoTargetShardToSourceShardMapInput
+  - Map from target cluster shards to source cluster shards for zone assignment. Required when shard sets differ and config database recovery is selected. Shards map to self when shard sets match.
+- sourceShardToTargetShardMap: MongoSourceShardToTargetShardMapInput
+  - Map from source cluster shards to target cluster shards for primary shard placement of databases and unsharded collections.

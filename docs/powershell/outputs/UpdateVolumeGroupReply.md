@@ -20,6 +20,8 @@ Describes any pending SLA Domain assignment on this object.
   - Blackout window information.
 - volumeGroupSummary: VolumeGroupSummary
   - Summary information about a volume group.
+- slaProtection: SlaProtection
+  - How the Volume Group is protected, computed by the Rubrik cluster from the stored effective SLA Domain of the Volume Group. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the Volume Group.
 - excludedVolumes: list of HostVolumeSummarys
   - Supported in v9.2+
 Configuration details for the volumes in the Volume Group.

@@ -31,6 +31,8 @@ cluster. Null when the source cluster is unknown.
   - Rubrik UUID of the parent VCFA organization.
 - projectUrn: System.String
   - VCFA project URN.
+- logicalChildConnection: VcfaProjectChildTypeConnection
+  - List of VCF Automation project children.
 - snapshotDistribution: SnapshotDistribution
   - Distribution of the snapshots of the hierarchy object.
 - numWorkloadDescendants: System.Int32

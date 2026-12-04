@@ -5,8 +5,12 @@ Reply for getting TPR Request Detail.
   - ID of the TPR request.
 - requester: UserSummary
   - User making the TPR request.
+- orgId: System.String
+  - ID of the organization.
 - orgName: System.String
   - Name of the organization.
+- status: TprReqStatus
+  - Status of the request.
 - createdAt: DateTime
   - Time the request was created.
 - updatedAt: DateTime
@@ -17,21 +21,17 @@ Reply for getting TPR Request Detail.
   - Time the request's execution window expires.
 - statusLog: list of TprReqStatusChanges
   - Log of the changes to the request.
-- triggeredTprPolicies: list of TriggeredTprPolicys
-  - Policies triggered by the request.
-- details: TprRequestDetail
-  - Details of the request.
-- isPotentialLastApprover: System.Boolean
-  - Potentially, the last approver needed for the request.
-- status: TprReqStatus
-  - Status of the request.
 - triggeredTprRule: TprRule
   - Highest priority rule triggered by the request.
 - triggeredTprRules: list of TprRules
   - All rules triggered by the request.
 - executionType: TprExecutionType
   - Execution type for the request.
-- orgId: System.String
-  - ID of the organization.
+- triggeredTprPolicies: list of TriggeredTprPolicys
+  - Policies triggered by the request.
+- details: TprRequestDetail
+  - Details of the request.
 - operations: AuthorizedOps
   - Authorized operations.
+- isPotentialLastApprover: System.Boolean
+  - Potentially, the last approver needed for the request.

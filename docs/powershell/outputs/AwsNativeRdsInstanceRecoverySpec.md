@@ -11,6 +11,8 @@ AWS native RDS instance recovery spec.
   - Script to run on the recovered RDS instance after reboot.
 - recoveryPointOpt: System.Int64
   - Recovery point of the workload.
+- snapshotType: SnapshotType
+  - Which type of snapshot used to recover the RDS instance from. This is only used in INSTANCE Spec for a recovery.
 - kmsKeyId: System.String
   - KMS key ID for the recovered RDS instance.
 - dbInstanceClass: System.String
@@ -41,5 +43,3 @@ AWS native RDS instance recovery spec.
   - Parameter group name to be associated with the recovered RDS instance.
 - clusterParameterGroupName: System.String
   - Cluster parameter group name to be associated with the recovered RDS instance.
-- snapshotType: SnapshotType
-  - Which type of snapshot used to recover the RDS instance from. This is only used in INSTANCE Spec for a recovery.

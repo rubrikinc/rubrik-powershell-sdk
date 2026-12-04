@@ -117,6 +117,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "THREAT_MONITORING")]
         THREAT_MONITORING,
 
+        [EnumMember(Value = "TPR")]
+        TPR,
+
         [EnumMember(Value = "UnknownUserAuditType")]
         UNKNOWN_USER_AUDIT_TYPE
 

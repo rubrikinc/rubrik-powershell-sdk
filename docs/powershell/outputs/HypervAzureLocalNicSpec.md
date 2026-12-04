@@ -15,5 +15,7 @@ source NIC order.
 Recovery reports render the recorded name, so a network renamed or deleted
 after the recovery does not turn a historical report into a bare ARM ID.
 - ipConfig: NicIpConfig
-  - IP configuration for this NIC. Only DHCP is supported by the Azure Local
-recovery flow. See SPARK-914317.
+  - IP configuration for this NIC. method is DHCP or STATIC_AUTOMATIC with no
+ipv4_address, or STATIC with the ipv4_address to assign from the logical
+network's IP pool. subnet_mask, gateway and dns_servers come from the
+logical network and are ignored. See SPARK-914317.

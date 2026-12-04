@@ -31,5 +31,8 @@ An audit triggered by a user.
   - The IP address of the user who triggered this audit.
 - actorType: ActorType
   - The kind of user that triggered this audit. Null when the user could not be classified.
+- templateName: System.String
+  - The name of the template that generated the audit. Empty for audits
+stored without a template name.
 - cluster: Cluster
   - The ID of the Rubrik cluster to which this user audit belongs.

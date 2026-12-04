@@ -20,6 +20,11 @@ namespace RubrikSecurityCloud.Types
     {
         #region members
 
+        //      C# -> ClusterNodeHardwareKind? HardwareKind
+        // GraphQL -> hardwareKind: ClusterNodeHardwareKind (enum)
+        [JsonProperty("hardwareKind")]
+        public ClusterNodeHardwareKind? HardwareKind { get; set; }
+
         //      C# -> ClusterNodePlatformType? PlatformType
         // GraphQL -> platformType: ClusterNodePlatformType (enum)
         [JsonProperty("platformType")]
@@ -45,10 +50,20 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("subStatus")]
         public ClusterNodeSubStatus? SubStatus { get; set; }
 
+        //      C# -> System.String? ApplianceNodeType
+        // GraphQL -> applianceNodeType: String (scalar)
+        [JsonProperty("applianceNodeType")]
+        public System.String? ApplianceNodeType { get; set; }
+
         //      C# -> System.String? AssetId
         // GraphQL -> assetId: String (scalar)
         [JsonProperty("assetId")]
         public System.String? AssetId { get; set; }
+
+        //      C# -> System.String? BoardSerialNumber
+        // GraphQL -> boardSerialNumber: String (scalar)
+        [JsonProperty("boardSerialNumber")]
+        public System.String? BoardSerialNumber { get; set; }
 
         //      C# -> System.String? BrikId
         // GraphQL -> brikId: String! (scalar)
@@ -64,6 +79,16 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> cpuCores: Int (scalar)
         [JsonProperty("cpuCores")]
         public System.Int32? CpuCores { get; set; }
+
+        //      C# -> System.String? HardwareModel
+        // GraphQL -> hardwareModel: String (scalar)
+        [JsonProperty("hardwareModel")]
+        public System.String? HardwareModel { get; set; }
+
+        //      C# -> System.String? HardwareVendor
+        // GraphQL -> hardwareVendor: String (scalar)
+        [JsonProperty("hardwareVendor")]
+        public System.String? HardwareVendor { get; set; }
 
         //      C# -> System.String? Hostname
         // GraphQL -> hostname: String (scalar)
@@ -120,15 +145,20 @@ namespace RubrikSecurityCloud.Types
     }
 
     public ClusterNode Set(
+        ClusterNodeHardwareKind? HardwareKind = null,
         ClusterNodePlatformType? PlatformType = null,
         ClusterNodePosition? Position = null,
         ClusterNodeRole? Role = null,
         ClusterNodeStatus? Status = null,
         ClusterNodeSubStatus? SubStatus = null,
+        System.String? ApplianceNodeType = null,
         System.String? AssetId = null,
+        System.String? BoardSerialNumber = null,
         System.String? BrikId = null,
         System.String? ClusterId = null,
         System.Int32? CpuCores = null,
+        System.String? HardwareModel = null,
+        System.String? HardwareVendor = null,
         System.String? Hostname = null,
         System.String? Id = null,
         System.String? IpAddress = null,
@@ -140,6 +170,9 @@ namespace RubrikSecurityCloud.Types
         List<ClusterNodeInterfaceCidr>? InterfaceCidrs = null
     ) 
     {
+        if ( HardwareKind != null ) {
+            this.HardwareKind = HardwareKind;
+        }
         if ( PlatformType != null ) {
             this.PlatformType = PlatformType;
         }
@@ -155,8 +188,14 @@ namespace RubrikSecurityCloud.Types
         if ( SubStatus != null ) {
             this.SubStatus = SubStatus;
         }
+        if ( ApplianceNodeType != null ) {
+            this.ApplianceNodeType = ApplianceNodeType;
+        }
         if ( AssetId != null ) {
             this.AssetId = AssetId;
+        }
+        if ( BoardSerialNumber != null ) {
+            this.BoardSerialNumber = BoardSerialNumber;
         }
         if ( BrikId != null ) {
             this.BrikId = BrikId;
@@ -166,6 +205,12 @@ namespace RubrikSecurityCloud.Types
         }
         if ( CpuCores != null ) {
             this.CpuCores = CpuCores;
+        }
+        if ( HardwareModel != null ) {
+            this.HardwareModel = HardwareModel;
+        }
+        if ( HardwareVendor != null ) {
+            this.HardwareVendor = HardwareVendor;
         }
         if ( Hostname != null ) {
             this.Hostname = Hostname;
@@ -208,6 +253,15 @@ namespace RubrikSecurityCloud.Types
         }
         string ind = conf.IndentStr();
         string s = "";
+        //      C# -> ClusterNodeHardwareKind? HardwareKind
+        // GraphQL -> hardwareKind: ClusterNodeHardwareKind (enum)
+        if (this.HardwareKind != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "hardwareKind\n" ;
+            } else {
+                s += ind + "hardwareKind\n" ;
+            }
+        }
         //      C# -> ClusterNodePlatformType? PlatformType
         // GraphQL -> platformType: ClusterNodePlatformType (enum)
         if (this.PlatformType != null) {
@@ -253,6 +307,15 @@ namespace RubrikSecurityCloud.Types
                 s += ind + "subStatus\n" ;
             }
         }
+        //      C# -> System.String? ApplianceNodeType
+        // GraphQL -> applianceNodeType: String (scalar)
+        if (this.ApplianceNodeType != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "applianceNodeType\n" ;
+            } else {
+                s += ind + "applianceNodeType\n" ;
+            }
+        }
         //      C# -> System.String? AssetId
         // GraphQL -> assetId: String (scalar)
         if (this.AssetId != null) {
@@ -260,6 +323,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "assetId\n" ;
             } else {
                 s += ind + "assetId\n" ;
+            }
+        }
+        //      C# -> System.String? BoardSerialNumber
+        // GraphQL -> boardSerialNumber: String (scalar)
+        if (this.BoardSerialNumber != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "boardSerialNumber\n" ;
+            } else {
+                s += ind + "boardSerialNumber\n" ;
             }
         }
         //      C# -> System.String? BrikId
@@ -287,6 +359,24 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "cpuCores\n" ;
             } else {
                 s += ind + "cpuCores\n" ;
+            }
+        }
+        //      C# -> System.String? HardwareModel
+        // GraphQL -> hardwareModel: String (scalar)
+        if (this.HardwareModel != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "hardwareModel\n" ;
+            } else {
+                s += ind + "hardwareModel\n" ;
+            }
+        }
+        //      C# -> System.String? HardwareVendor
+        // GraphQL -> hardwareVendor: String (scalar)
+        if (this.HardwareVendor != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "hardwareVendor\n" ;
+            } else {
+                s += ind + "hardwareVendor\n" ;
             }
         }
         //      C# -> System.String? Hostname
@@ -383,6 +473,23 @@ namespace RubrikSecurityCloud.Types
     
     public override void ApplyExploratoryFieldSpec(AutofieldContext ec)
     {
+        //      C# -> ClusterNodeHardwareKind? HardwareKind
+        // GraphQL -> hardwareKind: ClusterNodeHardwareKind (enum)
+        if (ec.Includes("hardwareKind",true))
+        {
+            if(this.HardwareKind == null) {
+
+                this.HardwareKind = new ClusterNodeHardwareKind();
+
+            } else {
+
+
+            }
+        }
+        else if (this.HardwareKind != null && ec.Excludes("hardwareKind",true))
+        {
+            this.HardwareKind = null;
+        }
         //      C# -> ClusterNodePlatformType? PlatformType
         // GraphQL -> platformType: ClusterNodePlatformType (enum)
         if (ec.Includes("platformType",true))
@@ -468,6 +575,23 @@ namespace RubrikSecurityCloud.Types
         {
             this.SubStatus = null;
         }
+        //      C# -> System.String? ApplianceNodeType
+        // GraphQL -> applianceNodeType: String (scalar)
+        if (ec.Includes("applianceNodeType",true))
+        {
+            if(this.ApplianceNodeType == null) {
+
+                this.ApplianceNodeType = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.ApplianceNodeType != null && ec.Excludes("applianceNodeType",true))
+        {
+            this.ApplianceNodeType = null;
+        }
         //      C# -> System.String? AssetId
         // GraphQL -> assetId: String (scalar)
         if (ec.Includes("assetId",true))
@@ -484,6 +608,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.AssetId != null && ec.Excludes("assetId",true))
         {
             this.AssetId = null;
+        }
+        //      C# -> System.String? BoardSerialNumber
+        // GraphQL -> boardSerialNumber: String (scalar)
+        if (ec.Includes("boardSerialNumber",true))
+        {
+            if(this.BoardSerialNumber == null) {
+
+                this.BoardSerialNumber = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.BoardSerialNumber != null && ec.Excludes("boardSerialNumber",true))
+        {
+            this.BoardSerialNumber = null;
         }
         //      C# -> System.String? BrikId
         // GraphQL -> brikId: String! (scalar)
@@ -535,6 +676,40 @@ namespace RubrikSecurityCloud.Types
         else if (this.CpuCores != null && ec.Excludes("cpuCores",true))
         {
             this.CpuCores = null;
+        }
+        //      C# -> System.String? HardwareModel
+        // GraphQL -> hardwareModel: String (scalar)
+        if (ec.Includes("hardwareModel",true))
+        {
+            if(this.HardwareModel == null) {
+
+                this.HardwareModel = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.HardwareModel != null && ec.Excludes("hardwareModel",true))
+        {
+            this.HardwareModel = null;
+        }
+        //      C# -> System.String? HardwareVendor
+        // GraphQL -> hardwareVendor: String (scalar)
+        if (ec.Includes("hardwareVendor",true))
+        {
+            if(this.HardwareVendor == null) {
+
+                this.HardwareVendor = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.HardwareVendor != null && ec.Excludes("hardwareVendor",true))
+        {
+            this.HardwareVendor = null;
         }
         //      C# -> System.String? Hostname
         // GraphQL -> hostname: String (scalar)

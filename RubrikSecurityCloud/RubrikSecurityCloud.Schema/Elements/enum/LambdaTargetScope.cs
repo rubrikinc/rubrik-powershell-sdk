@@ -18,6 +18,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "UNKNOWN")]
         UNKNOWN,
 
+        [EnumMember(Value = "TARGET_SCOPE_INTUNE")]
+        TARGET_SCOPE_INTUNE,
+
         [EnumMember(Value = "TARGET_SCOPE_PRINCIPAL")]
         TARGET_SCOPE_PRINCIPAL,
 

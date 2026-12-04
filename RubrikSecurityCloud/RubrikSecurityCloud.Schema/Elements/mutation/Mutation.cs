@@ -305,6 +305,68 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> List<Target>? CreateRcvAwsLocationsFromTemplate
+        // GraphQL -> createRcvAwsLocationsFromTemplate: [Target!]! (interface)
+        public static string CreateRcvAwsLocationsFromTemplate(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "createRcvAwsLocationsFromTemplate" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object CreateRcvAwsLocationsFromTemplateFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new List<Target>();
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> Target? CreateRcvAwsReaderTarget
+        // GraphQL -> createRcvAwsReaderTarget: Target! (interface)
+        public static string CreateRcvAwsReaderTarget(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "createRcvAwsReaderTarget" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object CreateRcvAwsReaderTargetFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var list = new List<Target>();
+            list.ApplyExploratoryFieldSpec(ec);
+            var fieldSpecObj = (Target)InterfaceHelper.MakeCompositeFromList(list);
+            if (fieldSpecObj == null) {
+                throw new InvalidOperationException("Could not create Target composite object");
+            }
+            return fieldSpecObj;
+        }
+
+        //      C# -> Target? CreateRcvGcpReaderTarget
+        // GraphQL -> createRcvGcpReaderTarget: Target! (interface)
+        public static string CreateRcvGcpReaderTarget(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "createRcvGcpReaderTarget" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object CreateRcvGcpReaderTargetFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var list = new List<Target>();
+            list.ApplyExploratoryFieldSpec(ec);
+            var fieldSpecObj = (Target)InterfaceHelper.MakeCompositeFromList(list);
+            if (fieldSpecObj == null) {
+                throw new InvalidOperationException("Could not create Target composite object");
+            }
+            return fieldSpecObj;
+        }
+
         //      C# -> List<Target>? CreateRcvLocationsFromTemplate
         // GraphQL -> createRcvLocationsFromTemplate: [Target!]! (interface)
         public static string CreateRcvLocationsFromTemplate(object fsObj)
@@ -565,6 +627,28 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> Target? UpdateRcvAzureChildCnpLocation
+        // GraphQL -> updateRcvAzureChildCnpLocation: Target! (interface)
+        public static string UpdateRcvAzureChildCnpLocation(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateRcvAzureChildCnpLocation" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object UpdateRcvAzureChildCnpLocationFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var list = new List<Target>();
+            list.ApplyExploratoryFieldSpec(ec);
+            var fieldSpecObj = (Target)InterfaceHelper.MakeCompositeFromList(list);
+            if (fieldSpecObj == null) {
+                throw new InvalidOperationException("Could not create Target composite object");
+            }
+            return fieldSpecObj;
+        }
+
         //      C# -> Target? UpdateRcvTarget
         // GraphQL -> updateRcvTarget: Target! (interface)
         public static string UpdateRcvTarget(object fsObj)
@@ -649,6 +733,42 @@ namespace RubrikSecurityCloud.Types
             return "FETCH" ;
         }
 
+        //      C# -> System.String? AddAzureDevOpsCloudAccountWithoutOauth
+        // GraphQL -> addAzureDevOpsCloudAccountWithoutOauth: Void (scalar)
+        public static string AddAzureDevOpsCloudAccountWithoutOauth(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "addAzureDevOpsCloudAccountWithoutOauth" + args + "\n";
+        }
+        public static object AddAzureDevOpsCloudAccountWithoutOauthFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.Int64? AddCertificate
+        // GraphQL -> addCertificate: Long! (scalar)
+        public static string AddCertificate(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nname: $name\ndescription: $description\ncsrId: $csrId\nprivateKey: $privateKey\ncertificate: $certificate\n)";
+            return "addCertificate" + args + "\n";
+        }
+        public static object AddCertificateFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return new System.Int64() ;
+        }
+
         //      C# -> System.String? AddCloudDirectGenericS3TenantCredentials
         // GraphQL -> addCloudDirectGenericS3TenantCredentials: Void (scalar)
         public static string AddCloudDirectGenericS3TenantCredentials(object fsObj)
@@ -658,6 +778,24 @@ namespace RubrikSecurityCloud.Types
             return "addCloudDirectGenericS3TenantCredentials" + args + "\n";
         }
         public static object AddCloudDirectGenericS3TenantCredentialsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? AddEmailDomainAllowlistEntries
+        // GraphQL -> addEmailDomainAllowlistEntries: Void (scalar)
+        public static string AddEmailDomainAllowlistEntries(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "addEmailDomainAllowlistEntries" + args + "\n";
+        }
+        public static object AddEmailDomainAllowlistEntriesFieldSpec(AutofieldContext? ec=null)
         {
             if(ec==null) {
                 ec = new AutofieldContext();
@@ -811,6 +949,42 @@ namespace RubrikSecurityCloud.Types
             return "FETCH" ;
         }
 
+        //      C# -> System.String? AssignObjectsToTag
+        // GraphQL -> assignObjectsToTag: Void (scalar)
+        public static string AssignObjectsToTag(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "assignObjectsToTag" + args + "\n";
+        }
+        public static object AssignObjectsToTagFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? AssignObjectsToTags
+        // GraphQL -> assignObjectsToTags: Void (scalar)
+        public static string AssignObjectsToTags(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "assignObjectsToTags" + args + "\n";
+        }
+        public static object AssignObjectsToTagsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
         //      C# -> System.String? AssignVmName
         // GraphQL -> assignVmName: Void (scalar)
         public static string AssignVmName(object fsObj)
@@ -820,6 +994,42 @@ namespace RubrikSecurityCloud.Types
             return "assignVmName" + args + "\n";
         }
         public static object AssignVmNameFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? AwsTriggerCftStatusPolling
+        // GraphQL -> awsTriggerCftStatusPolling: Void (scalar)
+        public static string AwsTriggerCftStatusPolling(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "awsTriggerCftStatusPolling" + args + "\n";
+        }
+        public static object AwsTriggerCftStatusPollingFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? AzureSetRubrikCustomerAppForAzureDevops
+        // GraphQL -> azureSetRubrikCustomerAppForAzureDevops: Void (scalar)
+        public static string AzureSetRubrikCustomerAppForAzureDevops(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "azureSetRubrikCustomerAppForAzureDevops" + args + "\n";
+        }
+        public static object AzureSetRubrikCustomerAppForAzureDevopsFieldSpec(AutofieldContext? ec=null)
         {
             if(ec==null) {
                 ec = new AutofieldContext();
@@ -1297,6 +1507,42 @@ namespace RubrikSecurityCloud.Types
             return "FETCH" ;
         }
 
+        //      C# -> System.String? DeactivateOthersPat
+        // GraphQL -> deactivateOthersPat: Void (scalar)
+        public static string DeactivateOthersPat(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deactivateOthersPat" + args + "\n";
+        }
+        public static object DeactivateOthersPatFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? DeactivateOwnPat
+        // GraphQL -> deactivateOwnPat: Void (scalar)
+        public static string DeactivateOwnPat(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deactivateOwnPat" + args + "\n";
+        }
+        public static object DeactivateOwnPatFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
         //      C# -> List<System.String>? DeactivatePolicy
         // GraphQL -> deactivatePolicy: [String!]! (scalar)
         public static string DeactivatePolicy(object fsObj)
@@ -1333,6 +1579,42 @@ namespace RubrikSecurityCloud.Types
             return "FETCH" ;
         }
 
+        //      C# -> System.String? DeleteAwsDataCenterKeyBasedCloudAccount
+        // GraphQL -> deleteAwsDataCenterKeyBasedCloudAccount: Void (scalar)
+        public static string DeleteAwsDataCenterKeyBasedCloudAccount(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deleteAwsDataCenterKeyBasedCloudAccount" + args + "\n";
+        }
+        public static object DeleteAwsDataCenterKeyBasedCloudAccountFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? DeleteAzureDataCenterCloudAccount
+        // GraphQL -> deleteAzureDataCenterCloudAccount: Void (scalar)
+        public static string DeleteAzureDataCenterCloudAccount(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deleteAzureDataCenterCloudAccount" + args + "\n";
+        }
+        public static object DeleteAzureDataCenterCloudAccountFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
         //      C# -> System.String? DeleteAzureDevOpsCloudAccount
         // GraphQL -> deleteAzureDevOpsCloudAccount: Void (scalar)
         public static string DeleteAzureDevOpsCloudAccount(object fsObj)
@@ -1342,6 +1624,42 @@ namespace RubrikSecurityCloud.Types
             return "deleteAzureDevOpsCloudAccount" + args + "\n";
         }
         public static object DeleteAzureDevOpsCloudAccountFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? DeleteAzureDevOpsCloudAccountWithoutOauth
+        // GraphQL -> deleteAzureDevOpsCloudAccountWithoutOauth: Void (scalar)
+        public static string DeleteAzureDevOpsCloudAccountWithoutOauth(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deleteAzureDevOpsCloudAccountWithoutOauth" + args + "\n";
+        }
+        public static object DeleteAzureDevOpsCloudAccountWithoutOauthFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? DeleteBrandLogo
+        // GraphQL -> deleteBrandLogo: Void (scalar)
+        public static string DeleteBrandLogo(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "";
+            return "deleteBrandLogo" + args + "\n";
+        }
+        public static object DeleteBrandLogoFieldSpec(AutofieldContext? ec=null)
         {
             if(ec==null) {
                 ec = new AutofieldContext();
@@ -1729,6 +2047,24 @@ namespace RubrikSecurityCloud.Types
             return "FETCH" ;
         }
 
+        //      C# -> System.String? DeleteKmsInstance
+        // GraphQL -> deleteKmsInstance: Void (scalar)
+        public static string DeleteKmsInstance(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deleteKmsInstance" + args + "\n";
+        }
+        public static object DeleteKmsInstanceFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
         //      C# -> System.Boolean? DeleteLdapPrincipals
         // GraphQL -> deleteLdapPrincipals: Boolean! (scalar)
         public static string DeleteLdapPrincipals(object fsObj)
@@ -1837,6 +2173,24 @@ namespace RubrikSecurityCloud.Types
             return true ;
         }
 
+        //      C# -> System.String? DeleteRscTag
+        // GraphQL -> deleteRscTag: Void (scalar)
+        public static string DeleteRscTag(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deleteRscTag" + args + "\n";
+        }
+        public static object DeleteRscTagFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
         //      C# -> System.String? DeleteScheduledReport
         // GraphQL -> deleteScheduledReport: Void (scalar)
         public static string DeleteScheduledReport(object fsObj)
@@ -1925,6 +2279,24 @@ namespace RubrikSecurityCloud.Types
             // there is no field spec for scalar types, but we still
             // populate the fieldSpec so that caller can see the type 
             return "FETCH" ;
+        }
+
+        //      C# -> System.Boolean? DeleteSsoGroupsFromAccount
+        // GraphQL -> deleteSsoGroupsFromAccount: Boolean! (scalar)
+        public static string DeleteSsoGroupsFromAccount(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deleteSsoGroupsFromAccount" + args + "\n";
+        }
+        public static object DeleteSsoGroupsFromAccountFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return true ;
         }
 
         //      C# -> System.String? DeleteSyslogExportRule
@@ -2035,6 +2407,24 @@ namespace RubrikSecurityCloud.Types
             return "FETCH" ;
         }
 
+        //      C# -> System.String? DeleteUserDevice
+        // GraphQL -> deleteUserDevice: Void (scalar)
+        public static string DeleteUserDevice(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deleteUserDevice" + args + "\n";
+        }
+        public static object DeleteUserDeviceFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
         //      C# -> System.Boolean? DeleteUsersFromAccount
         // GraphQL -> deleteUsersFromAccount: Boolean! (scalar)
         public static string DeleteUsersFromAccount(object fsObj)
@@ -2051,24 +2441,6 @@ namespace RubrikSecurityCloud.Types
             // there is no field spec for scalar types, but we still
             // populate the fieldSpec so that caller can see the type 
             return true ;
-        }
-
-        //      C# -> System.String? DeleteWebhook
-        // GraphQL -> deleteWebhook: Void (scalar)
-        public static string DeleteWebhook(object fsObj)
-        {
-            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
-            string args = "\n(\ninput: $input\n)";
-            return "deleteWebhook" + args + "\n";
-        }
-        public static object DeleteWebhookFieldSpec(AutofieldContext? ec=null)
-        {
-            if(ec==null) {
-                ec = new AutofieldContext();
-            }
-            // there is no field spec for scalar types, but we still
-            // populate the fieldSpec so that caller can see the type 
-            return "FETCH" ;
         }
 
         //      C# -> System.String? DeleteWebhookV2
@@ -2116,6 +2488,24 @@ namespace RubrikSecurityCloud.Types
             return "deregisterPrivateContainerRegistry" + args + "\n";
         }
         public static object DeregisterPrivateContainerRegistryFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? DisableEmailDomainAllowlist
+        // GraphQL -> disableEmailDomainAllowlist: Void (scalar)
+        public static string DisableEmailDomainAllowlist(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "";
+            return "disableEmailDomainAllowlist" + args + "\n";
+        }
+        public static object DisableEmailDomainAllowlistFieldSpec(AutofieldContext? ec=null)
         {
             if(ec==null) {
                 ec = new AutofieldContext();
@@ -2188,6 +2578,42 @@ namespace RubrikSecurityCloud.Types
             return "disconnectExocomputeCluster" + args + "\n";
         }
         public static object DisconnectExocomputeClusterFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? EditUserDevice
+        // GraphQL -> editUserDevice: Void (scalar)
+        public static string EditUserDevice(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "editUserDevice" + args + "\n";
+        }
+        public static object EditUserDeviceFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? EnableEmailDomainAllowlist
+        // GraphQL -> enableEmailDomainAllowlist: Void (scalar)
+        public static string EnableEmailDomainAllowlist(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "";
+            return "enableEmailDomainAllowlist" + args + "\n";
+        }
+        public static object EnableEmailDomainAllowlistFieldSpec(AutofieldContext? ec=null)
         {
             if(ec==null) {
                 ec = new AutofieldContext();
@@ -2665,6 +3091,42 @@ namespace RubrikSecurityCloud.Types
             return "FETCH" ;
         }
 
+        //      C# -> System.String? PauseClusterAlerts
+        // GraphQL -> pauseClusterAlerts: Void (scalar)
+        public static string PauseClusterAlerts(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "pauseClusterAlerts" + args + "\n";
+        }
+        public static object PauseClusterAlertsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? PreprocessArchivalEnablement
+        // GraphQL -> preprocessArchivalEnablement: Void (scalar)
+        public static string PreprocessArchivalEnablement(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "preprocessArchivalEnablement" + args + "\n";
+        }
+        public static object PreprocessArchivalEnablementFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
         //      C# -> System.String? PromoteReaderTarget
         // GraphQL -> promoteReaderTarget: Void (scalar)
         public static string PromoteReaderTarget(object fsObj)
@@ -2753,6 +3215,24 @@ namespace RubrikSecurityCloud.Types
             // there is no field spec for scalar types, but we still
             // populate the fieldSpec so that caller can see the type 
             return true ;
+        }
+
+        //      C# -> System.String? RemoveEmailDomainAllowlistEntries
+        // GraphQL -> removeEmailDomainAllowlistEntries: Void (scalar)
+        public static string RemoveEmailDomainAllowlistEntries(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "removeEmailDomainAllowlistEntries" + args + "\n";
+        }
+        public static object RemoveEmailDomainAllowlistEntriesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
         }
 
         //      C# -> System.Boolean? RemoveInventoryWorkloads
@@ -2917,6 +3397,42 @@ namespace RubrikSecurityCloud.Types
             return "FETCH" ;
         }
 
+        //      C# -> System.String? ScheduleBulkCertRotation
+        // GraphQL -> scheduleBulkCertRotation: Void (scalar)
+        public static string ScheduleBulkCertRotation(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "scheduleBulkCertRotation" + args + "\n";
+        }
+        public static object ScheduleBulkCertRotationFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? SetAdForestTransitionAccountSetting
+        // GraphQL -> setAdForestTransitionAccountSetting: Void (scalar)
+        public static string SetAdForestTransitionAccountSetting(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nastValue: $astValue\n)";
+            return "setAdForestTransitionAccountSetting" + args + "\n";
+        }
+        public static object SetAdForestTransitionAccountSettingFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
         //      C# -> System.Boolean? SetAzureCloudAccountCustomerAppCredentials
         // GraphQL -> setAzureCloudAccountCustomerAppCredentials: Boolean! (scalar)
         public static string SetAzureCloudAccountCustomerAppCredentials(object fsObj)
@@ -3041,6 +3557,24 @@ namespace RubrikSecurityCloud.Types
             // there is no field spec for scalar types, but we still
             // populate the fieldSpec so that caller can see the type 
             return "FETCH" ;
+        }
+
+        //      C# -> System.Boolean? SetFederatedLoginStatus
+        // GraphQL -> setFederatedLoginStatus: Boolean! (scalar)
+        public static string SetFederatedLoginStatus(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfederatedLoginStatusArg: $federatedLoginStatusArg\n)";
+            return "setFederatedLoginStatus" + args + "\n";
+        }
+        public static object SetFederatedLoginStatusFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return true ;
         }
 
         //      C# -> System.String? SetGcpExocomputeConfigs
@@ -3169,6 +3703,24 @@ namespace RubrikSecurityCloud.Types
             return "FETCH" ;
         }
 
+        //      C# -> System.String? SetObjectsTagsAssignment
+        // GraphQL -> setObjectsTagsAssignment: Void (scalar)
+        public static string SetObjectsTagsAssignment(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "setObjectsTagsAssignment" + args + "\n";
+        }
+        public static object SetObjectsTagsAssignmentFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
         //      C# -> System.String? SetPasswordComplexityPolicy
         // GraphQL -> setPasswordComplexityPolicy: Void (scalar)
         public static string SetPasswordComplexityPolicy(object fsObj)
@@ -3214,6 +3766,24 @@ namespace RubrikSecurityCloud.Types
             return "setSsoCertificate" + args + "\n";
         }
         public static object SetSsoCertificateFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? SetTempServiceProvider
+        // GraphQL -> setTempServiceProvider: Void (scalar)
+        public static string SetTempServiceProvider(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "setTempServiceProvider" + args + "\n";
+        }
+        public static object SetTempServiceProviderFieldSpec(AutofieldContext? ec=null)
         {
             if(ec==null) {
                 ec = new AutofieldContext();
@@ -3277,6 +3847,42 @@ namespace RubrikSecurityCloud.Types
             return "FETCH" ;
         }
 
+        //      C# -> System.String? StartFetchCdmRbacConfigJob
+        // GraphQL -> startFetchCdmRbacConfigJob: Void (scalar)
+        public static string StartFetchCdmRbacConfigJob(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "startFetchCdmRbacConfigJob" + args + "\n";
+        }
+        public static object StartFetchCdmRbacConfigJobFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? StartMigrateCdmRbacConfigJob
+        // GraphQL -> startMigrateCdmRbacConfigJob: Void (scalar)
+        public static string StartMigrateCdmRbacConfigJob(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "startMigrateCdmRbacConfigJob" + args + "\n";
+        }
+        public static object StartMigrateCdmRbacConfigJobFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
         //      C# -> System.String? StopJobInstanceFromEventSeries
         // GraphQL -> stopJobInstanceFromEventSeries: Void (scalar)
         public static string StopJobInstanceFromEventSeries(object fsObj)
@@ -3322,6 +3928,60 @@ namespace RubrikSecurityCloud.Types
             return "switchProductToOnboardingMode" + args + "\n";
         }
         public static object SwitchProductToOnboardingModeFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? SyncRotateClusterEncryptionKey
+        // GraphQL -> syncRotateClusterEncryptionKey: String! (scalar)
+        public static string SyncRotateClusterEncryptionKey(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "syncRotateClusterEncryptionKey" + args + "\n";
+        }
+        public static object SyncRotateClusterEncryptionKeyFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? TriggerRcvGrsCustomFailover
+        // GraphQL -> triggerRcvGrsCustomFailover: Void (scalar)
+        public static string TriggerRcvGrsCustomFailover(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "triggerRcvGrsCustomFailover" + args + "\n";
+        }
+        public static object TriggerRcvGrsCustomFailoverFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? UnassignObjectsFromTag
+        // GraphQL -> unassignObjectsFromTag: Void (scalar)
+        public static string UnassignObjectsFromTag(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "unassignObjectsFromTag" + args + "\n";
+        }
+        public static object UnassignObjectsFromTagFieldSpec(AutofieldContext? ec=null)
         {
             if(ec==null) {
                 ec = new AutofieldContext();
@@ -3394,6 +4054,24 @@ namespace RubrikSecurityCloud.Types
             return "unmountDisk" + args + "\n";
         }
         public static object UnmountDiskFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? UnpauseClusterAlerts
+        // GraphQL -> unpauseClusterAlerts: Void (scalar)
+        public static string UnpauseClusterAlerts(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "unpauseClusterAlerts" + args + "\n";
+        }
+        public static object UnpauseClusterAlertsFieldSpec(AutofieldContext? ec=null)
         {
             if(ec==null) {
                 ec = new AutofieldContext();
@@ -3493,6 +4171,24 @@ namespace RubrikSecurityCloud.Types
             return "FETCH" ;
         }
 
+        //      C# -> System.String? UpdateAwsKms
+        // GraphQL -> updateAwsKms: Void (scalar)
+        public static string UpdateAwsKms(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateAwsKms" + args + "\n";
+        }
+        public static object UpdateAwsKmsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
         //      C# -> System.String? UpdateAzureDevOpsCloudAccount
         // GraphQL -> updateAzureDevOpsCloudAccount: Void (scalar)
         public static string UpdateAzureDevOpsCloudAccount(object fsObj)
@@ -3502,6 +4198,24 @@ namespace RubrikSecurityCloud.Types
             return "updateAzureDevOpsCloudAccount" + args + "\n";
         }
         public static object UpdateAzureDevOpsCloudAccountFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? UpdateAzureKeyVaultKms
+        // GraphQL -> updateAzureKeyVaultKms: Void (scalar)
+        public static string UpdateAzureKeyVaultKms(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateAzureKeyVaultKms" + args + "\n";
+        }
+        public static object UpdateAzureKeyVaultKmsFieldSpec(AutofieldContext? ec=null)
         {
             if(ec==null) {
                 ec = new AutofieldContext();
@@ -3545,6 +4259,24 @@ namespace RubrikSecurityCloud.Types
             // there is no field spec for scalar types, but we still
             // populate the fieldSpec so that caller can see the type 
             return true ;
+        }
+
+        //      C# -> System.String? UpdateCertificateAuthoritySettings
+        // GraphQL -> updateCertificateAuthoritySettings: Void (scalar)
+        public static string UpdateCertificateAuthoritySettings(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateCertificateAuthoritySettings" + args + "\n";
+        }
+        public static object UpdateCertificateAuthoritySettingsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
         }
 
         //      C# -> System.String? UpdateCertificateUsagesForCloudAccount
@@ -3664,6 +4396,24 @@ namespace RubrikSecurityCloud.Types
             return "updateCustomerAppPermissionForAzureSql" + args + "\n";
         }
         public static object UpdateCustomerAppPermissionForAzureSqlFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? UpdateEmailDomainAllowlistEntry
+        // GraphQL -> updateEmailDomainAllowlistEntry: Void (scalar)
+        public static string UpdateEmailDomainAllowlistEntry(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateEmailDomainAllowlistEntry" + args + "\n";
+        }
+        public static object UpdateEmailDomainAllowlistEntryFieldSpec(AutofieldContext? ec=null)
         {
             if(ec==null) {
                 ec = new AutofieldContext();
@@ -3889,6 +4639,78 @@ namespace RubrikSecurityCloud.Types
             return "FETCH" ;
         }
 
+        //      C# -> System.String? UpdatePatConfigurations
+        // GraphQL -> updatePatConfigurations: Void (scalar)
+        public static string UpdatePatConfigurations(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updatePatConfigurations" + args + "\n";
+        }
+        public static object UpdatePatConfigurationsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? UpdatePolarisReport
+        // GraphQL -> updatePolarisReport: Void (scalar)
+        public static string UpdatePolarisReport(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updatePolarisReport" + args + "\n";
+        }
+        public static object UpdatePolarisReportFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? UpdateReaderLocationMasterKeyWithAzureKeyVaultKey
+        // GraphQL -> updateReaderLocationMasterKeyWithAzureKeyVaultKey: Void (scalar)
+        public static string UpdateReaderLocationMasterKeyWithAzureKeyVaultKey(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateReaderLocationMasterKeyWithAzureKeyVaultKey" + args + "\n";
+        }
+        public static object UpdateReaderLocationMasterKeyWithAzureKeyVaultKeyFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? UpdateReaderLocationMasterKeyWithOwnerLocationKey
+        // GraphQL -> updateReaderLocationMasterKeyWithOwnerLocationKey: Void (scalar)
+        public static string UpdateReaderLocationMasterKeyWithOwnerLocationKey(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateReaderLocationMasterKeyWithOwnerLocationKey" + args + "\n";
+        }
+        public static object UpdateReaderLocationMasterKeyWithOwnerLocationKeyFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
         //      C# -> System.String? UpdateRecoveryScheduleV2
         // GraphQL -> updateRecoveryScheduleV2: Void (scalar)
         public static string UpdateRecoveryScheduleV2(object fsObj)
@@ -3959,6 +4781,24 @@ namespace RubrikSecurityCloud.Types
             // there is no field spec for scalar types, but we still
             // populate the fieldSpec so that caller can see the type 
             return true ;
+        }
+
+        //      C# -> System.String? UpdateRscTag
+        // GraphQL -> updateRscTag: Void (scalar)
+        public static string UpdateRscTag(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateRscTag" + args + "\n";
+        }
+        public static object UpdateRscTagFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
         }
 
         //      C# -> System.String? UpdateSecurityPolicy
@@ -4249,6 +5089,24 @@ namespace RubrikSecurityCloud.Types
             return true ;
         }
 
+        //      C# -> AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksReply? AcknowledgeActiveDirectoryForestRestoreFailedHealthChecks
+        // GraphQL -> acknowledgeActiveDirectoryForestRestoreFailedHealthChecks: AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksReply! (type)
+        public static string AcknowledgeActiveDirectoryForestRestoreFailedHealthChecks(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "acknowledgeActiveDirectoryForestRestoreFailedHealthChecks" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> AcknowledgeClusterNotificationReply? AcknowledgeClusterNotification
         // GraphQL -> acknowledgeClusterNotification: AcknowledgeClusterNotificationReply! (type)
         public static string AcknowledgeClusterNotification(object fsObj)
@@ -4339,6 +5197,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> AddAgentCloudPolicyPacksReply? AddAgentCloudPolicyPacks
+        // GraphQL -> addAgentCloudPolicyPacks: AddAgentCloudPolicyPacksReply! (type)
+        public static string AddAgentCloudPolicyPacks(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "addAgentCloudPolicyPacks" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object AddAgentCloudPolicyPacksFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new AddAgentCloudPolicyPacksReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> AddAndJoinSmbDomainReply? AddAndJoinSmbDomain
         // GraphQL -> addAndJoinSmbDomain: AddAndJoinSmbDomainReply! (type)
         public static string AddAndJoinSmbDomain(object fsObj)
@@ -4393,6 +5269,42 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> AddAwsKmsReply? AddAwsKms
+        // GraphQL -> addAwsKms: AddAwsKmsReply! (type)
+        public static string AddAwsKms(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "addAwsKms" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object AddAwsKmsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new AddAwsKmsReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> AddAwsKmsWithCloudAccountReply? AddAwsKmsWithCloudAccount
+        // GraphQL -> addAwsKmsWithCloudAccount: AddAwsKmsWithCloudAccountReply! (type)
+        public static string AddAwsKmsWithCloudAccount(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "addAwsKmsWithCloudAccount" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object AddAwsKmsWithCloudAccountFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new AddAwsKmsWithCloudAccountReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> AddAzureCloudAccountReply? AddAzureCloudAccount
         // GraphQL -> addAzureCloudAccount: AddAzureCloudAccountReply! (type)
         public static string AddAzureCloudAccount(object fsObj)
@@ -4443,6 +5355,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new AddAzureCloudAccountWithoutOauthReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> AddAzureKeyVaultKmsReply? AddAzureKeyVaultKms
+        // GraphQL -> addAzureKeyVaultKms: AddAzureKeyVaultKmsReply! (type)
+        public static string AddAzureKeyVaultKms(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "addAzureKeyVaultKms" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object AddAzureKeyVaultKmsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new AddAzureKeyVaultKmsReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -4893,6 +5823,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new AddSapHanaSystemReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> AddSecureAuthAzureKeyVaultReply? AddSecureAuthAzureKeyVault
+        // GraphQL -> addSecureAuthAzureKeyVault: AddSecureAuthAzureKeyVaultReply! (type)
+        public static string AddSecureAuthAzureKeyVault(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "addSecureAuthAzureKeyVault" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object AddSecureAuthAzureKeyVaultFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new AddSecureAuthAzureKeyVaultReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -5671,6 +6619,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> BatchAsyncRequestStatus? BatchRefreshDomains
+        // GraphQL -> batchRefreshDomains: BatchAsyncRequestStatus! (type)
+        public static string BatchRefreshDomains(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ndomainFids: $domainFids\n)";
+            return "batchRefreshDomains" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object BatchRefreshDomainsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new BatchAsyncRequestStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> BatchReleaseFromQuarantineSnapshotReply? BatchReleaseFromQuarantineSnapshot
         // GraphQL -> batchReleaseFromQuarantineSnapshot: BatchReleaseFromQuarantineSnapshotReply! (type)
         public static string BatchReleaseFromQuarantineSnapshot(object fsObj)
@@ -5739,6 +6705,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new BrowseMssqlDatabaseSnapshotReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> BulkAddKmipServerReply? BulkAddKmipServer
+        // GraphQL -> bulkAddKmipServer: BulkAddKmipServerReply! (type)
+        public static string BulkAddKmipServer(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "bulkAddKmipServer" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object BulkAddKmipServerFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new BulkAddKmipServerReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -6139,6 +7123,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> BulkRotateClusterEncryptionKeyReply? BulkRotateClusterEncryptionKey
+        // GraphQL -> bulkRotateClusterEncryptionKey: BulkRotateClusterEncryptionKeyReply! (type)
+        public static string BulkRotateClusterEncryptionKey(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "bulkRotateClusterEncryptionKey" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object BulkRotateClusterEncryptionKeyFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new BulkRotateClusterEncryptionKeyReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> AsyncRequestStatus? BulkTierExistingSnapshots
         // GraphQL -> bulkTierExistingSnapshots: AsyncRequestStatus! (type)
         public static string BulkTierExistingSnapshots(object fsObj)
@@ -6405,6 +7407,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new AsyncRequestStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> StopJobInstanceReply? CancelActiveDirectoryForestRestore
+        // GraphQL -> cancelActiveDirectoryForestRestore: StopJobInstanceReply! (type)
+        public static string CancelActiveDirectoryForestRestore(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "cancelActiveDirectoryForestRestore" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object CancelActiveDirectoryForestRestoreFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new StopJobInstanceReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -6787,6 +7807,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> AsyncRequestStatus? ConfigureLogExport
+        // GraphQL -> configureLogExport: AsyncRequestStatus! (type)
+        public static string ConfigureLogExport(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "configureLogExport" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object ConfigureLogExportFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new AsyncRequestStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> AsyncRequestStatus? ConfigureSapHanaRestore
         // GraphQL -> configureSapHanaRestore: AsyncRequestStatus! (type)
         public static string ConfigureSapHanaRestore(object fsObj)
@@ -6873,6 +7911,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new AsyncRequestStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> CreateAgentCloudPoliciesReply? CreateAgentCloudPolicies
+        // GraphQL -> createAgentCloudPolicies: CreateAgentCloudPoliciesReply! (type)
+        public static string CreateAgentCloudPolicies(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "createAgentCloudPolicies" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object CreateAgentCloudPoliciesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new CreateAgentCloudPoliciesReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -7093,6 +8149,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> CreateCloudNativeGcpStorageSettingReply? CreateCloudNativeGcpStorageSetting
+        // GraphQL -> createCloudNativeGcpStorageSetting: CreateCloudNativeGcpStorageSettingReply! (type)
+        public static string CreateCloudNativeGcpStorageSetting(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "createCloudNativeGcpStorageSetting" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object CreateCloudNativeGcpStorageSettingFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new CreateCloudNativeGcpStorageSettingReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> CreateCloudNativeLabelRuleReply? CreateCloudNativeLabelRule
         // GraphQL -> createCloudNativeLabelRule: CreateCloudNativeLabelRuleReply! (type)
         public static string CreateCloudNativeLabelRule(object fsObj)
@@ -7111,6 +8185,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> CreateCloudNativeRcvAwsStorageSettingReply? CreateCloudNativeRcvAwsStorageSetting
+        // GraphQL -> createCloudNativeRcvAwsStorageSetting: CreateCloudNativeRcvAwsStorageSettingReply! (type)
+        public static string CreateCloudNativeRcvAwsStorageSetting(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "createCloudNativeRcvAwsStorageSetting" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object CreateCloudNativeRcvAwsStorageSettingFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new CreateCloudNativeRcvAwsStorageSettingReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> CreateCloudNativeRcvAzureStorageSettingReply? CreateCloudNativeRcvAzureStorageSetting
         // GraphQL -> createCloudNativeRcvAzureStorageSetting: CreateCloudNativeRcvAzureStorageSettingReply! (type)
         public static string CreateCloudNativeRcvAzureStorageSetting(object fsObj)
@@ -7125,6 +8217,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new CreateCloudNativeRcvAzureStorageSettingReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> CreateCloudNativeRcvGcpStorageSettingReply? CreateCloudNativeRcvGcpStorageSetting
+        // GraphQL -> createCloudNativeRcvGcpStorageSetting: CreateCloudNativeRcvGcpStorageSettingReply! (type)
+        public static string CreateCloudNativeRcvGcpStorageSetting(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "createCloudNativeRcvGcpStorageSetting" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object CreateCloudNativeRcvGcpStorageSettingFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new CreateCloudNativeRcvGcpStorageSettingReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -7723,24 +8833,6 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
-        //      C# -> AsyncRequestStatus? CreateOnDemandMongoDatabaseBackup
-        // GraphQL -> createOnDemandMongoDatabaseBackup: AsyncRequestStatus! (type)
-        public static string CreateOnDemandMongoDatabaseBackup(object fsObj)
-        {
-            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
-            string args = "\n(\ninput: $input\nattributes: $attributes\n)";
-            return "createOnDemandMongoDatabaseBackup" + args + "\n{\n" + fs + "}\n";
-        }
-        public static object CreateOnDemandMongoDatabaseBackupFieldSpec(AutofieldContext? ec=null)
-        {
-            if(ec==null) {
-                ec = new AutofieldContext();
-            }
-            var fieldSpecObj = new AsyncRequestStatus() ;
-            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
-            return fieldSpecObj;
-        }
-
         //      C# -> AsyncRequestStatus? CreateOnDemandMongoDatabaseBackupV2
         // GraphQL -> createOnDemandMongoDatabaseBackupV2: AsyncRequestStatus! (type)
         public static string CreateOnDemandMongoDatabaseBackupV2(object fsObj)
@@ -7921,6 +9013,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> CreateOrGetKmsAzureAppIdReply? CreateOrGetKmsAzureAppId
+        // GraphQL -> createOrGetKmsAzureAppId: CreateOrGetKmsAzureAppIdReply! (type)
+        public static string CreateOrGetKmsAzureAppId(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "";
+            return "createOrGetKmsAzureAppId" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object CreateOrGetKmsAzureAppIdFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new CreateOrGetKmsAzureAppIdReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> AsyncRequestStatus? CreateOraclePdbRestore
         // GraphQL -> createOraclePdbRestore: AsyncRequestStatus! (type)
         public static string CreateOraclePdbRestore(object fsObj)
@@ -7971,6 +9081,42 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new CreateOrgSwitchSessionReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> CreatePasskeyReply? CreatePasskey
+        // GraphQL -> createPasskey: CreatePasskeyReply! (type)
+        public static string CreatePasskey(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "createPasskey" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object CreatePasskeyFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new CreatePasskeyReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> CreatePolarisReportReply? CreatePolarisReport
+        // GraphQL -> createPolarisReport: CreatePolarisReportReply! (type)
+        public static string CreatePolarisReport(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "createPolarisReport" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object CreatePolarisReportFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new CreatePolarisReportReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -8061,6 +9207,42 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new CreateRecoverySpecsReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> CreateRscTagReply? CreateRscTag
+        // GraphQL -> createRscTag: CreateRscTagReply! (type)
+        public static string CreateRscTag(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "createRscTag" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object CreateRscTagFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new CreateRscTagReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> CreateS3BucketReply? CreateS3Bucket
+        // GraphQL -> createS3Bucket: CreateS3BucketReply! (type)
+        public static string CreateS3Bucket(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "createS3Bucket" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object CreateS3BucketFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new CreateS3BucketReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -8299,24 +9481,6 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
-        //      C# -> CreateWebhookReply? CreateWebhook
-        // GraphQL -> createWebhook: CreateWebhookReply! (type)
-        public static string CreateWebhook(object fsObj)
-        {
-            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
-            string args = "\n(\ninput: $input\n)";
-            return "createWebhook" + args + "\n{\n" + fs + "}\n";
-        }
-        public static object CreateWebhookFieldSpec(AutofieldContext? ec=null)
-        {
-            if(ec==null) {
-                ec = new AutofieldContext();
-            }
-            var fieldSpecObj = new CreateWebhookReply() ;
-            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
-            return fieldSpecObj;
-        }
-
         //      C# -> CreateWebhookV2Reply? CreateWebhookV2
         // GraphQL -> createWebhookV2: CreateWebhookV2Reply! (type)
         public static string CreateWebhookV2(object fsObj)
@@ -8385,6 +9549,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new RequestStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> DeleteAgentCloudPoliciesReply? DeleteAgentCloudPolicies
+        // GraphQL -> deleteAgentCloudPolicies: DeleteAgentCloudPoliciesReply! (type)
+        public static string DeleteAgentCloudPolicies(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deleteAgentCloudPolicies" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object DeleteAgentCloudPoliciesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new DeleteAgentCloudPoliciesReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -8767,6 +9949,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> DeleteKmipServerReply? DeleteKmipServer
+        // GraphQL -> deleteKmipServer: DeleteKmipServerReply! (type)
+        public static string DeleteKmipServer(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deleteKmipServer" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object DeleteKmipServerFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new DeleteKmipServerReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> AsyncRequestStatus? DeleteLogShipping
         // GraphQL -> deleteLogShipping: AsyncRequestStatus! (type)
         public static string DeleteLogShipping(object fsObj)
@@ -9087,6 +10287,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new AsyncRequestStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> DeletePasskeyReply? DeletePasskey
+        // GraphQL -> deletePasskey: DeletePasskeyReply! (type)
+        public static string DeletePasskey(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deletePasskey" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object DeletePasskeyFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new DeletePasskeyReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -9433,24 +10651,6 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
-        //      C# -> AsyncDownloadReply? DownloadAuditLogCsvAsync
-        // GraphQL -> downloadAuditLogCsvAsync: AsyncDownloadReply! (type)
-        public static string DownloadAuditLogCsvAsync(object fsObj)
-        {
-            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
-            string args = "\n(\ninput: $input\n)";
-            return "downloadAuditLogCsvAsync" + args + "\n{\n" + fs + "}\n";
-        }
-        public static object DownloadAuditLogCsvAsyncFieldSpec(AutofieldContext? ec=null)
-        {
-            if(ec==null) {
-                ec = new AutofieldContext();
-            }
-            var fieldSpecObj = new AsyncDownloadReply() ;
-            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
-            return fieldSpecObj;
-        }
-
         //      C# -> DownloadCdmTprConfigAsyncReply? DownloadCdmTprConfigurationAsync
         // GraphQL -> downloadCdmTprConfigurationAsync: DownloadCdmTprConfigAsyncReply! (type)
         public static string DownloadCdmTprConfigurationAsync(object fsObj)
@@ -9555,6 +10755,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new AsyncRequestStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> AsyncDownloadReply? DownloadFile
+        // GraphQL -> downloadFile: AsyncDownloadReply! (type)
+        public static string DownloadFile(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "downloadFile" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object DownloadFileFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new AsyncDownloadReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -10387,6 +11605,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> EditPasskeyReply? EditPasskey
+        // GraphQL -> editPasskey: EditPasskeyReply! (type)
+        public static string EditPasskey(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "editPasskey" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object EditPasskeyFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new EditPasskeyReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> EnableAutomaticFmdUploadReply? EnableAutomaticFmdUpload
         // GraphQL -> enableAutomaticFmdUpload: EnableAutomaticFmdUploadReply! (type)
         public static string EnableAutomaticFmdUpload(object fsObj)
@@ -11179,6 +12415,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> AsyncJobStatus? ForceDeleteCloudAccount
+        // GraphQL -> forceDeleteCloudAccount: AsyncJobStatus! (type)
+        public static string ForceDeleteCloudAccount(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "forceDeleteCloudAccount" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object ForceDeleteCloudAccountFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new AsyncJobStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> GcpCloudAccountAddProjectsReply? GcpCloudAccountAddProjects
         // GraphQL -> gcpCloudAccountAddProjects: GcpCloudAccountAddProjectsReply! (type)
         public static string GcpCloudAccountAddProjects(object fsObj)
@@ -11269,6 +12523,42 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> AsyncJobStatus? GcpNativeExportBigQueryDataset
+        // GraphQL -> gcpNativeExportBigQueryDataset: AsyncJobStatus! (type)
+        public static string GcpNativeExportBigQueryDataset(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "gcpNativeExportBigQueryDataset" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object GcpNativeExportBigQueryDatasetFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new AsyncJobStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> AsyncJobStatus? GcpNativeExportCloudSqlInstance
+        // GraphQL -> gcpNativeExportCloudSqlInstance: AsyncJobStatus! (type)
+        public static string GcpNativeExportCloudSqlInstance(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "gcpNativeExportCloudSqlInstance" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object GcpNativeExportCloudSqlInstanceFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new AsyncJobStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> AsyncJobStatus? GcpNativeExportDisk
         // GraphQL -> gcpNativeExportDisk: AsyncJobStatus! (type)
         public static string GcpNativeExportDisk(object fsObj)
@@ -11319,6 +12609,42 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new BatchAsyncJobStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> AsyncJobStatus? GcpNativeRestoreBigQueryDataset
+        // GraphQL -> gcpNativeRestoreBigQueryDataset: AsyncJobStatus! (type)
+        public static string GcpNativeRestoreBigQueryDataset(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "gcpNativeRestoreBigQueryDataset" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object GcpNativeRestoreBigQueryDatasetFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new AsyncJobStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> AsyncJobStatus? GcpNativeRestoreCloudSqlInstance
+        // GraphQL -> gcpNativeRestoreCloudSqlInstance: AsyncJobStatus! (type)
+        public static string GcpNativeRestoreCloudSqlInstance(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "gcpNativeRestoreCloudSqlInstance" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object GcpNativeRestoreCloudSqlInstanceFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new AsyncJobStatus() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -11859,24 +13185,6 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new LinuxRbsBulkInstallReply() ;
-            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
-            return fieldSpecObj;
-        }
-
-        //      C# -> ListCidrsForComputeSettingReply? ListCidrsForComputeSetting
-        // GraphQL -> listCidrsForComputeSetting: ListCidrsForComputeSettingReply! (type)
-        public static string ListCidrsForComputeSetting(object fsObj)
-        {
-            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
-            string args = "\n(\ninput: $input\n)";
-            return "listCidrsForComputeSetting" + args + "\n{\n" + fs + "}\n";
-        }
-        public static object ListCidrsForComputeSettingFieldSpec(AutofieldContext? ec=null)
-        {
-            if(ec==null) {
-                ec = new AutofieldContext();
-            }
-            var fieldSpecObj = new ListCidrsForComputeSettingReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -12565,6 +13873,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> PromoteHostPostForestRestoreReply? PromoteHostPostForestRestore
+        // GraphQL -> promoteHostPostForestRestore: PromoteHostPostForestRestoreReply! (type)
+        public static string PromoteHostPostForestRestore(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "promoteHostPostForestRestore" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object PromoteHostPostForestRestoreFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new PromoteHostPostForestRestoreReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> ProvisionCloudDirectCloudVmReply? ProvisionCloudDirectCloudVm
         // GraphQL -> provisionCloudDirectCloudVm: ProvisionCloudDirectCloudVmReply! (type)
         public static string ProvisionCloudDirectCloudVm(object fsObj)
@@ -12579,6 +13905,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new ProvisionCloudDirectCloudVmReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> ProvisionCloudDirectContainerReply? ProvisionCloudDirectContainer
+        // GraphQL -> provisionCloudDirectContainer: ProvisionCloudDirectContainerReply! (type)
+        public static string ProvisionCloudDirectContainer(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "provisionCloudDirectContainer" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object ProvisionCloudDirectContainerFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new ProvisionCloudDirectContainerReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -12957,6 +14301,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new GlobalManagerConnectivity() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> RefreshHarmfulLifecyclePoliciesReply? RefreshHarmfulLifecyclePolicies
+        // GraphQL -> refreshHarmfulLifecyclePolicies: RefreshHarmfulLifecyclePoliciesReply! (type)
+        public static string RefreshHarmfulLifecyclePolicies(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "";
+            return "refreshHarmfulLifecyclePolicies" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object RefreshHarmfulLifecyclePoliciesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new RefreshHarmfulLifecyclePoliciesReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -13357,6 +14719,60 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> RekeyArchivalLocationReply? RekeyArchivalLocationMasterKeyWithAwsKmsKey
+        // GraphQL -> rekeyArchivalLocationMasterKeyWithAwsKmsKey: RekeyArchivalLocationReply! (type)
+        public static string RekeyArchivalLocationMasterKeyWithAwsKmsKey(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "rekeyArchivalLocationMasterKeyWithAwsKmsKey" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object RekeyArchivalLocationMasterKeyWithAwsKmsKeyFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new RekeyArchivalLocationReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> RekeyArchivalLocationReply? RekeyArchivalLocationMasterKeyWithAzureKeyVaultKey
+        // GraphQL -> rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey: RekeyArchivalLocationReply! (type)
+        public static string RekeyArchivalLocationMasterKeyWithAzureKeyVaultKey(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object RekeyArchivalLocationMasterKeyWithAzureKeyVaultKeyFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new RekeyArchivalLocationReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> RemoveAgentCloudPolicyPacksReply? RemoveAgentCloudPolicyPacks
+        // GraphQL -> removeAgentCloudPolicyPacks: RemoveAgentCloudPolicyPacksReply! (type)
+        public static string RemoveAgentCloudPolicyPacks(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "removeAgentCloudPolicyPacks" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object RemoveAgentCloudPolicyPacksFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new RemoveAgentCloudPolicyPacksReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> CcProvisionJobReply? RemoveClusterNodes
         // GraphQL -> removeClusterNodes: CcProvisionJobReply! (type)
         public static string RemoveClusterNodes(object fsObj)
@@ -13555,6 +14971,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> ResetPasskeysReply? ResetPasskeys
+        // GraphQL -> resetPasskeys: ResetPasskeysReply! (type)
+        public static string ResetPasskeys(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "resetPasskeys" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object ResetPasskeysFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new ResetPasskeysReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> ResponseSuccess? ResizeDisk
         // GraphQL -> resizeDisk: ResponseSuccess! (type)
         public static string ResizeDisk(object fsObj)
@@ -13605,6 +15039,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new RequestSuccess() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> CreateOnDemandJobReply? RestoreActiveDirectoryForest
+        // GraphQL -> restoreActiveDirectoryForest: CreateOnDemandJobReply! (type)
+        public static string RestoreActiveDirectoryForest(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "restoreActiveDirectoryForest" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object RestoreActiveDirectoryForestFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new CreateOnDemandJobReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -14131,6 +15583,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> RunActiveDirectoryForestRestoreFailedHealthChecksReply? RunActiveDirectoryForestRestoreFailedHealthChecks
+        // GraphQL -> runActiveDirectoryForestRestoreFailedHealthChecks: RunActiveDirectoryForestRestoreFailedHealthChecksReply! (type)
+        public static string RunActiveDirectoryForestRestoreFailedHealthChecks(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "runActiveDirectoryForestRestoreFailedHealthChecks" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object RunActiveDirectoryForestRestoreFailedHealthChecksFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new RunActiveDirectoryForestRestoreFailedHealthChecksReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> RunCustomAnalyzerReply? RunCustomAnalyzer
         // GraphQL -> runCustomAnalyzer: RunCustomAnalyzerReply! (type)
         public static string RunCustomAnalyzer(object fsObj)
@@ -14293,6 +15763,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> SetBrandLogoReply? SetBrandLogo
+        // GraphQL -> setBrandLogo: SetBrandLogoReply! (type)
+        public static string SetBrandLogo(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "setBrandLogo" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object SetBrandLogoFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new SetBrandLogoReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> SetCephSettingsReply? SetCephSettings
         // GraphQL -> setCephSettings: SetCephSettingsReply! (type)
         public static string SetCephSettings(object fsObj)
@@ -14437,6 +15925,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> SetPasskeyConfigReply? SetPasskeyConfig
+        // GraphQL -> setPasskeyConfig: SetPasskeyConfigReply! (type)
+        public static string SetPasskeyConfig(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "setPasskeyConfig" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object SetPasskeyConfigFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new SetPasskeyConfigReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> SetSelfServeRollingUpgradeReply? SetSelfServeRollingUpgrade
         // GraphQL -> setSelfServeRollingUpgrade: SetSelfServeRollingUpgradeReply! (type)
         public static string SetSelfServeRollingUpgrade(object fsObj)
@@ -14487,6 +15993,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new SetUserSessionManagementConfigReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> UserSetting? SetUserSetting
+        // GraphQL -> setUserSetting: UserSetting! (type)
+        public static string SetUserSetting(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nuserSetting: $userSetting\nisOrgSpecificSetting: $isOrgSpecificSetting\n)";
+            return "setUserSetting" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object SetUserSettingFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new UserSetting() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -14577,6 +16101,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new DiskInfo() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> StartActiveDirectorySnapshotComparisonReply? StartActiveDirectorySnapshotComparison
+        // GraphQL -> startActiveDirectorySnapshotComparison: StartActiveDirectorySnapshotComparisonReply! (type)
+        public static string StartActiveDirectorySnapshotComparison(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "startActiveDirectorySnapshotComparison" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object StartActiveDirectorySnapshotComparisonFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new StartActiveDirectorySnapshotComparisonReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -15481,24 +17023,6 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
-        //      C# -> StopJobInstanceReply? StopJobInstance
-        // GraphQL -> stopJobInstance: StopJobInstanceReply! (type)
-        public static string StopJobInstance(object fsObj)
-        {
-            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
-            string args = "\n(\ninput: $input\n)";
-            return "stopJobInstance" + args + "\n{\n" + fs + "}\n";
-        }
-        public static object StopJobInstanceFieldSpec(AutofieldContext? ec=null)
-        {
-            if(ec==null) {
-                ec = new AutofieldContext();
-            }
-            var fieldSpecObj = new StopJobInstanceReply() ;
-            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
-            return fieldSpecObj;
-        }
-
         //      C# -> SupportPortalLoginReply? SupportPortalLogin
         // GraphQL -> supportPortalLogin: SupportPortalLoginReply! (type)
         public static string SupportPortalLogin(object fsObj)
@@ -15733,24 +17257,6 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
-        //      C# -> TestWebhookReply? TestWebhook
-        // GraphQL -> testWebhook: TestWebhookReply! (type)
-        public static string TestWebhook(object fsObj)
-        {
-            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
-            string args = "\n(\ninput: $input\n)";
-            return "testWebhook" + args + "\n{\n" + fs + "}\n";
-        }
-        public static object TestWebhookFieldSpec(AutofieldContext? ec=null)
-        {
-            if(ec==null) {
-                ec = new AutofieldContext();
-            }
-            var fieldSpecObj = new TestWebhookReply() ;
-            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
-            return fieldSpecObj;
-        }
-
         //      C# -> TriggerBliMigrationReply? TriggerBliMigration
         // GraphQL -> triggerBliMigration: TriggerBliMigrationReply! (type)
         public static string TriggerBliMigration(object fsObj)
@@ -15909,6 +17415,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new UnmapCloudAccountExocomputeAccountReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> UpdateAgentCloudPoliciesReply? UpdateAgentCloudPolicies
+        // GraphQL -> updateAgentCloudPolicies: UpdateAgentCloudPoliciesReply! (type)
+        public static string UpdateAgentCloudPolicies(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateAgentCloudPolicies" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object UpdateAgentCloudPoliciesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new UpdateAgentCloudPoliciesReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -16273,6 +17797,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> UpdateCloudNativeGcpStorageSettingReply? UpdateCloudNativeGcpStorageSetting
+        // GraphQL -> updateCloudNativeGcpStorageSetting: UpdateCloudNativeGcpStorageSettingReply! (type)
+        public static string UpdateCloudNativeGcpStorageSetting(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateCloudNativeGcpStorageSetting" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object UpdateCloudNativeGcpStorageSettingFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new UpdateCloudNativeGcpStorageSettingReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> UpdateCloudNativeIndexingStatusReply? UpdateCloudNativeIndexingStatus
         // GraphQL -> updateCloudNativeIndexingStatus: UpdateCloudNativeIndexingStatusReply! (type)
         public static string UpdateCloudNativeIndexingStatus(object fsObj)
@@ -16291,6 +17833,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> UpdateCloudNativeRcvAwsStorageSettingReply? UpdateCloudNativeRcvAwsStorageSetting
+        // GraphQL -> updateCloudNativeRcvAwsStorageSetting: UpdateCloudNativeRcvAwsStorageSettingReply! (type)
+        public static string UpdateCloudNativeRcvAwsStorageSetting(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateCloudNativeRcvAwsStorageSetting" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object UpdateCloudNativeRcvAwsStorageSettingFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new UpdateCloudNativeRcvAwsStorageSettingReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> UpdateCloudNativeRcvAzureStorageSettingReply? UpdateCloudNativeRcvAzureStorageSetting
         // GraphQL -> updateCloudNativeRcvAzureStorageSetting: UpdateCloudNativeRcvAzureStorageSettingReply! (type)
         public static string UpdateCloudNativeRcvAzureStorageSetting(object fsObj)
@@ -16305,6 +17865,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new UpdateCloudNativeRcvAzureStorageSettingReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> UpdateCloudNativeRcvGcpStorageSettingReply? UpdateCloudNativeRcvGcpStorageSetting
+        // GraphQL -> updateCloudNativeRcvGcpStorageSetting: UpdateCloudNativeRcvGcpStorageSettingReply! (type)
+        public static string UpdateCloudNativeRcvGcpStorageSetting(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateCloudNativeRcvGcpStorageSetting" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object UpdateCloudNativeRcvGcpStorageSettingFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new UpdateCloudNativeRcvGcpStorageSettingReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -16849,6 +18427,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> UpdateKmipServerReply? UpdateKmipServer
+        // GraphQL -> updateKmipServer: UpdateKmipServerReply! (type)
+        public static string UpdateKmipServer(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateKmipServer" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object UpdateKmipServerFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new UpdateKmipServerReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> LambdaSettings? UpdateLambdaSettings
         // GraphQL -> updateLambdaSettings: LambdaSettings! (type)
         public static string UpdateLambdaSettings(object fsObj)
@@ -16885,24 +18481,6 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
-        //      C# -> UpdateManagedIdentitiesReply? UpdateManagedIdentities
-        // GraphQL -> updateManagedIdentities: UpdateManagedIdentitiesReply! (type)
-        public static string UpdateManagedIdentities(object fsObj)
-        {
-            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
-            string args = "\n(\ninput: $input\n)";
-            return "updateManagedIdentities" + args + "\n{\n" + fs + "}\n";
-        }
-        public static object UpdateManagedIdentitiesFieldSpec(AutofieldContext? ec=null)
-        {
-            if(ec==null) {
-                ec = new AutofieldContext();
-            }
-            var fieldSpecObj = new UpdateManagedIdentitiesReply() ;
-            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
-            return fieldSpecObj;
-        }
-
         //      C# -> CcProvisionJobReply? UpdateManagedIdentitiesAsync
         // GraphQL -> updateManagedIdentitiesAsync: CcProvisionJobReply! (type)
         public static string UpdateManagedIdentitiesAsync(object fsObj)
@@ -16935,6 +18513,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new UpdateManagedVolumeReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> UpdateManualKmsMappingReply? UpdateManualKmsMapping
+        // GraphQL -> updateManualKmsMapping: UpdateManualKmsMappingReply! (type)
+        public static string UpdateManualKmsMapping(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateManualKmsMapping" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object UpdateManualKmsMappingFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new UpdateManualKmsMappingReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -17821,6 +19417,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> UpgradeAzureDevOpsCloudAccountWithoutOauthReply? UpgradeAzureDevOpsCloudAccountWithoutOauth
+        // GraphQL -> upgradeAzureDevOpsCloudAccountWithoutOauth: UpgradeAzureDevOpsCloudAccountWithoutOauthReply! (type)
+        public static string UpgradeAzureDevOpsCloudAccountWithoutOauth(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "upgradeAzureDevOpsCloudAccountWithoutOauth" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object UpgradeAzureDevOpsCloudAccountWithoutOauthFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new UpgradeAzureDevOpsCloudAccountWithoutOauthReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> UpgradeGcpCloudAccountPermissionsWithoutOauthReply? UpgradeGcpCloudAccountPermissionsWithoutOauth
         // GraphQL -> upgradeGcpCloudAccountPermissionsWithoutOauth: UpgradeGcpCloudAccountPermissionsWithoutOauthReply! (type)
         public static string UpgradeGcpCloudAccountPermissionsWithoutOauth(object fsObj)
@@ -17925,6 +19539,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new ValidateAndCreateAwsCloudAccountReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> ValidateAndCreateAwsOrganizationReply? ValidateAndCreateAwsOrganization
+        // GraphQL -> validateAndCreateAwsOrganization: ValidateAndCreateAwsOrganizationReply! (type)
+        public static string ValidateAndCreateAwsOrganization(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "validateAndCreateAwsOrganization" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object ValidateAndCreateAwsOrganizationFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new ValidateAndCreateAwsOrganizationReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }

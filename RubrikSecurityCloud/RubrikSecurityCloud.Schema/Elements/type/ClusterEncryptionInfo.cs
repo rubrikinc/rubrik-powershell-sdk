@@ -55,6 +55,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("isEncrypted")]
         public System.Boolean? IsEncrypted { get; set; }
 
+        //      C# -> System.Boolean? IsKmipClientConfigured
+        // GraphQL -> isKmipClientConfigured: Boolean! (scalar)
+        [JsonProperty("isKmipClientConfigured")]
+        public System.Boolean? IsKmipClientConfigured { get; set; }
+
         //      C# -> System.Boolean? IsOnCloud
         // GraphQL -> isOnCloud: Boolean! (scalar)
         [JsonProperty("isOnCloud")]
@@ -112,6 +117,7 @@ namespace RubrikSecurityCloud.Types
         System.String? Cipher = null,
         System.Boolean? IsConnected = null,
         System.Boolean? IsEncrypted = null,
+        System.Boolean? IsKmipClientConfigured = null,
         System.Boolean? IsOnCloud = null,
         System.String? KmipClientUsername = null,
         System.String? Name = null,
@@ -142,6 +148,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( IsEncrypted != null ) {
             this.IsEncrypted = IsEncrypted;
+        }
+        if ( IsKmipClientConfigured != null ) {
+            this.IsKmipClientConfigured = IsKmipClientConfigured;
         }
         if ( IsOnCloud != null ) {
             this.IsOnCloud = IsOnCloud;
@@ -242,6 +251,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "isEncrypted\n" ;
             } else {
                 s += ind + "isEncrypted\n" ;
+            }
+        }
+        //      C# -> System.Boolean? IsKmipClientConfigured
+        // GraphQL -> isKmipClientConfigured: Boolean! (scalar)
+        if (this.IsKmipClientConfigured != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "isKmipClientConfigured\n" ;
+            } else {
+                s += ind + "isKmipClientConfigured\n" ;
             }
         }
         //      C# -> System.Boolean? IsOnCloud
@@ -447,6 +465,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.IsEncrypted != null && ec.Excludes("isEncrypted",true))
         {
             this.IsEncrypted = null;
+        }
+        //      C# -> System.Boolean? IsKmipClientConfigured
+        // GraphQL -> isKmipClientConfigured: Boolean! (scalar)
+        if (ec.Includes("isKmipClientConfigured",true))
+        {
+            if(this.IsKmipClientConfigured == null) {
+
+                this.IsKmipClientConfigured = true;
+
+            } else {
+
+
+            }
+        }
+        else if (this.IsKmipClientConfigured != null && ec.Excludes("isKmipClientConfigured",true))
+        {
+            this.IsKmipClientConfigured = null;
         }
         //      C# -> System.Boolean? IsOnCloud
         // GraphQL -> isOnCloud: Boolean! (scalar)

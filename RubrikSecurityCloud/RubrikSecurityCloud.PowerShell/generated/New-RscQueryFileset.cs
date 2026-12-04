@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 6
+    /// Create a new RscQuery object for any of the 7
     /// operations in the 'Fileset' API domain:
-    /// Linux, RequestStatus, Share, Template, Templates, or Windows.
+    /// Linux, RequestStatus, Share, Template, Templates, TemplatesByFids, or Windows.
     /// </summary>
     /// <description>
     /// New-RscQueryFileset creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 6 operations
+    /// There are 7 operations
     /// in the 'Fileset' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: Linux, RequestStatus, Share, Template, Templates, or Windows.
+    /// one of: Linux, RequestStatus, Share, Template, Templates, TemplatesByFids, or Windows.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -293,6 +293,48 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the TemplatesByFids operation
+    /// of the 'Fileset' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Fileset
+    /// # API Operation: TemplatesByFids
+    /// 
+    /// $query = New-RscQueryFileset -Operation TemplatesByFids
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.fids = @(
+    /// 	$someString
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someHierarchySortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchySortByField]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: FilesetTemplateConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the Windows operation
     /// of the 'Fileset' API domain.
     /// <code>
@@ -341,6 +383,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "Share",
                 "Template",
                 "Templates",
+                "TemplatesByFids",
                 "Windows",
                 IgnoreCase = true)]
         public string Operation { get; set; } = "";
@@ -371,6 +414,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "Templates":
                         this.ProcessRecord_Templates();
+                        break;
+                    case "TemplatesByFids":
+                        this.ProcessRecord_TemplatesByFids();
                         break;
                     case "Windows":
                         this.ProcessRecord_Windows();
@@ -428,6 +474,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -Templates";
             // Create new graphql operation filesetTemplates
             InitQueryFilesetTemplates();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // filesetTemplatesByFids.
+        internal void ProcessRecord_TemplatesByFids()
+        {
+            this._logger.name += " -TemplatesByFids";
+            // Create new graphql operation filesetTemplatesByFids
+            InitQueryFilesetTemplatesByFids();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -629,6 +684,54 @@ $query.Var.filter = @(
 )
 # REQUIRED
 $query.Var.hostRoot = $someHostRoot # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HostRoot]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // filesetTemplatesByFids(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     fids: [UUID!]!
+        //     sortBy: HierarchySortByField
+        //     sortOrder: SortOrder
+        //   ): FilesetTemplateConnection!
+        internal void InitQueryFilesetTemplatesByFids()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("fids", "[UUID!]!"),
+                Tuple.Create("sortBy", "HierarchySortByField"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryFilesetTemplatesByFids",
+                "($first: Int,$after: String,$last: Int,$before: String,$fids: [UUID!]!,$sortBy: HierarchySortByField,$sortOrder: SortOrder)",
+                "FilesetTemplateConnection",
+                Query.FilesetTemplatesByFids,
+                Query.FilesetTemplatesByFidsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.fids = @(
+	$someString
+)
+# OPTIONAL
+$query.Var.sortBy = $someHierarchySortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchySortByField]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
             );
         }
 

@@ -30,6 +30,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "AGENT_CLOUD_CONNECTION")]
         AGENT_CLOUD_CONNECTION,
 
+        [EnumMember(Value = "AGENT_CLOUD_MCP_SERVER")]
+        AGENT_CLOUD_MCP_SERVER,
+
         [EnumMember(Value = "AGENT_CLOUD_POLICY")]
         AGENT_CLOUD_POLICY,
 

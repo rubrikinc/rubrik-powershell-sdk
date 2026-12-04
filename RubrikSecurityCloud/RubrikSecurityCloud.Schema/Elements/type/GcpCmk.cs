@@ -25,6 +25,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("region")]
         public GcpRegion? Region { get; set; }
 
+        //      C# -> System.String? KeyLocationId
+        // GraphQL -> keyLocationId: String (scalar)
+        [JsonProperty("keyLocationId")]
+        public System.String? KeyLocationId { get; set; }
+
         //      C# -> System.String? KeyName
         // GraphQL -> keyName: String! (scalar)
         [JsonProperty("keyName")]
@@ -51,6 +56,7 @@ namespace RubrikSecurityCloud.Types
 
     public GcpCmk Set(
         GcpRegion? Region = null,
+        System.String? KeyLocationId = null,
         System.String? KeyName = null,
         System.String? KeyRingName = null,
         System.String? ProjectNativeId = null
@@ -58,6 +64,9 @@ namespace RubrikSecurityCloud.Types
     {
         if ( Region != null ) {
             this.Region = Region;
+        }
+        if ( KeyLocationId != null ) {
+            this.KeyLocationId = KeyLocationId;
         }
         if ( KeyName != null ) {
             this.KeyName = KeyName;
@@ -89,6 +98,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "region\n" ;
             } else {
                 s += ind + "region\n" ;
+            }
+        }
+        //      C# -> System.String? KeyLocationId
+        // GraphQL -> keyLocationId: String (scalar)
+        if (this.KeyLocationId != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "keyLocationId\n" ;
+            } else {
+                s += ind + "keyLocationId\n" ;
             }
         }
         //      C# -> System.String? KeyName
@@ -141,6 +159,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.Region != null && ec.Excludes("region",true))
         {
             this.Region = null;
+        }
+        //      C# -> System.String? KeyLocationId
+        // GraphQL -> keyLocationId: String (scalar)
+        if (ec.Includes("keyLocationId",true))
+        {
+            if(this.KeyLocationId == null) {
+
+                this.KeyLocationId = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.KeyLocationId != null && ec.Excludes("keyLocationId",true))
+        {
+            this.KeyLocationId = null;
         }
         //      C# -> System.String? KeyName
         // GraphQL -> keyName: String! (scalar)

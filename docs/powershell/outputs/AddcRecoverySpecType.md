@@ -11,6 +11,8 @@ Active Directory Domain Controller recovery specification.
   - Script to run on the recovered domain controller after reboot.
 - recoveryPointOpt: System.Int64
   - Recovery point of the workload.
+- dnsRecoveryType: DnsRecoveryType
+  - DNS recovery type for all domain controllers.
 - customDnsIps: list of System.Strings
   - Custom DNS server IPs (used when dnsRecoveryType is DNS_RECOVERY_TYPE_CUSTOM_DNS).
 - shouldRebuildGc: System.Boolean
@@ -23,5 +25,3 @@ Active Directory Domain Controller recovery specification.
   - Domain SID of the domain containing this domain controller.
 - domainId: System.String
   - FID of the domain containing this domain controller.
-- dnsRecoveryType: DnsRecoveryType
-  - DNS recovery type for all domain controllers.

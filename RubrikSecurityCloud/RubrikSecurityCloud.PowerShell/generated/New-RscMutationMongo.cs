@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 18
+    /// Create a new RscQuery object for any of the 17
     /// operations in the 'Mongo' API domain:
-    /// AddOpsManagerManagedSource, AddSource, CreateOnDemandDatabaseBackup, CreateOnDemandDatabaseBackupV2, CreateOpsManagerManagedSourceOnDemandSnapshot, DeleteSource, DiscoverSource, DownloadCollectionSetSnapshotsForPointInTimeRecovery, DownloadOpsManagerSourceSnapshotsForPointInTimeRecovery, ExpireCollectionSetDownloadedSnapshots, ExpireOpsManagerSourceDownloadedSnapshots, PatchOpsManagerManagedSource, PatchSource, RecoverCluster, RecoverOpsManagerManagedSource, RecoverSource, RetryAddOpsManagerManagedSource, or RetryAddSource.
+    /// AddOpsManagerManagedSource, AddSource, CreateOnDemandDatabaseBackupV2, CreateOpsManagerManagedSourceOnDemandSnapshot, DeleteSource, DiscoverSource, DownloadCollectionSetSnapshotsForPointInTimeRecovery, DownloadOpsManagerSourceSnapshotsForPointInTimeRecovery, ExpireCollectionSetDownloadedSnapshots, ExpireOpsManagerSourceDownloadedSnapshots, PatchOpsManagerManagedSource, PatchSource, RecoverCluster, RecoverOpsManagerManagedSource, RecoverSource, RetryAddOpsManagerManagedSource, or RetryAddSource.
     /// </summary>
     /// <description>
     /// New-RscMutationMongo creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 18 operations
+    /// There are 17 operations
     /// in the 'Mongo' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AddOpsManagerManagedSource, AddSource, CreateOnDemandDatabaseBackup, CreateOnDemandDatabaseBackupV2, CreateOpsManagerManagedSourceOnDemandSnapshot, DeleteSource, DiscoverSource, DownloadCollectionSetSnapshotsForPointInTimeRecovery, DownloadOpsManagerSourceSnapshotsForPointInTimeRecovery, ExpireCollectionSetDownloadedSnapshots, ExpireOpsManagerSourceDownloadedSnapshots, PatchOpsManagerManagedSource, PatchSource, RecoverCluster, RecoverOpsManagerManagedSource, RecoverSource, RetryAddOpsManagerManagedSource, or RetryAddSource.
+    /// one of: AddOpsManagerManagedSource, AddSource, CreateOnDemandDatabaseBackupV2, CreateOpsManagerManagedSourceOnDemandSnapshot, DeleteSource, DiscoverSource, DownloadCollectionSetSnapshotsForPointInTimeRecovery, DownloadOpsManagerSourceSnapshotsForPointInTimeRecovery, ExpireCollectionSetDownloadedSnapshots, ExpireOpsManagerSourceDownloadedSnapshots, PatchOpsManagerManagedSource, PatchSource, RecoverCluster, RecoverOpsManagerManagedSource, RecoverSource, RetryAddOpsManagerManagedSource, or RetryAddSource.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -190,55 +190,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: AddMongoSourceReply
-    /// 
-    /// 
-    /// 
-    /// </code>
-    ///
-    /// </example>
-    ///
-    /// <example>
-    /// Runs the CreateOnDemandDatabaseBackup operation
-    /// of the 'Mongo' API domain.
-    /// <code>
-    /// PS &gt;
-    ///
-    /// 
-    /// # Create an RscQuery object for:
-    /// # API Domain:    Mongo
-    /// # API Operation: CreateOnDemandDatabaseBackup
-    /// 
-    /// $query = New-RscMutationMongo -Operation CreateOnDemandDatabaseBackup
-    /// 
-    /// # REQUIRED
-    /// $query.Var.input = @{
-    /// 	# REQUIRED
-    /// 	id = $someString
-    /// 	# REQUIRED
-    /// 	config = @{
-    /// 		# OPTIONAL
-    /// 		slaId = $someString
-    /// 		# REQUIRED
-    /// 		isFullbackup = $someBoolean
-    /// 	}
-    /// 	# OPTIONAL
-    /// 	userNote = $someString
-    /// }
-    /// # REQUIRED
-    /// $query.Var.attributes = @(
-    /// 	@{
-    /// 		# REQUIRED
-    /// 		attribute = $someFlagAttribute # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FlagAttribute]) for enum values.
-    /// 		# REQUIRED
-    /// 		value = $someString
-    /// }
-    /// )
-    /// 
-    /// # Execute the query
-    /// 
-    /// $result = $query | Invoke-Rsc
-    /// 
-    /// Write-Host $result.GetType().Name # prints: AsyncRequestStatus
     /// 
     /// 
     /// 
@@ -720,6 +671,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 		targetAuthenticationType = $someMongoAuthenticationType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.MongoAuthenticationType]) for enum values.
     /// 		# OPTIONAL
     /// 		versionTime = $someDateTime
+    /// 		# OPTIONAL
+    /// 		targetShardToSourceShardMap = @{
+    /// 			# REQUIRED
+    /// 			targetShardToSourceShardList = @(
+    /// 				@{
+    /// 					# OPTIONAL
+    /// 					targetShard = $someString
+    /// 					# OPTIONAL
+    /// 					sourceShard = $someString
+    /// 				}
+    /// 			)
+    /// 		}
+    /// 		# OPTIONAL
+    /// 		sourceShardToTargetShardMap = @{
+    /// 			# REQUIRED
+    /// 			sourceShardToTargetShardList = @(
+    /// 				@{
+    /// 					# OPTIONAL
+    /// 					sourceShard = $someString
+    /// 					# OPTIONAL
+    /// 					targetShard = $someString
+    /// 				}
+    /// 			)
+    /// 		}
     /// 	}
     /// }
     /// 
@@ -995,7 +970,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             [ValidateSet(
                 "AddOpsManagerManagedSource",
                 "AddSource",
-                "CreateOnDemandDatabaseBackup",
                 "CreateOnDemandDatabaseBackupV2",
                 "CreateOpsManagerManagedSourceOnDemandSnapshot",
                 "DeleteSource",
@@ -1031,9 +1005,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "AddSource":
                         this.ProcessRecord_AddSource();
-                        break;
-                    case "CreateOnDemandDatabaseBackup":
-                        this.ProcessRecord_CreateOnDemandDatabaseBackup();
                         break;
                     case "CreateOnDemandDatabaseBackupV2":
                         this.ProcessRecord_CreateOnDemandDatabaseBackupV2();
@@ -1106,15 +1077,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -AddSource";
             // Create new graphql operation addMongoSource
             InitMutationAddMongoSource();
-        }
-
-        // This parameter set invokes a single graphql operation:
-        // createOnDemandMongoDatabaseBackup.
-        internal void ProcessRecord_CreateOnDemandDatabaseBackup()
-        {
-            this._logger.name += " -CreateOnDemandDatabaseBackup";
-            // Create new graphql operation createOnDemandMongoDatabaseBackup
-            InitMutationCreateOnDemandMongoDatabaseBackup();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1355,48 +1317,6 @@ $query.Var.input = @{
 	# REQUIRED
 	clusterUuid = $someString
 }"
-            );
-        }
-
-        // Create new GraphQL Mutation:
-        // createOnDemandMongoDatabaseBackup(input: CreateOnDemandMongoDatabaseSnapshotInput!, attributes: [FeatureFlagAttributeInput!]!): AsyncRequestStatus!
-        internal void InitMutationCreateOnDemandMongoDatabaseBackup()
-        {
-            Tuple<string, string>[] argDefs = {
-                Tuple.Create("input", "CreateOnDemandMongoDatabaseSnapshotInput!"),
-                Tuple.Create("attributes", "[FeatureFlagAttributeInput!]!"),
-            };
-            Initialize(
-                argDefs,
-                "mutation",
-                "MutationCreateOnDemandMongoDatabaseBackup",
-                "($input: CreateOnDemandMongoDatabaseSnapshotInput!,$attributes: [FeatureFlagAttributeInput!]!)",
-                "AsyncRequestStatus",
-                Mutation.CreateOnDemandMongoDatabaseBackup,
-                Mutation.CreateOnDemandMongoDatabaseBackupFieldSpec,
-                @"# REQUIRED
-$query.Var.input = @{
-	# REQUIRED
-	id = $someString
-	# REQUIRED
-	config = @{
-		# OPTIONAL
-		slaId = $someString
-		# REQUIRED
-		isFullbackup = $someBoolean
-	}
-	# OPTIONAL
-	userNote = $someString
-}
-# REQUIRED
-$query.Var.attributes = @(
-	@{
-		# REQUIRED
-		attribute = $someFlagAttribute # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FlagAttribute]) for enum values.
-		# REQUIRED
-		value = $someString
-}
-)"
             );
         }
 
@@ -1796,6 +1716,30 @@ $query.Var.input = @{
 		targetAuthenticationType = $someMongoAuthenticationType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.MongoAuthenticationType]) for enum values.
 		# OPTIONAL
 		versionTime = $someDateTime
+		# OPTIONAL
+		targetShardToSourceShardMap = @{
+			# REQUIRED
+			targetShardToSourceShardList = @(
+				@{
+					# OPTIONAL
+					targetShard = $someString
+					# OPTIONAL
+					sourceShard = $someString
+				}
+			)
+		}
+		# OPTIONAL
+		sourceShardToTargetShardMap = @{
+			# REQUIRED
+			sourceShardToTargetShardList = @(
+				@{
+					# OPTIONAL
+					sourceShard = $someString
+					# OPTIONAL
+					targetShard = $someString
+				}
+			)
+		}
 	}
 }"
             );

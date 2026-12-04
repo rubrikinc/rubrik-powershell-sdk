@@ -201,6 +201,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("snapshotDistribution")]
         public SnapshotDistribution? SnapshotDistribution { get; set; }
 
+        //      C# -> HostConnectionStatus? Status
+        // GraphQL -> status: HostConnectionStatus (type)
+        [JsonProperty("status")]
+        public HostConnectionStatus? Status { get; set; }
+
         [JsonProperty("vars")]
         public InlineVars Vars { get; set; }
 
@@ -284,7 +289,8 @@ namespace RubrikSecurityCloud.Types
         List<PathNode>? PhysicalPath = null,
         DataLocation? PrimaryClusterLocation = null,
         SecurityMetadata? SecurityMetadata = null,
-        SnapshotDistribution? SnapshotDistribution = null
+        SnapshotDistribution? SnapshotDistribution = null,
+        HostConnectionStatus? Status = null
     ) 
     {
         if ( AuthorizedOperations != null ) {
@@ -394,6 +400,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( SnapshotDistribution != null ) {
             this.SnapshotDistribution = SnapshotDistribution;
+        }
+        if ( Status != null ) {
+            this.Status = Status;
         }
         return this;
     }
@@ -798,6 +807,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "snapshotDistribution" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> HostConnectionStatus? Status
+        // GraphQL -> status: HostConnectionStatus (type)
+        if (this.Status != null) {
+            var fspec = this.Status.AsFieldSpec(conf.Child("status"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "status" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -1481,6 +1502,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.SnapshotDistribution != null && ec.Excludes("snapshotDistribution",false))
         {
             this.SnapshotDistribution = null;
+        }
+        //      C# -> HostConnectionStatus? Status
+        // GraphQL -> status: HostConnectionStatus (type)
+        if (ec.Includes("status",false))
+        {
+            if(this.Status == null) {
+
+                this.Status = new HostConnectionStatus();
+                this.Status.ApplyExploratoryFieldSpec(ec.NewChild("status"));
+
+            } else {
+
+                this.Status.ApplyExploratoryFieldSpec(ec.NewChild("status"));
+
+            }
+        }
+        else if (this.Status != null && ec.Excludes("status",false))
+        {
+            this.Status = null;
         }
     }
 

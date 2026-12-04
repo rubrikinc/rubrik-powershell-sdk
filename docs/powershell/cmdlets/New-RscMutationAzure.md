@@ -11,6 +11,15 @@ Add Exocompute configurations for an Azure Cloud Account.
 - There is a single argument of type AddAzureCloudAccountExocomputeConfigurationsInput.
 - Returns AddAzureCloudAccountExocomputeConfigurationsReply.
 ### addcloudaccountwithoutoauth
+AzureCloudAccountAddWithoutOAuth allows a way to manually add an Azure
+cloud account without performing OAuth.
+When adding the subscription via this endpoint, we will skip creation of
+any role or assignment and the expectation is that the role is already
+created and assigned to the configured app/service principal by the
+customer.
+Warning: Be very diligent before using this endpoint. We won't be able
+to support features like automated Upgrade Permissions and Role Deletion
+on subscriptions added via this mechanism.
 Add the Azure Subscription cloud account for the given feature without OAuth.
 
 - There is a single argument of type AddAzureCloudAccountWithoutOauthInput.
@@ -21,16 +30,37 @@ exocompute settings.
 
 - There is a single argument of type AddAzureDevOpsCloudAccountInput.
 - Returns System.String.
+### adddevopscloudaccountwithoutoauth
+Adds one or more Azure DevOps organizations without OAuth. Before
+calling this mutation, store your app credentials with
+azureSetRubrikCustomerAppForAzureDevops, then run the script returned by
+generateAzureDevOpsOnboardingScript against every organization being
+added.
+
+- There is a single argument of type AddAzureDevOpsCloudAccountWithoutOauthInput.
+- Returns System.String.
+### addkeyvaultkms
+Add a new Azure Key Vault.
+
+- There is a single argument of type AddAzureKeyVaultKmsInput.
+- Returns AddAzureKeyVaultKmsReply.
+### addsecureauthkeyvault
+Adds an Azure Key Vault connection that signs in with the Rubrik-managed Azure app instead
+of a client secret; get the app ID from createOrGetKmsAzureAppId first. The subscription ID
+and resource group are required when Rubrik Security Cloud connectivity to the vault is
+restricted.
+
+- There is a single argument of type AddSecureAuthAzureKeyVaultInput.
+- Returns AddSecureAuthAzureKeyVaultReply.
 ### backupaddirectory
 Backs up the Azure AD directory.
 
 - There is a single argument of type BackupAzureAdDirectoryInput.
 - Returns list of CreateOnDemandJobReplys.
 ### cloudaccountaddwithcustomerappinitiate
-AzureCloudAccountAddWithCustomerAppInitiate adds a cloud account using customer app
-credentials without requiring interactive user consent.
-This process uses the user's app ID and secret key to assign roles to the
-service principal of the Rubrik multi-tenant app.
+Adds an Azure cloud account using your own app's ID and secret instead of
+interactive consent; the app assigns roles to the service principal of the
+Rubrik multi-tenant app.
 
 - There is a single argument of type AzureCloudAccountAddWithCustomerAppInitiateInput.
 - Returns AzureCloudAccountAddWithCustomerAppInitiateReply.
@@ -50,8 +80,8 @@ Complete the Azure OAuth flow and pass the authorization code.
 - There is a single argument of type CompleteAzureCloudAccountOauthInput.
 - Returns CompleteAzureCloudAccountOauthReply.
 ### completedevopsoauth
-Completes the Azure DevOps OAuth flow by saving the authorization code
-in the in-memory session store.
+Completes the Azure DevOps OAuth sign-in by passing Rubrik the
+authorization code.
 
 - There is a single argument of type CompleteAzureDevOpsOauthInput.
 - Returns System.String.
@@ -61,15 +91,17 @@ Creates a new Azure cloud account.
 - There is a single argument of type CreateAzureAccountInput.
 - Returns CloudAccount.
 ### createautomatictargetmapping
+Creates an automatic Azure archival group.
+
 - There is a single argument of type CreateAutomaticAzureTargetMappingInput.
 - Returns TargetMapping.
 ### createcloudnativercvstoragesetting
-Create Rubrik Cloud Vault storage settings for archiving azure cloud native protected objects.
+Creates a Rubrik Cloud Vault storage setting for archiving Azure cloud-native protected objects.
 
 - There is a single argument of type CreateCloudNativeRcvAzureStorageSettingInput.
 - Returns CreateCloudNativeRcvAzureStorageSettingReply.
 ### createcloudnativestoragesetting
-Creates Storage Settings for the archival of azure cloud native protected objects
+Creates a storage setting for archiving Azure cloud-native protected objects.
 
 - There is a single argument of type CreateCloudNativeAzureStorageSettingInput.
 - Returns CreateCloudNativeAzureStorageSettingReply.
@@ -78,8 +110,15 @@ Create a Rubrik Cloud Cluster on Azure.
 
 - There is a single argument of type CreateAzureClusterInput.
 - Returns CcProvisionJobReply.
+### createorgetkmsappid
+Returns the application ID of the Rubrik-managed Azure app used to connect to Azure Key
+Vault without a client secret, creating the app on first use. Use the ID with
+addSecureAuthAzureKeyVault.
+
+- The createorgetkmsappid subcommand takes no arguments.
+- Returns CreateOrGetKmsAzureAppIdReply.
 ### createreadertarget
-Creates reader type for Azure archival location on a CDM cluster.
+Creates a reader location on a Rubrik cluster for an existing Azure archival location, so the cluster can read and recover data another cluster archived there.
 
 - There is a single argument of type CreateAzureReaderTargetInput.
 - Returns Target.
@@ -109,15 +148,40 @@ Delete Exocompute configurations for an Azure Cloud Account.
 - There is a single argument of type DeleteAzureCloudAccountExocomputeConfigurationsInput.
 - Returns DeleteAzureCloudAccountExocomputeConfigurationsReply.
 ### deletecloudaccountwithoutoauth
+AzureCloudAccountDeleteWithoutOAuth allows a way for the customer to
+delete Azure cloud account subscriptions that were added manually or via
+the SDK, without an OAuth session.
+This endpoint can also be used for subscriptions that were added from
+the UI (via OAuth), if we want to skip the role deletion. This usecase has
+been observed when the subscription has been deleted in Azure or moved to
+a separate tenant.
+For subscriptions that were added without OAuth, this endpoint should be
+used. Along with this, the customer would need to explicitly delete the
+role that was created during addition.
 Delete the Azure Subscriptions cloud account for the given feature without OAuth.
 
 - There is a single argument of type DeleteAzureCloudAccountWithoutOauthInput.
 - Returns DeleteAzureCloudAccountWithoutOauthReply.
+### deletedatacentercloudaccount
+Deletes an Azure cloud account for data center archival workloads.
+
+- There is a single argument of type DeleteAzureDataCenterAccountInput.
+- Returns System.String.
 ### deletedevopscloudaccount
 Deletes an Azure DevOps cloud account and optionally deletes associated
 snapshots.
 
 - There is a single argument of type DeleteAzureDevOpsCloudAccountInput.
+- Returns System.String.
+### deletedevopscloudaccountwithoutoauth
+Deletes an Azure DevOps cloud account that was onboarded without OAuth,
+and optionally deletes its snapshots. Rubrik does not remove the
+permission groups or the Service Principal from your Azure DevOps
+organization; remove them in Azure DevOps if they are no longer needed.
+When the last organization of a tenant is deleted, the stored app
+credentials for that tenant are also deleted.
+
+- There is a single argument of type DeleteAzureDevOpsCloudAccountWithoutOauthInput.
 - Returns System.String.
 ### excludestorageaccountcontainers
 Updates the list of containers excluded from protection for the specified storage account.
@@ -151,6 +215,14 @@ authorization code flow.
 
 - The oauthconsentkickoff subcommand takes no arguments.
 - Returns AzureOauthConsentKickoffReply.
+### rekeyarchivallocationmasterkeywithkeyvaultkey
+Starts a job that rekeys the master key of an Azure or Rubrik Cloud Vault
+Azure archival location with an Azure Key Vault key, and returns the job
+ID. The location cannot be a reader location or one that is turned off.
+Track progress in archivalLocationEncryptionDetails.
+
+- There is a single argument of type RekeyArchivalLocationMasterKeyWithAzureKeyVaultKeyInput.
+- Returns RekeyArchivalLocationReply.
 ### restoreadobjectswithpasswords
 Restores the Azure AD directory with multiple passwords.
 
@@ -161,6 +233,16 @@ Set credentials for the customer application, for the tenant domain name.
 
 - There is a single argument of type SetAzureCloudAccountCustomerAppCredentialsInput.
 - Returns System.Boolean.
+### setrubrikcustomerappforazuredevops
+Stores or rotates the credentials of your Azure AD app for adding
+Azure DevOps organizations without OAuth. This is the first step of
+non-OAuth onboarding; the stored credentials apply to every Azure
+DevOps organization in the tenant. To rotate the client secret of an
+existing app, set shouldReplace to true. Fails if the tenant already has
+Azure DevOps organizations added with OAuth.
+
+- There is a single argument of type AzureSetRubrikCustomerAppForAzureDevopsInput.
+- Returns System.String.
 ### startadappsetup
 Initiates the Azure AD app creation workflow.
 
@@ -177,7 +259,11 @@ Initiates a session before doing Azure OAuth flow. If a custom app is configured
 - There is a single argument of type StartAzureCloudAccountOauthInput.
 - Returns StartAzureCloudAccountOauthReply.
 ### startdisablecloudaccountjob
-Start on-demand jobs to disable the feature for the given Azure Cloud Accounts. When completed, the status of cloud account feature will change to Disabled and the feature will become eligible to be deleted.
+AzureCloudAccountFeatureDisable disables the feature so that cloud accounts
+stop using the feature and teardowns anything needed so that after this
+feature for the cloud account can be deleted.
+The endpoint triggers one job per subscription ID which runs asynchronously
+and updates the status of cloud account to Disabled.
 
 - There is a single argument of type StartDisableAzureCloudAccountJobInput.
 - Returns BatchAsyncJobStatus.
@@ -220,6 +306,8 @@ Updates an existing Azure cloud account.
 - There is a single argument of type UpdateAzureAccountInput.
 - Returns CloudAccount.
 ### updateautomatictargetmapping
+Updates an automatic Azure archival group. The ID must belong to an Azure archival group, and an omitted name keeps the current name.
+
 - There is a single argument of type UpdateAutomaticAzureTargetMappingInput.
 - Returns TargetMapping.
 ### updatecloudaccount
@@ -228,7 +316,10 @@ Update names of the Azure Subscriptions cloud account and regions for the given 
 - There is a single argument of type UpdateAzureCloudAccountInput.
 - Returns UpdateAzureCloudAccountReply.
 ### updatecloudnativercvstoragesetting
-Updates an existing Rubrik Cloud Vault Azure storage settings for the archival of Azure cloud-native protected objects.
+Updates the name, redundancy, or tier of an existing Rubrik Cloud Vault
+Azure storage setting for archiving Azure cloud-native protected objects.
+Moving from the Backup tier to the Archive tier can require a Quorum
+Authorization policy.
 
 - There is a single argument of type UpdateCloudNativeRcvAzureStorageSettingInput.
 - Returns UpdateCloudNativeRcvAzureStorageSettingReply.
@@ -254,6 +345,24 @@ Updates backup location, region, and exocompute settings for an
 existing Azure DevOps cloud account.
 
 - There is a single argument of type UpdateAzureDevOpsCloudAccountInput.
+- Returns System.String.
+### updatekeyvaultkms
+Update an existing Azure Key Vault.
+
+- There is a single argument of type UpdateAzureKeyVaultKmsInput.
+- Returns System.String.
+### updatercvchildcnplocation
+Changes the redundancy or storage tier of one child location of a Rubrik
+Cloud Vault Azure cloud-native archival group. Values not given are kept.
+Moving from the Backup tier to the Archive tier can require a Quorum
+Authorization policy.
+
+- There is a single argument of type UpdateRcvAzureChildCnpLocationInput.
+- Returns Target.
+### updatereaderlocationmasterkeywithkeyvaultkey
+Updates a reader archival location's master key to an Azure Key Vault key.
+
+- There is a single argument of type UpdateReaderLocationMasterKeyWithAzureKeyVaultKeyInput.
 - Returns System.String.
 ### updatetarget
 Updates an Azure archival target on the Rubrik cluster.
@@ -281,3 +390,12 @@ additional features or permission groups.
 
 - There is a single argument of type UpgradeAzureDevOpsCloudAccountInput.
 - Returns UpgradeAzureDevOpsCloudAccountReply.
+### upgradedevopscloudaccountwithoutoauth
+Upgrades an Azure DevOps cloud account that was onboarded without
+OAuth, enabling additional features or permission groups. Before
+calling this mutation, generate a new script with
+generateAzureDevOpsOnboardingScript for the complete desired feature set
+and run it against the organization to grant the new permissions.
+
+- There is a single argument of type UpgradeAzureDevOpsCloudAccountWithoutOauthInput.
+- Returns UpgradeAzureDevOpsCloudAccountWithoutOauthReply.

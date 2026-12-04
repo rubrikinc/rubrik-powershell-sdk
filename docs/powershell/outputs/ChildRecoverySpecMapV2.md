@@ -11,5 +11,7 @@ Child recovery specification mapping for workload recovery.
   - Snapshot identifier.
 - postFailoverSlaId: System.String
   - Post-failover SLA Domain identifier.
+- cachedWorkloadName: System.String
+  - Workload name captured when recovery started.
 - bootPriority: System.Int32
   - Boot priority order for the workload during recovery.

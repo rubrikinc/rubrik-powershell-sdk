@@ -47,12 +47,10 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("redirectUrl")]
         public System.String? RedirectUrl { get; set; }
 
-        //      C# -> List<CloudAccountFeature>? Features
-        // GraphQL -> features: [CloudAccountFeature!]! (enum)
-        [Required]
-        [JsonRequired]
-        [JsonProperty("features")]
-        public List<CloudAccountFeature>? Features { get; set; }
+        //      C# -> AzureCloudType? AzureCloudType
+        // GraphQL -> azureCloudType: AzureCloudType (enum)
+        [JsonProperty("azureCloudType")]
+        public AzureCloudType? AzureCloudType { get; set; }
 
         //      C# -> System.String? AppId
         // GraphQL -> appId: String (scalar)
@@ -71,20 +69,12 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("shouldSkipPermissionChecks")]
         public System.Boolean? ShouldSkipPermissionChecks { get; set; }
 
-        //      C# -> System.Boolean? IsEntraIdInitiatedOnboarding
-        // GraphQL -> isEntraIdInitiatedOnboarding: Boolean (scalar)
-        [JsonProperty("isEntraIdInitiatedOnboarding")]
-        public System.Boolean? IsEntraIdInitiatedOnboarding { get; set; }
-
-        //      C# -> System.String? WorkloadId
-        // GraphQL -> workloadId: UUID (scalar)
-        [JsonProperty("workloadId")]
-        public System.String? WorkloadId { get; set; }
-
-        //      C# -> AzureCloudType? AzureCloudType
-        // GraphQL -> azureCloudType: AzureCloudType (enum)
-        [JsonProperty("azureCloudType")]
-        public AzureCloudType? AzureCloudType { get; set; }
+        //      C# -> List<CloudAccountFeature>? Features
+        // GraphQL -> features: [CloudAccountFeature!]! (enum)
+        [Required]
+        [JsonRequired]
+        [JsonProperty("features")]
+        public List<CloudAccountFeature>? Features { get; set; }
 
         //      C# -> AzureOauthResource? Resource
         // GraphQL -> resource: AzureOauthResource (enum)
@@ -100,6 +90,16 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> shouldKeepRefreshToken: Boolean (scalar)
         [JsonProperty("shouldKeepRefreshToken")]
         public System.Boolean? ShouldKeepRefreshToken { get; set; }
+
+        //      C# -> System.Boolean? IsEntraIdInitiatedOnboarding
+        // GraphQL -> isEntraIdInitiatedOnboarding: Boolean (scalar)
+        [JsonProperty("isEntraIdInitiatedOnboarding")]
+        public System.Boolean? IsEntraIdInitiatedOnboarding { get; set; }
+
+        //      C# -> System.String? WorkloadId
+        // GraphQL -> workloadId: UUID (scalar)
+        [JsonProperty("workloadId")]
+        public System.String? WorkloadId { get; set; }
 
 
         #endregion

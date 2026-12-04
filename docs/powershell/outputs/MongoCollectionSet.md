@@ -29,6 +29,8 @@ Information about MongoDB Collection Set.
   - List of descendants.
 - physicalChildConnection: MongoCollectionSetPhysicalChildTypeConnection
   - List of physical children.
+- isReplica: System.Boolean
+  - True if this object is a replica, its current cluster differs from its source (primary) cluster. False if the object resides on its source cluster. Null when the source cluster is unknown.
 - snapshotDistribution: SnapshotDistribution
   - Distribution of the snapshots of the hierarchy object.
 - numWorkloadDescendants: System.Int32
@@ -75,8 +77,6 @@ Information about MongoDB Collection Set.
   - The source cluster of this object. Returned as a data location because there is no guarantee that Rubrik has knowledge about the source cluster.
 - cdmLink: System.String
   - A link to view the workload on the Rubrik cluster. For dev use only.
-- isReplica: System.Boolean
-  - True if this object is a replica, its current cluster differs from its source (primary) cluster. False if the object resides on its source cluster. Null when the source cluster is unknown.
 - missedSnapshotConnection: MissedSnapshotCommonConnection
   - The list of missed snapshots for this workload.
 - missedSnapshotGroupByConnection: MissedSnapshotGroupByConnection

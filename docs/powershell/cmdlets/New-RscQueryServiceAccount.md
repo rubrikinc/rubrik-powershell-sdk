@@ -1,12 +1,14 @@
 # New-RscQueryServiceAccount
 ## Subcommands
 ### isorgdisabled
-Returns whether the service accounts of the organization are not enabled.
+Returns true when service accounts are turned off for the caller's organization, in which case
+updateServiceAccount and rotateServiceAccountSecret fail.
 
 - The isorgdisabled subcommand takes no arguments.
 - Returns System.Boolean.
 ### serviceaccount
-Browse service accounts.
+Lists the service accounts in the caller's organization that the caller can see, with the roles assigned
+directly to each account.
 
 - There are 8 arguments.
     - first - System.Int32: Returns the first n elements from the list.

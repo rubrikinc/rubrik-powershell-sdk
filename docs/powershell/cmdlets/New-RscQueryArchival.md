@@ -1,7 +1,7 @@
 # New-RscQueryArchival
 ## Subcommands
 ### archivalperobjectinfo
-Get archival information for all objects across every archival location the caller can view. Each row is one (object, archival location) pair; an object protected to multiple locations emits one row per location. The five per-location fields (archivalLocationId, archivalLocationName, storageTier, locationType, isRcv) are populated only by this field; archivalPerObjectInfo leaves them empty.
+Lists archival information for every object across all archival locations the caller can view, with one row per object and location pair. An object archived to several locations has one row for each location.
 
 - There are 9 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -11,9 +11,33 @@ Get archival information for all objects across every archival location the call
     - sortOrder - SortOrder: Sorts the order of results.
     - sortBy - ArchivalPerObjectInfoSortByField: Specifies the field by which the list of archival object info will be sorted.
     - filter - list of ArchivalPerObjectInfoFilterInputs: Specifies how to filter the list of archival object info.
-    - activeOnly - System.Boolean: When true (default), excludes soft-deleted (archived) managed objects from the all-locations result. Pass false to include them.
-    - useCase - ArchivalEntityUseCaseType: Selects which data plane's archival locations to return. CLOUD_NATIVE returns CNP locations; DATA_CENTER returns CDM locations; NAS_CD returns NCD locations. USE_CASE_TYPE_UNSPECIFIED and BACKUP are rejected.
+    - activeOnly - System.Boolean: When true (default), excludes deleted objects. Pass false to include them.
+    - useCase - ArchivalEntityUseCaseType: Which archival locations to include: cloud-native, data center (Rubrik cluster), or NAS Cloud Direct. Other values are rejected.
 - Returns ArchivalObjectInfoConnection.
+### bandwidthstats
+Returns a time series of archival bandwidth on a Rubrik cluster for one archival location, or summed over all of them when no location is given. Choose incoming, outgoing, or both.
+
+- There is a single argument of type ArchivalBandwidthStatsInput.
+- Returns ArchivalBandwidthStatsReply.
+### cnpgroupsencryptiondetails
+Lists cloud-native archival groups that use client-side encryption, with
+each child location's latest key rotation, master key rekey, and root key
+rekey status and the KMS key that protects it. Results are always sorted
+by archival group name.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - nameSearchPrefix - System.String: Text the archival group name contains,
+case-insensitive.
+    - cloudTypeFilter - list of TargetTypes: Cloud types to include. An empty list includes all
+cloud types.
+    - sortBy - QueryArchivalLocationsEncryptionDetailsSortByField: Ignored; results are always sorted by name.
+    - sortOrder - SortOrder: Order (ascending or descending) for the returned
+archival groups.
+- Returns CnpArchivalGroupEncryptionDetailsConnection.
 ### entities
 Lists all the user-created archival entities. This includes data center archival targets and cloud-native archival target mappings.
 
@@ -52,6 +76,22 @@ Checks whether enabling Time-based, One-Time Password (TOTP) is mandatory in the
 
 - There is a single argument of type System.String.
 - Returns System.Boolean.
+### locationencryptiondetails
+Lists archival locations with their encryption details: key type, encryption status and health, cipher, and the status of the latest key rotation and rekey jobs.
+
+- There are 11 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - sortOrder - SortOrder: Sorts the order of results.
+    - nameSearchPrefix - System.String: Text the archival location name contains.
+    - sortBy - QueryArchivalLocationsEncryptionDetailsSortByField: Field to sort by for archival location's encryption details.
+    - archivalLocationRekeyStatusFilterArg - list of ArchivalLocationEncryptionJobStatuss: Rekey job statuses to include. Pass an empty list for all.
+    - archivalLocationRotationStatusFilterArg - list of ArchivalLocationEncryptionJobStatuss: Key rotation job statuses to include. Pass an empty list for all.
+    - archivalLocationKeyTypeFilterArg - list of ArchivalLocationEncryptionKeyTypes: Key types to include. Pass an empty list for all.
+    - archivalLocationEncryptionStatusFilterArg - list of ArchivalLocationEncryptionStatusFilters: Encryption statuses to include. Pass an empty list for all.
+- Returns ArchivalLocationEncryptionDetailsConnection.
 ### locationforecastrefreshstatus
 Returns whether an archival-forecast refresh is currently in
 progress for the caller's account.
@@ -64,6 +104,11 @@ Data is aggregated per location across all protected objects.
 
 - There is a single argument of type list of System.Strings.
 - Returns list of ArchivalLocationForecasts.
+### locationlag
+Retrieves a historical time series of archival location lag.
+
+- There is a single argument of type GetLocationArchivalLagReq.
+- Returns list of ArchivalLags.
 ### locationsforfailovergroup
 Retrieve archival locations eligible for adding to a failover
 group.
@@ -94,18 +139,19 @@ Get archival information for all objects with data archived to the specified loc
     - sortOrder - SortOrder: Sorts the order of results.
     - sortBy - ArchivalPerObjectInfoSortByField: Specifies the field by which the list of archival object info will be sorted.
     - filter - list of ArchivalPerObjectInfoFilterInputs: Specifies how to filter the list of archival object info.
-    - input - System.String: Corresponds to ID of the target in Rubrik.
+    - input - System.String: ID of the archival location.
 - Returns ArchivalObjectInfoConnection.
 ### rcslocationsconsumptionstats
-RCS Azure archival location consumption stats.
+Returns blob capacity, ingress, and egress statistics for the given Rubrik
+Cloud Vault Azure archival locations, optionally with 90 days of capacity
+history.
 
 - There is a single argument of type RcsConsumptionStatsInput.
 - Returns RcsAzureArchivalLocationsConsumptionStatsOutput.
 ### readerinfo
-GetArchivalReaderInfo returns information about the requested
-location that is required in the UI for the reader connection flow,
-the reader refresh, or the delete flow. The requested location can be
-an owner location or a reader location.
+Returns the details needed to connect, refresh, or delete a reader
+location for an archival location managed by Rubrik Security Cloud. The
+location can be an owner or a reader location.
 
 - There is a single argument of type GetArchivalReaderInfoReq.
 - Returns GetArchivalReaderInfoResp.
@@ -113,18 +159,18 @@ an owner location or a reader location.
 Storage usage of an archival location.
 
 - There are 2 arguments.
-    - input - System.String: Corresponds to ID of the target in Rubrik.
-    - lookBackWindow - LookBackWindow: Lookback window defines how far back in time to look for a specific archival-related metric.
+    - input - System.String: ID of the archival location.
+    - lookBackWindow - LookBackWindow: How far back to report storage usage.
 - Returns list of ArchivalStorageUsages.
 ### target
-GetTarget returns a single archival location in the V2 shape, with its
-encryption details and Cloud Direct immutability mode resolved.
+Returns one archival location. Includes the AWS KMS key assignment for
+locations managed by Rubrik Security Cloud that use a customer-managed
+AWS KMS key, and the immutability mode for NAS Cloud Direct locations.
 
 - There is a single argument of type System.String.
 - Returns Target.
 ### targetmapping
-GetTargetMapping returns a single archival group (target mapping) in the
-V2 shape.
+Returns one archival group (target mapping).
 
 - There is a single argument of type System.String.
 - Returns TargetMapping.
@@ -136,7 +182,7 @@ List all target mappings.
     - sortOrder - SortOrder: Sorts the order of results.
     - filter - list of TargetMappingFilterInputs: Specification on how to filter a list of target mappings.
     - contextFilter - ContextFilterTypeEnum: Specifies the context filter to use.
-    - isRcsStatsRequired - System.Boolean: Corresponds to rcs stats flag, only true value will add rcs stats in response.
+    - isRcsStatsRequired - System.Boolean: True to include Rubrik Cloud Vault Azure storage statistics in the response.
 - Returns list of TargetMappings.
 ### targets
 All archival locations.

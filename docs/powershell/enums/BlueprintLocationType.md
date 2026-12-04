@@ -1,5 +1,12 @@
 ### BlueprintLocationType
-- UNKNOWN
-- AWS
-- CDM
-- AZURE
++
++
+
+- UNKNOWN - +
++
+- AWS - +
++
+- CDM - +
++
+- AZURE - +
++

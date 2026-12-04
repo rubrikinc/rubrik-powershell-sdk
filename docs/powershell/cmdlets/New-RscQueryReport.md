@@ -1,5 +1,27 @@
 # New-RscQueryReport
 ## Subcommands
+### chartdata
+Returns the data for one chart of a report view, computed from the chart
+configuration and filters.
+
+- There are 9 arguments.
+    - first - System.Int32: Ignored; the chart is returned in one result.
+    - after - System.String: Ignored; the chart is returned in one result.
+    - last - System.Int32: Ignored; the chart is returned in one result.
+    - before - System.String: Ignored; the chart is returned in one result.
+    - chartView - ChartViewType: Type of the chart view.
+    - chartConfig - ReportChartConfigInput: Configuration for a single report chart.
+    - reportRoom - ReportRoomType: Room of the report view.
+    - filters - list of ReportFilterInputs: A list of filters to filter result with
+    - timezone - System.String: The timezone to be used in the results.
+- Returns ChartDataResult.
+### chema
+The structure of a report: its columns, filters, default sort, and charts.
+
+- There are 2 arguments.
+    - dataView - DataViewTypeEnum: The data view type of the report.
+    - timezone - System.String: The timezone to be used in the results.
+- Returns ReportSchema.
 ### clouddirecteventseriestask
 Retrieves a CSV report of failed file paths for a completed
 Cloud Direct job which completed with errors. The report is made available for
@@ -20,7 +42,9 @@ Cloud Direct job. The report is made available for download.
     - objectId - System.String: The ID of the object whose job is running.
 - Returns CloudDirectJobRecentErrorsReportReply.
 ### clustermigrationcount
-Retrieve details of the Rubrik clusters' reports migration.
+Returns the number of reports in each migration status as reports move from
+Rubrik clusters to Rubrik Security Cloud, for one cluster or, when
+clusterUuid is omitted, all clusters.
 
 - There are 2 arguments.
     - status - list of CdmReportMigrationStatuss: Rubrik cluster report migration status.
@@ -108,10 +132,20 @@ GenerateCloudDirectTaskReport generates a task report for failed paths of a Clou
 
 - There is a single argument of type GenerateCloudDirectTaskReportReq.
 - Returns GenerateCloudDirectTaskReportReply.
+### generatenasmigration
+Returns a migration report for the given legacy NAS hosts: each host's mapped NAS system, its shares and their
+mapped NAS shares, and each fileset's old and new templates and rules.
+
+- There are 5 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - hostIds - list of System.Strings: Rubrik IDs of the legacy NAS hosts to report on.
+- Returns NasMigrationHostDetailConnection.
 ### healthcheckerror
-GetHealthCheckErrorReport returns the detailed failure information for
-health checks that can have multiple components succeed/fail independently.
-The failure information is returned in CSV format.
+Returns, as CSV, the failure details of a health check whose parts pass or
+fail independently.
 
 - There is a single argument of type GetHealthCheckErrorReportReq.
 - Returns GetHealthCheckErrorReportReply.
@@ -127,11 +161,44 @@ Get report objects with report-specific filtering and pagination.
     - sortBy - ReportObjectSortByField: Field to sort by.
     - sortOrder - SortOrder: Sort order (ASC/DESC).
 - Returns ReportObjectConnection.
+### polarischema
+Returns what a report type supports in a room: its available charts,
+tables, filters, and settings. Use it to build a createPolarisReport input.
+
+- There are 2 arguments.
+    - polarisReportViewType - PolarisReportViewType: The type of the report view.
+    - reportRoom - ReportRoomType: Room of the report view.
+- Returns PolarisReportSchema.
+### polarisconfig
+The saved configurations of a report.
+
+- There is a single argument of type System.Int32.
+- Returns PolarisReportConfig.
+### polaristableintrospection
+Returns the columns available for a report table view, with the default
+sort column and order.
+
+- There are 4 arguments.
+    - tableView - TableViewType: Type of the table view.
+    - reportRoom - ReportRoomType: Room of the report view.
+    - reportId - System.Int64: Optional saved report ID. When the report's table view and
+room match the request, only that report's chosen columns are marked as
+default.
+    - formatConfig - FormatInput: Format options for the report data.
+- Returns PolarisReportTableIntrospection.
 ### recovery
-Returns status and information about a recovery report.
+Returns the status of a recovery report (GENERATING, ACTIVE,
+GENERATION_FAILED, or EXPIRED) and, once it is ACTIVE, its download URL
+and expiry time.
 
 - There is a single argument of type RecoveryReportInput.
 - Returns RecoveryReport.
+### rscconfigs
+Lists the saved reports the caller can view in the account, with each
+report's full configuration. Script-backed reports are not included.
+
+- There is a single argument of type list of PolarisReportsFilterInputs.
+- Returns list of PolarisReportConfigs.
 ### scheduledreport
 Retrieve details of a scheduled report.
 
@@ -195,6 +262,24 @@ Returns rows for SonarReport table.
     - filter - list of System.Strings: Optional list of policy IDs to filter by.
     - endTime - System.String: Timestamp in RFC3339 (UTC) to filter rows by.
 - Returns SonarReportRowConnection.
+### tabledata
+Returns the rows of a report table view.
+
+- There are 13 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - tableView - TableViewType: The table view type of the report.
+    - reportRoom - ReportRoomType: Room of the report view.
+    - filters - list of ReportFilterInputs: A list of filters to filter result with.
+    - sortBy - System.String: Name of the column to sort results by.
+    - sortOrder - SortOrder: Sorts the order of results.
+    - timezone - System.String: The timezone to be used in the results.
+    - formatConfig - FormatInput: The formatting options applied to the results.
+    - columns - list of System.Strings: A list of columns to include in the result.
+    - reportId - System.Int32: The ID of the report whose table data is returned.
+- Returns RowConnection.
 ### templatesbycategories
 Retrieve all report templates by category.
 

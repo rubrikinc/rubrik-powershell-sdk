@@ -17,19 +17,19 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 
 |  |  |  |  |  |
 | --- | --- | --- | --- | --- |
-| [Account (10,14)](#account-domain) | [Cluster (59,33)](#cluster-domain) | [LDAP (3,4)](#ldap-domain) | [Oracle (18,20)](#oracle-domain) | [Snapshot (37,35)](#snapshot-domain) |
-| [Active Directory (5,6)](#active-directory-domain) | [Cross Account (1,4)](#cross-account-domain) | [Microsoft 365 (14,4)](#microsoft-365-domain) | [Policy (20,21)](#policy-domain) | [SNMP (1,1)](#snmp-domain) |
-| [Activity series (7,3)](#activity-series-domain) | [Db2 (11,13)](#db2-domain) | [Managed Volume (4,12)](#managed-volume-domain) | [Ransomware (9,2)](#ransomware-domain) | [Sonar (2,0)](#sonar-domain) |
-| [Archival (18,24)](#archival-domain) | [Report Download (7,28)](#report-download-domain) | [Miscellaneous (383,276)](#miscellaneous-domain) | [RCS (0,4)](#rcs-domain) | [Storage Arrays (3,6)](#storage-arrays-domain) |
-| [AWS (38,34)](#aws-domain) | [Microsoft Exchange (7,5)](#microsoft-exchange-domain) | [Mongo (12,18)](#mongo-domain) | [RCV (6,7)](#rcv-domain) | [Syslog (1,4)](#syslog-domain) |
-| [AWS Native (23,8)](#aws-native-domain) | [Failover Cluster (5,8)](#failover-cluster-domain) | [Mongo DB (0,1)](#mongo-db-domain) | [Replication (7,6)](#replication-domain) | [Tape (0,3)](#tape-domain) |
-| [Azure (77,54)](#azure-domain) | [Fileset (6,10)](#fileset-domain) | [Mosaic (0,0)](#mosaic-domain) | [Report (21,9)](#report-domain) | [Threat (8,1)](#threat-domain) |
-| [Azure Native (26,9)](#azure-native-domain) | [Google Cloud Platform (21,14)](#google-cloud-platform-domain) | [Microsoft SQL Server (21,26)](#microsoft-sql-server-domain) | [SAP HANA (8,15)](#sap-hana-domain) | [ThreatHunt (10,6)](#threathunt-domain) |
-| [Azure Office365 (11,1)](#azure-office365-domain) | [Google Cloud Platform Native (8,5)](#google-cloud-platform-native-domain) | [NAS (12,10)](#nas-domain) | [Service Account (2,4)](#service-account-domain) | [VMware vSphere vCenter (11,7)](#vmware-vsphere-vcenter-domain) |
-| [Cassandra (0,0)](#cassandra-domain) | [Host (11,10)](#host-domain) | [NAS Cloud Direct (7,0)](#nas-cloud-direct-domain) | [Sharepoint (9,1)](#sharepoint-domain) | [VMware (4,1)](#vmware-domain) |
-| [Certificates (11,12)](#certificates-domain) | [Microsoft Hyper-V (18,26)](#microsoft-hyper-v-domain) | [NFS (0,3)](#nfs-domain) | [SLA (15,12)](#sla-domain) | [VMware vSphere (26,12)](#vmware-vsphere-domain) |
-| [Cloud Account (12,7)](#cloud-account-domain) | [Integration (2,7)](#integration-domain) | [Nutanix (21,30)](#nutanix-domain) | [SMB (2,8)](#smb-domain) | [VMware vSphere VM (6,26)](#vmware-vsphere-vm-domain) |
-| [Cloud Native (28,21)](#cloud-native-domain) | [Kubernetes (15,25)](#kubernetes-domain) | [Office 365 (42,35)](#office-365-domain) | [Snappable (14,0)](#snappable-domain) | [Webhook (5,12)](#webhook-domain) |
+| [Account (10,15)](#account-domain) | [Cluster (60,37)](#cluster-domain) | [LDAP (3,4)](#ldap-domain) | [Oracle (18,20)](#oracle-domain) | [Snapshot (38,35)](#snapshot-domain) |
+| [Active Directory (20,11)](#active-directory-domain) | [Cross Account (1,4)](#cross-account-domain) | [Microsoft 365 (14,4)](#microsoft-365-domain) | [Policy (27,27)](#policy-domain) | [SNMP (1,1)](#snmp-domain) |
+| [Activity series (8,3)](#activity-series-domain) | [Db2 (11,13)](#db2-domain) | [Managed Volume (4,12)](#managed-volume-domain) | [Ransomware (9,2)](#ransomware-domain) | [Sonar (2,0)](#sonar-domain) |
+| [Archival (22,25)](#archival-domain) | [Report Download (7,28)](#report-download-domain) | [Miscellaneous (441,314)](#miscellaneous-domain) | [RCS (0,4)](#rcs-domain) | [Storage Arrays (3,6)](#storage-arrays-domain) |
+| [AWS (50,45)](#aws-domain) | [Microsoft Exchange (7,5)](#microsoft-exchange-domain) | [Mongo (12,17)](#mongo-domain) | [RCV (11,8)](#rcv-domain) | [Syslog (1,4)](#syslog-domain) |
+| [AWS Native (29,8)](#aws-native-domain) | [Failover Cluster (5,8)](#failover-cluster-domain) | [Mongo DB (0,1)](#mongo-db-domain) | [Replication (7,6)](#replication-domain) | [Tape (0,3)](#tape-domain) |
+| [Azure (84,66)](#azure-domain) | [Fileset (7,10)](#fileset-domain) | [Mosaic (0,0)](#mosaic-domain) | [Report (29,11)](#report-domain) | [Threat (8,1)](#threat-domain) |
+| [Azure Native (26,9)](#azure-native-domain) | [Google Cloud Platform (31,15)](#google-cloud-platform-domain) | [Microsoft SQL Server (21,26)](#microsoft-sql-server-domain) | [SAP HANA (8,15)](#sap-hana-domain) | [ThreatHunt (10,6)](#threathunt-domain) |
+| [Azure Office365 (11,1)](#azure-office365-domain) | [Google Cloud Platform Native (8,9)](#google-cloud-platform-native-domain) | [NAS (12,10)](#nas-domain) | [Service Account (2,4)](#service-account-domain) | [VMware vSphere vCenter (11,7)](#vmware-vsphere-vcenter-domain) |
+| [Cassandra (0,0)](#cassandra-domain) | [Host (11,11)](#host-domain) | [NAS Cloud Direct (7,0)](#nas-cloud-direct-domain) | [Sharepoint (9,1)](#sharepoint-domain) | [VMware (4,1)](#vmware-domain) |
+| [Certificates (14,14)](#certificates-domain) | [Microsoft Hyper-V (18,26)](#microsoft-hyper-v-domain) | [NFS (0,3)](#nfs-domain) | [SLA (15,12)](#sla-domain) | [VMware vSphere (26,12)](#vmware-vsphere-domain) |
+| [Cloud Account (14,8)](#cloud-account-domain) | [Integration (2,7)](#integration-domain) | [Nutanix (21,30)](#nutanix-domain) | [SMB (2,8)](#smb-domain) | [VMware vSphere VM (6,26)](#vmware-vsphere-vm-domain) |
+| [Cloud Native (29,25)](#cloud-native-domain) | [Kubernetes (15,25)](#kubernetes-domain) | [Office 365 (42,35)](#office-365-domain) | [Snappable (14,0)](#snappable-domain) | [Webhook (5,9)](#webhook-domain) |
 
 ## Account domain
 
@@ -60,6 +60,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationAccount -Operation CreateUserWithPassword` | `New-RscMutation -Gql createUserWithPassword` | [createUserWithPassword](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAccount -Operation DeleteOrg` | `New-RscMutation -Gql deleteOrg` | [deleteOrg](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAccount -Operation DeleteRole` | `New-RscMutation -Gql deleteRole` | [deleteRole](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAccount -Operation DeleteSsoGroups` | `New-RscMutation -Gql deleteSsoGroupsFromAccount` | [deleteSsoGroupsFromAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAccount -Operation DeleteTotpConfig` | `New-RscMutation -Gql deleteTotpConfig` | [deleteTotpConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAccount -Operation DeleteTotpConfigs` | `New-RscMutation -Gql deleteTotpConfigs` | [deleteTotpConfigs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAccount -Operation DeleteUsers` | `New-RscMutation -Gql deleteUsersFromAccount` | [deleteUsersFromAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -75,23 +76,43 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 
 | Old (deprecated) | New (recommended) | GraphQL Root Field |
 | --- | --- | --- |
+| `New-RscQueryActiveDirectory -Operation AsyncRequestStatus` | `New-RscQuery -Gql activeDirectoryAsyncRequestStatus` | [activeDirectoryAsyncRequestStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActiveDirectory -Operation DcObjectTypes` | `New-RscQuery -Gql allActiveDirectoryDcObjectTypes` | [allActiveDirectoryDcObjectTypes](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryActiveDirectory -Operation Domain` | `New-RscQuery -Gql activeDirectoryDomain` | [activeDirectoryDomain](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryActiveDirectory -Operation DomainController` | `New-RscQuery -Gql activeDirectoryDomainController` | [activeDirectoryDomainController](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryActiveDirectory -Operation DomainControllers` | `New-RscQuery -Gql activeDirectoryDomainControllers` | [activeDirectoryDomainControllers](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryActiveDirectory -Operation Domains` | `New-RscQuery -Gql activeDirectoryDomains` | [activeDirectoryDomains](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActiveDirectory -Operation ForestCleanRecoverySnapshots` | `New-RscQuery -Gql activeDirectoryForestCleanRecoverySnapshots` | [activeDirectoryForestCleanRecoverySnapshots](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActiveDirectory -Operation ForestRestoreStatus` | `New-RscQuery -Gql activeDirectoryForestRestoreStatus` | [activeDirectoryForestRestoreStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActiveDirectory -Operation Forests` | `New-RscQuery -Gql activeDirectoryForests` | [activeDirectoryForests](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActiveDirectory -Operation ObjectDiff` | `New-RscQuery -Gql activeDirectoryObjectDiff` | [activeDirectoryObjectDiff](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryActiveDirectory -Operation SearchSnapshots` | `New-RscQuery -Gql activeDirectorySearchSnapshots` | [activeDirectorySearchSnapshots](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActiveDirectory -Operation SnapshotComparisonJobSummary` | `New-RscQuery -Gql activeDirectorySnapshotComparisonJobSummary` | [activeDirectorySnapshotComparisonJobSummary](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActiveDirectory -Operation SnapshotComparisonJobs` | `New-RscQuery -Gql activeDirectorySnapshotComparisonJobs` | [activeDirectorySnapshotComparisonJobs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActiveDirectory -Operation SnapshotDiffJobObjects` | `New-RscQuery -Gql activeDirectorySnapshotDiffJobObjects` | [activeDirectorySnapshotDiffJobObjects](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActiveDirectory -Operation SnapshotDiffObjectAttributes` | `New-RscQuery -Gql allActiveDirectorySnapshotDiffObjectAttributes` | [allActiveDirectorySnapshotDiffObjectAttributes](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActiveDirectory -Operation SnapshotSearch` | `New-RscQuery -Gql activeDirectorySnapshotSearch` | [activeDirectorySnapshotSearch](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActiveDirectory -Operation UnifiedDomain` | `New-RscQuery -Gql unifiedActiveDirectoryDomain` | [unifiedActiveDirectoryDomain](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActiveDirectory -Operation UnifiedDomainControllers` | `New-RscQuery -Gql unifiedActiveDirectoryDomainControllers` | [unifiedActiveDirectoryDomainControllers](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActiveDirectory -Operation UnifiedDomains` | `New-RscQuery -Gql unifiedActiveDirectoryDomains` | [unifiedActiveDirectoryDomains](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActiveDirectory -Operation UnifiedForests` | `New-RscQuery -Gql unifiedActiveDirectoryForests` | [unifiedActiveDirectoryForests](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
 [Go to top](#)
 ### Mutations
 
 | Old (deprecated) | New (recommended) | GraphQL Root Field |
 | --- | --- | --- |
+| `New-RscMutationActiveDirectory -Operation AcknowledgeForestRestoreFailedHealthChecks` | `New-RscMutation -Gql acknowledgeActiveDirectoryForestRestoreFailedHealthChecks` | [acknowledgeActiveDirectoryForestRestoreFailedHealthChecks](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationActiveDirectory -Operation CancelForestRestore` | `New-RscMutation -Gql cancelActiveDirectoryForestRestore` | [cancelActiveDirectoryForestRestore](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationActiveDirectory -Operation CreateDownloadFilesJob` | `New-RscMutation -Gql createActiveDirectoryDownloadFilesJob` | [createActiveDirectoryDownloadFilesJob](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationActiveDirectory -Operation CreateLiveMount` | `New-RscMutation -Gql createActiveDirectoryLiveMount` | [createActiveDirectoryLiveMount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationActiveDirectory -Operation CreateUnmount` | `New-RscMutation -Gql createActiveDirectoryUnmount` | [createActiveDirectoryUnmount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationActiveDirectory -Operation ModifyLiveMount` | `New-RscMutation -Gql modifyActiveDirectoryLiveMount` | [modifyActiveDirectoryLiveMount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationActiveDirectory -Operation RestoreForest` | `New-RscMutation -Gql restoreActiveDirectoryForest` | [restoreActiveDirectoryForest](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationActiveDirectory -Operation RestoreForestV2` | `New-RscMutation -Gql restoreActiveDirectoryForestV2` | [restoreActiveDirectoryForestV2](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationActiveDirectory -Operation RestoreObjects` | `New-RscMutation -Gql restoreActiveDirectoryObjects` | [restoreActiveDirectoryObjects](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationActiveDirectory -Operation RunForestRestoreFailedHealthChecks` | `New-RscMutation -Gql runActiveDirectoryForestRestoreFailedHealthChecks` | [runActiveDirectoryForestRestoreFailedHealthChecks](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationActiveDirectory -Operation StartSnapshotComparison` | `New-RscMutation -Gql startActiveDirectorySnapshotComparison` | [startActiveDirectorySnapshotComparison](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
 [Go to top](#)
 ## Activity series domain
@@ -103,6 +124,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryActivitySeries -Operation ActivitySeries` | `New-RscQuery -Gql activitySeries` | [activitySeries](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryActivitySeries -Operation CrowdstrikeAlertSummary` | `New-RscQuery -Gql crowdstrikeAlertActivitySummary` | [crowdstrikeAlertActivitySummary](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryActivitySeries -Operation CrowdstrikeCaseSummary` | `New-RscQuery -Gql crowdstrikeCaseActivitySummary` | [crowdstrikeCaseActivitySummary](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryActivitySeries -Operation GroupByList` | `New-RscQuery -Gql activitySeriesGroupByConnection` | [activitySeriesGroupByConnection](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryActivitySeries -Operation List` | `New-RscQuery -Gql activitySeriesConnection` | [activitySeriesConnection](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryActivitySeries -Operation SessionInTimeoutInSeconds` | `New-RscQuery -Gql sessionInactivityTimeoutInSeconds` | [sessionInactivityTimeoutInSeconds](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryActivitySeries -Operation UserFileTimeline` | `New-RscQuery -Gql userFileActivityTimeline` | [userFileActivityTimeline](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -125,13 +147,17 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | Old (deprecated) | New (recommended) | GraphQL Root Field |
 | --- | --- | --- |
 | `New-RscQueryArchival -Operation ArchivalPerObjectInfo` | `New-RscQuery -Gql allArchivalPerObjectInfo` | [allArchivalPerObjectInfo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryArchival -Operation BandwidthStats` | `New-RscQuery -Gql archivalBandwidthStats` | [archivalBandwidthStats](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryArchival -Operation CnpGroupsEncryptionDetails` | `New-RscQuery -Gql cnpArchivalGroupsEncryptionDetails` | [cnpArchivalGroupsEncryptionDetails](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryArchival -Operation Entities` | `New-RscQuery -Gql archivalEntities` | [archivalEntities](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryArchival -Operation FailoverGroupLocations` | `New-RscQuery -Gql failoverGroupArchivalLocations` | [failoverGroupArchivalLocations](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryArchival -Operation FeaturePermissionForDataCenterRoleBased` | `New-RscQuery -Gql featurePermissionForDataCenterRoleBasedArchival` | [featurePermissionForDataCenterRoleBasedArchival](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryArchival -Operation HierarchyObjectRecoveryTarget` | `New-RscQuery -Gql hierarchyObjectRecoveryTarget` | [hierarchyObjectRecoveryTarget](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryArchival -Operation IsTotpMandatoryInTargetVersion` | `New-RscQuery -Gql isTotpMandatoryInTargetVersion` | [isTotpMandatoryInTargetVersion](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryArchival -Operation LocationEncryptionDetails` | `New-RscQuery -Gql archivalLocationEncryptionDetails` | [archivalLocationEncryptionDetails](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryArchival -Operation LocationForecastRefreshStatus` | `New-RscQuery -Gql archivalLocationForecastRefreshStatus` | [archivalLocationForecastRefreshStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryArchival -Operation LocationForecasts` | `New-RscQuery -Gql allArchivalLocationForecasts` | [allArchivalLocationForecasts](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryArchival -Operation LocationLag` | `New-RscQuery -Gql allLocationArchivalLag` | [allLocationArchivalLag](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryArchival -Operation LocationsForFailoverGroup` | `New-RscQuery -Gql archivalLocationsForFailoverGroup` | [archivalLocationsForFailoverGroup](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryArchival -Operation Migration` | `New-RscQuery -Gql archivalMigration` | [archivalMigration](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryArchival -Operation PerObjectInfo` | `New-RscQuery -Gql archivalPerObjectInfo` | [archivalPerObjectInfo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -161,6 +187,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationArchival -Operation FinishMigration` | `New-RscMutation -Gql finishArchivalMigration` | [finishArchivalMigration](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationArchival -Operation PauseResumeUploadJob` | `New-RscMutation -Gql pauseResumeArchivalUploadJob` | [pauseResumeArchivalUploadJob](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationArchival -Operation PauseTarget` | `New-RscMutation -Gql pauseTarget` | [pauseTarget](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationArchival -Operation PreprocessEnablement` | `New-RscMutation -Gql preprocessArchivalEnablement` | [preprocessArchivalEnablement](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationArchival -Operation PromoteReaderTarget` | `New-RscMutation -Gql promoteReaderTarget` | [promoteReaderTarget](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationArchival -Operation RefreshReaderTarget` | `New-RscMutation -Gql refreshReaderTarget` | [refreshReaderTarget](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationArchival -Operation RegisterMigration` | `New-RscMutation -Gql registerArchivalMigration` | [registerArchivalMigration](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -185,24 +212,36 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryAws -Operation BatchSupportedRdsDatabaseInstanceClasses` | `New-RscQuery -Gql batchSupportedAwsRdsDatabaseInstanceClasses` | [batchSupportedAwsRdsDatabaseInstanceClasses](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation CdmVersions` | `New-RscQuery -Gql allAwsCdmVersions` | [allAwsCdmVersions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation CloudAccountConfigs` | `New-RscQuery -Gql allAwsCloudAccountConfigs` | [allAwsCloudAccountConfigs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAws -Operation CloudAccountListKMSKeys` | `New-RscQuery -Gql AwsCloudAccountListKMSKeys` | [AwsCloudAccountListKMSKeys](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation CloudAccountListSecurityGroups` | `New-RscQuery -Gql awsCloudAccountListSecurityGroups` | [awsCloudAccountListSecurityGroups](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation CloudAccountListSubnets` | `New-RscQuery -Gql awsCloudAccountListSubnets` | [awsCloudAccountListSubnets](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation CloudAccountListVpcs` | `New-RscQuery -Gql awsCloudAccountListVpcs` | [awsCloudAccountListVpcs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation CloudAccountWithFeatures` | `New-RscQuery -Gql awsCloudAccountWithFeatures` | [awsCloudAccountWithFeatures](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAws -Operation CloudAccountsFeaturesWithExoConfigs` | `New-RscQuery -Gql allAwsCloudAccountsFeaturesWithExoConfigs` | [allAwsCloudAccountsFeaturesWithExoConfigs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation CloudAccountsWithFeatures` | `New-RscQuery -Gql allAwsCloudAccountsWithFeatures` | [allAwsCloudAccountsWithFeatures](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation DbParameterGroupsByRegion` | `New-RscQuery -Gql allDbParameterGroupsByRegionFromAws` | [allDbParameterGroupsByRegionFromAws](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation DbSubnetGroupsByRegion` | `New-RscQuery -Gql allDbSubnetGroupsByRegionFromAws` | [allDbSubnetGroupsByRegionFromAws](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAws -Operation Ec2DedicatedHostsByRegion` | `New-RscQuery -Gql allEc2DedicatedHostsByRegionFromAws` | [allEc2DedicatedHostsByRegionFromAws](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation Ec2InstanceTypesByRegion` | `New-RscQuery -Gql allEc2InstanceTypesByRegionFromAws` | [allEc2InstanceTypesByRegionFromAws](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAws -Operation Ec2InstanceTypesFromByAz` | `New-RscQuery -Gql ec2InstanceTypesFromAwsByAz` | [ec2InstanceTypesFromAwsByAz](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation Ec2KeyPairsByRegion` | `New-RscQuery -Gql allEc2KeyPairsByRegionFromAws` | [allEc2KeyPairsByRegionFromAws](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation EligibleAccountsForMigrationToOrg` | `New-RscQuery -Gql eligibleAccountsForMigrationToAwsOrg` | [eligibleAccountsForMigrationToAwsOrg](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation ExocomputeConfigs` | `New-RscQuery -Gql allAwsExocomputeConfigs` | [allAwsExocomputeConfigs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation ExocomputeGetClusterConnectionInfo` | `New-RscQuery -Gql awsExocomputeGetClusterConnectionInfo` | [awsExocomputeGetClusterConnectionInfo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAws -Operation ExocomputeKmsMappingStatus` | `New-RscQuery -Gql awsExocomputeKmsMappingStatus` | [awsExocomputeKmsMappingStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAws -Operation GetCustomerOrg` | `New-RscQuery -Gql getAwsCustomerOrg` | [getAwsCustomerOrg](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAws -Operation GetSecretRegionEnabledState` | `New-RscQuery -Gql getAwsSecretRegionEnabledState` | [getAwsSecretRegionEnabledState](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation InstanceProfileNames` | `New-RscQuery -Gql allAwsInstanceProfileNames` | [allAwsInstanceProfileNames](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation IsS3BucketNameAvailable` | `New-RscQuery -Gql isAwsS3BucketNameAvailable` | [isAwsS3BucketNameAvailable](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAws -Operation KeyIdsInKms` | `New-RscQuery -Gql keyIdsInAwsKms` | [keyIdsInAwsKms](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation KmsEncryptionKeysByRegion` | `New-RscQuery -Gql allKmsEncryptionKeysByRegionFromAws` | [allKmsEncryptionKeysByRegionFromAws](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAws -Operation KmsRegions` | `New-RscQuery -Gql awsKmsRegions` | [awsKmsRegions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation LatestPermissionsByPermissionsGroup` | `New-RscQuery -Gql allAWSLatestPermissionsByPermissionsGroup` | [allAWSLatestPermissionsByPermissionsGroup](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAws -Operation ListOrgChildren` | `New-RscQuery -Gql listAwsOrgChildren` | [listAwsOrgChildren](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation MarketplaceSubscriptionInfo` | `New-RscQuery -Gql awsMarketplaceSubscriptionInfo` | [awsMarketplaceSubscriptionInfo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation OptionGroupsByRegion` | `New-RscQuery -Gql allOptionGroupsByRegionFromAws` | [allOptionGroupsByRegionFromAws](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAws -Operation OrgEnabledFeatures` | `New-RscQuery -Gql awsOrgEnabledFeatures` | [awsOrgEnabledFeatures](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAws -Operation OrgsForCloudType` | `New-RscQuery -Gql allAWSOrgsForCloudType` | [allAWSOrgsForCloudType](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation PermissionDiff` | `New-RscQuery -Gql awsPermissionDiff` | [awsPermissionDiff](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation PermissionPolicies` | `New-RscQuery -Gql allAwsPermissionPolicies` | [allAwsPermissionPolicies](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAws -Operation RdsInstanceDetails` | `New-RscQuery -Gql rdsInstanceDetailsFromAws` | [rdsInstanceDetailsFromAws](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -226,15 +265,21 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | --- | --- | --- |
 | `New-RscMutationAws -Operation AddAuthenticationServerBasedCloudAccount` | `New-RscMutation -Gql addAwsAuthenticationServerBasedCloudAccount` | [addAwsAuthenticationServerBasedCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation AddIamUserBasedCloudAccount` | `New-RscMutation -Gql addAwsIamUserBasedCloudAccount` | [addAwsIamUserBasedCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAws -Operation AddKms` | `New-RscMutation -Gql addAwsKms` | [addAwsKms](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAws -Operation AddKmsWithCloudAccount` | `New-RscMutation -Gql addAwsKmsWithCloudAccount` | [addAwsKmsWithCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation BulkDeleteCloudAccountWithoutCft` | `New-RscMutation -Gql bulkDeleteAwsCloudAccountWithoutCft` | [bulkDeleteAwsCloudAccountWithoutCft](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation CloudAccountsMigrateInitiate` | `New-RscMutation -Gql awsCloudAccountsMigrateInitiate` | [awsCloudAccountsMigrateInitiate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation CreateAccount` | `New-RscMutation -Gql createAwsAccount` | [createAwsAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation CreateAutomaticTargetMapping` | `New-RscMutation -Gql createAutomaticAwsTargetMapping` | [createAutomaticAwsTargetMapping](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAws -Operation CreateCloudNativeRcvStorageSetting` | `New-RscMutation -Gql createCloudNativeRcvAwsStorageSetting` | [createCloudNativeRcvAwsStorageSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation CreateCloudNativeStorageSetting` | `New-RscMutation -Gql createCloudNativeAwsStorageSetting` | [createCloudNativeAwsStorageSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation CreateCluster` | `New-RscMutation -Gql createAwsCluster` | [createAwsCluster](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation CreateExocomputeConfigs` | `New-RscMutation -Gql createAwsExocomputeConfigs` | [createAwsExocomputeConfigs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAws -Operation CreateRcvLocationsFromTemplate` | `New-RscMutation -Gql createRcvAwsLocationsFromTemplate` | [createRcvAwsLocationsFromTemplate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAws -Operation CreateRcvReaderTarget` | `New-RscMutation -Gql createRcvAwsReaderTarget` | [createRcvAwsReaderTarget](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation CreateReaderTarget` | `New-RscMutation -Gql createAwsReaderTarget` | [createAwsReaderTarget](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation CreateTarget` | `New-RscMutation -Gql createAwsTarget` | [createAwsTarget](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAws -Operation DeleteDataCenterKeyBasedCloudAccount` | `New-RscMutation -Gql deleteAwsDataCenterKeyBasedCloudAccount` | [deleteAwsDataCenterKeyBasedCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation DeleteExocomputeConfigs` | `New-RscMutation -Gql deleteAwsExocomputeConfigs` | [deleteAwsExocomputeConfigs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation DisconnectExocomputeCluster` | `New-RscMutation -Gql disconnectAwsExocomputeCluster` | [disconnectAwsExocomputeCluster](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation ExocomputeClusterConnect` | `New-RscMutation -Gql awsExocomputeClusterConnect` | [awsExocomputeClusterConnect](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -245,18 +290,23 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationAws -Operation PrepareCloudAccountDeletion` | `New-RscMutation -Gql prepareAwsCloudAccountDeletion` | [prepareAwsCloudAccountDeletion](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation PrepareFeatureUpdateForCloudAccount` | `New-RscMutation -Gql prepareFeatureUpdateForAwsCloudAccount` | [prepareFeatureUpdateForAwsCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation RegisterFeatureArtifacts` | `New-RscMutation -Gql registerAwsFeatureArtifacts` | [registerAwsFeatureArtifacts](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAws -Operation RekeyArchivalLocationMasterKeyWithKmsKey` | `New-RscMutation -Gql rekeyArchivalLocationMasterKeyWithAwsKmsKey` | [rekeyArchivalLocationMasterKeyWithAwsKmsKey](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation StartExocomputeDisableJob` | `New-RscMutation -Gql startAwsExocomputeDisableJob` | [startAwsExocomputeDisableJob](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAws -Operation TriggerCftStatusPolling` | `New-RscMutation -Gql awsTriggerCftStatusPolling` | [awsTriggerCftStatusPolling](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation UpdateAccount` | `New-RscMutation -Gql updateAwsAccount` | [updateAwsAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation UpdateAutomaticTargetMapping` | `New-RscMutation -Gql updateAutomaticAwsTargetMapping` | [updateAutomaticAwsTargetMapping](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation UpdateCloudAccount` | `New-RscMutation -Gql updateAwsCloudAccount` | [updateAwsCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation UpdateCloudAccountFeature` | `New-RscMutation -Gql updateAwsCloudAccountFeature` | [updateAwsCloudAccountFeature](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAws -Operation UpdateCloudNativeRcvStorageSetting` | `New-RscMutation -Gql updateCloudNativeRcvAwsStorageSetting` | [updateCloudNativeRcvAwsStorageSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation UpdateCloudNativeStorageSetting` | `New-RscMutation -Gql updateCloudNativeAwsStorageSetting` | [updateCloudNativeAwsStorageSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation UpdateExocomputeConfigs` | `New-RscMutation -Gql updateAwsExocomputeConfigs` | [updateAwsExocomputeConfigs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation UpdateIamPair` | `New-RscMutation -Gql updateAwsIamPair` | [updateAwsIamPair](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAws -Operation UpdateKms` | `New-RscMutation -Gql updateAwsKms` | [updateAwsKms](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation UpdateTarget` | `New-RscMutation -Gql updateAwsTarget` | [updateAwsTarget](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation UpgradeCloudAccountFeaturesWithoutCft` | `New-RscMutation -Gql upgradeAwsCloudAccountFeaturesWithoutCft` | [upgradeAwsCloudAccountFeaturesWithoutCft](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation UpgradeIamUserBasedCloudAccountPermissions` | `New-RscMutation -Gql upgradeAwsIamUserBasedCloudAccountPermissions` | [upgradeAwsIamUserBasedCloudAccountPermissions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation ValidateAndCreateCloudAccount` | `New-RscMutation -Gql validateAndCreateAwsCloudAccount` | [validateAndCreateAwsCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAws -Operation ValidateAndCreateOrganization` | `New-RscMutation -Gql validateAndCreateAwsOrganization` | [validateAndCreateAwsOrganization](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAws -Operation ValidateAndInitiateOutpostAccount` | `New-RscMutation -Gql validateAndInitiateAwsOutpostAccount` | [validateAndInitiateAwsOutpostAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
 [Go to top](#)
@@ -269,6 +319,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryAwsNative -Operation Account` | `New-RscQuery -Gql awsNativeAccount` | [awsNativeAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation Accounts` | `New-RscQuery -Gql awsNativeAccounts` | [awsNativeAccounts](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation AmiTypeForArchivedSnapshotExport` | `New-RscQuery -Gql amiTypeForAwsNativeArchivedSnapshotExport` | [amiTypeForAwsNativeArchivedSnapshotExport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAwsNative -Operation CidrMappings` | `New-RscQuery -Gql awsNativeCidrMappings` | [awsNativeCidrMappings](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation DynamoDbTable` | `New-RscQuery -Gql awsNativeDynamoDbTable` | [awsNativeDynamoDbTable](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation DynamoDbTablePointInTimeRestoreWindow` | `New-RscQuery -Gql awsNativeDynamoDbTablePointInTimeRestoreWindow` | [awsNativeDynamoDbTablePointInTimeRestoreWindow](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation EbsVolume` | `New-RscQuery -Gql awsNativeEbsVolume` | [awsNativeEbsVolume](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -279,16 +330,21 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryAwsNative -Operation Ec2InstancesByName` | `New-RscQuery -Gql awsNativeEc2InstancesByName` | [awsNativeEc2InstancesByName](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation IsEbsVolumeSnapshotRestorable` | `New-RscQuery -Gql isAwsNativeEbsVolumeSnapshotRestorable` | [isAwsNativeEbsVolumeSnapshotRestorable](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation IsRdsInstanceLaunchConfigurationValid` | `New-RscQuery -Gql isAwsNativeRdsInstanceLaunchConfigurationValid` | [isAwsNativeRdsInstanceLaunchConfigurationValid](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAwsNative -Operation LambdaFunctionsByRegionFromAws` | `New-RscQuery -Gql allAwsNativeLambdaFunctionsByRegionFromAws` | [allAwsNativeLambdaFunctionsByRegionFromAws](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAwsNative -Operation Outposts` | `New-RscQuery -Gql allAwsNativeOutposts` | [allAwsNativeOutposts](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation RdsExportDefaults` | `New-RscQuery -Gql awsNativeRdsExportDefaults` | [awsNativeRdsExportDefaults](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation RdsExportS3Buckets` | `New-RscQuery -Gql allAwsNativeRdsExportS3Buckets` | [allAwsNativeRdsExportS3Buckets](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation RdsInstance` | `New-RscQuery -Gql awsNativeRdsInstance` | [awsNativeRdsInstance](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation RdsInstances` | `New-RscQuery -Gql awsNativeRdsInstances` | [awsNativeRdsInstances](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation RdsPointInTimeRestoreWindow` | `New-RscQuery -Gql awsNativeRdsPointInTimeRestoreWindow` | [awsNativeRdsPointInTimeRestoreWindow](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAwsNative -Operation Regions` | `New-RscQuery -Gql awsNativeRegions` | [awsNativeRegions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation Root` | `New-RscQuery -Gql awsNativeRoot` | [awsNativeRoot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation S3Bucket` | `New-RscQuery -Gql awsNativeS3Bucket` | [awsNativeS3Bucket](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation ValidateDynamoDbTableNameForRecovery` | `New-RscQuery -Gql validateAwsNativeDynamoDbTableNameForRecovery` | [validateAwsNativeDynamoDbTableNameForRecovery](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation ValidateRdsClusterNameForExport` | `New-RscQuery -Gql validateAwsNativeRdsClusterNameForExport` | [validateAwsNativeRdsClusterNameForExport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAwsNative -Operation ValidateRdsInstanceNameForExport` | `New-RscQuery -Gql validateAwsNativeRdsInstanceNameForExport` | [validateAwsNativeRdsInstanceNameForExport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAwsNative -Operation ValidateVpcForRecovery` | `New-RscQuery -Gql awsNativeValidateVpcForRecovery` | [awsNativeValidateVpcForRecovery](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAwsNative -Operation VpcInfoFromSnapshot` | `New-RscQuery -Gql allAwsNativeVpcInfoFromSnapshot` | [allAwsNativeVpcInfoFromSnapshot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
 [Go to top](#)
 ### Mutations
@@ -332,7 +388,9 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryAzure -Operation CloudAccountTenants` | `New-RscQuery -Gql allAzureCloudAccountTenants` | [allAzureCloudAccountTenants](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation ClusterStorageAccountRedundancy` | `New-RscQuery -Gql azureClusterStorageAccountRedundancy` | [azureClusterStorageAccountRedundancy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation CompareAdObjectAttributes` | `New-RscQuery -Gql compareAzureAdObjectAttributes` | [compareAzureAdObjectAttributes](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAzure -Operation DevOpsCheckIfAuthenticationMechanismValidForOrg` | `New-RscQuery -Gql azureDevOpsCheckIfAuthenticationMechanismValidForOrg` | [azureDevOpsCheckIfAuthenticationMechanismValidForOrg](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation DevOpsConnectionStatusSummary` | `New-RscQuery -Gql azureDevOpsConnectionStatusSummary` | [azureDevOpsConnectionStatusSummary](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAzure -Operation DevOpsDevCollabSnapshotsByRepository` | `New-RscQuery -Gql azureDevOpsDevCollabSnapshotsByRepository` | [azureDevOpsDevCollabSnapshotsByRepository](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation DevOpsOrganization` | `New-RscQuery -Gql azureDevOpsOrganization` | [azureDevOpsOrganization](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation DevOpsOrganizations` | `New-RscQuery -Gql azureDevOpsOrganizations` | [azureDevOpsOrganizations](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation DevOpsOrgsInTenant` | `New-RscQuery -Gql allAzureDevOpsOrgsInTenant` | [allAzureDevOpsOrgsInTenant](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -345,10 +403,13 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryAzure -Operation EncryptionKeys` | `New-RscQuery -Gql allAzureEncryptionKeys` | [allAzureEncryptionKeys](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation ExocomputeConfigsInAccount` | `New-RscQuery -Gql allAzureExocomputeConfigsInAccount` | [allAzureExocomputeConfigsInAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation ExocomputeNetworkSetupTemplate` | `New-RscQuery -Gql azureExocomputeNetworkSetupTemplate` | [azureExocomputeNetworkSetupTemplate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAzure -Operation GenerateDevOpsOnboardingScript` | `New-RscQuery -Gql generateAzureDevOpsOnboardingScript` | [generateAzureDevOpsOnboardingScript](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation HasRelicAdSnapshot` | `New-RscQuery -Gql hasRelicAzureAdSnapshot` | [hasRelicAzureAdSnapshot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation HostedAzureRegions` | `New-RscQuery -Gql allHostedAzureRegions` | [allHostedAzureRegions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation IsStorageAccountNameAvailable` | `New-RscQuery -Gql isAzureStorageAccountNameAvailable` | [isAzureStorageAccountNameAvailable](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAzure -Operation KeyNamesInKeyVault` | `New-RscQuery -Gql keyNamesInAzureKeyVault` | [keyNamesInAzureKeyVault](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation KeyVaultsByRegion` | `New-RscQuery -Gql allAzureKeyVaultsByRegion` | [allAzureKeyVaultsByRegion](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAzure -Operation KeyVersionsForKeyNameInKeyVault` | `New-RscQuery -Gql keyVersionsForKeyNameInAzureKeyVault` | [keyVersionsForKeyNameInAzureKeyVault](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation ListManagementGroupHierarchy` | `New-RscQuery -Gql azureListManagementGroupHierarchy` | [azureListManagementGroupHierarchy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation ListManagementGroups` | `New-RscQuery -Gql azureListManagementGroups` | [azureListManagementGroups](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation LocalExportTargetClusters` | `New-RscQuery -Gql azureLocalExportTargetClusters` | [azureLocalExportTargetClusters](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -388,6 +449,8 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryAzure -Operation ValidateBackupLocationUsableForDevOps` | `New-RscQuery -Gql validateBackupLocationUsableForAzureDevOps` | [validateBackupLocationUsableForAzureDevOps](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation ValidateCloudAccountExocomputeConfigurations` | `New-RscQuery -Gql validateAzureCloudAccountExocomputeConfigurations` | [validateAzureCloudAccountExocomputeConfigurations](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryAzure -Operation ValidateCreateClusterInput` | `New-RscQuery -Gql validateCreateAzureClusterInput` | [validateCreateAzureClusterInput](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAzure -Operation ValidateDevOpsProjectName` | `New-RscQuery -Gql validateAzureDevOpsProjectName` | [validateAzureDevOpsProjectName](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryAzure -Operation ValidateDevOpsRepositoryName` | `New-RscQuery -Gql validateAzureDevOpsRepositoryName` | [validateAzureDevOpsRepositoryName](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
 [Go to top](#)
 ### Mutations
@@ -398,6 +461,9 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationAzure -Operation AddCloudAccountExocomputeConfigurations` | `New-RscMutation -Gql addAzureCloudAccountExocomputeConfigurations` | [addAzureCloudAccountExocomputeConfigurations](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation AddCloudAccountWithoutOauth` | `New-RscMutation -Gql addAzureCloudAccountWithoutOauth` | [addAzureCloudAccountWithoutOauth](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation AddDevOpsCloudAccount` | `New-RscMutation -Gql addAzureDevOpsCloudAccount` | [addAzureDevOpsCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAzure -Operation AddDevOpsCloudAccountWithoutOauth` | `New-RscMutation -Gql addAzureDevOpsCloudAccountWithoutOauth` | [addAzureDevOpsCloudAccountWithoutOauth](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAzure -Operation AddKeyVaultKms` | `New-RscMutation -Gql addAzureKeyVaultKms` | [addAzureKeyVaultKms](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAzure -Operation AddSecureAuthKeyVault` | `New-RscMutation -Gql addSecureAuthAzureKeyVault` | [addSecureAuthAzureKeyVault](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation BackupAdDirectory` | `New-RscMutation -Gql backupAzureAdDirectory` | [backupAzureAdDirectory](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation CloudAccountAddWithCustomerAppInitiate` | `New-RscMutation -Gql azureCloudAccountAddWithCustomerAppInitiate` | [azureCloudAccountAddWithCustomerAppInitiate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation CompleteAdAppSetup` | `New-RscMutation -Gql completeAzureAdAppSetup` | [completeAzureAdAppSetup](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -409,6 +475,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationAzure -Operation CreateCloudNativeRcvStorageSetting` | `New-RscMutation -Gql createCloudNativeRcvAzureStorageSetting` | [createCloudNativeRcvAzureStorageSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation CreateCloudNativeStorageSetting` | `New-RscMutation -Gql createCloudNativeAzureStorageSetting` | [createCloudNativeAzureStorageSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation CreateCluster` | `New-RscMutation -Gql createAzureCluster` | [createAzureCluster](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAzure -Operation CreateOrGetKmsAppId` | `New-RscMutation -Gql createOrGetKmsAzureAppId` | [createOrGetKmsAzureAppId](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation CreateReaderTarget` | `New-RscMutation -Gql createAzureReaderTarget` | [createAzureReaderTarget](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation CreateSaasAppAad` | `New-RscMutation -Gql createAzureSaasAppAad` | [createAzureSaasAppAad](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation CreateTarget` | `New-RscMutation -Gql createAzureTarget` | [createAzureTarget](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -416,15 +483,19 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationAzure -Operation DeleteCloudAccount` | `New-RscMutation -Gql deleteAzureCloudAccount` | [deleteAzureCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation DeleteCloudAccountExocomputeConfigurations` | `New-RscMutation -Gql deleteAzureCloudAccountExocomputeConfigurations` | [deleteAzureCloudAccountExocomputeConfigurations](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation DeleteCloudAccountWithoutOauth` | `New-RscMutation -Gql deleteAzureCloudAccountWithoutOauth` | [deleteAzureCloudAccountWithoutOauth](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAzure -Operation DeleteDataCenterCloudAccount` | `New-RscMutation -Gql deleteAzureDataCenterCloudAccount` | [deleteAzureDataCenterCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation DeleteDevOpsCloudAccount` | `New-RscMutation -Gql deleteAzureDevOpsCloudAccount` | [deleteAzureDevOpsCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAzure -Operation DeleteDevOpsCloudAccountWithoutOauth` | `New-RscMutation -Gql deleteAzureDevOpsCloudAccountWithoutOauth` | [deleteAzureDevOpsCloudAccountWithoutOauth](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation ExcludeStorageAccountContainers` | `New-RscMutation -Gql excludeAzureStorageAccountContainers` | [excludeAzureStorageAccountContainers](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation GetOrCreateByokApp` | `New-RscMutation -Gql getOrCreateByokAzureApp` | [getOrCreateByokAzureApp](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation MapCloudAccountExocomputeSubscription` | `New-RscMutation -Gql mapAzureCloudAccountExocomputeSubscription` | [mapAzureCloudAccountExocomputeSubscription](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation MapCloudAccountToPersistentStorageLocation` | `New-RscMutation -Gql mapAzureCloudAccountToPersistentStorageLocation` | [mapAzureCloudAccountToPersistentStorageLocation](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation OauthConsentComplete` | `New-RscMutation -Gql azureOauthConsentComplete` | [azureOauthConsentComplete](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation OauthConsentKickoff` | `New-RscMutation -Gql azureOauthConsentKickoff` | [azureOauthConsentKickoff](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAzure -Operation RekeyArchivalLocationMasterKeyWithKeyVaultKey` | `New-RscMutation -Gql rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey` | [rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation RestoreAdObjectsWithPasswords` | `New-RscMutation -Gql restoreAzureAdObjectsWithPasswords` | [restoreAzureAdObjectsWithPasswords](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation SetCloudAccountCustomerAppCredentials` | `New-RscMutation -Gql setAzureCloudAccountCustomerAppCredentials` | [setAzureCloudAccountCustomerAppCredentials](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAzure -Operation SetRubrikCustomerAppForAzureDevops` | `New-RscMutation -Gql azureSetRubrikCustomerAppForAzureDevops` | [azureSetRubrikCustomerAppForAzureDevops](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation StartAdAppSetup` | `New-RscMutation -Gql startAzureAdAppSetup` | [startAzureAdAppSetup](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation StartAdAppUpdate` | `New-RscMutation -Gql startAzureAdAppUpdate` | [startAzureAdAppUpdate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation StartCloudAccountOauth` | `New-RscMutation -Gql startAzureCloudAccountOauth` | [startAzureCloudAccountOauth](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -443,11 +514,15 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationAzure -Operation UpdateClusterStorageAccountRedundancy` | `New-RscMutation -Gql updateAzureClusterStorageAccountRedundancy` | [updateAzureClusterStorageAccountRedundancy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation UpdateCustomerAppPermissionForSql` | `New-RscMutation -Gql updateCustomerAppPermissionForAzureSql` | [updateCustomerAppPermissionForAzureSql](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation UpdateDevOpsCloudAccount` | `New-RscMutation -Gql updateAzureDevOpsCloudAccount` | [updateAzureDevOpsCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAzure -Operation UpdateKeyVaultKms` | `New-RscMutation -Gql updateAzureKeyVaultKms` | [updateAzureKeyVaultKms](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAzure -Operation UpdateRcvChildCnpLocation` | `New-RscMutation -Gql updateRcvAzureChildCnpLocation` | [updateRcvAzureChildCnpLocation](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAzure -Operation UpdateReaderLocationMasterKeyWithKeyVaultKey` | `New-RscMutation -Gql updateReaderLocationMasterKeyWithAzureKeyVaultKey` | [updateReaderLocationMasterKeyWithAzureKeyVaultKey](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation UpdateTarget` | `New-RscMutation -Gql updateAzureTarget` | [updateAzureTarget](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation UpdateTenantForSubscription` | `New-RscMutation -Gql azureUpdateTenantForSubscription` | [azureUpdateTenantForSubscription](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation UpgradeCloudAccount` | `New-RscMutation -Gql upgradeAzureCloudAccount` | [upgradeAzureCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation UpgradeCloudAccountPermissionsWithoutOauth` | `New-RscMutation -Gql upgradeAzureCloudAccountPermissionsWithoutOauth` | [upgradeAzureCloudAccountPermissionsWithoutOauth](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationAzure -Operation UpgradeDevOpsCloudAccount` | `New-RscMutation -Gql upgradeAzureDevOpsCloudAccount` | [upgradeAzureDevOpsCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationAzure -Operation UpgradeDevOpsCloudAccountWithoutOauth` | `New-RscMutation -Gql upgradeAzureDevOpsCloudAccountWithoutOauth` | [upgradeAzureDevOpsCloudAccountWithoutOauth](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
 [Go to top](#)
 ## Azure Native domain
@@ -546,6 +621,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | Old (deprecated) | New (recommended) | GraphQL Root Field |
 | --- | --- | --- |
 | `New-RscQueryCertificate -Operation AssignableGlobalCertificates` | `New-RscQuery -Gql assignableGlobalCertificates` | [assignableGlobalCertificates](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryCertificate -Operation AuthoritySettings` | `New-RscQuery -Gql certificateAuthoritySettings` | [certificateAuthoritySettings](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCertificate -Operation Certificates` | `New-RscQuery -Gql certificates` | [certificates](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCertificate -Operation CertificatesWithKey` | `New-RscQuery -Gql certificatesWithKey` | [certificatesWithKey](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCertificate -Operation ClusterCertificates` | `New-RscQuery -Gql clusterCertificates` | [clusterCertificates](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -554,14 +630,17 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryCertificate -Operation GlobalCertificate` | `New-RscQuery -Gql globalCertificate` | [globalCertificate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCertificate -Operation GlobalCertificates` | `New-RscQuery -Gql globalCertificates` | [globalCertificates](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCertificate -Operation Info` | `New-RscQuery -Gql certificateInfo` | [certificateInfo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryCertificate -Operation RunRotationPrechecks` | `New-RscQuery -Gql runCertificateRotationPrechecks` | [runCertificateRotationPrechecks](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCertificate -Operation SigningRequest` | `New-RscQuery -Gql certificateSigningRequest` | [certificateSigningRequest](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCertificate -Operation SigningRequests` | `New-RscQuery -Gql certificateSigningRequests` | [certificateSigningRequests](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryCertificate -Operation Validate` | `New-RscQuery -Gql validateCertificate` | [validateCertificate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
 [Go to top](#)
 ### Mutations
 
 | Old (deprecated) | New (recommended) | GraphQL Root Field |
 | --- | --- | --- |
+| `New-RscMutationCertificate -Operation Add` | `New-RscMutation -Gql addCertificate` | [addCertificate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCertificate -Operation AddClusterCertificate` | `New-RscMutation -Gql addClusterCertificate` | [addClusterCertificate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCertificate -Operation AddGlobalCertificate` | `New-RscMutation -Gql addGlobalCertificate` | [addGlobalCertificate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCertificate -Operation Delete` | `New-RscMutation -Gql deleteCertificate` | [deleteCertificate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -572,6 +651,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationCertificate -Operation SetSso` | `New-RscMutation -Gql setSsoCertificate` | [setSsoCertificate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCertificate -Operation SetWebSigned` | `New-RscMutation -Gql setWebSignedCertificate` | [setWebSignedCertificate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCertificate -Operation Update` | `New-RscMutation -Gql updateCertificate` | [updateCertificate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationCertificate -Operation UpdateAuthoritySettings` | `New-RscMutation -Gql updateCertificateAuthoritySettings` | [updateCertificateAuthoritySettings](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCertificate -Operation UpdateGlobalCertificate` | `New-RscMutation -Gql updateGlobalCertificate` | [updateGlobalCertificate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCertificate -Operation UpdateHost` | `New-RscMutation -Gql updateCertificateHost` | [updateCertificateHost](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
@@ -589,7 +669,9 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryCloudAccount -Operation DevOpsListCurrentPermissions` | `New-RscQuery -Gql devOpsCloudAccountListCurrentPermissions` | [devOpsCloudAccountListCurrentPermissions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCloudAccount -Operation DevOpsListLatestPermissions` | `New-RscQuery -Gql devOpsCloudAccountListLatestPermissions` | [devOpsCloudAccountListLatestPermissions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCloudAccount -Operation ExocomputeMappings` | `New-RscQuery -Gql allCloudAccountExocomputeMappings` | [allCloudAccountExocomputeMappings](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryCloudAccount -Operation ForceDeleteEligibility` | `New-RscQuery -Gql forceDeleteCloudAccountEligibility` | [forceDeleteCloudAccountEligibility](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCloudAccount -Operation GetListFilters` | `New-RscQuery -Gql cloudAccountsGetListFilters` | [cloudAccountsGetListFilters](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryCloudAccount -Operation GetMissingPermissions` | `New-RscQuery -Gql getCloudAccountsMissingPermissions` | [getCloudAccountsMissingPermissions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCloudAccount -Operation IamPairsByAndLocation` | `New-RscQuery -Gql allIamPairsByCloudAccountAndLocation` | [allIamPairsByCloudAccountAndLocation](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCloudAccount -Operation LatestFeaturePermissions` | `New-RscQuery -Gql allLatestFeaturePermissionsForCloudAccounts` | [allLatestFeaturePermissionsForCloudAccounts](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCloudAccount -Operation ListCertificateUsages` | `New-RscQuery -Gql listCertificateUsagesForCloudAccount` | [listCertificateUsagesForCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -603,6 +685,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationCloudAccount -Operation AddGitHub` | `New-RscMutation -Gql addGitHubCloudAccount` | [addGitHubCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudAccount -Operation AssignToCluster` | `New-RscMutation -Gql assignCloudAccountToCluster` | [assignCloudAccountToCluster](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudAccount -Operation DeleteGitHub` | `New-RscMutation -Gql deleteGitHubCloudAccount` | [deleteGitHubCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationCloudAccount -Operation ForceDelete` | `New-RscMutation -Gql forceDeleteCloudAccount` | [forceDeleteCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudAccount -Operation MapExocomputeAccount` | `New-RscMutation -Gql mapCloudAccountExocomputeAccount` | [mapCloudAccountExocomputeAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudAccount -Operation UnmapExocomputeAccount` | `New-RscMutation -Gql unmapCloudAccountExocomputeAccount` | [unmapCloudAccountExocomputeAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudAccount -Operation UpdateCertificateUsages` | `New-RscMutation -Gql updateCertificateUsagesForCloudAccount` | [updateCertificateUsagesForCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -615,6 +698,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 
 | Old (deprecated) | New (recommended) | GraphQL Root Field |
 | --- | --- | --- |
+| `New-RscQueryCloudNative -Operation AccountsForCloudType` | `New-RscQuery -Gql allCloudNativeAccountsForCloudType` | [allCloudNativeAccountsForCloudType](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCloudNative -Operation Application` | `New-RscQuery -Gql cloudNativeApplication` | [cloudNativeApplication](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCloudNative -Operation ApplicationSnapshots` | `New-RscQuery -Gql cloudNativeApplicationSnapshots` | [cloudNativeApplicationSnapshots](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCloudNative -Operation ApplicationWorkloadsByConfigSnapshot` | `New-RscQuery -Gql cloudNativeApplicationWorkloadsByConfigSnapshot` | [cloudNativeApplicationWorkloadsByConfigSnapshot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -653,7 +737,9 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationCloudNative -Operation CheckRbaConnectivity` | `New-RscMutation -Gql cloudNativeCheckRbaConnectivity` | [cloudNativeCheckRbaConnectivity](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudNative -Operation ClearSqlServerBackupCredentials` | `New-RscMutation -Gql clearCloudNativeSqlServerBackupCredentials` | [clearCloudNativeSqlServerBackupCredentials](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudNative -Operation CreateApplication` | `New-RscMutation -Gql createCloudNativeApplication` | [createCloudNativeApplication](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationCloudNative -Operation CreateGcpStorageSetting` | `New-RscMutation -Gql createCloudNativeGcpStorageSetting` | [createCloudNativeGcpStorageSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudNative -Operation CreateLabelRule` | `New-RscMutation -Gql createCloudNativeLabelRule` | [createCloudNativeLabelRule](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationCloudNative -Operation CreateRcvGcpStorageSetting` | `New-RscMutation -Gql createCloudNativeRcvGcpStorageSetting` | [createCloudNativeRcvGcpStorageSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudNative -Operation CreateTagRule` | `New-RscMutation -Gql createCloudNativeTagRule` | [createCloudNativeTagRule](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudNative -Operation DeleteApplication` | `New-RscMutation -Gql deleteCloudNativeApplication` | [deleteCloudNativeApplication](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudNative -Operation DeleteLabelRule` | `New-RscMutation -Gql deleteCloudNativeLabelRule` | [deleteCloudNativeLabelRule](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -666,8 +752,10 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationCloudNative -Operation StartSnapshotsIndexJob` | `New-RscMutation -Gql startCloudNativeSnapshotsIndexJob` | [startCloudNativeSnapshotsIndexJob](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudNative -Operation UpdateApplication` | `New-RscMutation -Gql updateCloudNativeApplication` | [updateCloudNativeApplication](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudNative -Operation UpdateCustomerSettings` | `New-RscMutation -Gql updateCloudNativeCustomerSettings` | [updateCloudNativeCustomerSettings](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationCloudNative -Operation UpdateGcpStorageSetting` | `New-RscMutation -Gql updateCloudNativeGcpStorageSetting` | [updateCloudNativeGcpStorageSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudNative -Operation UpdateIndexingStatus` | `New-RscMutation -Gql updateCloudNativeIndexingStatus` | [updateCloudNativeIndexingStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudNative -Operation UpdateLabelRule` | `New-RscMutation -Gql updateCloudNativeLabelRule` | [updateCloudNativeLabelRule](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationCloudNative -Operation UpdateRcvGcpStorageSetting` | `New-RscMutation -Gql updateCloudNativeRcvGcpStorageSetting` | [updateCloudNativeRcvGcpStorageSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudNative -Operation UpdateRootThreatMonitoringEnablement` | `New-RscMutation -Gql updateCloudNativeRootThreatMonitoringEnablement` | [updateCloudNativeRootThreatMonitoringEnablement](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCloudNative -Operation UpdateTagRule` | `New-RscMutation -Gql updateCloudNativeTagRule` | [updateCloudNativeTagRule](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
@@ -678,6 +766,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 
 | Old (deprecated) | New (recommended) | GraphQL Root Field |
 | --- | --- | --- |
+| `New-RscQueryCluster -Operation AreClusterAlertsPaused` | `New-RscQuery -Gql areClusterAlertsPaused` | [areClusterAlertsPaused](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCluster -Operation CanIgnoreClusterRemovalPrechecks` | `New-RscQuery -Gql canIgnoreClusterRemovalPrechecks` | [canIgnoreClusterRemovalPrechecks](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCluster -Operation CdmClusterConfigNamespaces` | `New-RscQuery -Gql allCdmClusterConfigNamespaces` | [allCdmClusterConfigNamespaces](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryCluster -Operation CdmClusterGlobalConfigParams` | `New-RscQuery -Gql cdmClusterGlobalConfigParams` | [cdmClusterGlobalConfigParams](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -748,6 +837,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationCluster -Operation AddClusterRoute` | `New-RscMutation -Gql addClusterRoute` | [addClusterRoute](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation AddNodesToCloud` | `New-RscMutation -Gql addNodesToCloudCluster` | [addNodesToCloudCluster](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation AddPostgreSqlDb` | `New-RscMutation -Gql addPostgreSQLDbCluster` | [addPostgreSQLDbCluster](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationCluster -Operation BulkRotateClusterEncryptionKey` | `New-RscMutation -Gql bulkRotateClusterEncryptionKey` | [bulkRotateClusterEncryptionKey](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation DeleteClusterRoute` | `New-RscMutation -Gql deleteClusterRoute` | [deleteClusterRoute](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation DeletePostgreSqlDb` | `New-RscMutation -Gql deletePostgreSQLDbCluster` | [deletePostgreSQLDbCluster](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation DeletePostgreSqlDbClusterLiveMount` | `New-RscMutation -Gql deletePostgreSQLDbClusterLiveMount` | [deletePostgreSQLDbClusterLiveMount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -757,6 +847,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationCluster -Operation GenerateClusterRegistrationToken` | `New-RscMutation -Gql generateClusterRegistrationToken` | [generateClusterRegistrationToken](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation MigrateCloudClusterDisks` | `New-RscMutation -Gql migrateCloudClusterDisks` | [migrateCloudClusterDisks](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation PatchPostgreSqlDb` | `New-RscMutation -Gql patchPostgreSQLDbCluster` | [patchPostgreSQLDbCluster](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationCluster -Operation PauseClusterAlerts` | `New-RscMutation -Gql pauseClusterAlerts` | [pauseClusterAlerts](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation PitRestorePostgreSqlDb` | `New-RscMutation -Gql pitRestorePostgreSQLDbCluster` | [pitRestorePostgreSQLDbCluster](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation RecoverCloud` | `New-RscMutation -Gql recoverCloudCluster` | [recoverCloudCluster](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation RefreshPostgreSqlDb` | `New-RscMutation -Gql refreshPostgreSQLDbCluster` | [refreshPostgreSQLDbCluster](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -770,7 +861,9 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationCluster -Operation RestorePostgreSqlDbClusterToSnapshot` | `New-RscMutation -Gql restorePostgreSQLDbClusterToSnapshot` | [restorePostgreSQLDbClusterToSnapshot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation SetClusterKmsKeyId` | `New-RscMutation -Gql setClusterKmsKeyId` | [setClusterKmsKeyId](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation SetMissingClusterStatus` | `New-RscMutation -Gql setMissingClusterStatus` | [setMissingClusterStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationCluster -Operation SyncRotateClusterEncryptionKey` | `New-RscMutation -Gql syncRotateClusterEncryptionKey` | [syncRotateClusterEncryptionKey](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation TakeOnDemandPostgreSqlDbClusterSnapshot` | `New-RscMutation -Gql takeOnDemandPostgreSQLDbClusterSnapshot` | [takeOnDemandPostgreSQLDbClusterSnapshot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationCluster -Operation UnpauseClusterAlerts` | `New-RscMutation -Gql unpauseClusterAlerts` | [unpauseClusterAlerts](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation UpdateClusterDefaultAddress` | `New-RscMutation -Gql updateClusterDefaultAddress` | [updateClusterDefaultAddress](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation UpdateClusterNtpServers` | `New-RscMutation -Gql updateClusterNtpServers` | [updateClusterNtpServers](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationCluster -Operation UpdateClusterPauseStatus` | `New-RscMutation -Gql updateClusterPauseStatus` | [updateClusterPauseStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -856,10 +949,10 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | --- | --- | --- |
 | `New-RscMutationDownload -Operation ActiveDirectorySnapshotFromLocation` | `New-RscMutation -Gql downloadActiveDirectorySnapshotFromLocation` | [downloadActiveDirectorySnapshotFromLocation](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationDownload -Operation AnomalyDetailsCsv` | `New-RscMutation -Gql downloadAnomalyDetailsCsv` | [downloadAnomalyDetailsCsv](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
-| `New-RscMutationDownload -Operation AuditLogCsvAsync` | `New-RscMutation -Gql downloadAuditLogCsvAsync` | [downloadAuditLogCsvAsync](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationDownload -Operation CdmTprConfigurationAsync` | `New-RscMutation -Gql downloadCdmTprConfigurationAsync` | [downloadCdmTprConfigurationAsync](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationDownload -Operation ExchangeSnapshot` | `New-RscMutation -Gql downloadExchangeSnapshot` | [downloadExchangeSnapshot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationDownload -Operation ExchangeSnapshotV2` | `New-RscMutation -Gql downloadExchangeSnapshotV2` | [downloadExchangeSnapshotV2](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationDownload -Operation File` | `New-RscMutation -Gql downloadFile` | [downloadFile](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationDownload -Operation FilesFromFusionComputeSnapshot` | `New-RscMutation -Gql downloadFilesFromFusionComputeSnapshot` | [downloadFilesFromFusionComputeSnapshot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationDownload -Operation FilesetSnapshot` | `New-RscMutation -Gql downloadFilesetSnapshot` | [downloadFilesetSnapshot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationDownload -Operation FilesetSnapshotFromLocation` | `New-RscMutation -Gql downloadFilesetSnapshotFromLocation` | [downloadFilesetSnapshotFromLocation](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -948,6 +1041,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryFileset -Operation Share` | `New-RscQuery -Gql shareFileset` | [shareFileset](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryFileset -Operation Template` | `New-RscQuery -Gql filesetTemplate` | [filesetTemplate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryFileset -Operation Templates` | `New-RscQuery -Gql filesetTemplates` | [filesetTemplates](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryFileset -Operation TemplatesByFids` | `New-RscQuery -Gql filesetTemplatesByFids` | [filesetTemplatesByFids](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryFileset -Operation Windows` | `New-RscQuery -Gql windowsFileset` | [windowsFileset](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
 [Go to top](#)
@@ -973,19 +1067,28 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 
 | Old (deprecated) | New (recommended) | GraphQL Root Field |
 | --- | --- | --- |
+| `New-RscQueryGcp -Operation BigQueryDataset` | `New-RscQuery -Gql gcpBigQueryDataset` | [gcpBigQueryDataset](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryGcp -Operation BigQueryDatasetPointInTimeRecoveryWindow` | `New-RscQuery -Gql gcpBigQueryDatasetPointInTimeRecoveryWindow` | [gcpBigQueryDatasetPointInTimeRecoveryWindow](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryGcp -Operation BigQueryDatasets` | `New-RscQuery -Gql gcpBigQueryDatasets` | [gcpBigQueryDatasets](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation CloudAccountGetProject` | `New-RscQuery -Gql gcpCloudAccountGetProject` | [gcpCloudAccountGetProject](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryGcp -Operation CloudAccountGrantedPermissionsGroups` | `New-RscQuery -Gql gcpCloudAccountGrantedPermissionsGroups` | [gcpCloudAccountGrantedPermissionsGroups](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation CloudAccountMissingPermissionsForAddition` | `New-RscQuery -Gql allGcpCloudAccountMissingPermissionsForAddition` | [allGcpCloudAccountMissingPermissionsForAddition](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation CloudAccountProjectsByFeature` | `New-RscQuery -Gql allGcpCloudAccountProjectsByFeature` | [allGcpCloudAccountProjectsByFeature](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation CloudAccountProjectsForOauth` | `New-RscQuery -Gql allGcpCloudAccountProjectsForOauth` | [allGcpCloudAccountProjectsForOauth](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation CloudSqlInstance` | `New-RscQuery -Gql gcpCloudSqlInstance` | [gcpCloudSqlInstance](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation CloudSqlInstances` | `New-RscQuery -Gql gcpCloudSqlInstances` | [gcpCloudSqlInstances](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation ExocomputeConfigs` | `New-RscQuery -Gql gcpExocomputeConfigs` | [gcpExocomputeConfigs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryGcp -Operation ExocomputePrivateContainerRegistry` | `New-RscQuery -Gql gcpExocomputePrivateContainerRegistry` | [gcpExocomputePrivateContainerRegistry](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation FeaturePermissionsForCloudAccount` | `New-RscQuery -Gql allFeaturePermissionsForGcpCloudAccount` | [allFeaturePermissionsForGcpCloudAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation GetDefaultCredentialsServiceAccount` | `New-RscQuery -Gql gcpGetDefaultCredentialsServiceAccount` | [gcpGetDefaultCredentialsServiceAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation GetResourceSetupTemplate` | `New-RscQuery -Gql gcpGetResourceSetupTemplate` | [gcpGetResourceSetupTemplate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation LatestPermissionsByPermissionsGroup` | `New-RscQuery -Gql allLatestPermissionsByPermissionsGroupGcp` | [allLatestPermissionsByPermissionsGroupGcp](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryGcp -Operation ListAllProjectsForOauth` | `New-RscQuery -Gql gcpListAllProjectsForOauth` | [gcpListAllProjectsForOauth](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryGcp -Operation NativeBuckets` | `New-RscQuery -Gql allGcpNativeBuckets` | [allGcpNativeBuckets](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryGcp -Operation NativeCloudSqlInstanceTiers` | `New-RscQuery -Gql allGcpNativeCloudSqlInstanceTiers` | [allGcpNativeCloudSqlInstanceTiers](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation NativeCompatibleMachineTypes` | `New-RscQuery -Gql allGcpNativeCompatibleMachineTypes` | [allGcpNativeCompatibleMachineTypes](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation NativeNetworks` | `New-RscQuery -Gql allGcpNativeNetworks` | [allGcpNativeNetworks](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryGcp -Operation NativeNetworksByCloudAccountId` | `New-RscQuery -Gql allGcpNativeNetworksByCloudAccountId` | [allGcpNativeNetworksByCloudAccountId](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation NativeProjectsWithAccessibleNetworks` | `New-RscQuery -Gql allGcpNativeProjectsWithAccessibleNetworks` | [allGcpNativeProjectsWithAccessibleNetworks](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation NativeRegions` | `New-RscQuery -Gql allGcpNativeRegions` | [allGcpNativeRegions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation NativeStoredMachineTypes` | `New-RscQuery -Gql allGcpNativeStoredMachineTypes` | [allGcpNativeStoredMachineTypes](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -994,6 +1097,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryGcp -Operation NativeStoredNetworkNamesInProject` | `New-RscQuery -Gql allGcpNativeStoredNetworkNamesInProject` | [allGcpNativeStoredNetworkNamesInProject](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation NativeStoredRegions` | `New-RscQuery -Gql allGcpNativeStoredRegions` | [allGcpNativeStoredRegions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryGcp -Operation NativeStoredRegionsInProject` | `New-RscQuery -Gql allGcpNativeStoredRegionsInProject` | [allGcpNativeStoredRegionsInProject](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryGcp -Operation ValidatePcrServiceAccount` | `New-RscQuery -Gql validateGcpPcrServiceAccount` | [validateGcpPcrServiceAccount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
 [Go to top](#)
 ### Mutations
@@ -1008,6 +1112,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationGcp -Operation CloudAccountOauthComplete` | `New-RscMutation -Gql gcpCloudAccountOauthComplete` | [gcpCloudAccountOauthComplete](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationGcp -Operation CloudAccountOauthInitiate` | `New-RscMutation -Gql gcpCloudAccountOauthInitiate` | [gcpCloudAccountOauthInitiate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationGcp -Operation CloudAccountUpgradeProjects` | `New-RscMutation -Gql gcpCloudAccountUpgradeProjects` | [gcpCloudAccountUpgradeProjects](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationGcp -Operation CreateRcvReaderTarget` | `New-RscMutation -Gql createRcvGcpReaderTarget` | [createRcvGcpReaderTarget](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationGcp -Operation CreateReaderTarget` | `New-RscMutation -Gql createGcpReaderTarget` | [createGcpReaderTarget](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationGcp -Operation CreateTarget` | `New-RscMutation -Gql createGcpTarget` | [createGcpTarget](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationGcp -Operation SetDefaultServiceAccountJwtConfig` | `New-RscMutation -Gql gcpSetDefaultServiceAccountJwtConfig` | [gcpSetDefaultServiceAccountJwtConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1037,9 +1142,13 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | Old (deprecated) | New (recommended) | GraphQL Root Field |
 | --- | --- | --- |
 | `New-RscMutationGcpNative -Operation ExcludeDisksFromInstanceSnapshot` | `New-RscMutation -Gql gcpNativeExcludeDisksFromInstanceSnapshot` | [gcpNativeExcludeDisksFromInstanceSnapshot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationGcpNative -Operation ExportBigQueryDataset` | `New-RscMutation -Gql gcpNativeExportBigQueryDataset` | [gcpNativeExportBigQueryDataset](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationGcpNative -Operation ExportCloudSqlInstance` | `New-RscMutation -Gql gcpNativeExportCloudSqlInstance` | [gcpNativeExportCloudSqlInstance](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationGcpNative -Operation ExportDisk` | `New-RscMutation -Gql gcpNativeExportDisk` | [gcpNativeExportDisk](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationGcpNative -Operation ExportGceInstance` | `New-RscMutation -Gql gcpNativeExportGceInstance` | [gcpNativeExportGceInstance](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationGcpNative -Operation RefreshProjects` | `New-RscMutation -Gql gcpNativeRefreshProjects` | [gcpNativeRefreshProjects](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationGcpNative -Operation RestoreBigQueryDataset` | `New-RscMutation -Gql gcpNativeRestoreBigQueryDataset` | [gcpNativeRestoreBigQueryDataset](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationGcpNative -Operation RestoreCloudSqlInstance` | `New-RscMutation -Gql gcpNativeRestoreCloudSqlInstance` | [gcpNativeRestoreCloudSqlInstance](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationGcpNative -Operation RestoreGceInstance` | `New-RscMutation -Gql gcpNativeRestoreGceInstance` | [gcpNativeRestoreGceInstance](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
 [Go to top](#)
@@ -1074,6 +1183,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationHost -Operation BulkUpdate` | `New-RscMutation -Gql bulkUpdateHost` | [bulkUpdateHost](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationHost -Operation ChangeVfd` | `New-RscMutation -Gql changeVfdOnHost` | [changeVfdOnHost](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationHost -Operation ClearRbsNetworkLimit` | `New-RscMutation -Gql clearHostRbsNetworkLimit` | [clearHostRbsNetworkLimit](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationHost -Operation PromotePostForestRestore` | `New-RscMutation -Gql promoteHostPostForestRestore` | [promoteHostPostForestRestore](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationHost -Operation Refresh` | `New-RscMutation -Gql refreshHost` | [refreshHost](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationHost -Operation SetRbsNetworkLimit` | `New-RscMutation -Gql setHostRbsNetworkLimit` | [setHostRbsNetworkLimit](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
@@ -1304,8 +1414,11 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | --- | --- | --- |
 | `New-RscQueryMisc -Operation ActiveCustomAnalyzers` | `New-RscQuery -Gql activeCustomAnalyzers` | [activeCustomAnalyzers](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation Activities` | `New-RscQuery -Gql activities` | [activities](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation AdForestRestoreChildJobStatuses` | `New-RscQuery -Gql adForestRestoreChildJobStatuses` | [adForestRestoreChildJobStatuses](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation AdGroupMembers` | `New-RscQuery -Gql adGroupMembers` | [adGroupMembers](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation AdVolumeExports` | `New-RscQuery -Gql adVolumeExports` | [adVolumeExports](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation AgentCloudAgents` | `New-RscQuery -Gql agentCloudAgents` | [agentCloudAgents](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation AgentCloudTools` | `New-RscQuery -Gql agentCloudTools` | [agentCloudTools](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation AgentDeploymentSetting` | `New-RscQuery -Gql agentDeploymentSetting` | [agentDeploymentSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation AgentDeploymentSettings` | `New-RscQuery -Gql allAgentDeploymentSettings` | [allAgentDeploymentSettings](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation AllowedOrgAdminOperations` | `New-RscQuery -Gql allAllowedOrgAdminOperations` | [allAllowedOrgAdminOperations](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1328,6 +1441,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation AzureSubnets` | `New-RscQuery -Gql allAzureSubnets` | [allAzureSubnets](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation BackupThrottleSettings` | `New-RscQuery -Gql allBackupThrottleSettings` | [allBackupThrottleSettings](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation BackupWindowsForObjects` | `New-RscQuery -Gql backupWindowsForObjects` | [backupWindowsForObjects](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation BrandLogo` | `New-RscQuery -Gql brandLogo` | [brandLogo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation BrowseCalendar` | `New-RscQuery -Gql browseCalendar` | [browseCalendar](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation BrowseContacts` | `New-RscQuery -Gql browseContacts` | [browseContacts](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation BrowseFolder` | `New-RscQuery -Gql browseFolder` | [browseFolder](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1341,6 +1455,10 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation CdmGuestCredentials` | `New-RscQuery -Gql allCdmGuestCredentials` | [allCdmGuestCredentials](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation CdmInventorySubHierarchyRoot` | `New-RscQuery -Gql cdmInventorySubHierarchyRoot` | [cdmInventorySubHierarchyRoot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation CdmOvaDetails` | `New-RscQuery -Gql allCdmOvaDetails` | [allCdmOvaDetails](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation CdmRbacMigrationStatuses` | `New-RscQuery -Gql cdmRbacMigrationStatuses` | [cdmRbacMigrationStatuses](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation CdmRolesForMigration` | `New-RscQuery -Gql cdmRolesForMigration` | [cdmRolesForMigration](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation CdmSSOGroupsForMigration` | `New-RscQuery -Gql cdmSSOGroupsForMigration` | [cdmSSOGroupsForMigration](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation CdmUsersForMigration` | `New-RscQuery -Gql cdmUsersForMigration` | [cdmUsersForMigration](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation CdmVersionCheck` | `New-RscQuery -Gql cdmVersionCheck` | [cdmVersionCheck](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation CdpVmsInfos` | `New-RscQuery -Gql allCdpVmsInfos` | [allCdpVmsInfos](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation CheckCloudComputeConnectivityJobProgress` | `New-RscQuery -Gql checkCloudComputeConnectivityJobProgress` | [checkCloudComputeConnectivityJobProgress](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1361,6 +1479,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation CloudDirectSiteSettings` | `New-RscQuery -Gql cloudDirectSiteSettings` | [cloudDirectSiteSettings](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation CloudDirectSites` | `New-RscQuery -Gql allCloudDirectSites` | [allCloudDirectSites](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation CloudDirectSystems` | `New-RscQuery -Gql cloudDirectSystems` | [cloudDirectSystems](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation ComplianceTimeSeries` | `New-RscQuery -Gql allComplianceTimeSeries` | [allComplianceTimeSeries](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ConfigResourceCount` | `New-RscQuery -Gql configResourceCount` | [configResourceCount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ConfigResourcePropertyValues` | `New-RscQuery -Gql configResourcePropertyValues` | [configResourcePropertyValues](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ConfigResources` | `New-RscQuery -Gql configResources` | [configResources](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1371,6 +1490,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation Crawls` | `New-RscQuery -Gql crawls` | [crawls](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation CrossAccountPairs` | `New-RscQuery -Gql crossAccountPairs` | [crossAccountPairs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation CrowdStrikeIngestionStatus` | `New-RscQuery -Gql crowdStrikeIngestionStatus` | [crowdStrikeIngestionStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation CsrKeyConfig` | `New-RscQuery -Gql csrKeyConfig` | [csrKeyConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation CurrentIpAddress` | `New-RscQuery -Gql currentIpAddress` | [currentIpAddress](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation CurrentOrg` | `New-RscQuery -Gql currentOrg` | [currentOrg](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation CurrentOrgAuthDomainConfig` | `New-RscQuery -Gql currentOrgAuthDomainConfig` | [currentOrgAuthDomainConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1380,6 +1500,8 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation DashboardSummary` | `New-RscQuery -Gql dashboardSummary` | [dashboardSummary](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation DataAccessStats` | `New-RscQuery -Gql dataAccessStats` | [dataAccessStats](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation DataDiscoveryObjectsCount` | `New-RscQuery -Gql dataDiscoveryObjectsCount` | [dataDiscoveryObjectsCount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation DataLocationsPerKmipServer` | `New-RscQuery -Gql dataLocationsPerKmipServer` | [dataLocationsPerKmipServer](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation DataLocationsPerKmsKeyVault` | `New-RscQuery -Gql dataLocationsPerKmsKeyVault` | [dataLocationsPerKmsKeyVault](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation DataPreview` | `New-RscQuery -Gql dataPreview` | [dataPreview](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation DataProtectionCoverageSummary` | `New-RscQuery -Gql dataProtectionCoverageSummary` | [dataProtectionCoverageSummary](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation DatagovSecDesc` | `New-RscQuery -Gql datagovSecDesc` | [datagovSecDesc](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1400,11 +1522,16 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation DistributionListDigests` | `New-RscQuery -Gql allDistributionListDigests` | [allDistributionListDigests](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation DocumentTypes` | `New-RscQuery -Gql allDocumentTypes` | [allDocumentTypes](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation DocumentTypesDetails` | `New-RscQuery -Gql documentTypesDetails` | [documentTypesDetails](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation DoesEmailDomainAllowlistEntryExist` | `New-RscQuery -Gql doesEmailDomainAllowlistEntryExist` | [doesEmailDomainAllowlistEntryExist](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation EdgeWindowsToolLink` | `New-RscQuery -Gql edgeWindowsToolLink` | [edgeWindowsToolLink](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation EffectiveGpo` | `New-RscQuery -Gql effectiveGpo` | [effectiveGpo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation EffectiveRbacPermissions` | `New-RscQuery -Gql allEffectiveRbacPermissions` | [allEffectiveRbacPermissions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation EffectiveSessionTimeouts` | `New-RscQuery -Gql effectiveSessionTimeouts` | [effectiveSessionTimeouts](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation EmailDomainAllowlistConfig` | `New-RscQuery -Gql emailDomainAllowlistConfig` | [emailDomainAllowlistConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation EntityInsights` | `New-RscQuery -Gql entityInsights` | [entityInsights](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation EventDigests` | `New-RscQuery -Gql allEventDigests` | [allEventDigests](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation EventSeriesOfWorkloadGroup` | `New-RscQuery -Gql eventSeriesOfWorkloadGroup` | [eventSeriesOfWorkloadGroup](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation EventSeriesPermissionInfo` | `New-RscQuery -Gql eventSeriesPermissionInfo` | [eventSeriesPermissionInfo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ExocomputeGetSupportedHealthChecks` | `New-RscQuery -Gql exocomputeGetSupportedHealthChecks` | [exocomputeGetSupportedHealthChecks](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ExocomputeHealthChecks` | `New-RscQuery -Gql exocomputeHealthChecks` | [exocomputeHealthChecks](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ExotaskImageBundle` | `New-RscQuery -Gql exotaskImageBundle` | [exotaskImageBundle](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1412,6 +1539,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation FailedRestoreItemsInfo` | `New-RscQuery -Gql failedRestoreItemsInfo` | [failedRestoreItemsInfo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation FailoverGroupWorkloads` | `New-RscQuery -Gql failoverGroupWorkloads` | [failoverGroupWorkloads](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation FederatedLoginStatus` | `New-RscQuery -Gql federatedLoginStatus` | [federatedLoginStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation FetchedCdmRbacConfigSummaryStats` | `New-RscQuery -Gql fetchedCdmRbacConfigSummaryStats` | [fetchedCdmRbacConfigSummaryStats](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation FileActivities` | `New-RscQuery -Gql allFileActivities` | [allFileActivities](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation FileSchemaResults` | `New-RscQuery -Gql fileSchemaResults` | [fileSchemaResults](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation FileSummariesCount` | `New-RscQuery -Gql fileSummariesCount` | [fileSummariesCount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1432,6 +1560,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation FusionComputeVrm` | `New-RscQuery -Gql fusionComputeVrm` | [fusionComputeVrm](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation FusionComputeVrms` | `New-RscQuery -Gql fusionComputeVrms` | [fusionComputeVrms](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation GeoLocationList` | `New-RscQuery -Gql geoLocationList` | [geoLocationList](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation GetAdForestTransitionAccountSetting` | `New-RscQuery -Gql getAdForestTransitionAccountSetting` | [getAdForestTransitionAccountSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation GetAllRolesInOrgList` | `New-RscQuery -Gql getAllRolesInOrgConnection` | [getAllRolesInOrgConnection](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation GetCdmReleaseDetailsForVersionFromSupportPortal` | `New-RscQuery -Gql getCdmReleaseDetailsForVersionFromSupportPortal` | [getCdmReleaseDetailsForVersionFromSupportPortal](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation GetCdmReleaseDetailsFromSupportPortal` | `New-RscQuery -Gql getCdmReleaseDetailsFromSupportPortal` | [getCdmReleaseDetailsFromSupportPortal](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1454,12 +1583,16 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation GlobalFileSearch` | `New-RscQuery -Gql globalFileSearch` | [globalFileSearch](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation GlobalLockoutConfig` | `New-RscQuery -Gql globalLockoutConfig` | [globalLockoutConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation GlobalMfaSetting` | `New-RscQuery -Gql globalMfaSetting` | [globalMfaSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation GlobalObjectLocations` | `New-RscQuery -Gql globalObjectLocations` | [globalObjectLocations](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation GlobalSearchResults` | `New-RscQuery -Gql globalSearchResults` | [globalSearchResults](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation GlueIcebergInventoryStats` | `New-RscQuery -Gql glueIcebergInventoryStats` | [glueIcebergInventoryStats](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation GlueIcebergTable` | `New-RscQuery -Gql glueIcebergTable` | [glueIcebergTable](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation GpoAlertDetails` | `New-RscQuery -Gql gpoAlertDetails` | [gpoAlertDetails](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation GpoSettingsChangeData` | `New-RscQuery -Gql gpoSettingsChangeData` | [gpoSettingsChangeData](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation GroupsInCurrentAndDescendantOrganization` | `New-RscQuery -Gql groupsInCurrentAndDescendantOrganization` | [groupsInCurrentAndDescendantOrganization](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation GuestCredentials` | `New-RscQuery -Gql guestCredentials` | [guestCredentials](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation GuestCredentialsV2` | `New-RscQuery -Gql guestCredentialsV2` | [guestCredentialsV2](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation HasAnyInventoryItems` | `New-RscQuery -Gql hasAnyInventoryItems` | [hasAnyInventoryItems](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation HasIdpConfigured` | `New-RscQuery -Gql hasIdpConfigured` | [hasIdpConfigured](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation HelpContentSnippets` | `New-RscQuery -Gql helpContentSnippets` | [helpContentSnippets](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation HierarchyObject` | `New-RscQuery -Gql hierarchyObject` | [hierarchyObject](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1477,6 +1610,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation IpWhitelistSettings` | `New-RscQuery -Gql ipWhitelistSettings` | [ipWhitelistSettings](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation IsAppAccessGraphReady` | `New-RscQuery -Gql isAppAccessGraphReady` | [isAppAccessGraphReady](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation IsCloudDirectSharePathValid` | `New-RscQuery -Gql isCloudDirectSharePathValid` | [isCloudDirectSharePathValid](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation IsEmailAllowedByDomainAllowlist` | `New-RscQuery -Gql isEmailAllowedByDomainAllowlist` | [isEmailAllowedByDomainAllowlist](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation IsIdPSetupComplete` | `New-RscQuery -Gql isIdPSetupComplete` | [isIdPSetupComplete](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation IsIdentitySecurityRoleAssignmentComplete` | `New-RscQuery -Gql isIdentitySecurityRoleAssignmentComplete` | [isIdentitySecurityRoleAssignmentComplete](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation IsIpmiEnabled` | `New-RscQuery -Gql isIpmiEnabled` | [isIpmiEnabled](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1490,6 +1624,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation Issues` | `New-RscQuery -Gql issues` | [issues](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation IssuesJobIds` | `New-RscQuery -Gql allIssuesJobIds` | [allIssuesJobIds](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation JobInfo` | `New-RscQuery -Gql jobInfo` | [jobInfo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation KmsInstances` | `New-RscQuery -Gql kmsInstances` | [kmsInstances](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation KnowledgeBaseArticle` | `New-RscQuery -Gql knowledgeBaseArticle` | [knowledgeBaseArticle](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation LacpConfigurations` | `New-RscQuery -Gql lacpConfigurations` | [lacpConfigurations](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation LambdaSettings` | `New-RscQuery -Gql lambdaSettings` | [lambdaSettings](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1500,7 +1635,9 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation ListAllUploadRecords` | `New-RscQuery -Gql listAllUploadRecords` | [listAllUploadRecords](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ListDataAccessIdentities` | `New-RscQuery -Gql listDataAccessIdentities` | [listDataAccessIdentities](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ListLinkedEntitiesForGpo` | `New-RscQuery -Gql listLinkedEntitiesForGpo` | [listLinkedEntitiesForGpo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation ListNasAutomigrationTasks` | `New-RscQuery -Gql listNasAutomigrationTasks` | [listNasAutomigrationTasks](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation LockoutConfig` | `New-RscQuery -Gql lockoutConfig` | [lockoutConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation MandatoryTotpGracePeriod` | `New-RscQuery -Gql mandatoryTotpGracePeriod` | [mandatoryTotpGracePeriod](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation MfaSetting` | `New-RscQuery -Gql mfaSetting` | [mfaSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation MicrosoftGroups` | `New-RscQuery -Gql microsoftGroups` | [microsoftGroups](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation MicrosoftSites` | `New-RscQuery -Gql microsoftSites` | [microsoftSites](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1515,6 +1652,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation NetworkThrottle` | `New-RscQuery -Gql networkThrottle` | [networkThrottle](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation NfAnomalyResults` | `New-RscQuery -Gql nfAnomalyResults` | [nfAnomalyResults](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation NfAnomalyResultsGrouped` | `New-RscQuery -Gql nfAnomalyResultsGrouped` | [nfAnomalyResultsGrouped](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation NodeKeyRotation` | `New-RscQuery -Gql nodeKeyRotation` | [nodeKeyRotation](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation NodeRemovalCancelPermission` | `New-RscQuery -Gql nodeRemovalCancelPermission` | [nodeRemovalCancelPermission](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation NodeToReplace` | `New-RscQuery -Gql nodeToReplace` | [nodeToReplace](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation NodeTunnelStatuses` | `New-RscQuery -Gql nodeTunnelStatuses` | [nodeTunnelStatuses](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1525,16 +1663,32 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation ObjectTagValues` | `New-RscQuery -Gql objectTagValues` | [objectTagValues](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ObjectTypeAccessSummary` | `New-RscQuery -Gql objectTypeAccessSummary` | [objectTypeAccessSummary](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ObjectsAlreadyAssignedToOrgs` | `New-RscQuery -Gql allObjectsAlreadyAssignedToOrgs` | [allObjectsAlreadyAssignedToOrgs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation OktaApplicationSchemas` | `New-RscQuery -Gql oktaApplicationSchemas` | [oktaApplicationSchemas](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation OktaAuthenticators` | `New-RscQuery -Gql oktaAuthenticators` | [oktaAuthenticators](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation OktaBehaviorDetections` | `New-RscQuery -Gql oktaBehaviorDetections` | [oktaBehaviorDetections](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation OktaConfigurationRules` | `New-RscQuery -Gql oktaConfigurationRules` | [oktaConfigurationRules](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation OktaConfigurationSettings` | `New-RscQuery -Gql oktaConfigurationSettings` | [oktaConfigurationSettings](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation OktaGeneralSecuritySettings` | `New-RscQuery -Gql oktaGeneralSecuritySettings` | [oktaGeneralSecuritySettings](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation OktaGroupSchemas` | `New-RscQuery -Gql oktaGroupSchemas` | [oktaGroupSchemas](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation OktaIdentityProviders` | `New-RscQuery -Gql oktaIdentityProviders` | [oktaIdentityProviders](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation OktaIdpRoutingRules` | `New-RscQuery -Gql oktaIdpRoutingRules` | [oktaIdpRoutingRules](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation OktaSchemaAttributes` | `New-RscQuery -Gql oktaSchemaAttributes` | [oktaSchemaAttributes](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation OktaUserSchemas` | `New-RscQuery -Gql oktaUserSchemas` | [oktaUserSchemas](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation Org` | `New-RscQuery -Gql org` | [org](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation Orgs` | `New-RscQuery -Gql orgs` | [orgs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation OrgsByIds` | `New-RscQuery -Gql allOrgsByIds` | [allOrgsByIds](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation OrgsForPrincipal` | `New-RscQuery -Gql orgsForPrincipal` | [orgsForPrincipal](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation OverlapsForOrgAdminPermissions` | `New-RscQuery -Gql allOverlapsForOrgAdminPermissions` | [allOverlapsForOrgAdminPermissions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation OwnersFilterValues` | `New-RscQuery -Gql ownersFilterValues` | [ownersFilterValues](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation PasskeyConfig` | `New-RscQuery -Gql passkeyConfig` | [passkeyConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation PasskeyInfo` | `New-RscQuery -Gql passkeyInfo` | [passkeyInfo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation PatConfigurations` | `New-RscQuery -Gql patConfigurations` | [patConfigurations](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation PausedObjects` | `New-RscQuery -Gql pausedObjects` | [pausedObjects](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation PendingAction` | `New-RscQuery -Gql pendingAction` | [pendingAction](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation PendingActions` | `New-RscQuery -Gql allPendingActions` | [allPendingActions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation PermissionVersionDescriptions` | `New-RscQuery -Gql permissionVersionDescriptions` | [permissionVersionDescriptions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation PersonalAccessToken` | `New-RscQuery -Gql personalAccessToken` | [personalAccessToken](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation PersonalAccessTokens` | `New-RscQuery -Gql personalAccessTokens` | [personalAccessTokens](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation PhoenixRolloutProgress` | `New-RscQuery -Gql phoenixRolloutProgress` | [phoenixRolloutProgress](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation PipelineHealthForTimeRange` | `New-RscQuery -Gql pipelineHealthForTimeRange` | [pipelineHealthForTimeRange](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation PolarisInventorySubHierarchyRoot` | `New-RscQuery -Gql polarisInventorySubHierarchyRoot` | [polarisInventorySubHierarchyRoot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1550,6 +1704,8 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation PolicyViolationsByResource` | `New-RscQuery -Gql policyViolationsByResource` | [policyViolationsByResource](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation PostgreSQLDatabase` | `New-RscQuery -Gql postgreSQLDatabase` | [postgreSQLDatabase](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation PostgreSQLDatabases` | `New-RscQuery -Gql postgreSQLDatabases` | [postgreSQLDatabases](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation PowerPlatformApps` | `New-RscQuery -Gql powerPlatformApps` | [powerPlatformApps](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation PowerPlatformFlows` | `New-RscQuery -Gql powerPlatformFlows` | [powerPlatformFlows](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation PrechecksStatus` | `New-RscQuery -Gql prechecksStatus` | [prechecksStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation PrechecksStatusWithNextJobInfo` | `New-RscQuery -Gql prechecksStatusWithNextJobInfo` | [prechecksStatusWithNextJobInfo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation PrincipalApiPermissions` | `New-RscQuery -Gql principalApiPermissions` | [principalApiPermissions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1583,18 +1739,24 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation RecoveryPlansBasicInfo` | `New-RscQuery -Gql recoveryPlansBasicInfo` | [recoveryPlansBasicInfo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation RecoverySpecs` | `New-RscQuery -Gql recoverySpecs` | [recoverySpecs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation Regions` | `New-RscQuery -Gql regions` | [regions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation RehydratedLocationsOnCdm` | `New-RscQuery -Gql allRehydratedLocationsOnCdm` | [allRehydratedLocationsOnCdm](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation RemediationTypes` | `New-RscQuery -Gql allRemediationTypes` | [allRemediationTypes](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation RemovedNodeDetails` | `New-RscQuery -Gql removedNodeDetails` | [removedNodeDetails](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation ReplicatedObjects` | `New-RscQuery -Gql replicatedObjects` | [replicatedObjects](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ResetTypeOfRemovalJob` | `New-RscQuery -Gql resetTypeOfRemovalJob` | [resetTypeOfRemovalJob](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ResourceGroups` | `New-RscQuery -Gql resourceGroups` | [resourceGroups](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ResourceSpecs` | `New-RscQuery -Gql allResourceSpecs` | [allResourceSpecs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation RoleTemplates` | `New-RscQuery -Gql roleTemplates` | [roleTemplates](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation RscPermsToCdmInfo` | `New-RscQuery -Gql rscPermsToCdmInfo` | [rscPermsToCdmInfo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation RscTagById` | `New-RscQuery -Gql rscTagById` | [rscTagById](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation RscTagUniqueness` | `New-RscQuery -Gql rscTagUniqueness` | [rscTagUniqueness](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation RscTags` | `New-RscQuery -Gql rscTags` | [rscTags](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation RscpUpgradeStatus` | `New-RscQuery -Gql rscpUpgradeStatus` | [rscpUpgradeStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation RvcDeploymentToolLink` | `New-RscQuery -Gql rvcDeploymentToolLink` | [rvcDeploymentToolLink](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation RvcLsOvaDetails` | `New-RscQuery -Gql allRvcLsOvaDetails` | [allRvcLsOvaDetails](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation RvcSsOvaDetails` | `New-RscQuery -Gql allRvcSsOvaDetails` | [allRvcSsOvaDetails](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation S3TablesIcebergInventoryStats` | `New-RscQuery -Gql s3TablesIcebergInventoryStats` | [s3TablesIcebergInventoryStats](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation S3TablesIcebergTable` | `New-RscQuery -Gql s3TablesIcebergTable` | [s3TablesIcebergTable](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation SaasAppCascadingImpact` | `New-RscQuery -Gql saasAppCascadingImpact` | [saasAppCascadingImpact](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation SaasAppOrganizations` | `New-RscQuery -Gql saasAppOrganizations` | [saasAppOrganizations](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation SaasWorkloadMetadataTypes` | `New-RscQuery -Gql saasWorkloadMetadataTypes` | [saasWorkloadMetadataTypes](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1603,10 +1765,10 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation SearchCloudDirectWorkload` | `New-RscQuery -Gql searchCloudDirectWorkload` | [searchCloudDirectWorkload](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation SearchFileByPrefix` | `New-RscQuery -Gql searchFileByPrefix` | [searchFileByPrefix](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation SecurityFeatureSupportedObjectTypes` | `New-RscQuery -Gql allSecurityFeatureSupportedObjectTypes` | [allSecurityFeatureSupportedObjectTypes](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
-| `New-RscQueryMisc -Operation SecurityFeaturesStatuses` | `New-RscQuery -Gql allSecurityFeaturesStatuses` | [allSecurityFeaturesStatuses](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation SelfServeRollingUpgrade` | `New-RscQuery -Gql selfServeRollingUpgrade` | [selfServeRollingUpgrade](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation SensitiveDataSummary` | `New-RscQuery -Gql sensitiveDataSummary` | [sensitiveDataSummary](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation SensitiveFileDetails` | `New-RscQuery -Gql sensitiveFileDetails` | [sensitiveFileDetails](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation ServiceProviderMetadataFields` | `New-RscQuery -Gql serviceProviderMetadataFields` | [serviceProviderMetadataFields](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation SigninLogDetails` | `New-RscQuery -Gql signinLogDetails` | [signinLogDetails](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation SigninLogFilterValues` | `New-RscQuery -Gql signinLogFilterValues` | [signinLogFilterValues](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation SigninLogs` | `New-RscQuery -Gql signinLogs` | [signinLogs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1625,6 +1787,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation SupportPortalRole` | `New-RscQuery -Gql supportPortalRole` | [supportPortalRole](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation SupportUserAccesses` | `New-RscQuery -Gql supportUserAccesses` | [supportUserAccesses](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation TableFilters` | `New-RscQuery -Gql tableFilters` | [tableFilters](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation TaggedObjectsByTagId` | `New-RscQuery -Gql taggedObjectsByTagId` | [taggedObjectsByTagId](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation TaskDetailGroupByList` | `New-RscQuery -Gql taskDetailGroupByConnection` | [taskDetailGroupByConnection](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation TaskDetailList` | `New-RscQuery -Gql taskDetailConnection` | [taskDetailConnection](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation Taskchain` | `New-RscQuery -Gql taskchain` | [taskchain](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1652,6 +1815,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation UserAnalyzerAccess` | `New-RscQuery -Gql userAnalyzerAccess` | [userAnalyzerAccess](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation UserAuditList` | `New-RscQuery -Gql userAuditConnection` | [userAuditConnection](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation UserDetail` | `New-RscQuery -Gql userDetail` | [userDetail](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation UserDevices` | `New-RscQuery -Gql allUserDevices` | [allUserDevices](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation UserFile` | `New-RscQuery -Gql userFile` | [userFile](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation UserFiles` | `New-RscQuery -Gql allUserFiles` | [allUserFiles](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation UserGroups` | `New-RscQuery -Gql userGroups` | [userGroups](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1662,7 +1826,9 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation UsersSummary` | `New-RscQuery -Gql usersSummary` | [usersSummary](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ValidRegionsForDynamoDbRecovery` | `New-RscQuery -Gql allValidRegionsForDynamoDbRecovery` | [allValidRegionsForDynamoDbRecovery](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ValidateAdForestTransition` | `New-RscQuery -Gql validateAdForestTransition` | [validateAdForestTransition](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation ValidateGitHubRepositoryName` | `New-RscQuery -Gql validateGitHubRepositoryName` | [validateGitHubRepositoryName](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ValidateIocEntry` | `New-RscQuery -Gql validateIocEntry` | [validateIocEntry](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation ValidateKmsList` | `New-RscQuery -Gql validateKmsConnection` | [validateKmsConnection](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ValidateOrgName` | `New-RscQuery -Gql validateOrgName` | [validateOrgName](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ValidateOutpostAccountNetwork` | `New-RscQuery -Gql validateOutpostAccountNetwork` | [validateOutpostAccountNetwork](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ValidateRdsExportExocomputePort` | `New-RscQuery -Gql validateRdsExportExocomputePort` | [validateRdsExportExocomputePort](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1672,6 +1838,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation VcdTopLevelDescendants` | `New-RscQuery -Gql vcdTopLevelDescendants` | [vcdTopLevelDescendants](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation VcdVappVms` | `New-RscQuery -Gql vcdVappVms` | [vcdVappVms](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation VcdVapps` | `New-RscQuery -Gql vcdVapps` | [vcdVapps](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation VerifyKmsName` | `New-RscQuery -Gql verifyKmsName` | [verifyKmsName](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation VerifyTotp` | `New-RscQuery -Gql verifyTotp` | [verifyTotp](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ViolationsCategorySummary` | `New-RscQuery -Gql violationsCategorySummary` | [violationsCategorySummary](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation ViolationsEnvironmentSummary` | `New-RscQuery -Gql violationsEnvironmentSummary` | [violationsEnvironmentSummary](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1682,6 +1849,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryMisc -Operation WorkloadAlertSetting` | `New-RscQuery -Gql workloadAlertSetting` | [workloadAlertSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation WorkloadAnomalies` | `New-RscQuery -Gql workloadAnomalies` | [workloadAnomalies](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation WorkloadForeverId` | `New-RscQuery -Gql workloadForeverId` | [workloadForeverId](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryMisc -Operation WorkloadGroupByAtSpecifiedTime` | `New-RscQuery -Gql workloadGroupByAtSpecifiedTime` | [workloadGroupByAtSpecifiedTime](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation WorkloadResourceSpecs` | `New-RscQuery -Gql allWorkloadResourceSpecs` | [allWorkloadResourceSpecs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation WorkloadsProtectionDetails` | `New-RscQuery -Gql workloadsProtectionDetails` | [workloadsProtectionDetails](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryMisc -Operation WorkloadsRecoveryInfo` | `New-RscQuery -Gql allWorkloadsRecoveryInfo` | [allWorkloadsRecoveryInfo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1701,6 +1869,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation AddCloudDirectSystem` | `New-RscMutation -Gql addCloudDirectSystem` | [addCloudDirectSystem](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation AddConfiguredGroupToHierarchy` | `New-RscMutation -Gql addConfiguredGroupToHierarchy` | [addConfiguredGroupToHierarchy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation AddCustomIntelFeed` | `New-RscMutation -Gql addCustomIntelFeed` | [addCustomIntelFeed](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation AddEmailDomainAllowlistEntries` | `New-RscMutation -Gql addEmailDomainAllowlistEntries` | [addEmailDomainAllowlistEntries](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation AddIdentityProvider` | `New-RscMutation -Gql addIdentityProvider` | [addIdentityProvider](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation AddInventoryWorkloads` | `New-RscMutation -Gql addInventoryWorkloads` | [addInventoryWorkloads](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation AddIpWhitelistEntries` | `New-RscMutation -Gql addIpWhitelistEntries` | [addIpWhitelistEntries](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1714,11 +1883,15 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation ApproveTprRequest` | `New-RscMutation -Gql approveTprRequest` | [approveTprRequest](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation ArchiveCrawl` | `New-RscMutation -Gql archiveCrawl` | [archiveCrawl](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation AssignCloudDirectCopySchedule` | `New-RscMutation -Gql assignCloudDirectCopySchedule` | [assignCloudDirectCopySchedule](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation AssignObjectsToTag` | `New-RscMutation -Gql assignObjectsToTag` | [assignObjectsToTag](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation AssignObjectsToTags` | `New-RscMutation -Gql assignObjectsToTags` | [assignObjectsToTags](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation AssignVmName` | `New-RscMutation -Gql assignVmName` | [assignVmName](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation BackupDevOpsRepository` | `New-RscMutation -Gql backupDevOpsRepository` | [backupDevOpsRepository](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation BatchDeassignRoleFromUserGroups` | `New-RscMutation -Gql batchDeassignRoleFromUserGroups` | [batchDeassignRoleFromUserGroups](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation BatchQuarantineOperations` | `New-RscMutation -Gql batchQuarantineOperations` | [batchQuarantineOperations](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation BatchRefreshDomains` | `New-RscMutation -Gql batchRefreshDomains` | [batchRefreshDomains](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation BatchTriggerExocomputeHealthCheck` | `New-RscMutation -Gql batchTriggerExocomputeHealthCheck` | [batchTriggerExocomputeHealthCheck](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation BulkAddKmipServer` | `New-RscMutation -Gql bulkAddKmipServer` | [bulkAddKmipServer](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation BulkCreateFusionComputeVmBackup` | `New-RscMutation -Gql bulkCreateFusionComputeVmBackup` | [bulkCreateFusionComputeVmBackup](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation BulkCreateNasFilesets` | `New-RscMutation -Gql bulkCreateNasFilesets` | [bulkCreateNasFilesets](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation BulkObjectPause` | `New-RscMutation -Gql bulkObjectPause` | [bulkObjectPause](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1742,6 +1915,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation CompleteGitHubAppInstallation` | `New-RscMutation -Gql completeGitHubAppInstallation` | [completeGitHubAppInstallation](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation CompleteGitHubAppRegistration` | `New-RscMutation -Gql completeGitHubAppRegistration` | [completeGitHubAppRegistration](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation CompleteUploadSession` | `New-RscMutation -Gql completeUploadSession` | [completeUploadSession](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation ConfigureLogExport` | `New-RscMutation -Gql configureLogExport` | [configureLogExport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation ConfirmPartUpload` | `New-RscMutation -Gql confirmPartUpload` | [confirmPartUpload](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation CreateAutomatedRestoreMysqldbInstance` | `New-RscMutation -Gql createAutomatedRestoreMysqldbInstance` | [createAutomatedRestoreMysqldbInstance](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation CreateCloudDirectCopySchedule` | `New-RscMutation -Gql createCloudDirectCopySchedule` | [createCloudDirectCopySchedule](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1756,9 +1930,12 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation CreateOnDemandGlueIcebergTableBackup` | `New-RscMutation -Gql createOnDemandGlueIcebergTableBackup` | [createOnDemandGlueIcebergTableBackup](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation CreateOnDemandS3TablesIcebergTableBackup` | `New-RscMutation -Gql createOnDemandS3TablesIcebergTableBackup` | [createOnDemandS3TablesIcebergTableBackup](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation CreateOnDemandVolumeGroupBackup` | `New-RscMutation -Gql createOnDemandVolumeGroupBackup` | [createOnDemandVolumeGroupBackup](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation CreatePasskey` | `New-RscMutation -Gql createPasskey` | [createPasskey](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation CreateRecoveryPlanV2` | `New-RscMutation -Gql createRecoveryPlanV2` | [createRecoveryPlanV2](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation CreateRecoveryScheduleV2` | `New-RscMutation -Gql createRecoveryScheduleV2` | [createRecoveryScheduleV2](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation CreateRecoverySpecs` | `New-RscMutation -Gql createRecoverySpecs` | [createRecoverySpecs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation CreateRscTag` | `New-RscMutation -Gql createRscTag` | [createRscTag](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation CreateS3Bucket` | `New-RscMutation -Gql createS3Bucket` | [createS3Bucket](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation CreateSsoUsers` | `New-RscMutation -Gql createSsoUsers` | [createSsoUsers](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation CreateSupportCase` | `New-RscMutation -Gql createSupportCase` | [createSupportCase](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation CreateVappsInstantRecovery` | `New-RscMutation -Gql createVappsInstantRecovery` | [createVappsInstantRecovery](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1767,7 +1944,10 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation DeactivateCustomAnalyzer` | `New-RscMutation -Gql deactivateCustomAnalyzer` | [deactivateCustomAnalyzer](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeactivateDataType` | `New-RscMutation -Gql deactivateDataType` | [deactivateDataType](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeactivateDocumentAttribute` | `New-RscMutation -Gql deactivateDocumentAttribute` | [deactivateDocumentAttribute](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation DeactivateOthersPat` | `New-RscMutation -Gql deactivateOthersPat` | [deactivateOthersPat](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation DeactivateOwnPat` | `New-RscMutation -Gql deactivateOwnPat` | [deactivateOwnPat](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeleteAdGroupsFromHierarchy` | `New-RscMutation -Gql deleteAdGroupsFromHierarchy` | [deleteAdGroupsFromHierarchy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation DeleteBrandLogo` | `New-RscMutation -Gql deleteBrandLogo` | [deleteBrandLogo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeleteCephSetting` | `New-RscMutation -Gql deleteCephSetting` | [deleteCephSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeleteCloudDirectCopySchedule` | `New-RscMutation -Gql deleteCloudDirectCopySchedule` | [deleteCloudDirectCopySchedule](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeleteCloudDirectGenericS3TenantCredential` | `New-RscMutation -Gql deleteCloudDirectGenericS3TenantCredential` | [deleteCloudDirectGenericS3TenantCredential](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1780,19 +1960,28 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation DeleteIdentityProviderById` | `New-RscMutation -Gql deleteIdentityProviderById` | [deleteIdentityProviderById](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeleteIntelFeed` | `New-RscMutation -Gql deleteIntelFeed` | [deleteIntelFeed](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeleteIpWhitelistEntries` | `New-RscMutation -Gql deleteIpWhitelistEntries` | [deleteIpWhitelistEntries](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation DeleteKmipServer` | `New-RscMutation -Gql deleteKmipServer` | [deleteKmipServer](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation DeleteKmsInstance` | `New-RscMutation -Gql deleteKmsInstance` | [deleteKmsInstance](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeleteMvcProfiles` | `New-RscMutation -Gql deleteMvcProfiles` | [deleteMvcProfiles](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeleteMysqlInstance` | `New-RscMutation -Gql deleteMysqlInstance` | [deleteMysqlInstance](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeleteMysqldbInstanceLiveMount` | `New-RscMutation -Gql deleteMysqldbInstanceLiveMount` | [deleteMysqldbInstanceLiveMount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation DeletePasskey` | `New-RscMutation -Gql deletePasskey` | [deletePasskey](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeleteRecoveryPlansV2` | `New-RscMutation -Gql deleteRecoveryPlansV2` | [deleteRecoveryPlansV2](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeleteRecoveryScheduleV2` | `New-RscMutation -Gql deleteRecoveryScheduleV2` | [deleteRecoveryScheduleV2](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation DeleteRscTag` | `New-RscMutation -Gql deleteRscTag` | [deleteRscTag](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation DeleteUserDevice` | `New-RscMutation -Gql deleteUserDevice` | [deleteUserDevice](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeleteVolumeGroupMount` | `New-RscMutation -Gql deleteVolumeGroupMount` | [deleteVolumeGroupMount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DenyTprRequests` | `New-RscMutation -Gql denyTprRequests` | [denyTprRequests](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DeregisterPrivateContainerRegistry` | `New-RscMutation -Gql deregisterPrivateContainerRegistry` | [deregisterPrivateContainerRegistry](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation DisableEmailDomainAllowlist` | `New-RscMutation -Gql disableEmailDomainAllowlist` | [disableEmailDomainAllowlist](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DisableSupportUserAccess` | `New-RscMutation -Gql disableSupportUserAccess` | [disableSupportUserAccess](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DisableTprOrg` | `New-RscMutation -Gql disableTprOrg` | [disableTprOrg](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation DissolveLegalHold` | `New-RscMutation -Gql dissolveLegalHold` | [dissolveLegalHold](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation EditPasskey` | `New-RscMutation -Gql editPasskey` | [editPasskey](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation EditUserDevice` | `New-RscMutation -Gql editUserDevice` | [editUserDevice](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation EnableAutomaticFmdUpload` | `New-RscMutation -Gql enableAutomaticFmdUpload` | [enableAutomaticFmdUpload](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation EnableDisableAppConsistency` | `New-RscMutation -Gql enableDisableAppConsistency` | [enableDisableAppConsistency](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation EnableEmailDomainAllowlist` | `New-RscMutation -Gql enableEmailDomainAllowlist` | [enableEmailDomainAllowlist](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation EnableSupportUserAccess` | `New-RscMutation -Gql enableSupportUserAccess` | [enableSupportUserAccess](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation EnableTprOrg` | `New-RscMutation -Gql enableTprOrg` | [enableTprOrg](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation EscalateSupportCaseWithComment` | `New-RscMutation -Gql escalateSupportCaseWithComment` | [escalateSupportCaseWithComment](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1812,7 +2001,6 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation InstallIoFilter` | `New-RscMutation -Gql installIoFilter` | [installIoFilter](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation InviteSsoGroup` | `New-RscMutation -Gql inviteSsoGroup` | [inviteSsoGroup](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation LinuxRbsBulkInstall` | `New-RscMutation -Gql linuxRbsBulkInstall` | [linuxRbsBulkInstall](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
-| `New-RscMutationMisc -Operation ListCidrsForComputeSetting` | `New-RscMutation -Gql listCidrsForComputeSetting` | [listCidrsForComputeSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation LockCyberRecovery` | `New-RscMutation -Gql lockCyberRecovery` | [lockCyberRecovery](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation LockUsersByAdmin` | `New-RscMutation -Gql lockUsersByAdmin` | [lockUsersByAdmin](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation LogoutFromRubrikSupportPortal` | `New-RscMutation -Gql logoutFromRubrikSupportPortal` | [logoutFromRubrikSupportPortal](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1830,6 +2018,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation PatchMysqlInstance` | `New-RscMutation -Gql patchMysqlInstance` | [patchMysqlInstance](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation PitRestoreMysqlInstance` | `New-RscMutation -Gql pitRestoreMysqlInstance` | [pitRestoreMysqlInstance](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation ProvisionCloudDirectCloudVm` | `New-RscMutation -Gql provisionCloudDirectCloudVm` | [provisionCloudDirectCloudVm](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation ProvisionCloudDirectContainer` | `New-RscMutation -Gql provisionCloudDirectContainer` | [provisionCloudDirectContainer](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation RecoverCloudDirectMultiPaths` | `New-RscMutation -Gql recoverCloudDirectMultiPaths` | [recoverCloudDirectMultiPaths](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation RecoverCloudDirectNasShare` | `New-RscMutation -Gql recoverCloudDirectNasShare` | [recoverCloudDirectNasShare](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation RecoverCloudDirectPath` | `New-RscMutation -Gql recoverCloudDirectPath` | [recoverCloudDirectPath](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1841,6 +2030,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation RefreshMysqlInstance` | `New-RscMutation -Gql refreshMysqlInstance` | [refreshMysqlInstance](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation RegisterProductInterest` | `New-RscMutation -Gql registerProductInterest` | [registerProductInterest](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation RemoveDisk` | `New-RscMutation -Gql removeDisk` | [removeDisk](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation RemoveEmailDomainAllowlistEntries` | `New-RscMutation -Gql removeEmailDomainAllowlistEntries` | [removeEmailDomainAllowlistEntries](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation RemoveInventoryWorkloads` | `New-RscMutation -Gql removeInventoryWorkloads` | [removeInventoryWorkloads](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation RemoveNodeForReplacement` | `New-RscMutation -Gql removeNodeForReplacement` | [removeNodeForReplacement](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation RemovePrivateEndpointList` | `New-RscMutation -Gql removePrivateEndpointConnection` | [removePrivateEndpointConnection](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1850,6 +2040,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation ReopenSupportCase` | `New-RscMutation -Gql reopenSupportCase` | [reopenSupportCase](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation ReseedLogShippingSecondary` | `New-RscMutation -Gql reseedLogShippingSecondary` | [reseedLogShippingSecondary](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation ResetAllOrgUsersPasswords` | `New-RscMutation -Gql resetAllOrgUsersPasswords` | [resetAllOrgUsersPasswords](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation ResetPasskeys` | `New-RscMutation -Gql resetPasskeys` | [resetPasskeys](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation ResetUsersPasswordsWithUserIds` | `New-RscMutation -Gql resetUsersPasswordsWithUserIds` | [resetUsersPasswordsWithUserIds](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation ResizeDisk` | `New-RscMutation -Gql resizeDisk` | [resizeDisk](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation ResolveAnomaly` | `New-RscMutation -Gql resolveAnomaly` | [resolveAnomaly](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1859,8 +2050,11 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation RetryDownloadPackageJob` | `New-RscMutation -Gql retryDownloadPackageJob` | [retryDownloadPackageJob](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation RevokeAllOrgRoles` | `New-RscMutation -Gql revokeAllOrgRoles` | [revokeAllOrgRoles](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation RunCustomAnalyzer` | `New-RscMutation -Gql runCustomAnalyzer` | [runCustomAnalyzer](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation ScheduleBulkCertRotation` | `New-RscMutation -Gql scheduleBulkCertRotation` | [scheduleBulkCertRotation](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation ScheduleUpgradeBatchJob` | `New-RscMutation -Gql scheduleUpgradeBatchJob` | [scheduleUpgradeBatchJob](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation SetAdForestTransitionAccountSetting` | `New-RscMutation -Gql setAdForestTransitionAccountSetting` | [setAdForestTransitionAccountSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetAnalyzerRisks` | `New-RscMutation -Gql setAnalyzerRisks` | [setAnalyzerRisks](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation SetBrandLogo` | `New-RscMutation -Gql setBrandLogo` | [setBrandLogo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetBundleApprovalStatus` | `New-RscMutation -Gql setBundleApprovalStatus` | [setBundleApprovalStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetCephSettings` | `New-RscMutation -Gql setCephSettings` | [setCephSettings](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetCloudDirectNamespaceOverride` | `New-RscMutation -Gql setCloudDirectNamespaceOverride` | [setCloudDirectNamespaceOverride](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1869,25 +2063,32 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation SetCoordinatorLabels` | `New-RscMutation -Gql setCoordinatorLabels` | [setCoordinatorLabels](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetCustomerTags` | `New-RscMutation -Gql setCustomerTags` | [setCustomerTags](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetDatastoreFreespaceThresholds` | `New-RscMutation -Gql setDatastoreFreespaceThresholds` | [setDatastoreFreespaceThresholds](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation SetFederatedLoginStatus` | `New-RscMutation -Gql setFederatedLoginStatus` | [setFederatedLoginStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetIpWhitelistEnabled` | `New-RscMutation -Gql setIpWhitelistEnabled` | [setIpWhitelistEnabled](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetIpWhitelistSetting` | `New-RscMutation -Gql setIpWhitelistSetting` | [setIpWhitelistSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetIsIdentitySecurityRoleAssignmentComplete` | `New-RscMutation -Gql setIsIdentitySecurityRoleAssignmentComplete` | [setIsIdentitySecurityRoleAssignmentComplete](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetMfaSetting` | `New-RscMutation -Gql setMfaSetting` | [setMfaSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetObjectBackupWindows` | `New-RscMutation -Gql setObjectBackupWindows` | [setObjectBackupWindows](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation SetObjectsTagsAssignment` | `New-RscMutation -Gql setObjectsTagsAssignment` | [setObjectsTagsAssignment](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation SetPasskeyConfig` | `New-RscMutation -Gql setPasskeyConfig` | [setPasskeyConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetPrivateContainerRegistry` | `New-RscMutation -Gql setPrivateContainerRegistry` | [setPrivateContainerRegistry](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetSelfServeRollingUpgrade` | `New-RscMutation -Gql setSelfServeRollingUpgrade` | [setSelfServeRollingUpgrade](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation SetTempServiceProvider` | `New-RscMutation -Gql setTempServiceProvider` | [setTempServiceProvider](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetTotpConfig` | `New-RscMutation -Gql setTotpConfig` | [setTotpConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetUpgradeType` | `New-RscMutation -Gql setUpgradeType` | [setUpgradeType](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetUserLevelTotpEnforcement` | `New-RscMutation -Gql setUserLevelTotpEnforcement` | [setUserLevelTotpEnforcement](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetUserSessionManagementConfig` | `New-RscMutation -Gql setUserSessionManagementConfig` | [setUserSessionManagementConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation SetUserSetting` | `New-RscMutation -Gql setUserSetting` | [setUserSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetWorkloadAlertSetting` | `New-RscMutation -Gql setWorkloadAlertSetting` | [setWorkloadAlertSetting](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetupCdmTotp` | `New-RscMutation -Gql setupCdmTotp` | [setupCdmTotp](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SetupDisk` | `New-RscMutation -Gql setupDisk` | [setupDisk](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation StartCrawl` | `New-RscMutation -Gql startCrawl` | [startCrawl](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation StartDownloadPackageBatchJob` | `New-RscMutation -Gql startDownloadPackageBatchJob` | [startDownloadPackageBatchJob](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation StartExportRdsInstanceJob` | `New-RscMutation -Gql startExportRdsInstanceJob` | [startExportRdsInstanceJob](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation StartFetchCdmRbacConfigJob` | `New-RscMutation -Gql startFetchCdmRbacConfigJob` | [startFetchCdmRbacConfigJob](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation StartGitHubAppSetup` | `New-RscMutation -Gql startGitHubAppSetup` | [startGitHubAppSetup](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation StartInPlaceDataMasking` | `New-RscMutation -Gql startInPlaceDataMasking` | [startInPlaceDataMasking](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation StartMigrateCdmRbacConfigJob` | `New-RscMutation -Gql startMigrateCdmRbacConfigJob` | [startMigrateCdmRbacConfigJob](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation StartPeriodicUpgradePrechecksOnDemandJob` | `New-RscMutation -Gql startPeriodicUpgradePrechecksOnDemandJob` | [startPeriodicUpgradePrechecksOnDemandJob](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation StartRecovery` | `New-RscMutation -Gql startRecovery` | [startRecovery](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation StartRscpPackageDownload` | `New-RscMutation -Gql startRscpPackageDownload` | [startRscpPackageDownload](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1896,7 +2097,6 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation StartSalesforcePermissionAssessment` | `New-RscMutation -Gql startSalesforcePermissionAssessment` | [startSalesforcePermissionAssessment](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation StartUpgradeBatchJob` | `New-RscMutation -Gql startUpgradeBatchJob` | [startUpgradeBatchJob](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation StartVolumeGroupMount` | `New-RscMutation -Gql startVolumeGroupMount` | [startVolumeGroupMount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
-| `New-RscMutationMisc -Operation StopJobInstance` | `New-RscMutation -Gql stopJobInstance` | [stopJobInstance](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation StopJobInstanceFromEventSeries` | `New-RscMutation -Gql stopJobInstanceFromEventSeries` | [stopJobInstanceFromEventSeries](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SubmitTprRequest` | `New-RscMutation -Gql submitTprRequest` | [submitTprRequest](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation SupportPortalLogin` | `New-RscMutation -Gql supportPortalLogin` | [supportPortalLogin](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1905,6 +2105,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation TriggerCloudComputeConnectivityCheck` | `New-RscMutation -Gql triggerCloudComputeConnectivityCheck` | [triggerCloudComputeConnectivityCheck](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation TriggerExocomputeHealthCheck` | `New-RscMutation -Gql triggerExocomputeHealthCheck` | [triggerExocomputeHealthCheck](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UnassignCloudDirectCopySchedule` | `New-RscMutation -Gql unassignCloudDirectCopySchedule` | [unassignCloudDirectCopySchedule](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation UnassignObjectsFromTag` | `New-RscMutation -Gql unassignObjectsFromTag` | [unassignObjectsFromTag](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UninstallGitHubApp` | `New-RscMutation -Gql uninstallGitHubApp` | [uninstallGitHubApp](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UninstallIoFilter` | `New-RscMutation -Gql uninstallIoFilter` | [uninstallIoFilter](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UnlockUsersByAdmin` | `New-RscMutation -Gql unlockUsersByAdmin` | [unlockUsersByAdmin](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1929,6 +2130,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation UpdateDistributionListDigest` | `New-RscMutation -Gql updateDistributionListDigest` | [updateDistributionListDigest](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateDnsServersAndSearchDomains` | `New-RscMutation -Gql updateDnsServersAndSearchDomains` | [updateDnsServersAndSearchDomains](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateDocumentType` | `New-RscMutation -Gql updateDocumentType` | [updateDocumentType](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation UpdateEmailDomainAllowlistEntry` | `New-RscMutation -Gql updateEmailDomainAllowlistEntry` | [updateEmailDomainAllowlistEntry](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateEventDigest` | `New-RscMutation -Gql updateEventDigest` | [updateEventDigest](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateFeed` | `New-RscMutation -Gql updateFeed` | [updateFeed](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateFloatingIps` | `New-RscMutation -Gql updateFloatingIps` | [updateFloatingIps](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1941,19 +2143,23 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationMisc -Operation UpdateIocStatus` | `New-RscMutation -Gql updateIocStatus` | [updateIocStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateIpWhitelist` | `New-RscMutation -Gql updateIpWhitelist` | [updateIpWhitelist](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateIpWhitelistEntry` | `New-RscMutation -Gql updateIpWhitelistEntry` | [updateIpWhitelistEntry](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation UpdateKmipServer` | `New-RscMutation -Gql updateKmipServer` | [updateKmipServer](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateLambdaSettings` | `New-RscMutation -Gql updateLambdaSettings` | [updateLambdaSettings](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateLockoutConfig` | `New-RscMutation -Gql updateLockoutConfig` | [updateLockoutConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
-| `New-RscMutationMisc -Operation UpdateManagedIdentities` | `New-RscMutation -Gql updateManagedIdentities` | [updateManagedIdentities](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateManagedIdentitiesAsync` | `New-RscMutation -Gql updateManagedIdentitiesAsync` | [updateManagedIdentitiesAsync](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation UpdateManualKmsMapping` | `New-RscMutation -Gql updateManualKmsMapping` | [updateManualKmsMapping](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateNetworkThrottle` | `New-RscMutation -Gql updateNetworkThrottle` | [updateNetworkThrottle](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation UpdatePatConfigurations` | `New-RscMutation -Gql updatePatConfigurations` | [updatePatConfigurations](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdatePredefinedDataType` | `New-RscMutation -Gql updatePredefinedDataType` | [updatePredefinedDataType](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateProxmoxEnvironment` | `New-RscMutation -Gql updateProxmoxEnvironment` | [updateProxmoxEnvironment](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateProxyConfig` | `New-RscMutation -Gql updateProxyConfig` | [updateProxyConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdatePureStorageProtectionGroup` | `New-RscMutation -Gql updatePureStorageProtectionGroup` | [updatePureStorageProtectionGroup](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdatePureStorageProtectionGroupVolumeExclusions` | `New-RscMutation -Gql updatePureStorageProtectionGroupVolumeExclusions` | [updatePureStorageProtectionGroupVolumeExclusions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation UpdateReaderLocationMasterKeyWithOwnerLocationKey` | `New-RscMutation -Gql updateReaderLocationMasterKeyWithOwnerLocationKey` | [updateReaderLocationMasterKeyWithOwnerLocationKey](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateRecoveryPlanV2` | `New-RscMutation -Gql updateRecoveryPlanV2` | [updateRecoveryPlanV2](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateRecoveryScheduleV2` | `New-RscMutation -Gql updateRecoveryScheduleV2` | [updateRecoveryScheduleV2](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateRoleAssignments` | `New-RscMutation -Gql updateRoleAssignments` | [updateRoleAssignments](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationMisc -Operation UpdateRscTag` | `New-RscMutation -Gql updateRscTag` | [updateRscTag](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateSupportCase` | `New-RscMutation -Gql updateSupportCase` | [updateSupportCase](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateSupportUserAccess` | `New-RscMutation -Gql updateSupportUserAccess` | [updateSupportUserAccess](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMisc -Operation UpdateTprConfiguration` | `New-RscMutation -Gql updateTprConfiguration` | [updateTprConfiguration](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -1995,7 +2201,6 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | --- | --- | --- |
 | `New-RscMutationMongo -Operation AddOpsManagerManagedSource` | `New-RscMutation -Gql addOpsManagerManagedMongoSource` | [addOpsManagerManagedMongoSource](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMongo -Operation AddSource` | `New-RscMutation -Gql addMongoSource` | [addMongoSource](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
-| `New-RscMutationMongo -Operation CreateOnDemandDatabaseBackup` | `New-RscMutation -Gql createOnDemandMongoDatabaseBackup` | [createOnDemandMongoDatabaseBackup](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMongo -Operation CreateOnDemandDatabaseBackupV2` | `New-RscMutation -Gql createOnDemandMongoDatabaseBackupV2` | [createOnDemandMongoDatabaseBackupV2](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMongo -Operation CreateOpsManagerManagedSourceOnDemandSnapshot` | `New-RscMutation -Gql createOpsManagerManagedMongoSourceOnDemandSnapshot` | [createOpsManagerManagedMongoSourceOnDemandSnapshot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationMongo -Operation DeleteSource` | `New-RscMutation -Gql deleteMongoSource` | [deleteMongoSource](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -2391,10 +2596,17 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 
 | Old (deprecated) | New (recommended) | GraphQL Root Field |
 | --- | --- | --- |
+| `New-RscQueryPolicy -Operation AgentCloudPolicies` | `New-RscQuery -Gql agentCloudPolicies` | [agentCloudPolicies](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryPolicy -Operation AgentCloudPolicy` | `New-RscQuery -Gql agentCloudPolicy` | [agentCloudPolicy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryPolicy -Operation AgentCloudPolicyCategories` | `New-RscQuery -Gql allAgentCloudPolicyCategories` | [allAgentCloudPolicyCategories](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryPolicy -Operation AgentCloudPolicyDrafts` | `New-RscQuery -Gql allAgentCloudPolicyDrafts` | [allAgentCloudPolicyDrafts](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryPolicy -Operation AgentCloudPolicyPacks` | `New-RscQuery -Gql agentCloudPolicyPacks` | [agentCloudPolicyPacks](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryPolicy -Operation CustomTprPolicies` | `New-RscQuery -Gql customTprPolicies` | [customTprPolicies](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryPolicy -Operation HaPolicies` | `New-RscQuery -Gql haPolicies` | [haPolicies](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryPolicy -Operation HarmfulLifecyclePolicies` | `New-RscQuery -Gql harmfulLifecyclePolicies` | [harmfulLifecyclePolicies](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryPolicy -Operation IsValidTprPolicyName` | `New-RscQuery -Gql isValidTprPolicyName` | [isValidTprPolicyName](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryPolicy -Operation OktaDeviceAssurancePolicies` | `New-RscQuery -Gql oktaDeviceAssurancePolicies` | [oktaDeviceAssurancePolicies](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryPolicy -Operation OktaDeviceAssurancePolicyConditions` | `New-RscQuery -Gql oktaDeviceAssurancePolicyConditions` | [oktaDeviceAssurancePolicyConditions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryPolicy -Operation OrgSecurityPolicy` | `New-RscQuery -Gql orgSecurityPolicy` | [orgSecurityPolicy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryPolicy -Operation PasswordComplexityPolicy` | `New-RscQuery -Gql passwordComplexityPolicy` | [passwordComplexityPolicy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryPolicy -Operation Policies` | `New-RscQuery -Gql policies` | [policies](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -2417,21 +2629,27 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 
 | Old (deprecated) | New (recommended) | GraphQL Root Field |
 | --- | --- | --- |
+| `New-RscMutationPolicy -Operation AddAgentCloudPolicyPacks` | `New-RscMutation -Gql addAgentCloudPolicyPacks` | [addAgentCloudPolicyPacks](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation AddPolicyObjects` | `New-RscMutation -Gql addPolicyObjects` | [addPolicyObjects](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation BulkUpdatePolicyViolations` | `New-RscMutation -Gql bulkUpdatePolicyViolations` | [bulkUpdatePolicyViolations](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationPolicy -Operation CreateAgentCloudPolicies` | `New-RscMutation -Gql createAgentCloudPolicies` | [createAgentCloudPolicies](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation CreatePolicy` | `New-RscMutation -Gql createPolicy` | [createPolicy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation CreateSecurityPolicy` | `New-RscMutation -Gql createSecurityPolicy` | [createSecurityPolicy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation CreateTprPolicy` | `New-RscMutation -Gql createTprPolicy` | [createTprPolicy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation DeactivatePolicy` | `New-RscMutation -Gql deactivatePolicy` | [deactivatePolicy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationPolicy -Operation DeleteAgentCloudPolicies` | `New-RscMutation -Gql deleteAgentCloudPolicies` | [deleteAgentCloudPolicies](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation DeleteSecurityPolicy` | `New-RscMutation -Gql deleteSecurityPolicy` | [deleteSecurityPolicy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation DeleteTprPolicy` | `New-RscMutation -Gql deleteTprPolicy` | [deleteTprPolicy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation ExportPolicyViolationsCsv` | `New-RscMutation -Gql exportPolicyViolationsCsv` | [exportPolicyViolationsCsv](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation FailoverHaPolicy` | `New-RscMutation -Gql failoverHaPolicy` | [failoverHaPolicy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation GetHealthMonitorPolicyStatus` | `New-RscMutation -Gql getHealthMonitorPolicyStatus` | [getHealthMonitorPolicyStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationPolicy -Operation RefreshHarmfulLifecyclePolicies` | `New-RscMutation -Gql refreshHarmfulLifecyclePolicies` | [refreshHarmfulLifecyclePolicies](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationPolicy -Operation RemoveAgentCloudPolicyPacks` | `New-RscMutation -Gql removeAgentCloudPolicyPacks` | [removeAgentCloudPolicyPacks](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation RemovePolicyObjects` | `New-RscMutation -Gql removePolicyObjects` | [removePolicyObjects](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation SeedEnabledPolicies` | `New-RscMutation -Gql seedEnabledPolicies` | [seedEnabledPolicies](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation SeedInitialPolicies` | `New-RscMutation -Gql seedInitialPolicies` | [seedInitialPolicies](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation SetPasswordComplexityPolicy` | `New-RscMutation -Gql setPasswordComplexityPolicy` | [setPasswordComplexityPolicy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationPolicy -Operation UpdateAgentCloudPolicies` | `New-RscMutation -Gql updateAgentCloudPolicies` | [updateAgentCloudPolicies](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation UpdateAutoEnablePolicyClusterConfig` | `New-RscMutation -Gql updateAutoEnablePolicyClusterConfig` | [updateAutoEnablePolicyClusterConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation UpdateHealthMonitorPolicyStatus` | `New-RscMutation -Gql updateHealthMonitorPolicyStatus` | [updateHealthMonitorPolicyStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationPolicy -Operation UpdateOrgSecurityPolicy` | `New-RscMutation -Gql updateOrgSecurityPolicy` | [updateOrgSecurityPolicy](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -2491,10 +2709,15 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | --- | --- | --- |
 | `New-RscQueryRcv -Operation AccountEntitlement` | `New-RscQuery -Gql rcvAccountEntitlement` | [rcvAccountEntitlement](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryRcv -Operation AccountEntitlements` | `New-RscQuery -Gql allRcvAccountEntitlements` | [allRcvAccountEntitlements](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryRcv -Operation ClusterLocations` | `New-RscQuery -Gql clusterRcvLocations` | [clusterRcvLocations](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryRcv -Operation CustomerSpecificString` | `New-RscQuery -Gql rcvCustomerSpecificString` | [rcvCustomerSpecificString](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryRcv -Operation CustomerZonesDetailsList` | `New-RscQuery -Gql customerRcvZonesDetailsList` | [customerRcvZonesDetailsList](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryRcv -Operation EntitlementRunways` | `New-RscQuery -Gql allRcvEntitlementRunways` | [allRcvEntitlementRunways](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryRcv -Operation IsTriggerGrsTprConfigured` | `New-RscQuery -Gql isTriggerRcvGrsTprConfigured` | [isTriggerRcvGrsTprConfigured](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryRcv -Operation MigrationInfo` | `New-RscQuery -Gql allRcvMigrationInfo` | [allRcvMigrationInfo](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryRcv -Operation PrivateEndpointConnections` | `New-RscQuery -Gql allRcvPrivateEndpointConnections` | [allRcvPrivateEndpointConnections](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryRcv -Operation ReaderOwnerEncryptionKey` | `New-RscQuery -Gql readerRcvOwnerEncryptionKey` | [readerRcvOwnerEncryptionKey](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryRcv -Operation Regions` | `New-RscQuery -Gql rcvRegions` | [rcvRegions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
 [Go to top](#)
 ### Mutations
@@ -2504,6 +2727,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationRcv -Operation ApprovePrivateEndpoint` | `New-RscMutation -Gql approveRcvPrivateEndpoint` | [approveRcvPrivateEndpoint](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationRcv -Operation CreateLocationsFromTemplate` | `New-RscMutation -Gql createRcvLocationsFromTemplate` | [createRcvLocationsFromTemplate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationRcv -Operation CreatePrivateEndpointApprovalRequest` | `New-RscMutation -Gql createRcvPrivateEndpointApprovalRequest` | [createRcvPrivateEndpointApprovalRequest](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationRcv -Operation TriggerGrsCustomFailover` | `New-RscMutation -Gql triggerRcvGrsCustomFailover` | [triggerRcvGrsCustomFailover](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationRcv -Operation UpdateDestinationRoleForMigration` | `New-RscMutation -Gql updateDestinationRoleForRcvMigration` | [updateDestinationRoleForRcvMigration](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationRcv -Operation UpdateEncryptionKeyForMigration` | `New-RscMutation -Gql updateEncryptionKeyForRcvMigration` | [updateEncryptionKeyForRcvMigration](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationRcv -Operation UpdatePrivateEndpoint` | `New-RscMutation -Gql updateRcvPrivateEndpoint` | [updateRcvPrivateEndpoint](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -2543,6 +2767,8 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 
 | Old (deprecated) | New (recommended) | GraphQL Root Field |
 | --- | --- | --- |
+| `New-RscQueryReport -Operation ChartData` | `New-RscQuery -Gql reportChartData` | [reportChartData](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryReport -Operation Chema` | `New-RscQuery -Gql reportSchema` | [reportSchema](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation CloudDirectEventSeriesTask` | `New-RscQuery -Gql cloudDirectEventSeriesTaskReport` | [cloudDirectEventSeriesTaskReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation CloudDirectJobRecentErrors` | `New-RscQuery -Gql cloudDirectJobRecentErrorsReport` | [cloudDirectJobRecentErrorsReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation ClusterMigrationCount` | `New-RscQuery -Gql clusterReportMigrationCount` | [clusterReportMigrationCount](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -2554,15 +2780,21 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQueryReport -Operation DatabaseLogForCluster` | `New-RscQuery -Gql databaseLogReportForCluster` | [databaseLogReportForCluster](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation DatabaseLogingPropertiesForCluster` | `New-RscQuery -Gql databaseLogReportingPropertiesForCluster` | [databaseLogReportingPropertiesForCluster](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation GenerateCloudDirectTask` | `New-RscQuery -Gql generateCloudDirectTaskReport` | [generateCloudDirectTaskReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryReport -Operation GenerateNasMigration` | `New-RscQuery -Gql generateNasMigrationReport` | [generateNasMigrationReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation HealthCheckError` | `New-RscQuery -Gql healthCheckErrorReport` | [healthCheckErrorReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation Objects` | `New-RscQuery -Gql reportObjects` | [reportObjects](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryReport -Operation PolarisConfig` | `New-RscQuery -Gql polarisReportConfig` | [polarisReportConfig](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryReport -Operation PolarisTableIntrospection` | `New-RscQuery -Gql polarisReportTableIntrospection` | [polarisReportTableIntrospection](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryReport -Operation Polarischema` | `New-RscQuery -Gql polarisReportSchema` | [polarisReportSchema](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation Recovery` | `New-RscQuery -Gql recoveryReport` | [recoveryReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryReport -Operation RscConfigs` | `New-RscQuery -Gql allRscReportConfigs` | [allRscReportConfigs](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation ScheduledReport` | `New-RscQuery -Gql scheduledReport` | [scheduledReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation ScheduledReports` | `New-RscQuery -Gql scheduledReports` | [scheduledReports](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation SkippedTeamsSite` | `New-RscQuery -Gql skippedTeamsSiteReport` | [skippedTeamsSiteReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation Sonar` | `New-RscQuery -Gql sonarReport` | [sonarReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation SonarContent` | `New-RscQuery -Gql sonarContentReport` | [sonarContentReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation SonarRow` | `New-RscQuery -Gql sonarReportRow` | [sonarReportRow](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQueryReport -Operation TableData` | `New-RscQuery -Gql reportTableData` | [reportTableData](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQueryReport -Operation TemplatesByCategories` | `New-RscQuery -Gql allReportTemplatesByCategories` | [allReportTemplatesByCategories](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
 [Go to top](#)
@@ -2570,6 +2802,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 
 | Old (deprecated) | New (recommended) | GraphQL Root Field |
 | --- | --- | --- |
+| `New-RscMutationReport -Operation CreatePolaris` | `New-RscMutation -Gql createPolarisReport` | [createPolarisReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationReport -Operation CreateScheduled` | `New-RscMutation -Gql createScheduledReport` | [createScheduledReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationReport -Operation DeleteCustom` | `New-RscMutation -Gql deleteCustomReport` | [deleteCustomReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationReport -Operation DeleteScheduledReport` | `New-RscMutation -Gql deleteScheduledReport` | [deleteScheduledReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -2578,6 +2811,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscMutationReport -Operation SendScheduledReportAsync` | `New-RscMutation -Gql sendScheduledReportAsync` | [sendScheduledReportAsync](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationReport -Operation StartClusterMigrationJob` | `New-RscMutation -Gql startClusterReportMigrationJob` | [startClusterReportMigrationJob](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationReport -Operation UpdateDatabaseLogingPropertiesForCluster` | `New-RscMutation -Gql updateDatabaseLogReportingPropertiesForCluster` | [updateDatabaseLogReportingPropertiesForCluster](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscMutationReport -Operation UpdatePolaris` | `New-RscMutation -Gql updatePolarisReport` | [updatePolarisReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationReport -Operation UpdateScheduledReport` | `New-RscMutation -Gql updateScheduledReport` | [updateScheduledReport](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 
 [Go to top](#)
@@ -2768,6 +3002,7 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 | `New-RscQuerySnapshot -Operation CloudDirect` | `New-RscQuery -Gql cloudDirectSnapshot` | [cloudDirectSnapshot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQuerySnapshot -Operation CloudDirectExclusions` | `New-RscQuery -Gql cloudDirectSnapshotExclusions` | [cloudDirectSnapshotExclusions](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQuerySnapshot -Operation CloudDirects` | `New-RscQuery -Gql cloudDirectSnapshots` | [cloudDirectSnapshots](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
+| `New-RscQuerySnapshot -Operation DevOpsObjectsWithClosest` | `New-RscQuery -Gql devOpsObjectsWithClosestSnapshot` | [devOpsObjectsWithClosestSnapshot](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQuerySnapshot -Operation EmailSearch` | `New-RscQuery -Gql snapshotEmailSearch` | [snapshotEmailSearch](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQuerySnapshot -Operation EventSearch` | `New-RscQuery -Gql snapshotEventSearch` | [snapshotEventSearch](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscQuerySnapshot -Operation FilesDelta` | `New-RscQuery -Gql snapshotFilesDelta` | [snapshotFilesDelta](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
@@ -3151,14 +3386,11 @@ Numbers in parentheses indicate the number of queries and mutations in the domai
 
 | Old (deprecated) | New (recommended) | GraphQL Root Field |
 | --- | --- | --- |
-| `New-RscMutationWebhook -Operation Create` | `New-RscMutation -Gql createWebhook` | [createWebhook](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationWebhook -Operation CreateV2` | `New-RscMutation -Gql createWebhookV2` | [createWebhookV2](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
-| `New-RscMutationWebhook -Operation Delete` | `New-RscMutation -Gql deleteWebhook` | [deleteWebhook](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationWebhook -Operation DeleteV2` | `New-RscMutation -Gql deleteWebhookV2` | [deleteWebhookV2](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationWebhook -Operation GeneratePreviewMessageForTemplate` | `New-RscMutation -Gql generatePreviewMessageForWebhookTemplate` | [generatePreviewMessageForWebhookTemplate](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationWebhook -Operation SendTestMessageTo` | `New-RscMutation -Gql sendTestMessageToWebhook` | [sendTestMessageToWebhook](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationWebhook -Operation SendTestMessageToExisting` | `New-RscMutation -Gql sendTestMessageToExistingWebhook` | [sendTestMessageToExistingWebhook](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
-| `New-RscMutationWebhook -Operation Test` | `New-RscMutation -Gql testWebhook` | [testWebhook](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationWebhook -Operation TestExisting` | `New-RscMutation -Gql testExistingWebhook` | [testExistingWebhook](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationWebhook -Operation Update` | `New-RscMutation -Gql updateWebhook` | [updateWebhook](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |
 | `New-RscMutationWebhook -Operation UpdateStatus` | `New-RscMutation -Gql updateWebhookStatus` | [updateWebhookStatus](https://rubrikinc.github.io/rubrik-api-documentation/schema/reference/query.doc.html) |

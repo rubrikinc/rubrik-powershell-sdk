@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 18
+    /// Create a new RscQuery object for any of the 22
     /// operations in the 'Archival' API domain:
-    /// ArchivalPerObjectInfo, Entities, FailoverGroupLocations, FeaturePermissionForDataCenterRoleBased, HierarchyObjectRecoveryTarget, IsTotpMandatoryInTargetVersion, LocationForecastRefreshStatus, LocationForecasts, LocationsForFailoverGroup, Migration, PerObjectInfo, RcsLocationsConsumptionStats, ReaderInfo, StorageUsage, Target, TargetMapping, TargetMappings, or Targets.
+    /// ArchivalPerObjectInfo, BandwidthStats, CnpGroupsEncryptionDetails, Entities, FailoverGroupLocations, FeaturePermissionForDataCenterRoleBased, HierarchyObjectRecoveryTarget, IsTotpMandatoryInTargetVersion, LocationEncryptionDetails, LocationForecastRefreshStatus, LocationForecasts, LocationLag, LocationsForFailoverGroup, Migration, PerObjectInfo, RcsLocationsConsumptionStats, ReaderInfo, StorageUsage, Target, TargetMapping, TargetMappings, or Targets.
     /// </summary>
     /// <description>
     /// New-RscQueryArchival creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 18 operations
+    /// There are 22 operations
     /// in the 'Archival' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: ArchivalPerObjectInfo, Entities, FailoverGroupLocations, FeaturePermissionForDataCenterRoleBased, HierarchyObjectRecoveryTarget, IsTotpMandatoryInTargetVersion, LocationForecastRefreshStatus, LocationForecasts, LocationsForFailoverGroup, Migration, PerObjectInfo, RcsLocationsConsumptionStats, ReaderInfo, StorageUsage, Target, TargetMapping, TargetMappings, or Targets.
+    /// one of: ArchivalPerObjectInfo, BandwidthStats, CnpGroupsEncryptionDetails, Entities, FailoverGroupLocations, FeaturePermissionForDataCenterRoleBased, HierarchyObjectRecoveryTarget, IsTotpMandatoryInTargetVersion, LocationEncryptionDetails, LocationForecastRefreshStatus, LocationForecasts, LocationLag, LocationsForFailoverGroup, Migration, PerObjectInfo, RcsLocationsConsumptionStats, ReaderInfo, StorageUsage, Target, TargetMapping, TargetMappings, or Targets.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -122,6 +122,87 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: ArchivalObjectInfoConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the BandwidthStats operation
+    /// of the 'Archival' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Archival
+    /// # API Operation: BandwidthStats
+    /// 
+    /// $query = New-RscQueryArchival -Operation BandwidthStats
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	bandwidthType = $someArchivalBandwidthStatsRequestType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ArchivalBandwidthStatsRequestType]) for enum values.
+    /// 	# REQUIRED
+    /// 	clusterUuid = $someString
+    /// 	# OPTIONAL
+    /// 	dataLocationId = $someString
+    /// 	# OPTIONAL
+    /// 	range = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ArchivalBandwidthStatsReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CnpGroupsEncryptionDetails operation
+    /// of the 'Archival' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Archival
+    /// # API Operation: CnpGroupsEncryptionDetails
+    /// 
+    /// $query = New-RscQueryArchival -Operation CnpGroupsEncryptionDetails
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.nameSearchPrefix = $someString
+    /// # OPTIONAL
+    /// $query.Var.cloudTypeFilter = @(
+    /// 	$someTargetType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TargetType]) for enum values.
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someQueryArchivalLocationsEncryptionDetailsSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.QueryArchivalLocationsEncryptionDetailsSortByField]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CnpArchivalGroupEncryptionDetailsConnection
     /// 
     /// 
     /// 
@@ -312,6 +393,62 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the LocationEncryptionDetails operation
+    /// of the 'Archival' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Archival
+    /// # API Operation: LocationEncryptionDetails
+    /// 
+    /// $query = New-RscQueryArchival -Operation LocationEncryptionDetails
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.nameSearchPrefix = $someString
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someQueryArchivalLocationsEncryptionDetailsSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.QueryArchivalLocationsEncryptionDetailsSortByField]) for enum values.
+    /// # REQUIRED
+    /// $query.Var.archivalLocationRekeyStatusFilterArg = @(
+    /// 	$someArchivalLocationEncryptionJobStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ArchivalLocationEncryptionJobStatus]) for enum values.
+    /// )
+    /// # REQUIRED
+    /// $query.Var.archivalLocationRotationStatusFilterArg = @(
+    /// 	$someArchivalLocationEncryptionJobStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ArchivalLocationEncryptionJobStatus]) for enum values.
+    /// )
+    /// # REQUIRED
+    /// $query.Var.archivalLocationKeyTypeFilterArg = @(
+    /// 	$someArchivalLocationEncryptionKeyType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ArchivalLocationEncryptionKeyType]) for enum values.
+    /// )
+    /// # REQUIRED
+    /// $query.Var.archivalLocationEncryptionStatusFilterArg = @(
+    /// 	$someArchivalLocationEncryptionStatusFilter # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ArchivalLocationEncryptionStatusFilter]) for enum values.
+    /// )
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ArchivalLocationEncryptionDetailsConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the LocationForecastRefreshStatus operation
     /// of the 'Archival' API domain.
     /// <code>
@@ -361,6 +498,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: List&lt;ArchivalLocationForecast&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the LocationLag operation
+    /// of the 'Archival' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Archival
+    /// # API Operation: LocationLag
+    /// 
+    /// $query = New-RscQueryArchival -Operation LocationLag
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	locationId = $someString
+    /// 	# OPTIONAL
+    /// 	lookBackWindow = $someLookBackWindow # Call [Enum]::GetValues([RubrikSecurityCloud.Types.LookBackWindow]) for enum values.
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;ArchivalLag&gt;
     /// 
     /// 
     /// 
@@ -769,13 +939,17 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             ValueFromPipeline = true)]
             [ValidateSet(
                 "ArchivalPerObjectInfo",
+                "BandwidthStats",
+                "CnpGroupsEncryptionDetails",
                 "Entities",
                 "FailoverGroupLocations",
                 "FeaturePermissionForDataCenterRoleBased",
                 "HierarchyObjectRecoveryTarget",
                 "IsTotpMandatoryInTargetVersion",
+                "LocationEncryptionDetails",
                 "LocationForecastRefreshStatus",
                 "LocationForecasts",
+                "LocationLag",
                 "LocationsForFailoverGroup",
                 "Migration",
                 "PerObjectInfo",
@@ -804,6 +978,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "ArchivalPerObjectInfo":
                         this.ProcessRecord_ArchivalPerObjectInfo();
                         break;
+                    case "BandwidthStats":
+                        this.ProcessRecord_BandwidthStats();
+                        break;
+                    case "CnpGroupsEncryptionDetails":
+                        this.ProcessRecord_CnpGroupsEncryptionDetails();
+                        break;
                     case "Entities":
                         this.ProcessRecord_Entities();
                         break;
@@ -819,11 +999,17 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "IsTotpMandatoryInTargetVersion":
                         this.ProcessRecord_IsTotpMandatoryInTargetVersion();
                         break;
+                    case "LocationEncryptionDetails":
+                        this.ProcessRecord_LocationEncryptionDetails();
+                        break;
                     case "LocationForecastRefreshStatus":
                         this.ProcessRecord_LocationForecastRefreshStatus();
                         break;
                     case "LocationForecasts":
                         this.ProcessRecord_LocationForecasts();
+                        break;
+                    case "LocationLag":
+                        this.ProcessRecord_LocationLag();
                         break;
                     case "LocationsForFailoverGroup":
                         this.ProcessRecord_LocationsForFailoverGroup();
@@ -875,6 +1061,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // archivalBandwidthStats.
+        internal void ProcessRecord_BandwidthStats()
+        {
+            this._logger.name += " -BandwidthStats";
+            // Create new graphql operation archivalBandwidthStats
+            InitQueryArchivalBandwidthStats();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // cnpArchivalGroupsEncryptionDetails.
+        internal void ProcessRecord_CnpGroupsEncryptionDetails()
+        {
+            this._logger.name += " -CnpGroupsEncryptionDetails";
+            // Create new graphql operation cnpArchivalGroupsEncryptionDetails
+            InitQueryCnpArchivalGroupsEncryptionDetails();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // archivalEntities.
         internal void ProcessRecord_Entities()
         {
@@ -920,6 +1124,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // archivalLocationEncryptionDetails.
+        internal void ProcessRecord_LocationEncryptionDetails()
+        {
+            this._logger.name += " -LocationEncryptionDetails";
+            // Create new graphql operation archivalLocationEncryptionDetails
+            InitQueryArchivalLocationEncryptionDetails();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // archivalLocationForecastRefreshStatus.
         internal void ProcessRecord_LocationForecastRefreshStatus()
         {
@@ -935,6 +1148,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -LocationForecasts";
             // Create new graphql operation allArchivalLocationForecasts
             InitQueryAllArchivalLocationForecasts();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // allLocationArchivalLag.
+        internal void ProcessRecord_LocationLag()
+        {
+            this._logger.name += " -LocationLag";
+            // Create new graphql operation allLocationArchivalLag
+            InitQueryAllLocationArchivalLag();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1088,6 +1310,87 @@ $query.Var.filter = @(
 $query.Var.activeOnly = $someBoolean
 # REQUIRED
 $query.Var.useCase = $someArchivalEntityUseCaseType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ArchivalEntityUseCaseType]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // archivalBandwidthStats(input: ArchivalBandwidthStatsInput!): ArchivalBandwidthStatsReply!
+        internal void InitQueryArchivalBandwidthStats()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "ArchivalBandwidthStatsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryArchivalBandwidthStats",
+                "($input: ArchivalBandwidthStatsInput!)",
+                "ArchivalBandwidthStatsReply",
+                Query.ArchivalBandwidthStats,
+                Query.ArchivalBandwidthStatsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	bandwidthType = $someArchivalBandwidthStatsRequestType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ArchivalBandwidthStatsRequestType]) for enum values.
+	# REQUIRED
+	clusterUuid = $someString
+	# OPTIONAL
+	dataLocationId = $someString
+	# OPTIONAL
+	range = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // cnpArchivalGroupsEncryptionDetails(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     nameSearchPrefix: String
+        //     cloudTypeFilter: [TargetType!]
+        //     sortBy: QueryArchivalLocationsEncryptionDetailsSortByField
+        //     sortOrder: SortOrder
+        //   ): CnpArchivalGroupEncryptionDetailsConnection!
+        internal void InitQueryCnpArchivalGroupsEncryptionDetails()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("nameSearchPrefix", "String"),
+                Tuple.Create("cloudTypeFilter", "[TargetType!]"),
+                Tuple.Create("sortBy", "QueryArchivalLocationsEncryptionDetailsSortByField"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryCnpArchivalGroupsEncryptionDetails",
+                "($first: Int,$after: String,$last: Int,$before: String,$nameSearchPrefix: String,$cloudTypeFilter: [TargetType!],$sortBy: QueryArchivalLocationsEncryptionDetailsSortByField,$sortOrder: SortOrder)",
+                "CnpArchivalGroupEncryptionDetailsConnection",
+                Query.CnpArchivalGroupsEncryptionDetails,
+                Query.CnpArchivalGroupsEncryptionDetailsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.nameSearchPrefix = $someString
+# OPTIONAL
+$query.Var.cloudTypeFilter = @(
+	$someTargetType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TargetType]) for enum values.
+)
+# OPTIONAL
+$query.Var.sortBy = $someQueryArchivalLocationsEncryptionDetailsSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.QueryArchivalLocationsEncryptionDetailsSortByField]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
             );
         }
 
@@ -1260,6 +1563,76 @@ $query.Var.version = $someString"
         }
 
         // Create new GraphQL Query:
+        // archivalLocationEncryptionDetails(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     sortOrder: SortOrder
+        //     nameSearchPrefix: String
+        //     sortBy: QueryArchivalLocationsEncryptionDetailsSortByField
+        //     archivalLocationRekeyStatusFilterArg: [ArchivalLocationEncryptionJobStatus!]! = []
+        //     archivalLocationRotationStatusFilterArg: [ArchivalLocationEncryptionJobStatus!]! = []
+        //     archivalLocationKeyTypeFilterArg: [ArchivalLocationEncryptionKeyType!]! = []
+        //     archivalLocationEncryptionStatusFilterArg: [ArchivalLocationEncryptionStatusFilter!]! = []
+        //   ): ArchivalLocationEncryptionDetailsConnection!
+        internal void InitQueryArchivalLocationEncryptionDetails()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("sortOrder", "SortOrder"),
+                Tuple.Create("nameSearchPrefix", "String"),
+                Tuple.Create("sortBy", "QueryArchivalLocationsEncryptionDetailsSortByField"),
+                Tuple.Create("archivalLocationRekeyStatusFilterArg", "[ArchivalLocationEncryptionJobStatus!]!"),
+                Tuple.Create("archivalLocationRotationStatusFilterArg", "[ArchivalLocationEncryptionJobStatus!]!"),
+                Tuple.Create("archivalLocationKeyTypeFilterArg", "[ArchivalLocationEncryptionKeyType!]!"),
+                Tuple.Create("archivalLocationEncryptionStatusFilterArg", "[ArchivalLocationEncryptionStatusFilter!]!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryArchivalLocationEncryptionDetails",
+                "($first: Int,$after: String,$last: Int,$before: String,$sortOrder: SortOrder,$nameSearchPrefix: String,$sortBy: QueryArchivalLocationsEncryptionDetailsSortByField,$archivalLocationRekeyStatusFilterArg: [ArchivalLocationEncryptionJobStatus!]!,$archivalLocationRotationStatusFilterArg: [ArchivalLocationEncryptionJobStatus!]!,$archivalLocationKeyTypeFilterArg: [ArchivalLocationEncryptionKeyType!]!,$archivalLocationEncryptionStatusFilterArg: [ArchivalLocationEncryptionStatusFilter!]!)",
+                "ArchivalLocationEncryptionDetailsConnection",
+                Query.ArchivalLocationEncryptionDetails,
+                Query.ArchivalLocationEncryptionDetailsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+# OPTIONAL
+$query.Var.nameSearchPrefix = $someString
+# OPTIONAL
+$query.Var.sortBy = $someQueryArchivalLocationsEncryptionDetailsSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.QueryArchivalLocationsEncryptionDetailsSortByField]) for enum values.
+# REQUIRED
+$query.Var.archivalLocationRekeyStatusFilterArg = @(
+	$someArchivalLocationEncryptionJobStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ArchivalLocationEncryptionJobStatus]) for enum values.
+)
+# REQUIRED
+$query.Var.archivalLocationRotationStatusFilterArg = @(
+	$someArchivalLocationEncryptionJobStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ArchivalLocationEncryptionJobStatus]) for enum values.
+)
+# REQUIRED
+$query.Var.archivalLocationKeyTypeFilterArg = @(
+	$someArchivalLocationEncryptionKeyType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ArchivalLocationEncryptionKeyType]) for enum values.
+)
+# REQUIRED
+$query.Var.archivalLocationEncryptionStatusFilterArg = @(
+	$someArchivalLocationEncryptionStatusFilter # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ArchivalLocationEncryptionStatusFilter]) for enum values.
+)"
+            );
+        }
+
+        // Create new GraphQL Query:
         // archivalLocationForecastRefreshStatus: ArchivalLocationForecastRefreshStatus!
         internal void InitQueryArchivalLocationForecastRefreshStatus()
         {
@@ -1296,6 +1669,31 @@ $query.Var.version = $someString"
 $query.Var.locationIds = @(
 	$someString
 )"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // allLocationArchivalLag(input: GetLocationArchivalLagReq!): [ArchivalLag!]!
+        internal void InitQueryAllLocationArchivalLag()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GetLocationArchivalLagReq!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllLocationArchivalLag",
+                "($input: GetLocationArchivalLagReq!)",
+                "List<ArchivalLag>",
+                Query.AllLocationArchivalLag,
+                Query.AllLocationArchivalLagFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	locationId = $someString
+	# OPTIONAL
+	lookBackWindow = $someLookBackWindow # Call [Enum]::GetValues([RubrikSecurityCloud.Types.LookBackWindow]) for enum values.
+}"
             );
         }
 

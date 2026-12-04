@@ -594,6 +594,15 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "GCP_REGION")]
         GCP_REGION,
 
+        [EnumMember(Value = "GCP_SPANNER_DATABASE_DIALECT")]
+        GCP_SPANNER_DATABASE_DIALECT,
+
+        [EnumMember(Value = "GCP_SPANNER_DATABASE_INSTANCE_ID")]
+        GCP_SPANNER_DATABASE_INSTANCE_ID,
+
+        [EnumMember(Value = "GCP_SPANNER_DATABASE_NAME_OR_NATIVE_ID")]
+        GCP_SPANNER_DATABASE_NAME_OR_NATIVE_ID,
+
         [EnumMember(Value = "GOOGLE_WORKSPACE_ORG_UNIT")]
         GOOGLE_WORKSPACE_ORG_UNIT,
 
@@ -674,6 +683,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "INFORMIX_HOST_CONNECTION_STATUS")]
         INFORMIX_HOST_CONNECTION_STATUS,
+
+        [EnumMember(Value = "INFRASTRUCTURE_MONITORING_STATUS")]
+        INFRASTRUCTURE_MONITORING_STATUS,
 
         [EnumMember(Value = "IRISDB_CONNECTION_STATUS")]
         IRISDB_CONNECTION_STATUS,
@@ -795,6 +807,12 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "K8S_NAMESPACE_ID")]
         K8S_NAMESPACE_ID,
 
+        [EnumMember(Value = "K8S_POSTGRES_DB_CLUSTER_DEPLOYMENT_MODEL")]
+        K8S_POSTGRES_DB_CLUSTER_DEPLOYMENT_MODEL,
+
+        [EnumMember(Value = "K8S_POSTGRES_DB_CLUSTER_STATUS")]
+        K8S_POSTGRES_DB_CLUSTER_STATUS,
+
         [EnumMember(Value = "K8S_PS_CREATION_TYPE")]
         K8S_PS_CREATION_TYPE,
 
@@ -857,6 +875,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "MARIADB_HOST_CONNECTION_STATUS")]
         MARIADB_HOST_CONNECTION_STATUS,
+
+        [EnumMember(Value = "MARIADB_INSTANCE_CLUSTER_MODE")]
+        MARIADB_INSTANCE_CLUSTER_MODE,
 
         [EnumMember(Value = "MARIADB_INSTANCE_ID")]
         MARIADB_INSTANCE_ID,
@@ -1031,6 +1052,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "ORACLE_DB_NAME_OR_UNIQUE_NAME")]
         ORACLE_DB_NAME_OR_UNIQUE_NAME,
+
+        [EnumMember(Value = "ORACLE_HOST_PHYSICAL_HOST_ID")]
+        ORACLE_HOST_PHYSICAL_HOST_ID,
 
         [EnumMember(Value = "ORACLE_OS_TYPE")]
         ORACLE_OS_TYPE,
@@ -1212,6 +1236,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "SALESFORCE_OBJECT_TYPE")]
         SALESFORCE_OBJECT_TYPE,
 
+        [EnumMember(Value = "SANGFOR_NETWORK_TYPE")]
+        SANGFOR_NETWORK_TYPE,
+
         [EnumMember(Value = "SAP_HANA_DATABASE_CDM_ID")]
         SAP_HANA_DATABASE_CDM_ID,
 
@@ -1265,6 +1292,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "VMWARE_VCD_HOSTNAME")]
         VMWARE_VCD_HOSTNAME,
+
+        [EnumMember(Value = "VMWARE_VM_IS_VM_SERVICE_VM")]
+        VMWARE_VM_IS_VM_SERVICE_VM,
 
         [EnumMember(Value = "VMWARE_VM_MAC_ADDRESS")]
         VMWARE_VM_MAC_ADDRESS,

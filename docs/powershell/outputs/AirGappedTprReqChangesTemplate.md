@@ -1,4 +1,6 @@
 ### AirGappedTprReqChangesTemplate
+Air-gapped TPR requested-changes template.
+
 - requestedAction: System.String
   - Requested action string
 - templateName: System.String

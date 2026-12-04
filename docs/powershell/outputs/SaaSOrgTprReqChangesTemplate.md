@@ -1,4 +1,6 @@
 ### SaaSOrgTprReqChangesTemplate
+SaaS organization TPR requested-changes template.
+
 - orgId: System.String
   - The ID of the SaaS organization.
 - requestedAction: System.String

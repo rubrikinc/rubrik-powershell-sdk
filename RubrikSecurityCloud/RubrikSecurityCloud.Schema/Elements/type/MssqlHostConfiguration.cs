@@ -60,6 +60,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("enableVdiDb")]
         public HostConfigurationPropertyEnabled? EnableVdiDb { get; set; }
 
+        //      C# -> HostConfigurationPropertyEnabled? EnableVmwareAcceleratedMssqlSnapshot
+        // GraphQL -> enableVmwareAcceleratedMssqlSnapshot: HostConfigurationPropertyEnabled (enum)
+        [JsonProperty("enableVmwareAcceleratedMssqlSnapshot")]
+        public HostConfigurationPropertyEnabled? EnableVmwareAcceleratedMssqlSnapshot { get; set; }
+
         //      C# -> HostConfigurationPropertyEnabled? MssqlAllowDirtyReadForAgQuery
         // GraphQL -> mssqlAllowDirtyReadForAgQuery: HostConfigurationPropertyEnabled (enum)
         [JsonProperty("mssqlAllowDirtyReadForAgQuery")]
@@ -193,6 +198,7 @@ namespace RubrikSecurityCloud.Types
         HostConfigurationPropertyEnabled? EnableMssqlMultiNodeRestore = null,
         HostConfigurationPropertyEnabled? EnableVdi = null,
         HostConfigurationPropertyEnabled? EnableVdiDb = null,
+        HostConfigurationPropertyEnabled? EnableVmwareAcceleratedMssqlSnapshot = null,
         HostConfigurationPropertyEnabled? MssqlAllowDirtyReadForAgQuery = null,
         HostConfigurationPropertyEnabled? MssqlAllowDirtyReadForDbSizeQuery = null,
         HostConfigurationPropertyEnabled? MssqlEnableCleanupOnRestoreFailure = null,
@@ -241,6 +247,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( EnableVdiDb != null ) {
             this.EnableVdiDb = EnableVdiDb;
+        }
+        if ( EnableVmwareAcceleratedMssqlSnapshot != null ) {
+            this.EnableVmwareAcceleratedMssqlSnapshot = EnableVmwareAcceleratedMssqlSnapshot;
         }
         if ( MssqlAllowDirtyReadForAgQuery != null ) {
             this.MssqlAllowDirtyReadForAgQuery = MssqlAllowDirtyReadForAgQuery;
@@ -395,6 +404,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "enableVdiDb\n" ;
             } else {
                 s += ind + "enableVdiDb\n" ;
+            }
+        }
+        //      C# -> HostConfigurationPropertyEnabled? EnableVmwareAcceleratedMssqlSnapshot
+        // GraphQL -> enableVmwareAcceleratedMssqlSnapshot: HostConfigurationPropertyEnabled (enum)
+        if (this.EnableVmwareAcceleratedMssqlSnapshot != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "enableVmwareAcceleratedMssqlSnapshot\n" ;
+            } else {
+                s += ind + "enableVmwareAcceleratedMssqlSnapshot\n" ;
             }
         }
         //      C# -> HostConfigurationPropertyEnabled? MssqlAllowDirtyReadForAgQuery
@@ -746,6 +764,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.EnableVdiDb != null && ec.Excludes("enableVdiDb",true))
         {
             this.EnableVdiDb = null;
+        }
+        //      C# -> HostConfigurationPropertyEnabled? EnableVmwareAcceleratedMssqlSnapshot
+        // GraphQL -> enableVmwareAcceleratedMssqlSnapshot: HostConfigurationPropertyEnabled (enum)
+        if (ec.Includes("enableVmwareAcceleratedMssqlSnapshot",true))
+        {
+            if(this.EnableVmwareAcceleratedMssqlSnapshot == null) {
+
+                this.EnableVmwareAcceleratedMssqlSnapshot = new HostConfigurationPropertyEnabled();
+
+            } else {
+
+
+            }
+        }
+        else if (this.EnableVmwareAcceleratedMssqlSnapshot != null && ec.Excludes("enableVmwareAcceleratedMssqlSnapshot",true))
+        {
+            this.EnableVmwareAcceleratedMssqlSnapshot = null;
         }
         //      C# -> HostConfigurationPropertyEnabled? MssqlAllowDirtyReadForAgQuery
         // GraphQL -> mssqlAllowDirtyReadForAgQuery: HostConfigurationPropertyEnabled (enum)

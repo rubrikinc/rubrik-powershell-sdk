@@ -66,3 +66,6 @@ Azure cloud account region Enum.
 - BELGIUMCENTRAL - Azure Cloud account region is Belgium Central.
 - DENMARKEAST - Azure Cloud account region is Denmark East.
 - INDIASOUTHCENTRAL - Azure Cloud account region is India South Central.
+- NEWZEALANDNORTH - Azure Cloud account region is New Zealand North.
+- TAIWANNORTH - Azure Cloud account region is Taiwan North.
+- UNRECOGNIZED - The value of this enum was not recognized by the API.

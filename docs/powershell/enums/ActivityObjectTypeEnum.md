@@ -323,6 +323,7 @@ Represents different types of activity objects.
 - VCFA_ORG - VMware Cloud Foundation Automation (VCFA) organization. An inventory hierarchy level under a VCFA appliance, not a protectable object.
 - VCFA_REGION - VMware Cloud Foundation Automation (VCFA) region. An inventory hierarchy level under a VCFA appliance, not a protectable object.
 - VCFA_PROJECT - VMware Cloud Foundation Automation (VCFA) project. An inventory hierarchy level under a VCFA organization, not a protectable object.
+- GCP_GCS_BUCKET - GCP GCS Bucket.
 - ANTHROPIC_ORG_LOCAL_SESSIONS - Claude local sessions of an Anthropic org.
 - M365_CONFIGS_EXCHANGE - M365 Configurations Exchange Online settings.
 - M365_CONFIGS_DEFENDER - M365 Configurations Defender for Office 365 settings.
@@ -330,3 +331,14 @@ Represents different types of activity objects.
 - M365_CONFIGS_SHAREPOINT - M365 Configurations SharePoint settings.
 - M365_CONFIGS_ONEDRIVE - M365 Configurations OneDrive settings.
 - M365_CONFIGS_TEAMS - M365 Configurations Teams settings.
+- SANGFOR_SCP - Sangfor Cloud Platform (SCP) manager.
+- SANGFOR_AVAILABILITY_ZONE - Sangfor availability zone (resource pool).
+- SANGFOR_CLUSTER - Sangfor cluster.
+- SANGFOR_HOST - Sangfor host.
+- SANGFOR_VIRTUAL_MACHINE - Sangfor virtual machine.
+- SANGFOR_NETWORK - Sangfor network.
+- SANGFOR_DATASTORE - Sangfor datastore.
+- VMWARE_TAG - VMware vSphere tag.
+- VMWARE_TAG_CATEGORY - VMware vSphere tag category.
+- VMWARE_SUPERVISOR - VMware vSphere Supervisor, the Kubernetes control plane that runs virtual machines.
+- VMWARE_NAMESPACE - VMware vSphere Namespace on a Supervisor.

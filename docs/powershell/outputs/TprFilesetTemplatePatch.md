@@ -17,6 +17,8 @@ Fileset template patch.
   - Script to run after backup of this fileset ends.
 - preBackupScript: System.String
   - Script to run before backup of this fileset starts.
+- filesetOptions: TprFilesetOptions
+  - Fileset options.
 - templateBlocklistFilesystemTypes: System.String
   - Comma-separated list of filesystem types to dynamically block from backup (such as "gpfs,lustre").
 - templateBlocklistedFilesystemPaths: System.String
@@ -27,5 +29,3 @@ Fileset template patch.
   - Specifies whether to override the cluster-wide blocklisted filesystem paths.
 - templateAllowlistFilesystemPaths: System.String
   - Comma-separated list of paths that override blocklist exclusions.
-- filesetOptions: TprFilesetOptions
-  - Fileset options.

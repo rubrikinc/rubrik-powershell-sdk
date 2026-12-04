@@ -46,6 +46,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("certificateId")]
         public System.String? CertificateId { get; set; }
 
+        //      C# -> StorageArrayCertificateSource? CertificateSource
+        // GraphQL -> certificateSource: StorageArrayCertificateSource (enum)
+        [JsonProperty("certificateSource")]
+        public StorageArrayCertificateSource? CertificateSource { get; set; }
+
         //      C# -> System.Boolean? IsIrisdbProtectionEnabled
         // GraphQL -> isIrisdbProtectionEnabled: Boolean (scalar)
         [JsonProperty("isIrisdbProtectionEnabled")]

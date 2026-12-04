@@ -52,6 +52,16 @@ cluster. Null when the source cluster is unknown.
 - refreshResumeTime: DateTime
   - Time until which scheduled refresh of this vCenter Server is paused.
 Refresh is not paused when this is absent or in the past.
+- isVcfManaged: System.Boolean
+  - Whether VCF manages this vCenter, that is, whether the vCenter belongs to a
+VCF instance. Reflects the vCenter itself, whatever the caller can see of
+the instance or its fleet.
+- vcfInstance: VcfInstance
+  - The VCF instance that manages this vCenter, when the caller can view it.
+- supervisorChildConnection: VsphereVcenterSupervisorChildTypeConnection
+  - List of vSphere Supervisor children.
+- recoveryTargetSupervisorChildConnection: VsphereVcenterSupervisorChildTypeConnection
+  - List of vSphere Supervisor children that are recovery targets.
 - descendantConnection: VsphereVcenterDescendantTypeConnection
   - List of descendants.
 - logicalChildConnection: VsphereVcenterLogicalChildTypeConnection

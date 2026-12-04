@@ -1,5 +1,11 @@
 # New-RscMutationPolicy
 ## Subcommands
+### addagentcloudpolicypacks
+Add policy packs to the account. Adding a pack turns on all its policies;
+a pack the account already has is left unchanged.
+
+- There is a single argument of type AddAgentCloudPolicyPacksInput.
+- Returns AddAgentCloudPolicyPacksReply.
 ### addpolicyobjects
 Add policies to objects.
 
@@ -14,6 +20,14 @@ Bulk update policy violations' status.
 
 - There is a single argument of type BulkUpdatePolicyViolationsInput.
 - Returns System.String.
+### createagentcloudpolicies
+Create custom policies, 1 to 100 per call. Each item succeeds or fails on
+its own; the call fails only when no item succeeded. If a failure happens
+after some policies were saved, the error names the saved policy IDs:
+update those IDs rather than looking the policies up by name.
+
+- There is a single argument of type CreateAgentCloudPoliciesInput.
+- Returns CreateAgentCloudPoliciesReply.
 ### createpolicy
 Create a classification policy.
 
@@ -25,7 +39,7 @@ Create a security policy.
 - There is a single argument of type CreateSecurityPolicyInput.
 - Returns CreateSecurityPolicyReply.
 ### createtprpolicy
-Create a TPR policy.
+Creates a quorum authorization (two-person rule) policy.
 
 - There is a single argument of type CreateTprPolicyInput.
 - Returns CreateTprPolicyReply.
@@ -37,6 +51,13 @@ Deactivate a classification policy.
     - runAsync - System.Boolean: Determines whether to run this asynchronously.
     - disableDataCategory - System.Boolean: Disable data category.
 - Returns list of System.Strings.
+### deleteagentcloudpolicies
+Delete custom policies, 1 to 100 per call. A deleted policy is archived:
+its alerts are dismissed and it is no longer found. Built-in policies
+cannot be deleted.
+
+- There is a single argument of type DeleteAgentCloudPoliciesInput.
+- Returns DeleteAgentCloudPoliciesReply.
 ### deletesecuritypolicy
 Delete an existing policy.
 
@@ -46,7 +67,7 @@ Delete an existing policy.
     - keepViolationsOpenArg - System.Boolean: Whether to keep related violations open if the policy is closed.
 - Returns System.String.
 ### deletetprpolicy
-Delete a TPR policy.
+Deletes a quorum authorization (two-person rule) policy.
 
 - There is a single argument of type DeleteTprPolicyInput.
 - Returns System.String.
@@ -70,6 +91,20 @@ Get health monitor policies on the Rubrik cluster.
 
 - There is a single argument of type GetHealthMonitorPolicyStatusInput.
 - Returns GetHealthMonitorPolicyStatusReply.
+### refreshharmfullifecyclepolicies
+Triggers an on-demand recheck of customer-managed lifecycle policies
+across all datacenter archival locations in the caller's account. If a
+refresh is already in progress for the account, the response indicates
+so and no duplicate job is started.
+
+- The refreshharmfullifecyclepolicies subcommand takes no arguments.
+- Returns RefreshHarmfulLifecyclePoliciesReply.
+### removeagentcloudpolicypacks
+Remove policy packs from the account. Policies that no remaining pack
+contains are turned off and no longer listed.
+
+- There is a single argument of type RemoveAgentCloudPolicyPacksInput.
+- Returns RemoveAgentCloudPolicyPacksReply.
 ### removepolicyobjects
 Remove policies from objects.
 
@@ -95,6 +130,13 @@ Set the password complexity policy for the current organization.
 
 - There is a single argument of type SetPasswordComplexityPolicyInput.
 - Returns System.String.
+### updateagentcloudpolicies
+Update policies, 1 to 100 per call. A field left out keeps its value.
+Built-in policies accept settings only: status, enforcement type,
+severity, surfaces and scope. Each item succeeds or fails on its own.
+
+- There is a single argument of type UpdateAgentCloudPoliciesInput.
+- Returns UpdateAgentCloudPoliciesReply.
 ### updateautoenablepolicyclusterconfig
 Update Rubrik cluster configuration to enable or not enable the Auto-enabled Data Discovery Policies feature.
 
@@ -121,7 +163,7 @@ Update an existing policy.
 - There is a single argument of type UpdateDSPMPolicyInput.
 - Returns System.String.
 ### updatetprpolicy
-Update a TPR policy.
+Updates a quorum authorization (two-person rule) policy.
 
 - There is a single argument of type UpdateTprPolicyInput.
 - Returns System.String.

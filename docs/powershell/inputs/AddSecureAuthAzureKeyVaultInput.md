@@ -1,0 +1,24 @@
+### AddSecureAuthAzureKeyVaultInput
+Input to add a new Secure Auth Azure Key Vault.
+
+- instanceName: System.String
+  - Instance name of the Secure Auth Azure Key Vault.
+- description: System.String
+  - Description of the Secure Auth Azure Key Vault.
+- tenantId: System.String
+  - Tenant ID for authentication.
+- vaultUrl: System.String
+  - URL of the Azure Key Vault.
+- clientId: System.String
+  - Client ID for authentication.
+- isRscConnectivityRestricted: System.Boolean
+  - When true, RSC never connects to the vault; only the execution layer
+(CDM, Exocompute, Exotask) does. Defaults to false.
+- kmsSubscriptionId: System.String
+  - Azure subscription ID (GUID) of the vault. Required when
+is_rsc_connectivity_restricted is true, and rejected otherwise: RSC uses it
+to reach the vault through Azure Resource Manager.
+- resourceGroupName: System.String
+  - Resource group of the vault. Required when is_rsc_connectivity_restricted
+is true, and rejected otherwise: RSC uses it to reach the vault through
+Azure Resource Manager.

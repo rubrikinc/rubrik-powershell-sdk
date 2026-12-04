@@ -16,7 +16,7 @@ Provides a list of all features enabled for the Rubrik account.
 - The enabledfeatures subcommand takes no arguments.
 - Returns AllEnabledFeaturesForAccountReply.
 ### id
-Account ID.
+Deprecated. Returns the caller's RSC account ID.
 
 - The id subcommand takes no arguments.
 - Returns System.String.

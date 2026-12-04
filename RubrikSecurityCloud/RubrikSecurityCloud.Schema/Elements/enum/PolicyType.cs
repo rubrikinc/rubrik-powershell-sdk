@@ -36,6 +36,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "POLICY_TYPE_MICROSOFT_DEFENDER")]
         POLICY_TYPE_MICROSOFT_DEFENDER,
 
+        [EnumMember(Value = "POLICY_TYPE_OKTA_ITP")]
+        POLICY_TYPE_OKTA_ITP,
+
         [EnumMember(Value = "POLICY_TYPE_SAAS_ACTIVITY")]
         POLICY_TYPE_SAAS_ACTIVITY,
 

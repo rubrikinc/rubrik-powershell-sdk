@@ -35,6 +35,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("status")]
         public System.String? Status { get; set; }
 
+        //      C# -> DateTime? ZeroRpoEndTime
+        // GraphQL -> zeroRpoEndTime: DateTime (scalar)
+        [JsonProperty("zeroRpoEndTime")]
+        public DateTime? ZeroRpoEndTime { get; set; }
+
         //      C# -> List<OracleDbSnapshotSummary>? DbSnapshotSummaries
         // GraphQL -> dbSnapshotSummaries: [OracleDbSnapshotSummary!]! (type)
         [JsonProperty("dbSnapshotSummaries")]
@@ -53,6 +58,7 @@ namespace RubrikSecurityCloud.Types
         DateTime? BeginTime = null,
         DateTime? EndTime = null,
         System.String? Status = null,
+        DateTime? ZeroRpoEndTime = null,
         List<OracleDbSnapshotSummary>? DbSnapshotSummaries = null
     ) 
     {
@@ -64,6 +70,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( Status != null ) {
             this.Status = Status;
+        }
+        if ( ZeroRpoEndTime != null ) {
+            this.ZeroRpoEndTime = ZeroRpoEndTime;
         }
         if ( DbSnapshotSummaries != null ) {
             this.DbSnapshotSummaries = DbSnapshotSummaries;
@@ -107,6 +116,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "status\n" ;
             } else {
                 s += ind + "status\n" ;
+            }
+        }
+        //      C# -> DateTime? ZeroRpoEndTime
+        // GraphQL -> zeroRpoEndTime: DateTime (scalar)
+        if (this.ZeroRpoEndTime != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "zeroRpoEndTime\n" ;
+            } else {
+                s += ind + "zeroRpoEndTime\n" ;
             }
         }
         //      C# -> List<OracleDbSnapshotSummary>? DbSnapshotSummaries
@@ -178,6 +196,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.Status != null && ec.Excludes("status",true))
         {
             this.Status = null;
+        }
+        //      C# -> DateTime? ZeroRpoEndTime
+        // GraphQL -> zeroRpoEndTime: DateTime (scalar)
+        if (ec.Includes("zeroRpoEndTime",true))
+        {
+            if(this.ZeroRpoEndTime == null) {
+
+                this.ZeroRpoEndTime = new DateTime();
+
+            } else {
+
+
+            }
+        }
+        else if (this.ZeroRpoEndTime != null && ec.Excludes("zeroRpoEndTime",true))
+        {
+            this.ZeroRpoEndTime = null;
         }
         //      C# -> List<OracleDbSnapshotSummary>? DbSnapshotSummaries
         // GraphQL -> dbSnapshotSummaries: [OracleDbSnapshotSummary!]! (type)

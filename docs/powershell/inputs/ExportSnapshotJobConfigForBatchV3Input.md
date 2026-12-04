@@ -1,5 +1,6 @@
 ### ExportSnapshotJobConfigForBatchV3Input
-Supported in Rubrik CDM version 9.0 and later. Input for batch export snapshots for vSphere.
+Supported in Rubrik CDM version 9.0 and later.
+Input for batch export snapshots for vSphere.
 
 - config: ExportSnapshotJobConfigV3Input
   - Required. Supported in v8.1+

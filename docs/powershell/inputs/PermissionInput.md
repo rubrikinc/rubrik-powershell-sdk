@@ -2,6 +2,6 @@
 Specifies permissions.
 
 - operation: Operation
-  - The operations granted to the newly added org.
+  - The operation granted on the specified hierarchy objects.
 - objectsForHierarchyTypes: list of ObjectIdsForHierarchyTypeInputs
   - List of objects in hierarchy.

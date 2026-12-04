@@ -31,6 +31,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("cdmPendingObjectPauseAssignment")]
         public PendingObjectPauseAssignmentStatus? CdmPendingObjectPauseAssignment { get; set; }
 
+        //      C# -> KosmosClusterMode? ClusterMode
+        // GraphQL -> clusterMode: KosmosClusterMode! (enum)
+        [JsonProperty("clusterMode")]
+        public KosmosClusterMode? ClusterMode { get; set; }
+
         //      C# -> HierarchyObjectTypeEnum? ObjectType
         // GraphQL -> objectType: HierarchyObjectTypeEnum! (enum)
         [JsonProperty("objectType")]
@@ -186,6 +191,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("logicalPath")]
         public List<PathNode>? LogicalPath { get; set; }
 
+        //      C# -> MariadbHaClusterInfo? MariadbHaClusterInfo
+        // GraphQL -> mariadbHaClusterInfo: MariadbHaClusterInfo (type)
+        [JsonProperty("mariadbHaClusterInfo")]
+        public MariadbHaClusterInfo? MariadbHaClusterInfo { get; set; }
+
         //      C# -> MariadbInstanceMetadata? Metadata
         // GraphQL -> metadata: MariadbInstanceMetadata! (type)
         [JsonProperty("metadata")]
@@ -337,6 +347,8 @@ namespace RubrikSecurityCloud.Types
             Tuple<string, string>[] descendantConnectionArgs = {
                     Tuple.Create("first", "Int"),
                     Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
                     Tuple.Create("sortBy", "HierarchySortByField"),
                     Tuple.Create("sortOrder", "SortOrder"),
                     Tuple.Create("typeFilter", "[HierarchyObjectTypeEnum!]"),
@@ -348,6 +360,8 @@ namespace RubrikSecurityCloud.Types
             Tuple<string, string>[] liveMountsArgs = {
                     Tuple.Create("first", "Int"),
                     Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
                     Tuple.Create("filters", "[KosmosWorkloadLiveMountFilterInput!]"),
                     Tuple.Create("sortBy", "KosmosWorkloadLiveMountSortByInput"),
                 };
@@ -383,6 +397,8 @@ namespace RubrikSecurityCloud.Types
             Tuple<string, string>[] physicalChildConnectionArgs = {
                     Tuple.Create("first", "Int"),
                     Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
                     Tuple.Create("sortBy", "HierarchySortByField"),
                     Tuple.Create("sortOrder", "SortOrder"),
                     Tuple.Create("typeFilter", "[HierarchyObjectTypeEnum!]"),
@@ -441,6 +457,7 @@ namespace RubrikSecurityCloud.Types
     public MariadbInstance Set(
         List<Operation>? AuthorizedOperations = null,
         PendingObjectPauseAssignmentStatus? CdmPendingObjectPauseAssignment = null,
+        KosmosClusterMode? ClusterMode = null,
         HierarchyObjectTypeEnum? ObjectType = null,
         SlaAssignmentTypeEnum? SlaAssignment = null,
         SlaDomain? ConfiguredSlaDomain = null,
@@ -472,6 +489,7 @@ namespace RubrikSecurityCloud.Types
         LatestUserNote? LatestUserNote = null,
         KosmosWorkloadLiveMountConnection? LiveMounts = null,
         List<PathNode>? LogicalPath = null,
+        MariadbHaClusterInfo? MariadbHaClusterInfo = null,
         MariadbInstanceMetadata? Metadata = null,
         MissedSnapshotCommonConnection? MissedSnapshotConnection = null,
         MissedSnapshotGroupByConnection? MissedSnapshotGroupByConnection = null,
@@ -501,6 +519,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( CdmPendingObjectPauseAssignment != null ) {
             this.CdmPendingObjectPauseAssignment = CdmPendingObjectPauseAssignment;
+        }
+        if ( ClusterMode != null ) {
+            this.ClusterMode = ClusterMode;
         }
         if ( ObjectType != null ) {
             this.ObjectType = ObjectType;
@@ -594,6 +615,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( LogicalPath != null ) {
             this.LogicalPath = LogicalPath;
+        }
+        if ( MariadbHaClusterInfo != null ) {
+            this.MariadbHaClusterInfo = MariadbHaClusterInfo;
         }
         if ( Metadata != null ) {
             this.Metadata = Metadata;
@@ -691,6 +715,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "cdmPendingObjectPauseAssignment\n" ;
             } else {
                 s += ind + "cdmPendingObjectPauseAssignment\n" ;
+            }
+        }
+        //      C# -> KosmosClusterMode? ClusterMode
+        // GraphQL -> clusterMode: KosmosClusterMode! (enum)
+        if (this.ClusterMode != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "clusterMode\n" ;
+            } else {
+                s += ind + "clusterMode\n" ;
             }
         }
         //      C# -> HierarchyObjectTypeEnum? ObjectType
@@ -1031,6 +1064,18 @@ namespace RubrikSecurityCloud.Types
                 }
             }
         }
+        //      C# -> MariadbHaClusterInfo? MariadbHaClusterInfo
+        // GraphQL -> mariadbHaClusterInfo: MariadbHaClusterInfo (type)
+        if (this.MariadbHaClusterInfo != null) {
+            var fspec = this.MariadbHaClusterInfo.AsFieldSpec(conf.Child("mariadbHaClusterInfo"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "mariadbHaClusterInfo" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
         //      C# -> MariadbInstanceMetadata? Metadata
         // GraphQL -> metadata: MariadbInstanceMetadata! (type)
         if (this.Metadata != null) {
@@ -1335,6 +1380,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.CdmPendingObjectPauseAssignment != null && ec.Excludes("cdmPendingObjectPauseAssignment",true))
         {
             this.CdmPendingObjectPauseAssignment = null;
+        }
+        //      C# -> KosmosClusterMode? ClusterMode
+        // GraphQL -> clusterMode: KosmosClusterMode! (enum)
+        if (ec.Includes("clusterMode",true))
+        {
+            if(this.ClusterMode == null) {
+
+                this.ClusterMode = new KosmosClusterMode();
+
+            } else {
+
+
+            }
+        }
+        else if (this.ClusterMode != null && ec.Excludes("clusterMode",true))
+        {
+            this.ClusterMode = null;
         }
         //      C# -> HierarchyObjectTypeEnum? ObjectType
         // GraphQL -> objectType: HierarchyObjectTypeEnum! (enum)
@@ -1918,6 +1980,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.LogicalPath != null && ec.Excludes("logicalPath",false))
         {
             this.LogicalPath = null;
+        }
+        //      C# -> MariadbHaClusterInfo? MariadbHaClusterInfo
+        // GraphQL -> mariadbHaClusterInfo: MariadbHaClusterInfo (type)
+        if (ec.Includes("mariadbHaClusterInfo",false))
+        {
+            if(this.MariadbHaClusterInfo == null) {
+
+                this.MariadbHaClusterInfo = new MariadbHaClusterInfo();
+                this.MariadbHaClusterInfo.ApplyExploratoryFieldSpec(ec.NewChild("mariadbHaClusterInfo"));
+
+            } else {
+
+                this.MariadbHaClusterInfo.ApplyExploratoryFieldSpec(ec.NewChild("mariadbHaClusterInfo"));
+
+            }
+        }
+        else if (this.MariadbHaClusterInfo != null && ec.Excludes("mariadbHaClusterInfo",false))
+        {
+            this.MariadbHaClusterInfo = null;
         }
         //      C# -> MariadbInstanceMetadata? Metadata
         // GraphQL -> metadata: MariadbInstanceMetadata! (type)

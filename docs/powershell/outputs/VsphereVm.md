@@ -58,6 +58,13 @@ cluster. Null when the source cluster is unknown.
 - vmServiceInfo: VsphereVmServiceInfo
   - Supervisor placement of the virtual machine. Null when no vSphere
 Supervisor manages the virtual machine.
+- isVcfaTenantKubeVm: System.Boolean
+  - Whether the virtual machine is a VCF Automation tenant kube virtual
+machine: a virtual machine that a vSphere Supervisor manages and that a
+tenant's VCF Automation organization protects through the provider's
+infrastructure. A capability hint for clients, which hide the recoveries
+the Rubrik cluster refuses for these virtual machines. The Rubrik cluster
+enforces those refusals; this field does not.
 - snapshotConsistencySource: System.String
   - ID of the object from which the snapshot consistency mandate is inherited.
 - agentStatus: AgentStatus

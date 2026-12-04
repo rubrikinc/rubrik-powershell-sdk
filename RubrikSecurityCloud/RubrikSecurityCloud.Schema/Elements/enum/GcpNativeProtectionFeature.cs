@@ -28,7 +28,13 @@ namespace RubrikSecurityCloud.Types
         GCE,
 
         [EnumMember(Value = "GCP_NATIVE_PROTECTION_FEATURE_NAME_UNSPECIFIED")]
-        GCP_NATIVE_PROTECTION_FEATURE_NAME_UNSPECIFIED
+        GCP_NATIVE_PROTECTION_FEATURE_NAME_UNSPECIFIED,
+
+        [EnumMember(Value = "GCS")]
+        GCS,
+
+        [EnumMember(Value = "SPANNER")]
+        SPANNER
 
 
     } // enum GcpNativeProtectionFeature

@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 21
+    /// Create a new RscQuery object for any of the 31
     /// operations in the 'Google Cloud Platform' API domain:
-    /// CloudAccountGetProject, CloudAccountMissingPermissionsForAddition, CloudAccountProjectsByFeature, CloudAccountProjectsForOauth, CloudSqlInstance, CloudSqlInstances, ExocomputeConfigs, FeaturePermissionsForCloudAccount, GetDefaultCredentialsServiceAccount, GetResourceSetupTemplate, LatestPermissionsByPermissionsGroup, NativeCompatibleMachineTypes, NativeNetworks, NativeProjectsWithAccessibleNetworks, NativeRegions, NativeStoredMachineTypes, NativeStoredMachineTypesInProject, NativeStoredNetworkNames, NativeStoredNetworkNamesInProject, NativeStoredRegions, or NativeStoredRegionsInProject.
+    /// BigQueryDataset, BigQueryDatasetPointInTimeRecoveryWindow, BigQueryDatasets, CloudAccountGetProject, CloudAccountGrantedPermissionsGroups, CloudAccountMissingPermissionsForAddition, CloudAccountProjectsByFeature, CloudAccountProjectsForOauth, CloudSqlInstance, CloudSqlInstances, ExocomputeConfigs, ExocomputePrivateContainerRegistry, FeaturePermissionsForCloudAccount, GetDefaultCredentialsServiceAccount, GetResourceSetupTemplate, LatestPermissionsByPermissionsGroup, ListAllProjectsForOauth, NativeBuckets, NativeCloudSqlInstanceTiers, NativeCompatibleMachineTypes, NativeNetworks, NativeNetworksByCloudAccountId, NativeProjectsWithAccessibleNetworks, NativeRegions, NativeStoredMachineTypes, NativeStoredMachineTypesInProject, NativeStoredNetworkNames, NativeStoredNetworkNamesInProject, NativeStoredRegions, NativeStoredRegionsInProject, or ValidatePcrServiceAccount.
     /// </summary>
     /// <description>
     /// New-RscQueryGcp creates a new
@@ -35,15 +35,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 21 operations
+    /// There are 31 operations
     /// in the 'Google Cloud Platform' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: CloudAccountGetProject, CloudAccountMissingPermissionsForAddition, CloudAccountProjectsByFeature, CloudAccountProjectsForOauth, CloudSqlInstance, CloudSqlInstances, ExocomputeConfigs, FeaturePermissionsForCloudAccount, GetDefaultCredentialsServiceAccount, GetResourceSetupTemplate, LatestPermissionsByPermissionsGroup, NativeCompatibleMachineTypes, NativeNetworks, NativeProjectsWithAccessibleNetworks, NativeRegions, NativeStoredMachineTypes, NativeStoredMachineTypesInProject, NativeStoredNetworkNames, NativeStoredNetworkNamesInProject, NativeStoredRegions, or NativeStoredRegionsInProject.
+    /// one of: BigQueryDataset, BigQueryDatasetPointInTimeRecoveryWindow, BigQueryDatasets, CloudAccountGetProject, CloudAccountGrantedPermissionsGroups, CloudAccountMissingPermissionsForAddition, CloudAccountProjectsByFeature, CloudAccountProjectsForOauth, CloudSqlInstance, CloudSqlInstances, ExocomputeConfigs, ExocomputePrivateContainerRegistry, FeaturePermissionsForCloudAccount, GetDefaultCredentialsServiceAccount, GetResourceSetupTemplate, LatestPermissionsByPermissionsGroup, ListAllProjectsForOauth, NativeBuckets, NativeCloudSqlInstanceTiers, NativeCompatibleMachineTypes, NativeNetworks, NativeNetworksByCloudAccountId, NativeProjectsWithAccessibleNetworks, NativeRegions, NativeStoredMachineTypes, NativeStoredMachineTypesInProject, NativeStoredNetworkNames, NativeStoredNetworkNamesInProject, NativeStoredRegions, NativeStoredRegionsInProject, or ValidatePcrServiceAccount.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscQueryGcp -CloudAccountGetProject).Info().
+    /// (New-RscQueryGcp -BigQueryDataset).Info().
     /// Each operation also has its own set of fields that can be
     /// selected for retrieval. If you do not specify any fields,
     /// a set of default fields will be selected. The selection is
@@ -70,11 +70,153 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// To know what [RubrikSecurityCloud.Types] object to use
     /// for a specific operation,
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscQueryGcp -CloudAccountGetProject).Info().
+    /// (New-RscQueryGcp -BigQueryDataset).Info().
     /// You can combine a -Field parameter with patching parameters.
     /// -Field is applied first, then -FilePatch, -AddField and -RemoveField.
     ///
     /// </description>
+    ///
+    /// <example>
+    /// Runs the BigQueryDataset operation
+    /// of the 'Google Cloud Platform' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Gcp
+    /// # API Operation: BigQueryDataset
+    /// 
+    /// $query = New-RscQueryGcp -Operation BigQueryDataset
+    /// 
+    /// # REQUIRED
+    /// $query.Var.gcpBigQueryDatasetRubrikId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GcpBigQueryDataset
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the BigQueryDatasetPointInTimeRecoveryWindow operation
+    /// of the 'Google Cloud Platform' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Gcp
+    /// # API Operation: BigQueryDatasetPointInTimeRecoveryWindow
+    /// 
+    /// $query = New-RscQueryGcp -Operation BigQueryDatasetPointInTimeRecoveryWindow
+    /// 
+    /// # REQUIRED
+    /// $query.Var.bigQueryDatasetRubrikId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GcpBigQueryDatasetPointInTimeRecoveryWindow
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the BigQueryDatasets operation
+    /// of the 'Google Cloud Platform' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Gcp
+    /// # API Operation: BigQueryDatasets
+    /// 
+    /// $query = New-RscQueryGcp -Operation BigQueryDatasets
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someGcpBigQueryDatasetSortFields # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpBigQueryDatasetSortFields]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.bigQueryDatasetFilters = @{
+    /// 	# OPTIONAL
+    /// 	nameOrIdSubstringFilter = @{
+    /// 		# REQUIRED
+    /// 		nameOrIdSubstring = $someString
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	effectiveSlaFilter = @{
+    /// 		# REQUIRED
+    /// 		effectiveSlaIds = @(
+    /// 			$someString
+    /// 		)
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	projectFilter = @{
+    /// 		# REQUIRED
+    /// 		projectIds = @(
+    /// 			$someString
+    /// 		)
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	labelFilter = @{
+    /// 		# REQUIRED
+    /// 		labelFilterParams = @(
+    /// 			@{
+    /// 				# REQUIRED
+    /// 				filterType = $someGcpNativeLabelFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpNativeLabelFilterType]) for enum values.
+    /// 				# REQUIRED
+    /// 				labelKey = $someString
+    /// 				# REQUIRED
+    /// 				labelValue = $someString
+    /// 			}
+    /// 		)
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	regionFilter = @{
+    /// 		# REQUIRED
+    /// 		regions = @(
+    /// 			$someString
+    /// 		)
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	relicFilter = @{
+    /// 		# REQUIRED
+    /// 		relic = $someBoolean
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GcpBigQueryDatasetConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
     ///
     /// <example>
     /// Runs the CloudAccountGetProject operation
@@ -100,6 +242,36 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: GcpCloudAccountGetProjectResponse
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CloudAccountGrantedPermissionsGroups operation
+    /// of the 'Google Cloud Platform' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Gcp
+    /// # API Operation: CloudAccountGrantedPermissionsGroups
+    /// 
+    /// $query = New-RscQueryGcp -Operation CloudAccountGrantedPermissionsGroups
+    /// 
+    /// # REQUIRED
+    /// $query.Var.cloudAccountId = $someString
+    /// # OPTIONAL
+    /// $query.Var.feature = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;CloudAccountFeaturePermission&gt;
     /// 
     /// 
     /// 
@@ -374,6 +546,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the ExocomputePrivateContainerRegistry operation
+    /// of the 'Google Cloud Platform' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Gcp
+    /// # API Operation: ExocomputePrivateContainerRegistry
+    /// 
+    /// $query = New-RscQueryGcp -Operation ExocomputePrivateContainerRegistry
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GetGcpExocomputePrivateContainerRegistryReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the FeaturePermissionsForCloudAccount operation
     /// of the 'Google Cloud Platform' API domain.
     /// <code>
@@ -547,6 +746,107 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the ListAllProjectsForOauth operation
+    /// of the 'Google Cloud Platform' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Gcp
+    /// # API Operation: ListAllProjectsForOauth
+    /// 
+    /// $query = New-RscQueryGcp -Operation ListAllProjectsForOauth
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	sessionId = $someString
+    /// 	# REQUIRED
+    /// 	features = @(
+    /// 		$someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	filter = $someString
+    /// 	# OPTIONAL
+    /// 	shouldTruncate = $someBoolean
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GcpListAllProjectsForOauthReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the NativeBuckets operation
+    /// of the 'Google Cloud Platform' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Gcp
+    /// # API Operation: NativeBuckets
+    /// 
+    /// $query = New-RscQueryGcp -Operation NativeBuckets
+    /// 
+    /// # REQUIRED
+    /// $query.Var.projectId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;GcpNativeBucket&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the NativeCloudSqlInstanceTiers operation
+    /// of the 'Google Cloud Platform' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Gcp
+    /// # API Operation: NativeCloudSqlInstanceTiers
+    /// 
+    /// $query = New-RscQueryGcp -Operation NativeCloudSqlInstanceTiers
+    /// 
+    /// # REQUIRED
+    /// $query.Var.projectId = $someString
+    /// # REQUIRED
+    /// $query.Var.region = $someGcpCloudAccountRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpCloudAccountRegion]) for enum values.
+    /// # REQUIRED
+    /// $query.Var.edition = $someGcpCloudSqlEdition # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpCloudSqlEdition]) for enum values.
+    /// # REQUIRED
+    /// $query.Var.engineType = $someGcpCloudSqlEngineType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpCloudSqlEngineType]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;System.String&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the NativeCompatibleMachineTypes operation
     /// of the 'Google Cloud Platform' API domain.
     /// <code>
@@ -597,6 +897,34 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: List&lt;GcpNativeNetwork&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the NativeNetworksByCloudAccountId operation
+    /// of the 'Google Cloud Platform' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Gcp
+    /// # API Operation: NativeNetworksByCloudAccountId
+    /// 
+    /// $query = New-RscQueryGcp -Operation NativeNetworksByCloudAccountId
+    /// 
+    /// # REQUIRED
+    /// $query.Var.cloudAccountId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;GcpNetwork&gt;
     /// 
     /// 
     /// 
@@ -825,6 +1153,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     ///
     /// </example>
     ///
+    /// <example>
+    /// Runs the ValidatePcrServiceAccount operation
+    /// of the 'Google Cloud Platform' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Gcp
+    /// # API Operation: ValidatePcrServiceAccount
+    /// 
+    /// $query = New-RscQueryGcp -Operation ValidatePcrServiceAccount
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	serviceAccountEmail = $someString
+    /// 	# REQUIRED
+    /// 	serviceAccountOwnershipToken = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ValidateGcpPcrServiceAccountReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
     [CmdletBinding()]
     [Cmdlet(
         "New",
@@ -841,19 +1202,28 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             ValueFromPipelineByPropertyName = true,
             ValueFromPipeline = true)]
             [ValidateSet(
+                "BigQueryDataset",
+                "BigQueryDatasetPointInTimeRecoveryWindow",
+                "BigQueryDatasets",
                 "CloudAccountGetProject",
+                "CloudAccountGrantedPermissionsGroups",
                 "CloudAccountMissingPermissionsForAddition",
                 "CloudAccountProjectsByFeature",
                 "CloudAccountProjectsForOauth",
                 "CloudSqlInstance",
                 "CloudSqlInstances",
                 "ExocomputeConfigs",
+                "ExocomputePrivateContainerRegistry",
                 "FeaturePermissionsForCloudAccount",
                 "GetDefaultCredentialsServiceAccount",
                 "GetResourceSetupTemplate",
                 "LatestPermissionsByPermissionsGroup",
+                "ListAllProjectsForOauth",
+                "NativeBuckets",
+                "NativeCloudSqlInstanceTiers",
                 "NativeCompatibleMachineTypes",
                 "NativeNetworks",
+                "NativeNetworksByCloudAccountId",
                 "NativeProjectsWithAccessibleNetworks",
                 "NativeRegions",
                 "NativeStoredMachineTypes",
@@ -862,6 +1232,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "NativeStoredNetworkNamesInProject",
                 "NativeStoredRegions",
                 "NativeStoredRegionsInProject",
+                "ValidatePcrServiceAccount",
                 IgnoreCase = true)]
         public string Operation { get; set; } = "";
 
@@ -877,8 +1248,20 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             {
                 switch(this.GetOp().OpName())
                 {
+                    case "BigQueryDataset":
+                        this.ProcessRecord_BigQueryDataset();
+                        break;
+                    case "BigQueryDatasetPointInTimeRecoveryWindow":
+                        this.ProcessRecord_BigQueryDatasetPointInTimeRecoveryWindow();
+                        break;
+                    case "BigQueryDatasets":
+                        this.ProcessRecord_BigQueryDatasets();
+                        break;
                     case "CloudAccountGetProject":
                         this.ProcessRecord_CloudAccountGetProject();
+                        break;
+                    case "CloudAccountGrantedPermissionsGroups":
+                        this.ProcessRecord_CloudAccountGrantedPermissionsGroups();
                         break;
                     case "CloudAccountMissingPermissionsForAddition":
                         this.ProcessRecord_CloudAccountMissingPermissionsForAddition();
@@ -898,6 +1281,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "ExocomputeConfigs":
                         this.ProcessRecord_ExocomputeConfigs();
                         break;
+                    case "ExocomputePrivateContainerRegistry":
+                        this.ProcessRecord_ExocomputePrivateContainerRegistry();
+                        break;
                     case "FeaturePermissionsForCloudAccount":
                         this.ProcessRecord_FeaturePermissionsForCloudAccount();
                         break;
@@ -910,11 +1296,23 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "LatestPermissionsByPermissionsGroup":
                         this.ProcessRecord_LatestPermissionsByPermissionsGroup();
                         break;
+                    case "ListAllProjectsForOauth":
+                        this.ProcessRecord_ListAllProjectsForOauth();
+                        break;
+                    case "NativeBuckets":
+                        this.ProcessRecord_NativeBuckets();
+                        break;
+                    case "NativeCloudSqlInstanceTiers":
+                        this.ProcessRecord_NativeCloudSqlInstanceTiers();
+                        break;
                     case "NativeCompatibleMachineTypes":
                         this.ProcessRecord_NativeCompatibleMachineTypes();
                         break;
                     case "NativeNetworks":
                         this.ProcessRecord_NativeNetworks();
+                        break;
+                    case "NativeNetworksByCloudAccountId":
+                        this.ProcessRecord_NativeNetworksByCloudAccountId();
                         break;
                     case "NativeProjectsWithAccessibleNetworks":
                         this.ProcessRecord_NativeProjectsWithAccessibleNetworks();
@@ -940,6 +1338,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "NativeStoredRegionsInProject":
                         this.ProcessRecord_NativeStoredRegionsInProject();
                         break;
+                    case "ValidatePcrServiceAccount":
+                        this.ProcessRecord_ValidatePcrServiceAccount();
+                        break;
                     default:
                         throw new Exception("Unknown Operation " + this.GetOp().OpName());
                 }
@@ -951,12 +1352,48 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // gcpBigQueryDataset.
+        internal void ProcessRecord_BigQueryDataset()
+        {
+            this._logger.name += " -BigQueryDataset";
+            // Create new graphql operation gcpBigQueryDataset
+            InitQueryGcpBigQueryDataset();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // gcpBigQueryDatasetPointInTimeRecoveryWindow.
+        internal void ProcessRecord_BigQueryDatasetPointInTimeRecoveryWindow()
+        {
+            this._logger.name += " -BigQueryDatasetPointInTimeRecoveryWindow";
+            // Create new graphql operation gcpBigQueryDatasetPointInTimeRecoveryWindow
+            InitQueryGcpBigQueryDatasetPointInTimeRecoveryWindow();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // gcpBigQueryDatasets.
+        internal void ProcessRecord_BigQueryDatasets()
+        {
+            this._logger.name += " -BigQueryDatasets";
+            // Create new graphql operation gcpBigQueryDatasets
+            InitQueryGcpBigQueryDatasets();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // gcpCloudAccountGetProject.
         internal void ProcessRecord_CloudAccountGetProject()
         {
             this._logger.name += " -CloudAccountGetProject";
             // Create new graphql operation gcpCloudAccountGetProject
             InitQueryGcpCloudAccountGetProject();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // gcpCloudAccountGrantedPermissionsGroups.
+        internal void ProcessRecord_CloudAccountGrantedPermissionsGroups()
+        {
+            this._logger.name += " -CloudAccountGrantedPermissionsGroups";
+            // Create new graphql operation gcpCloudAccountGrantedPermissionsGroups
+            InitQueryGcpCloudAccountGrantedPermissionsGroups();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1014,6 +1451,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // gcpExocomputePrivateContainerRegistry.
+        internal void ProcessRecord_ExocomputePrivateContainerRegistry()
+        {
+            this._logger.name += " -ExocomputePrivateContainerRegistry";
+            // Create new graphql operation gcpExocomputePrivateContainerRegistry
+            InitQueryGcpExocomputePrivateContainerRegistry();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // allFeaturePermissionsForGcpCloudAccount.
         internal void ProcessRecord_FeaturePermissionsForCloudAccount()
         {
@@ -1050,6 +1496,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // gcpListAllProjectsForOauth.
+        internal void ProcessRecord_ListAllProjectsForOauth()
+        {
+            this._logger.name += " -ListAllProjectsForOauth";
+            // Create new graphql operation gcpListAllProjectsForOauth
+            InitQueryGcpListAllProjectsForOauth();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // allGcpNativeBuckets.
+        internal void ProcessRecord_NativeBuckets()
+        {
+            this._logger.name += " -NativeBuckets";
+            // Create new graphql operation allGcpNativeBuckets
+            InitQueryAllGcpNativeBuckets();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // allGcpNativeCloudSqlInstanceTiers.
+        internal void ProcessRecord_NativeCloudSqlInstanceTiers()
+        {
+            this._logger.name += " -NativeCloudSqlInstanceTiers";
+            // Create new graphql operation allGcpNativeCloudSqlInstanceTiers
+            InitQueryAllGcpNativeCloudSqlInstanceTiers();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // allGcpNativeCompatibleMachineTypes.
         internal void ProcessRecord_NativeCompatibleMachineTypes()
         {
@@ -1065,6 +1538,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -NativeNetworks";
             // Create new graphql operation allGcpNativeNetworks
             InitQueryAllGcpNativeNetworks();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // allGcpNativeNetworksByCloudAccountId.
+        internal void ProcessRecord_NativeNetworksByCloudAccountId()
+        {
+            this._logger.name += " -NativeNetworksByCloudAccountId";
+            // Create new graphql operation allGcpNativeNetworksByCloudAccountId
+            InitQueryAllGcpNativeNetworksByCloudAccountId();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1139,6 +1621,147 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             InitQueryAllGcpNativeStoredRegionsInProject();
         }
 
+        // This parameter set invokes a single graphql operation:
+        // validateGcpPcrServiceAccount.
+        internal void ProcessRecord_ValidatePcrServiceAccount()
+        {
+            this._logger.name += " -ValidatePcrServiceAccount";
+            // Create new graphql operation validateGcpPcrServiceAccount
+            InitQueryValidateGcpPcrServiceAccount();
+        }
+
+
+        // Create new GraphQL Query:
+        // gcpBigQueryDataset(gcpBigQueryDatasetRubrikId: UUID!): GcpBigQueryDataset!
+        internal void InitQueryGcpBigQueryDataset()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("gcpBigQueryDatasetRubrikId", "UUID!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGcpBigQueryDataset",
+                "($gcpBigQueryDatasetRubrikId: UUID!)",
+                "GcpBigQueryDataset",
+                Query.GcpBigQueryDataset,
+                Query.GcpBigQueryDatasetFieldSpec,
+                @"# REQUIRED
+$query.Var.gcpBigQueryDatasetRubrikId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // gcpBigQueryDatasetPointInTimeRecoveryWindow(bigQueryDatasetRubrikId: UUID!): GcpBigQueryDatasetPointInTimeRecoveryWindow!
+        internal void InitQueryGcpBigQueryDatasetPointInTimeRecoveryWindow()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("bigQueryDatasetRubrikId", "UUID!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGcpBigQueryDatasetPointInTimeRecoveryWindow",
+                "($bigQueryDatasetRubrikId: UUID!)",
+                "GcpBigQueryDatasetPointInTimeRecoveryWindow",
+                Query.GcpBigQueryDatasetPointInTimeRecoveryWindow,
+                Query.GcpBigQueryDatasetPointInTimeRecoveryWindowFieldSpec,
+                @"# REQUIRED
+$query.Var.bigQueryDatasetRubrikId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // gcpBigQueryDatasets(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     sortBy: GcpBigQueryDatasetSortFields
+        //     sortOrder: SortOrder
+        //     bigQueryDatasetFilters: GcpBigQueryDatasetFilters
+        //   ): GcpBigQueryDatasetConnection!
+        internal void InitQueryGcpBigQueryDatasets()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("sortBy", "GcpBigQueryDatasetSortFields"),
+                Tuple.Create("sortOrder", "SortOrder"),
+                Tuple.Create("bigQueryDatasetFilters", "GcpBigQueryDatasetFilters"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGcpBigQueryDatasets",
+                "($first: Int,$after: String,$last: Int,$before: String,$sortBy: GcpBigQueryDatasetSortFields,$sortOrder: SortOrder,$bigQueryDatasetFilters: GcpBigQueryDatasetFilters)",
+                "GcpBigQueryDatasetConnection",
+                Query.GcpBigQueryDatasets,
+                Query.GcpBigQueryDatasetsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.sortBy = $someGcpBigQueryDatasetSortFields # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpBigQueryDatasetSortFields]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+# OPTIONAL
+$query.Var.bigQueryDatasetFilters = @{
+	# OPTIONAL
+	nameOrIdSubstringFilter = @{
+		# REQUIRED
+		nameOrIdSubstring = $someString
+	}
+	# OPTIONAL
+	effectiveSlaFilter = @{
+		# REQUIRED
+		effectiveSlaIds = @(
+			$someString
+		)
+	}
+	# OPTIONAL
+	projectFilter = @{
+		# REQUIRED
+		projectIds = @(
+			$someString
+		)
+	}
+	# OPTIONAL
+	labelFilter = @{
+		# REQUIRED
+		labelFilterParams = @(
+			@{
+				# REQUIRED
+				filterType = $someGcpNativeLabelFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpNativeLabelFilterType]) for enum values.
+				# REQUIRED
+				labelKey = $someString
+				# REQUIRED
+				labelValue = $someString
+			}
+		)
+	}
+	# OPTIONAL
+	regionFilter = @{
+		# REQUIRED
+		regions = @(
+			$someString
+		)
+	}
+	# OPTIONAL
+	relicFilter = @{
+		# REQUIRED
+		relic = $someBoolean
+	}
+}"
+            );
+        }
 
         // Create new GraphQL Query:
         // gcpCloudAccountGetProject(input: GcpCloudAccountGetProjectReq!): GcpCloudAccountGetProjectResponse!
@@ -1160,6 +1783,29 @@ $query.Var.input = @{
 	# OPTIONAL
 	projectId = $someString
 }"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // gcpCloudAccountGrantedPermissionsGroups(cloudAccountId: UUID!, feature: CloudAccountFeature): [CloudAccountFeaturePermission!]!
+        internal void InitQueryGcpCloudAccountGrantedPermissionsGroups()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("cloudAccountId", "UUID!"),
+                Tuple.Create("feature", "CloudAccountFeature"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGcpCloudAccountGrantedPermissionsGroups",
+                "($cloudAccountId: UUID!,$feature: CloudAccountFeature)",
+                "List<CloudAccountFeaturePermission>",
+                Query.GcpCloudAccountGrantedPermissionsGroups,
+                Query.GcpCloudAccountGrantedPermissionsGroupsFieldSpec,
+                @"# REQUIRED
+$query.Var.cloudAccountId = $someString
+# OPTIONAL
+$query.Var.feature = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values."
             );
         }
 
@@ -1409,6 +2055,24 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Query:
+        // gcpExocomputePrivateContainerRegistry: GetGcpExocomputePrivateContainerRegistryReply!
+        internal void InitQueryGcpExocomputePrivateContainerRegistry()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGcpExocomputePrivateContainerRegistry",
+                "",
+                "GetGcpExocomputePrivateContainerRegistryReply",
+                Query.GcpExocomputePrivateContainerRegistry,
+                Query.GcpExocomputePrivateContainerRegistryFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Query:
         // allFeaturePermissionsForGcpCloudAccount(feature: CloudAccountFeature!): [GcpPermission!]!
         internal void InitQueryAllFeaturePermissionsForGcpCloudAccount()
         {
@@ -1549,6 +2213,91 @@ $query.Var.features = @(
         }
 
         // Create new GraphQL Query:
+        // gcpListAllProjectsForOauth(input: GcpListAllProjectsForOauthReq!): GcpListAllProjectsForOauthReply!
+        internal void InitQueryGcpListAllProjectsForOauth()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GcpListAllProjectsForOauthReq!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGcpListAllProjectsForOauth",
+                "($input: GcpListAllProjectsForOauthReq!)",
+                "GcpListAllProjectsForOauthReply",
+                Query.GcpListAllProjectsForOauth,
+                Query.GcpListAllProjectsForOauthFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	sessionId = $someString
+	# REQUIRED
+	features = @(
+		$someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+	)
+	# OPTIONAL
+	filter = $someString
+	# OPTIONAL
+	shouldTruncate = $someBoolean
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // allGcpNativeBuckets(projectId: UUID!): [GcpNativeBucket!]!
+        internal void InitQueryAllGcpNativeBuckets()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("projectId", "UUID!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllGcpNativeBuckets",
+                "($projectId: UUID!)",
+                "List<GcpNativeBucket>",
+                Query.AllGcpNativeBuckets,
+                Query.AllGcpNativeBucketsFieldSpec,
+                @"# REQUIRED
+$query.Var.projectId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // allGcpNativeCloudSqlInstanceTiers(
+        //     projectId: UUID!
+        //     region: GcpCloudAccountRegion!
+        //     edition: GcpCloudSqlEdition!
+        //     engineType: GcpCloudSqlEngineType!
+        //   ): [String!]!
+        internal void InitQueryAllGcpNativeCloudSqlInstanceTiers()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("projectId", "UUID!"),
+                Tuple.Create("region", "GcpCloudAccountRegion!"),
+                Tuple.Create("edition", "GcpCloudSqlEdition!"),
+                Tuple.Create("engineType", "GcpCloudSqlEngineType!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllGcpNativeCloudSqlInstanceTiers",
+                "($projectId: UUID!,$region: GcpCloudAccountRegion!,$edition: GcpCloudSqlEdition!,$engineType: GcpCloudSqlEngineType!)",
+                "List<System.String>",
+                Query.AllGcpNativeCloudSqlInstanceTiers,
+                Query.AllGcpNativeCloudSqlInstanceTiersFieldSpec,
+                @"# REQUIRED
+$query.Var.projectId = $someString
+# REQUIRED
+$query.Var.region = $someGcpCloudAccountRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpCloudAccountRegion]) for enum values.
+# REQUIRED
+$query.Var.edition = $someGcpCloudSqlEdition # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpCloudSqlEdition]) for enum values.
+# REQUIRED
+$query.Var.engineType = $someGcpCloudSqlEngineType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpCloudSqlEngineType]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
         // allGcpNativeCompatibleMachineTypes(targetZone: String!, snapshotId: UUID!): [String!]!
         internal void InitQueryAllGcpNativeCompatibleMachineTypes()
         {
@@ -1588,6 +2337,26 @@ $query.Var.snapshotId = $someString"
                 Query.AllGcpNativeNetworksFieldSpec,
                 @"# REQUIRED
 $query.Var.projectId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // allGcpNativeNetworksByCloudAccountId(cloudAccountId: UUID!): [GcpNetwork!]!
+        internal void InitQueryAllGcpNativeNetworksByCloudAccountId()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("cloudAccountId", "UUID!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllGcpNativeNetworksByCloudAccountId",
+                "($cloudAccountId: UUID!)",
+                "List<GcpNetwork>",
+                Query.AllGcpNativeNetworksByCloudAccountId,
+                Query.AllGcpNativeNetworksByCloudAccountIdFieldSpec,
+                @"# REQUIRED
+$query.Var.cloudAccountId = $someString"
             );
         }
 
@@ -1742,6 +2511,31 @@ $query.Var.projectId = $someString"
                 Query.AllGcpNativeStoredRegionsInProjectFieldSpec,
                 @"# REQUIRED
 $query.Var.projectId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // validateGcpPcrServiceAccount(input: ValidateGcpPcrServiceAccountInput!): ValidateGcpPcrServiceAccountReply!
+        internal void InitQueryValidateGcpPcrServiceAccount()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "ValidateGcpPcrServiceAccountInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryValidateGcpPcrServiceAccount",
+                "($input: ValidateGcpPcrServiceAccountInput!)",
+                "ValidateGcpPcrServiceAccountReply",
+                Query.ValidateGcpPcrServiceAccount,
+                Query.ValidateGcpPcrServiceAccountFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	serviceAccountEmail = $someString
+	# REQUIRED
+	serviceAccountOwnershipToken = $someString
+}"
             );
         }
 

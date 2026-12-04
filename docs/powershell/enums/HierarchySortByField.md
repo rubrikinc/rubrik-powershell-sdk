@@ -536,3 +536,40 @@ the account that owns their parent database.
 +mo:sort:db:index:seq=1
 +mo:sort:db:index:type=BTREE
 +mo:sort:db:index:unique=false
+- VMWARE_VM_HOST_NAME - Sort vSphere virtual machines by the name of the compute cluster of their
+ESXi host, or by the host name when the host is not in a compute cluster.
++Implementation: LEFT JOINs cdm_vmware_host and cdm_vmware_compute_cluster,
++each reached via cluster_id_index (cluster_uuid, id), and orders by
++COALESCE over the two name columns. No index can serve that ORDER BY; it
++filesorts the rows that survive the dedup subquery.
++mo:sort:db:table=cdm_vmware_host
++mo:sort:db:column=name
++mo:sort:db:index:not_needed -- ORDER BY is a COALESCE across two joined tables, so no index can serve it; on the VM list the duplicate-VM dedup subquery reads every live VM before the sort, so an index could not let the query stop at the LIMIT anyway
++mo:sort:db:table=cdm_vmware_compute_cluster
++mo:sort:db:column=name
++mo:sort:db:index:not_needed -- ORDER BY is a COALESCE across two joined tables, so no index can serve it; on the VM list the duplicate-VM dedup subquery reads every live VM before the sort, so an index could not let the query stop at the LIMIT anyway
+- K8S_POSTGRES_DB_CLUSTER_STATUS - Sort Kubernetes PostgreSQL database clusters by status severity: OK,
+UNKNOWN, WARNING, then ERROR in ascending order.
++Implementation: a NULL status ranks as OK and any other value outside
++OK, WARNING and ERROR as UNKNOWN, as the hierarchy handler shows them.
++mo:sort:db:table=cdm_k8s_postgres_db_cluster
++mo:sort:db:column=status
++mo:sort:db:index:not_needed -- ORDER BY is a CASE over status, so no index can serve it; each managed object reaches its row through the unique fid index, and the table holds one row per K8s Postgres DB cluster
+- K8S_POSTGRES_DB_CLUSTER_LAST_REFRESH - Sort Kubernetes PostgreSQL database clusters by the time of their last
+successful metadata refresh.
++Implementation: orders by COALESCE(last_entity_refresh,
++mds_updated_at), the value lastSuccessfulRefreshTime returns.
++mo:sort:db:table=cdm_k8s_postgres_db_cluster
++mo:sort:db:column=last_entity_refresh
++mo:sort:db:column=mds_updated_at
++mo:sort:db:index:not_needed -- ORDER BY is a COALESCE over two columns, so no index can serve it; each managed object reaches its row through the unique fid index, and the table holds one row per K8s Postgres DB cluster
+- GCP_SPANNER_DATABASE_PROJECT_NAME - Sort Spanner databases by project name.
+- GCP_SPANNER_DATABASE_INSTANCE_NAME - Sort Spanner databases by parent instance name.
+- GCP_SPANNER_DATABASE_DIALECT - Sort Spanner databases by SQL dialect.
+- GCP_SPANNER_DATABASE_NATIVE_ID - Sort Spanner databases by native ID.
++mo:sort:db:table=cloud_native_resource
++mo:sort:db:column=native_uri
++mo:sort:db:index:key=native_uri_index
++mo:sort:db:index:seq=1
++mo:sort:db:index:type=BTREE
++mo:sort:db:index:unique=false

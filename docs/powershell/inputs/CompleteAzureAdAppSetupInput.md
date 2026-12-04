@@ -7,7 +7,8 @@ Configuration to complete the Azure AD application creation flow.
   - CSRF token from the setup flow. Required unless event_hub_only is true, in
 which case there is no directory setup to complete and the token is unused.
 - kmsSpec: KmsSpecInput
-  - Azure KMS configuration.
+  - Deprecated and ignored by the server. Use uemKmsSpec to onboard with a
+customer-managed key.
 - uemKmsSpec: UemKmsSpecInput
   - UEM Azure KMS configuration.
 - eventHubOnboarding: EntraIdEventHubOnboarding

@@ -69,3 +69,8 @@ Name of product.
 - AAD_B2B_RECOVERY - Entra ID B2B Recovery.
 - ATLASSIAN_CONFLUENCE - Atlassian Confluence protection.
 - AWS_BAAS_STORAGE - Rubrik-managed storage (BETB) for AWS Backup as a Service.
+- RADAR_INVESTIGATION - Data Impact Investigation add-on to RADAR.
+- RADAR_UCL_INVESTIGATION - Data Impact Investigation add-on to RADAR_UCL.
+- RADAR_CLU_INVESTIGATION - Data Impact Investigation add-on to RADAR_CLU.
+- RADAR_NAS_INVESTIGATION - Data Impact Investigation add-on to RADAR_NAS.
+- RADAR_O365_INVESTIGATION - Data Impact Investigation add-on to RADAR_O365.

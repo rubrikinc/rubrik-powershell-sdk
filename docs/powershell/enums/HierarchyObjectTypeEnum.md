@@ -270,6 +270,7 @@ this hierarchy.
 - VCFA_ORG - VCFA organization.
 - VCFA_REGION - VCFA region.
 - VCFA_PROJECT - VCFA project.
+- GCP_GCS_BUCKET - GCP GCS Bucket.
 - ANTHROPIC_ORG_LOCAL_SESSIONS - Claude local sessions of an Anthropic organization (workload, leaf).
 - M365_CONFIGS_EXCHANGE - M365 Configurations Exchange Online settings.
 - M365_CONFIGS_DEFENDER - M365 Configurations Defender for Office 365 settings.
@@ -277,3 +278,13 @@ this hierarchy.
 - M365_CONFIGS_SHAREPOINT - M365 Configurations SharePoint settings.
 - M365_CONFIGS_ONEDRIVE - M365 Configurations OneDrive settings.
 - M365_CONFIGS_TEAMS - M365 Configurations Teams settings.
+- SANGFOR_SCP - Sangfor Cloud Platform (SCP) manager.
+- SANGFOR_AVAILABILITY_ZONE - Sangfor availability zone (resource pool).
+- SANGFOR_CLUSTER - Sangfor cluster.
+- SANGFOR_HOST - Sangfor host.
+- SANGFOR_VIRTUAL_MACHINE - Sangfor virtual machine. The protectable object in this hierarchy.
+- SANGFOR_NETWORK - Sangfor network.
+- SANGFOR_DATASTORE - Sangfor datastore.
+- GCP_SPANNER_INSTANCE - GCP Cloud Spanner instance.
+- GCP_SPANNER_DATABASE - GCP Cloud Spanner database.
+- AGENT_CLOUD_POLICY - Rubrik Agent Cloud policy.

@@ -22,7 +22,7 @@ namespace RubrikSecurityCloud.Types
         PEM,
 
         [EnumMember(Value = "PKCS12")]
-        PKC_S12
+        PKCS12
 
 
     } // enum CloudDirectCertificateType

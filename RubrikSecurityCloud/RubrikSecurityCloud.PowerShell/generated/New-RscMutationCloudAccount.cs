@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 7
+    /// Create a new RscQuery object for any of the 8
     /// operations in the 'Cloud Account' API domain:
-    /// AddGitHub, AssignToCluster, DeleteGitHub, MapExocomputeAccount, UnmapExocomputeAccount, UpdateCertificateUsages, or UpdateGitHub.
+    /// AddGitHub, AssignToCluster, DeleteGitHub, ForceDelete, MapExocomputeAccount, UnmapExocomputeAccount, UpdateCertificateUsages, or UpdateGitHub.
     /// </summary>
     /// <description>
     /// New-RscMutationCloudAccount creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 7 operations
+    /// There are 8 operations
     /// in the 'Cloud Account' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AddGitHub, AssignToCluster, DeleteGitHub, MapExocomputeAccount, UnmapExocomputeAccount, UpdateCertificateUsages, or UpdateGitHub.
+    /// one of: AddGitHub, AssignToCluster, DeleteGitHub, ForceDelete, MapExocomputeAccount, UnmapExocomputeAccount, UpdateCertificateUsages, or UpdateGitHub.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -178,6 +178,41 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the ForceDelete operation
+    /// of the 'Cloud Account' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    CloudAccount
+    /// # API Operation: ForceDelete
+    /// 
+    /// $query = New-RscMutationCloudAccount -Operation ForceDelete
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	cloudAccountId = $someString
+    /// 	# OPTIONAL
+    /// 	cloudProvider = $someCloudVendor # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudVendor]) for enum values.
+    /// 	# REQUIRED
+    /// 	shouldDeleteSnapshots = $someBoolean
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AsyncJobStatus
     /// 
     /// 
     /// 
@@ -375,6 +410,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "AddGitHub",
                 "AssignToCluster",
                 "DeleteGitHub",
+                "ForceDelete",
                 "MapExocomputeAccount",
                 "UnmapExocomputeAccount",
                 "UpdateCertificateUsages",
@@ -402,6 +438,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "DeleteGitHub":
                         this.ProcessRecord_DeleteGitHub();
+                        break;
+                    case "ForceDelete":
+                        this.ProcessRecord_ForceDelete();
                         break;
                     case "MapExocomputeAccount":
                         this.ProcessRecord_MapExocomputeAccount();
@@ -450,6 +489,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -DeleteGitHub";
             // Create new graphql operation deleteGitHubCloudAccount
             InitMutationDeleteGitHubCloudAccount();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // forceDeleteCloudAccount.
+        internal void ProcessRecord_ForceDelete()
+        {
+            this._logger.name += " -ForceDelete";
+            // Create new graphql operation forceDeleteCloudAccount
+            InitMutationForceDeleteCloudAccount();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -570,6 +618,33 @@ $query.Var.input = @{
 	organizationId = $someString
 	# OPTIONAL
 	deleteSnapshots = $someBoolean
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // forceDeleteCloudAccount(input: ForceDeleteCloudAccountInput!): AsyncJobStatus!
+        internal void InitMutationForceDeleteCloudAccount()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "ForceDeleteCloudAccountInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationForceDeleteCloudAccount",
+                "($input: ForceDeleteCloudAccountInput!)",
+                "AsyncJobStatus",
+                Mutation.ForceDeleteCloudAccount,
+                Mutation.ForceDeleteCloudAccountFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	cloudAccountId = $someString
+	# OPTIONAL
+	cloudProvider = $someCloudVendor # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudVendor]) for enum values.
+	# REQUIRED
+	shouldDeleteSnapshots = $someBoolean
 }"
             );
         }

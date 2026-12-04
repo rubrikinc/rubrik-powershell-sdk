@@ -40,7 +40,7 @@ namespace RubrikSecurityCloud.Types
         EASTUS,
 
         [EnumMember(Value = "EASTUS2")]
-        EASTU_S2,
+        EASTUS2,
 
         [EnumMember(Value = "FRANCECENTRAL")]
         FRANCECENTRAL,
@@ -103,7 +103,7 @@ namespace RubrikSecurityCloud.Types
         WESTEUROPE,
 
         [EnumMember(Value = "WESTUS2")]
-        WESTU_S2
+        WESTUS2
 
 
     } // enum AzureAdRegion

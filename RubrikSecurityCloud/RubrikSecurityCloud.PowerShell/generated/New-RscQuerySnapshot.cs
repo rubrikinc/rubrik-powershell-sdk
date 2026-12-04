@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 37
+    /// Create a new RscQuery object for any of the 38
     /// operations in the 'Snapshot' API domain:
-    /// ApplicationConfigDownloadLink, BrowseFileList, ByIds, ClosestToPointInTime, CloudDirect, CloudDirectExclusions, CloudDirects, EmailSearch, EventSearch, FilesDelta, FilesDeltaV2, Fileset, FilesetFiles, FusionComputeMisseds, FusionComputeResourceSpec, LegalHoldSnappable, ListDiffFilesFor, NewestForCloudDirectObject, OldestForCloudDirectObject, OnedriveSearch, Polaris, PossibleLocationsForObjects, Pvcs, QuarantinedDetails, QueryPureStorageProtectionGroup, Results, SOfCloudDirectBucket, SOfCloudDirectShare, SSecurityInfo, SnappableList, SnappablesList, SnappablesWithLegalHoldsSummary, Snapshot, TotalCloudDirectObject, UnmanagedObject, VappInstantRecoveryOptions, or VappTemplateExportOptions.
+    /// ApplicationConfigDownloadLink, BrowseFileList, ByIds, ClosestToPointInTime, CloudDirect, CloudDirectExclusions, CloudDirects, DevOpsObjectsWithClosest, EmailSearch, EventSearch, FilesDelta, FilesDeltaV2, Fileset, FilesetFiles, FusionComputeMisseds, FusionComputeResourceSpec, LegalHoldSnappable, ListDiffFilesFor, NewestForCloudDirectObject, OldestForCloudDirectObject, OnedriveSearch, Polaris, PossibleLocationsForObjects, Pvcs, QuarantinedDetails, QueryPureStorageProtectionGroup, Results, SOfCloudDirectBucket, SOfCloudDirectShare, SSecurityInfo, SnappableList, SnappablesList, SnappablesWithLegalHoldsSummary, Snapshot, TotalCloudDirectObject, UnmanagedObject, VappInstantRecoveryOptions, or VappTemplateExportOptions.
     /// </summary>
     /// <description>
     /// New-RscQuerySnapshot creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 37 operations
+    /// There are 38 operations
     /// in the 'Snapshot' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: ApplicationConfigDownloadLink, BrowseFileList, ByIds, ClosestToPointInTime, CloudDirect, CloudDirectExclusions, CloudDirects, EmailSearch, EventSearch, FilesDelta, FilesDeltaV2, Fileset, FilesetFiles, FusionComputeMisseds, FusionComputeResourceSpec, LegalHoldSnappable, ListDiffFilesFor, NewestForCloudDirectObject, OldestForCloudDirectObject, OnedriveSearch, Polaris, PossibleLocationsForObjects, Pvcs, QuarantinedDetails, QueryPureStorageProtectionGroup, Results, SOfCloudDirectBucket, SOfCloudDirectShare, SSecurityInfo, SnappableList, SnappablesList, SnappablesWithLegalHoldsSummary, Snapshot, TotalCloudDirectObject, UnmanagedObject, VappInstantRecoveryOptions, or VappTemplateExportOptions.
+    /// one of: ApplicationConfigDownloadLink, BrowseFileList, ByIds, ClosestToPointInTime, CloudDirect, CloudDirectExclusions, CloudDirects, DevOpsObjectsWithClosest, EmailSearch, EventSearch, FilesDelta, FilesDeltaV2, Fileset, FilesetFiles, FusionComputeMisseds, FusionComputeResourceSpec, LegalHoldSnappable, ListDiffFilesFor, NewestForCloudDirectObject, OldestForCloudDirectObject, OnedriveSearch, Polaris, PossibleLocationsForObjects, Pvcs, QuarantinedDetails, QueryPureStorageProtectionGroup, Results, SOfCloudDirectBucket, SOfCloudDirectShare, SSecurityInfo, SnappableList, SnappablesList, SnappablesWithLegalHoldsSummary, Snapshot, TotalCloudDirectObject, UnmanagedObject, VappInstantRecoveryOptions, or VappTemplateExportOptions.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -344,6 +344,66 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: CloudDirectSnapshotConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the DevOpsObjectsWithClosest operation
+    /// of the 'Snapshot' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Snapshot
+    /// # API Operation: DevOpsObjectsWithClosest
+    /// 
+    /// $query = New-RscQuerySnapshot -Operation DevOpsObjectsWithClosest
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.parentId = $someString
+    /// # REQUIRED
+    /// $query.Var.objectType = $someManagedObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ManagedObjectType]) for enum values.
+    /// # REQUIRED
+    /// $query.Var.pointInTime = $someDateTime
+    /// # OPTIONAL
+    /// $query.Var.selection = @{
+    /// 	# OPTIONAL
+    /// 	mode = $someDevOpsObjectQuerySelectionMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DevOpsObjectQuerySelectionMode]) for enum values.
+    /// 	# OPTIONAL
+    /// 	objectIds = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// # OPTIONAL
+    /// $query.Var.filters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		field = $someHierarchyFilterField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchyFilterField]) for enum values.
+    /// 		# REQUIRED
+    /// 		texts = @(
+    /// 			$someString
+    /// 		)
+    /// }
+    /// )
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: DevOpsObjectWithClosestSnapshotConnection
     /// 
     /// 
     /// 
@@ -2014,6 +2074,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "CloudDirect",
                 "CloudDirectExclusions",
                 "CloudDirects",
+                "DevOpsObjectsWithClosest",
                 "EmailSearch",
                 "EventSearch",
                 "FilesDelta",
@@ -2079,6 +2140,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "CloudDirects":
                         this.ProcessRecord_CloudDirects();
+                        break;
+                    case "DevOpsObjectsWithClosest":
+                        this.ProcessRecord_DevOpsObjectsWithClosest();
                         break;
                     case "EmailSearch":
                         this.ProcessRecord_EmailSearch();
@@ -2241,6 +2305,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -CloudDirects";
             // Create new graphql operation cloudDirectSnapshots
             InitQueryCloudDirectSnapshots();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // devOpsObjectsWithClosestSnapshot.
+        internal void ProcessRecord_DevOpsObjectsWithClosest()
+        {
+            this._logger.name += " -DevOpsObjectsWithClosest";
+            // Create new graphql operation devOpsObjectsWithClosestSnapshot
+            InitQueryDevOpsObjectsWithClosestSnapshot();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -2788,6 +2861,76 @@ $query.Var.sortBy = @{
 	# OPTIONAL
 	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
 }"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // devOpsObjectsWithClosestSnapshot(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     parentId: UUID!
+        //     objectType: ManagedObjectType!
+        //     pointInTime: DateTime!
+        //     selection: DevOpsObjectSelection
+        //     filters: [DevOpsQueryFilter!]
+        //   ): DevOpsObjectWithClosestSnapshotConnection!
+        internal void InitQueryDevOpsObjectsWithClosestSnapshot()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("parentId", "UUID!"),
+                Tuple.Create("objectType", "ManagedObjectType!"),
+                Tuple.Create("pointInTime", "DateTime!"),
+                Tuple.Create("selection", "DevOpsObjectSelection"),
+                Tuple.Create("filters", "[DevOpsQueryFilter!]"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryDevOpsObjectsWithClosestSnapshot",
+                "($first: Int,$after: String,$last: Int,$before: String,$parentId: UUID!,$objectType: ManagedObjectType!,$pointInTime: DateTime!,$selection: DevOpsObjectSelection,$filters: [DevOpsQueryFilter!])",
+                "DevOpsObjectWithClosestSnapshotConnection",
+                Query.DevOpsObjectsWithClosestSnapshot,
+                Query.DevOpsObjectsWithClosestSnapshotFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.parentId = $someString
+# REQUIRED
+$query.Var.objectType = $someManagedObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ManagedObjectType]) for enum values.
+# REQUIRED
+$query.Var.pointInTime = $someDateTime
+# OPTIONAL
+$query.Var.selection = @{
+	# OPTIONAL
+	mode = $someDevOpsObjectQuerySelectionMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DevOpsObjectQuerySelectionMode]) for enum values.
+	# OPTIONAL
+	objectIds = @(
+		$someString
+	)
+}
+# OPTIONAL
+$query.Var.filters = @(
+	@{
+		# REQUIRED
+		field = $someHierarchyFilterField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchyFilterField]) for enum values.
+		# REQUIRED
+		texts = @(
+			$someString
+		)
+}
+)"
             );
         }
 

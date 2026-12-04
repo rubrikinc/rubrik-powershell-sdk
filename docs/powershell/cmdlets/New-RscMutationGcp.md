@@ -42,13 +42,18 @@ Upgrade cloud account for the given GCP project cloud account IDs and feature.
 
 - There is a single argument of type GcpCloudAccountUpgradeProjectsInput.
 - Returns GcpCloudAccountUpgradeProjectsReply.
+### creatercvreadertarget
+Creates a reader location on a Rubrik cluster for an existing Rubrik Cloud Vault GCP archival location, so the cluster can read and recover data another cluster archived there.
+
+- There is a single argument of type CreateRcvGcpReaderTargetInput.
+- Returns Target.
 ### createreadertarget
-Creates reader type for GCP archival location on a CDM cluster.
+Creates a reader location on a Rubrik cluster for an existing GCP archival location, so the cluster can read and recover data another cluster archived there.
 
 - There is a single argument of type CreateGcpReaderTargetInput.
 - Returns Target.
 ### createtarget
-Creates a Polaris-managed GCP archival location.
+Creates a GCP archival location on a Rubrik cluster, managed by Rubrik Security Cloud.
 
 - There is a single argument of type CreateGcpTargetInput.
 - Returns Target.

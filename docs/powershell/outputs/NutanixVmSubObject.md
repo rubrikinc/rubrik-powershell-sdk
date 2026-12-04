@@ -2,6 +2,7 @@
 A virtual disk captured in a Nutanix virtual machine snapshot.
 
 - clusterUuid: System.String
+  - UUID of the CDM cluster that took the snapshot.
 - diskId: System.String
   - ID of the virtual disk.
 - snapshotContainer: System.String

@@ -34,6 +34,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("sourceVmId")]
         public System.String? SourceVmId { get; set; }
 
+        //      C# -> System.String? LiveMountId
+        // GraphQL -> liveMountId: UUID (scalar)
+        [JsonProperty("liveMountId")]
+        public System.String? LiveMountId { get; set; }
+
 
         #endregion
 

@@ -6,7 +6,9 @@ Archiving specification.
 - threshold: System.Int32
   - Archival threshold.
 - thresholdUnit: RetentionUnit
-  - Unit of archival threshold.
+  - Unit of archival threshold. For cloud native archival groups, a non-zero
+threshold must be in DAYS. A threshold of 0 (instant archival) can use
+any unit.
 - archivalTieringSpecInput: ArchivalTieringSpecInput
   - Archival tiering specification.
 - frequencies: list of RetentionUnits

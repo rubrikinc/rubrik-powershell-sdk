@@ -27,7 +27,9 @@
 - GcpNativeGCEInstance
 - AZURE_POSTGRES_FLEXIBLE_SERVER
 - AZURE_COSMOS_NOSQL_CONTAINER - Azure Cosmos NoSQL container.
+- ATLASSIAN_JIRA_PROJECT - Atlassian Jira project.
 - AZURE_AD_DIRECTORY - Azure AD Directory.
+- ATLASSIAN_CONFLUENCE_SPACE - Atlassian Confluence space.
 - POWER_PLATFORM_MODEL_DRIVEN_APP - Power Platform model-driven app.
 - AwsNativeEbsVolume
 - ANTHROPIC_DEVICE - Anthropic device.
@@ -52,3 +54,4 @@
 - AUTH0_TENANT - Auth0 tenant.
 - M365_BACKUP_STORAGE_ONEDRIVE - Microsoft 365 Backup Storage OneDrive.
 - GcpNativeDisk - GCP Native Disk.
+- ATLASSIAN_JIRA_FIXED_OBJECT - Atlassian Jira fixed object.

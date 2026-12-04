@@ -53,6 +53,10 @@ Null when no token is set or the token does not expire.
   - Managed object UUID of the GitHub organization's packages fixed object.
 Null when the organization packages fixed object has not been created
 yet.
+- patStatus: GitHubPersonalAccessTokenStatus
+  - Whether the personal access token set for the GitHub organization can
+be used for GitHub Packages protection, and if not, why. Unspecified when
+no token is set.
 - authorizedOperations: list of Operations
   - The authorized operations on the object.
 - objectStats: DevOpsObjectStats

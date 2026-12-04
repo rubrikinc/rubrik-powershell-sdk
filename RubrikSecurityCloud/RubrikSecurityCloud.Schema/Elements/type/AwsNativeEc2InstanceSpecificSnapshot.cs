@@ -41,6 +41,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("instanceType")]
         public System.String? InstanceType { get; set; }
 
+        //      C# -> System.Boolean? IsVolumeSelectionSupported
+        // GraphQL -> isVolumeSelectionSupported: Boolean! (scalar)
+        [JsonProperty("isVolumeSelectionSupported")]
+        public System.Boolean? IsVolumeSelectionSupported { get; set; }
+
         //      C# -> System.String? NativeId
         // GraphQL -> nativeId: String! (scalar)
         [JsonProperty("nativeId")]
@@ -71,6 +76,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("devicePathToVolumeSnapshotIdMap")]
         public DevicePathToVolumeSnapshotIdMap? DevicePathToVolumeSnapshotIdMap { get; set; }
 
+        //      C# -> List<AwsNativeEc2InstanceSnapshotRecoverableVolume>? RecoverableVolumes
+        // GraphQL -> recoverableVolumes: [AwsNativeEc2InstanceSnapshotRecoverableVolume!]! (type)
+        [JsonProperty("recoverableVolumes")]
+        public List<AwsNativeEc2InstanceSnapshotRecoverableVolume>? RecoverableVolumes { get; set; }
+
 
         #endregion
 
@@ -85,12 +95,14 @@ namespace RubrikSecurityCloud.Types
         System.String? AwsNativeAccountId = null,
         System.String? IamInstanceProfileArn = null,
         System.String? InstanceType = null,
+        System.Boolean? IsVolumeSelectionSupported = null,
         System.String? NativeId = null,
         System.String? NativeName = null,
         System.String? Region = null,
         System.String? SnapshotId = null,
         List<System.String>? VolumeSnapshotsToExclude = null,
-        DevicePathToVolumeSnapshotIdMap? DevicePathToVolumeSnapshotIdMap = null
+        DevicePathToVolumeSnapshotIdMap? DevicePathToVolumeSnapshotIdMap = null,
+        List<AwsNativeEc2InstanceSnapshotRecoverableVolume>? RecoverableVolumes = null
     ) 
     {
         if ( ConsistencyLevel != null ) {
@@ -104,6 +116,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( InstanceType != null ) {
             this.InstanceType = InstanceType;
+        }
+        if ( IsVolumeSelectionSupported != null ) {
+            this.IsVolumeSelectionSupported = IsVolumeSelectionSupported;
         }
         if ( NativeId != null ) {
             this.NativeId = NativeId;
@@ -122,6 +137,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( DevicePathToVolumeSnapshotIdMap != null ) {
             this.DevicePathToVolumeSnapshotIdMap = DevicePathToVolumeSnapshotIdMap;
+        }
+        if ( RecoverableVolumes != null ) {
+            this.RecoverableVolumes = RecoverableVolumes;
         }
         return this;
     }
@@ -171,6 +189,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "instanceType\n" ;
             } else {
                 s += ind + "instanceType\n" ;
+            }
+        }
+        //      C# -> System.Boolean? IsVolumeSelectionSupported
+        // GraphQL -> isVolumeSelectionSupported: Boolean! (scalar)
+        if (this.IsVolumeSelectionSupported != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "isVolumeSelectionSupported\n" ;
+            } else {
+                s += ind + "isVolumeSelectionSupported\n" ;
             }
         }
         //      C# -> System.String? NativeId
@@ -227,6 +254,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "devicePathToVolumeSnapshotIdMap" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> List<AwsNativeEc2InstanceSnapshotRecoverableVolume>? RecoverableVolumes
+        // GraphQL -> recoverableVolumes: [AwsNativeEc2InstanceSnapshotRecoverableVolume!]! (type)
+        if (this.RecoverableVolumes != null) {
+            var fspec = this.RecoverableVolumes.AsFieldSpec(conf.Child("recoverableVolumes"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "recoverableVolumes" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -304,6 +343,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.InstanceType != null && ec.Excludes("instanceType",true))
         {
             this.InstanceType = null;
+        }
+        //      C# -> System.Boolean? IsVolumeSelectionSupported
+        // GraphQL -> isVolumeSelectionSupported: Boolean! (scalar)
+        if (ec.Includes("isVolumeSelectionSupported",true))
+        {
+            if(this.IsVolumeSelectionSupported == null) {
+
+                this.IsVolumeSelectionSupported = true;
+
+            } else {
+
+
+            }
+        }
+        else if (this.IsVolumeSelectionSupported != null && ec.Excludes("isVolumeSelectionSupported",true))
+        {
+            this.IsVolumeSelectionSupported = null;
         }
         //      C# -> System.String? NativeId
         // GraphQL -> nativeId: String! (scalar)
@@ -408,6 +464,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.DevicePathToVolumeSnapshotIdMap != null && ec.Excludes("devicePathToVolumeSnapshotIdMap",false))
         {
             this.DevicePathToVolumeSnapshotIdMap = null;
+        }
+        //      C# -> List<AwsNativeEc2InstanceSnapshotRecoverableVolume>? RecoverableVolumes
+        // GraphQL -> recoverableVolumes: [AwsNativeEc2InstanceSnapshotRecoverableVolume!]! (type)
+        if (ec.Includes("recoverableVolumes",false))
+        {
+            if(this.RecoverableVolumes == null) {
+
+                this.RecoverableVolumes = new List<AwsNativeEc2InstanceSnapshotRecoverableVolume>();
+                this.RecoverableVolumes.ApplyExploratoryFieldSpec(ec.NewChild("recoverableVolumes"));
+
+            } else {
+
+                this.RecoverableVolumes.ApplyExploratoryFieldSpec(ec.NewChild("recoverableVolumes"));
+
+            }
+        }
+        else if (this.RecoverableVolumes != null && ec.Excludes("recoverableVolumes",false))
+        {
+            this.RecoverableVolumes = null;
         }
     }
 

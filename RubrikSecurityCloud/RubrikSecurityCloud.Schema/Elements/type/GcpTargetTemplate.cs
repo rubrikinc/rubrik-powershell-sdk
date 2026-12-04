@@ -36,6 +36,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("encryptionType")]
         public TargetEncryptionTypeEnum? EncryptionType { get; set; }
 
+        //      C# -> GcpBucketLocationType? LocationType
+        // GraphQL -> locationType: GcpBucketLocationType (enum)
+        [JsonProperty("locationType")]
+        public GcpBucketLocationType? LocationType { get; set; }
+
         //      C# -> GcpRegion? Region
         // GraphQL -> region: GcpRegion! (enum)
         [JsonProperty("region")]
@@ -66,6 +71,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("bucketPrefix")]
         public System.String? BucketPrefix { get; set; }
 
+        //      C# -> System.String? LocationId
+        // GraphQL -> locationId: String (scalar)
+        [JsonProperty("locationId")]
+        public System.String? LocationId { get; set; }
+
         //      C# -> System.String? TemplateLocationId
         // GraphQL -> templateLocationId: UUID! (scalar)
         [JsonProperty("templateLocationId")]
@@ -75,6 +85,11 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> cmkInfo: [GcpCmk!]! (type)
         [JsonProperty("cmkInfo")]
         public List<GcpCmk>? CmkInfo { get; set; }
+
+        //      C# -> GcpCustomPlacement? CustomPlacement
+        // GraphQL -> customPlacement: GcpCustomPlacement (type)
+        [JsonProperty("customPlacement")]
+        public GcpCustomPlacement? CustomPlacement { get; set; }
 
         //      C# -> List<TagObject>? Labels
         // GraphQL -> labels: [TagObject!]! (type)
@@ -94,14 +109,17 @@ namespace RubrikSecurityCloud.Types
         GcpBucketNetworkAccess? BucketNetworkAccess = null,
         CloudNativeLocTemplateType? CloudNativeLocTemplateType = null,
         TargetEncryptionTypeEnum? EncryptionType = null,
+        GcpBucketLocationType? LocationType = null,
         GcpRegion? Region = null,
         SourceWorkloadCloud? SourceWorkloadCloud = null,
         GcpStorageClass? StorageClass = null,
         TargetType? TargetType = null,
         CloudAccount? CloudAccount = null,
         System.String? BucketPrefix = null,
+        System.String? LocationId = null,
         System.String? TemplateLocationId = null,
         List<GcpCmk>? CmkInfo = null,
+        GcpCustomPlacement? CustomPlacement = null,
         List<TagObject>? Labels = null
     ) 
     {
@@ -113,6 +131,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( EncryptionType != null ) {
             this.EncryptionType = EncryptionType;
+        }
+        if ( LocationType != null ) {
+            this.LocationType = LocationType;
         }
         if ( Region != null ) {
             this.Region = Region;
@@ -132,11 +153,17 @@ namespace RubrikSecurityCloud.Types
         if ( BucketPrefix != null ) {
             this.BucketPrefix = BucketPrefix;
         }
+        if ( LocationId != null ) {
+            this.LocationId = LocationId;
+        }
         if ( TemplateLocationId != null ) {
             this.TemplateLocationId = TemplateLocationId;
         }
         if ( CmkInfo != null ) {
             this.CmkInfo = CmkInfo;
+        }
+        if ( CustomPlacement != null ) {
+            this.CustomPlacement = CustomPlacement;
         }
         if ( Labels != null ) {
             this.Labels = Labels;
@@ -180,6 +207,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "encryptionType\n" ;
             } else {
                 s += ind + "encryptionType\n" ;
+            }
+        }
+        //      C# -> GcpBucketLocationType? LocationType
+        // GraphQL -> locationType: GcpBucketLocationType (enum)
+        if (this.LocationType != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "locationType\n" ;
+            } else {
+                s += ind + "locationType\n" ;
             }
         }
         //      C# -> GcpRegion? Region
@@ -240,6 +276,15 @@ namespace RubrikSecurityCloud.Types
                 s += ind + "bucketPrefix\n" ;
             }
         }
+        //      C# -> System.String? LocationId
+        // GraphQL -> locationId: String (scalar)
+        if (this.LocationId != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "locationId\n" ;
+            } else {
+                s += ind + "locationId\n" ;
+            }
+        }
         //      C# -> System.String? TemplateLocationId
         // GraphQL -> templateLocationId: UUID! (scalar)
         if (this.TemplateLocationId != null) {
@@ -258,6 +303,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "cmkInfo" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> GcpCustomPlacement? CustomPlacement
+        // GraphQL -> customPlacement: GcpCustomPlacement (type)
+        if (this.CustomPlacement != null) {
+            var fspec = this.CustomPlacement.AsFieldSpec(conf.Child("customPlacement"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "customPlacement" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -330,6 +387,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.EncryptionType != null && ec.Excludes("encryptionType",true))
         {
             this.EncryptionType = null;
+        }
+        //      C# -> GcpBucketLocationType? LocationType
+        // GraphQL -> locationType: GcpBucketLocationType (enum)
+        if (ec.Includes("locationType",true))
+        {
+            if(this.LocationType == null) {
+
+                this.LocationType = new GcpBucketLocationType();
+
+            } else {
+
+
+            }
+        }
+        else if (this.LocationType != null && ec.Excludes("locationType",true))
+        {
+            this.LocationType = null;
         }
         //      C# -> GcpRegion? Region
         // GraphQL -> region: GcpRegion! (enum)
@@ -440,6 +514,23 @@ namespace RubrikSecurityCloud.Types
         {
             this.BucketPrefix = null;
         }
+        //      C# -> System.String? LocationId
+        // GraphQL -> locationId: String (scalar)
+        if (ec.Includes("locationId",true))
+        {
+            if(this.LocationId == null) {
+
+                this.LocationId = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.LocationId != null && ec.Excludes("locationId",true))
+        {
+            this.LocationId = null;
+        }
         //      C# -> System.String? TemplateLocationId
         // GraphQL -> templateLocationId: UUID! (scalar)
         if (ec.Includes("templateLocationId",true))
@@ -475,6 +566,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.CmkInfo != null && ec.Excludes("cmkInfo",false))
         {
             this.CmkInfo = null;
+        }
+        //      C# -> GcpCustomPlacement? CustomPlacement
+        // GraphQL -> customPlacement: GcpCustomPlacement (type)
+        if (ec.Includes("customPlacement",false))
+        {
+            if(this.CustomPlacement == null) {
+
+                this.CustomPlacement = new GcpCustomPlacement();
+                this.CustomPlacement.ApplyExploratoryFieldSpec(ec.NewChild("customPlacement"));
+
+            } else {
+
+                this.CustomPlacement.ApplyExploratoryFieldSpec(ec.NewChild("customPlacement"));
+
+            }
+        }
+        else if (this.CustomPlacement != null && ec.Excludes("customPlacement",false))
+        {
+            this.CustomPlacement = null;
         }
         //      C# -> List<TagObject>? Labels
         // GraphQL -> labels: [TagObject!]! (type)

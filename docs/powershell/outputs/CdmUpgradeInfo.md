@@ -48,7 +48,7 @@ Rubrik cluster upgrade Information.
 - authorizedOperations: AuthorizedOperations
   - The authorized operations on the Rubrik cluster.
 - kmsKeyRequired: System.Boolean
-  - Specifies whether the cluster requires a KMS key.
+  - Specifies whether upgrading the cluster requires a KMS key, whether or not one is already set. Read it with the cluster's kmsKeyId to tell whether a key still has to be set.
 - upgradeRecommendationInfo: UpgradeRecommendationInfo
   - Recommended upgrade version of the Rubrik cluster.
 - cdmClusterNodeDetails: list of CdmNodeDetails

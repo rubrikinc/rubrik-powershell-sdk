@@ -93,8 +93,14 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "GCP_CLOUD_SQL_OBJECT_TYPE")]
         GCP_CLOUD_SQL_OBJECT_TYPE,
 
+        [EnumMember(Value = "GCP_GCS_BUCKET_OBJECT_TYPE")]
+        GCP_GCS_BUCKET_OBJECT_TYPE,
+
         [EnumMember(Value = "GCP_OBJECT_TYPE")]
         GCP_OBJECT_TYPE,
+
+        [EnumMember(Value = "GCP_SPANNER_OBJECT_TYPE")]
+        GCP_SPANNER_OBJECT_TYPE,
 
         [EnumMember(Value = "GITHUB_OBJECT_TYPE")]
         GITHUB_OBJECT_TYPE,
@@ -197,6 +203,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "SALESFORCE_OBJECT_TYPE")]
         SALESFORCE_OBJECT_TYPE,
+
+        [EnumMember(Value = "SANGFOR_OBJECT_TYPE")]
+        SANGFOR_OBJECT_TYPE,
 
         [EnumMember(Value = "SAP_HANA_OBJECT_TYPE")]
         SAP_HANA_OBJECT_TYPE,

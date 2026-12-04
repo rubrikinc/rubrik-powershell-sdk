@@ -7,3 +7,5 @@ Paginated list of HarmfulLifecyclePolicy objects. Each page of the results inclu
   - List of HarmfulLifecyclePolicy objects.
 - pageInfo: PageInfo
   - General information about this result page.
+- lastCheckedTime: DateTime
+  - Time of the last successful lifecycle policy check for this account.

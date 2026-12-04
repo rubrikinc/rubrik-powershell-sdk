@@ -1056,6 +1056,17 @@ index; is_enabled is a residual predicate on the matched row.
 +mo:filter:db:index:seq=1
 +mo:filter:db:index:type=BTREE
 +mo:filter:db:index:unique=true
+- VMWARE_VM_IS_VM_SERVICE_VM - Filter VMware virtual machines by whether a vSphere Supervisor runs
+them through its virtual machine service.
++mo:filter:db:table=cdm_vmware_virtual_machine
++mo:filter:db:column=fid (join)
++mo:filter:db:index:key=PRIMARY
++mo:filter:db:column=is_vm_service_vm (filter)
++mo:filter:db:index:key=NULL
++comment: No index covers is_vm_service_vm. The join on fid uses the
++comment: PRIMARY key and the flag is checked on the joined row. The UI
++comment: runs it unscoped on the vSphere VM list, as it does
++comment: VMWARE_VM_TEMPLATE_TYPE, which is also unindexed.
 - GCP_NATIVE_PROJECT_ENABLED_FEATURE - Filter GCP native projects based on the features enabled for them.
 +mo:filter:db:table=gcp_customer_features
 +mo:filter:db:column=gcp_native_protection_feature_names
@@ -1238,6 +1249,18 @@ kind for their use case.
 +mo:filter:db:table=cdm_fusion_compute_network
 +mo:filter:db:column=network_type
 +mo:filter:db:index:key=NULL // no index on network_type; the list is small
+- SANGFOR_NETWORK_TYPE - Filter Sangfor network objects by their network type. Pass
+texts = ["classic"] to keep only classic networks, the kind a virtual
+machine NIC binds to on export, or ["vpc"] to keep only VPC networks.
+The CDM-side refresh ingests both kinds into the same
+cdm_sangfor_network table.
++mo:filter:db:table=cdm_sangfor_network
++mo:filter:db:column=fid (join)
++mo:filter:db:index:key=fid
++mo:filter:db:index:unique=true
++mo:filter:db:column=network_type (filter)
++mo:filter:db:index:key=NULL
++reason: network_type is a NOT NULL two-value ENUM, too low-cardinality for an index to be selected; cdm_sangfor_network holds one row per classic VLAN group or dvswitch and one per VPC subnet across the account's Sangfor platforms (a few dozen per availability zone, at most ~10k per account per the Sangfor DB planning growth projection), so the optimizer scans every Sangfor network in the account once, not only those under the requested ancestor, and reaches managed_object and the hierarchy through primary-key lookups on fid
 - POSTGRES_DB_CLUSTER_MODE - Filter PostgreSQL database clusters by cluster mode. Pass
 texts = ["HA"] to keep only high-availability clusters, or
 ["STANDALONE"] to keep only single-instance clusters. Any cluster
@@ -1396,6 +1419,39 @@ treated as STANDALONE.
 +mo:filter:db:table=cdm_mysqldb_instance
 +mo:filter:db:column=app_metadata
 +mo:filter:db:index:key=NULL // cluster mode is a derived value; no index
+- MARIADB_INSTANCE_CLUSTER_MODE - Filter MariaDB instances by cluster mode. Pass texts = ["HA"] to keep
+only high-availability instances, or ["STANDALONE"] to keep only
+single-instance ones. Any instance that is not high-availability is
+treated as STANDALONE.
++mo:filter:db:table=cdm_mariadb_instance
++mo:filter:db:column=app_metadata
++mo:filter:db:index:key=NULL // cluster mode is a derived value; no index
+- K8S_POSTGRES_DB_CLUSTER_STATUS - Filter Kubernetes PostgreSQL database clusters by status. Pass one or
+more of OK, WARNING, ERROR and UNKNOWN. A cluster with no reported
+status matches OK, and one with an unrecognized status matches UNKNOWN.
++Implementation: a NULL status column matches OK and any other value
++outside OK, WARNING and ERROR matches UNKNOWN, as the hierarchy
++handler shows them.
++mo:filter:db:table=cdm_k8s_postgres_db_cluster
++mo:filter:db:column=fid
++mo:filter:db:index:key=fid
++mo:filter:db:index:seq=1
++mo:filter:db:index:type=BTREE
++mo:filter:db:index:unique=true
++mo:filter:db:column=status
++mo:filter:db:index:key=NULL // each managed object reaches its row through the unique fid index and status is checked on that row; the table holds one row per K8s Postgres DB cluster, so an index on status would not change the plan
+- K8S_POSTGRES_DB_CLUSTER_DEPLOYMENT_MODEL - Filter Kubernetes PostgreSQL database clusters by deployment model. Pass
+one or more of STANDALONE and CNPG.
++Implementation: matches the Standalone and CNPG strings CDM stores in
++deployment_model.
++mo:filter:db:table=cdm_k8s_postgres_db_cluster
++mo:filter:db:column=fid
++mo:filter:db:index:key=fid
++mo:filter:db:index:seq=1
++mo:filter:db:index:type=BTREE
++mo:filter:db:index:unique=true
++mo:filter:db:column=deployment_model
++mo:filter:db:index:key=NULL // each managed object reaches its row through the unique fid index and deployment_model is checked on that row; the table holds one row per K8s Postgres DB cluster, so an index on deployment_model would not change the plan
 - EC2_INSTANCE_VPC_ID - Filter EC2 instances by VPC ID.
 +mo:filter:db:table=aws_native_ec2_instances
 +mo:filter:db:column=vpc_id
@@ -1673,3 +1729,56 @@ ORACLE_DATABASE to exclude them.
 +mo:filter:db:table=managed_object
 +mo:filter:db:column=name
 +mo:filter:db:index:key=NULL // substring match cannot use sort_by_name_index
+- ORACLE_HOST_PHYSICAL_HOST_ID - Filter Oracle hosts by the CDM ID of their physical host. Texts takes
+one to 100 physical host CDM IDs, matched against
+cdm_oracle_host.host_id.
++mo:filter:db:table=cdm_oracle_host
++mo:filter:db:column=fid
++mo:filter:db:index:key=PRIMARY
++mo:filter:db:index:seq=1
++mo:filter:db:index:type=BTREE
++mo:filter:db:index:unique=true
++mo:filter:db:column=host_id
++mo:filter:db:index:key=host_id_idx
++mo:filter:db:index:seq=1
++mo:filter:db:index:type=BTREE
++mo:filter:db:index:unique=false
+- GCP_SPANNER_DATABASE_NAME_OR_NATIVE_ID - Filter Spanner databases by name prefix.
+- GCP_SPANNER_DATABASE_INSTANCE_ID - Filter Spanner databases by the Rubrik IDs of their parent instances.
+- GCP_SPANNER_DATABASE_DIALECT - Filter Spanner databases by SQL dialect.
+- INFRASTRUCTURE_MONITORING_STATUS - Filters S3 buckets, RDS instances and DynamoDB tables by their
+Infrastructure Monitoring status. Texts are one or more
+CrpMonitoringStatus value names, ORed. The filter adds nothing when the
+account lacks the Critical Resource Protection entitlement.
++mo:filter:db:table=crp_critical_resource
++mo:filter:db:column=snappable_fid
++mo:filter:db:column=is_critical
++mo:filter:db:index:key=uq_crp_critical_resource_snappable_fid
++mo:filter:db:index:seq=1
++mo:filter:db:index:type=BTREE
++mo:filter:db:index:unique=true
++mo:filter:db:table=managed_object_with_snappable_type
++mo:filter:db:column=id
++mo:filter:db:column=snappable_type
++mo:filter:db:column=effective_sla_id
++mo:filter:db:index:key=PRIMARY
++mo:filter:db:index:seq=1
++mo:filter:db:index:type=BTREE
++mo:filter:db:index:unique=true
++mo:filter:db:table=aws_customer_features
++mo:filter:db:column=aws_account_id
++mo:filter:db:column=feature_id
++mo:filter:db:column=feature_status
++mo:filter:db:column=feature_regions_opted
++mo:filter:db:index:key=aws_customer_features_fk2
++mo:filter:db:index:seq=1
++mo:filter:db:index:type=BTREE
++mo:filter:db:index:unique=false
++mo:filter:db:table=lambda_crp_aws_regions
++mo:filter:db:column=aws_customer_feature_id
++mo:filter:db:column=region
++mo:filter:db:column=status
++mo:filter:db:index:key=crp_regions_feature_region_status_idx
++mo:filter:db:index:seq=1
++mo:filter:db:index:type=BTREE
++mo:filter:db:index:unique=false

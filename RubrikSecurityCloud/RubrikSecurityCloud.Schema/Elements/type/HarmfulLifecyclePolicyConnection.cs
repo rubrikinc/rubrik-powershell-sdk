@@ -20,6 +20,11 @@ namespace RubrikSecurityCloud.Types
     {
         #region members
 
+        //      C# -> DateTime? LastCheckedTime
+        // GraphQL -> lastCheckedTime: DateTime (scalar)
+        [JsonProperty("lastCheckedTime")]
+        public DateTime? LastCheckedTime { get; set; }
+
         //      C# -> List<HarmfulLifecyclePolicyEdge>? Edges
         // GraphQL -> edges: [HarmfulLifecyclePolicyEdge!]! (type)
         [JsonProperty("edges")]
@@ -45,11 +50,15 @@ namespace RubrikSecurityCloud.Types
     }
 
     public HarmfulLifecyclePolicyConnection Set(
+        DateTime? LastCheckedTime = null,
         List<HarmfulLifecyclePolicyEdge>? Edges = null,
         List<HarmfulLifecyclePolicy>? Nodes = null,
         PageInfo? PageInfo = null
     ) 
     {
+        if ( LastCheckedTime != null ) {
+            this.LastCheckedTime = LastCheckedTime;
+        }
         if ( Edges != null ) {
             this.Edges = Edges;
         }
@@ -73,6 +82,15 @@ namespace RubrikSecurityCloud.Types
         }
         string ind = conf.IndentStr();
         string s = "";
+        //      C# -> DateTime? LastCheckedTime
+        // GraphQL -> lastCheckedTime: DateTime (scalar)
+        if (this.LastCheckedTime != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "lastCheckedTime\n" ;
+            } else {
+                s += ind + "lastCheckedTime\n" ;
+            }
+        }
         //      C# -> List<HarmfulLifecyclePolicyEdge>? Edges
         // GraphQL -> edges: [HarmfulLifecyclePolicyEdge!]! (type)
         if (this.Edges != null) {
@@ -116,6 +134,23 @@ namespace RubrikSecurityCloud.Types
     
     public override void ApplyExploratoryFieldSpec(AutofieldContext ec)
     {
+        //      C# -> DateTime? LastCheckedTime
+        // GraphQL -> lastCheckedTime: DateTime (scalar)
+        if (ec.Includes("lastCheckedTime",true))
+        {
+            if(this.LastCheckedTime == null) {
+
+                this.LastCheckedTime = new DateTime();
+
+            } else {
+
+
+            }
+        }
+        else if (this.LastCheckedTime != null && ec.Excludes("lastCheckedTime",true))
+        {
+            this.LastCheckedTime = null;
+        }
         //      C# -> List<HarmfulLifecyclePolicyEdge>? Edges
         // GraphQL -> edges: [HarmfulLifecyclePolicyEdge!]! (type)
         if (ec.Includes("edges",false))

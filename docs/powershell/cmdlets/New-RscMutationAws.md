@@ -10,16 +10,27 @@ Adds an IAM user-based AWS cloud account and enables the features specified in t
 
 - There is a single argument of type AddAwsIamUserBasedCloudAccountInput.
 - Returns AddAwsIamUserBasedCloudAccountReply.
+### addkms
+Add a new AWS KMS connection.
+
+- There is a single argument of type AddAwsKmsInput.
+- Returns AddAwsKmsReply.
+### addkmswithcloudaccount
+Adds an AWS KMS Key Manager whose credentials are resolved from an
+onboarded RSC Cloud Account.
+
+- There is a single argument of type AddAwsKmsWithCloudAccountInput.
+- Returns AddAwsKmsWithCloudAccountReply.
 ### bulkdeletecloudaccountwithoutcft
-BulkDeleteAwsCloudAccountWithoutCft deletes cloud accounts for the features
-provided in the request. If no feature is provided, then all the
-unarchived features are deleted. The API works in a best effort manner
-and reports back features along with the deletion status.
+Removes the given features, or all features when none are given, from AWS
+cloud accounts added without a CloudFormation template, and reports each
+feature's deletion status. Best effort: one failure does not stop the rest.
 
 - There is a single argument of type BulkDeleteAwsCloudAccountWithoutCftInput.
 - Returns BulkDeleteAwsCloudAccountWithoutCftReply.
 ### cloudaccountsmigrateinitiate
-AwsCloudAccountsMigrateInitiate return template details for migrating the existing AWS accounts which are eligible for migration.
+Returns the template details needed to move eligible AWS accounts already
+in Rubrik under an AWS organization.
 
 - There is a single argument of type AwsCloudAccountsMigrateInitiateInput.
 - Returns AwsCloudAccountsMigrateInitiateReply.
@@ -29,8 +40,15 @@ Creates a new AWS cloud account.
 - There is a single argument of type CreateAwsAccountInput.
 - Returns CloudAccount.
 ### createautomatictargetmapping
+Creates an automatic AWS archival group.
+
 - There is a single argument of type CreateAutomaticAwsTargetMappingInput.
 - Returns TargetMapping.
+### createcloudnativercvstoragesetting
+Create Rubrik Cloud Vault storage settings for archiving AWS cloud native protected objects.
+
+- There is a single argument of type CreateCloudNativeRcvAwsStorageSettingInput.
+- Returns CreateCloudNativeRcvAwsStorageSettingReply.
 ### createcloudnativestoragesetting
 Create storage settings for archiving AWS cloud native protected objects.
 
@@ -42,12 +60,23 @@ Create a Rubrik Cloud Cluster on AWS.
 - There is a single argument of type CreateAwsClusterInput.
 - Returns CcProvisionJobReply.
 ### createexocomputeconfigs
-Create AWS Exocompute configs.
+Creates Exocompute configurations for AWS cloud accounts, which set where
+Rubrik runs compute for protection tasks.
 
 - There is a single argument of type CreateAwsExocomputeConfigsInput.
 - Returns CreateAwsExocomputeConfigsReply.
+### creatercvlocationsfromtemplate
+Creates Rubrik Cloud Vault AWS locations from the specified location template.
+
+- There is a single argument of type CreateRcvAwsLocationsFromTemplateInput.
+- Returns list of Targets.
+### creatercvreadertarget
+Creates a reader location on a Rubrik cluster for an existing Rubrik Cloud Vault AWS archival location, so the cluster can read and recover data another cluster archived there.
+
+- There is a single argument of type CreateRcvAwsReaderTargetInput.
+- Returns Target.
 ### createreadertarget
-Create a reader type for AWS archival location on a Rubrik cluster.
+Creates a reader location on a Rubrik cluster for an existing AWS archival location, so the cluster can read and recover data another cluster archived there.
 
 - There is a single argument of type CreateAwsReaderTargetInput.
 - Returns Target.
@@ -56,8 +85,13 @@ Creates an AWS archival target on a Rubrik cluster.
 
 - There is a single argument of type CreateAwsTargetInput.
 - Returns Target.
+### deletedatacenterkeybasedcloudaccount
+Deletes an AWS key-based cloud account for data center archival workloads.
+
+- There is a single argument of type DeleteAwsDataCenterKeyBasedCloudAccountInput.
+- Returns System.String.
 ### deleteexocomputeconfigs
-Deletes AWS Exocompute configs.
+Deletes the given AWS Exocompute configurations.
 
 - There is a single argument of type DeleteAwsExocomputeConfigsInput.
 - Returns DeleteAwsExocomputeConfigsReply.
@@ -67,11 +101,9 @@ Disconnects a customer-managed cluster from RSC.
 - There is a single argument of type DisconnectAwsExocomputeClusterInput.
 - Returns System.String.
 ### exocomputeclusterconnect
-AwsExocomputeClusterConnect takes the input of a BYOK8s cluster
-configured by the customer and stores the details in RSC.It also
-returns a kubectl command to be run by the customer in their
-cluster to establish secure reverse tunnel between the cluster
-and RSC.
+Registers a customer-managed Kubernetes cluster for Exocompute and returns
+a kubectl command to run in the cluster, which opens a secure reverse
+tunnel to Rubrik.
 
 - There is a single argument of type AwsExocomputeClusterConnectInput.
 - Returns AwsExocomputeClusterConnectReply.
@@ -111,18 +143,34 @@ Registers the AWS account artifacts such as roles in RSC backend while onboardin
 
 - There is a single argument of type RegisterAwsFeatureArtifactsInput.
 - Returns RegisterAwsFeatureArtifactsReply.
+### rekeyarchivallocationmasterkeywithkmskey
+Starts a job that rekeys the master key of an AWS S3 or Rubrik Cloud Vault
+AWS archival location with an AWS KMS key, and returns the job ID. The
+location cannot be a reader location or one that is turned off. Track
+progress in archivalLocationEncryptionDetails.
+
+- There is a single argument of type RekeyArchivalLocationMasterKeyWithAwsKmsKeyInput.
+- Returns RekeyArchivalLocationReply.
 ### startexocomputedisablejob
 Starts a job to disable AWS Exocompute feature. When complete, the job will
 disable exocompute feature for the specified AWS Native account.
 
 - There is a single argument of type StartAwsExocomputeDisableJobInput.
 - Returns AsyncJobStatus.
+### triggercftstatuspolling
+Starts a background check that tracks the AWS CloudFormation stack status
+for the given cloud account and features. Returns nothing.
+
+- There is a single argument of type AwsTriggerCftStatusPollingInput.
+- Returns System.String.
 ### updateaccount
 Updates an existing AWS cloud account.
 
 - There is a single argument of type UpdateAwsAccountInput.
 - Returns CloudAccount.
 ### updateautomatictargetmapping
+Updates an automatic AWS archival group. The ID must belong to an AWS archival group, an omitted name keeps the current name, and the Intelligent-Tiering storage class is not supported.
+
 - There is a single argument of type UpdateAutomaticAwsTargetMappingInput.
 - Returns TargetMapping.
 ### updatecloudaccount
@@ -135,13 +183,19 @@ Updates regions, stack ARN, and role ARN for a feature for a given cloud account
 
 - There is a single argument of type UpdateAwsCloudAccountFeatureInput.
 - Returns UpdateAwsCloudAccountFeatureReply.
+### updatecloudnativercvstoragesetting
+Updates an existing Rubrik Cloud Vault AWS storage setting for archiving
+AWS cloud-native protected objects.
+
+- There is a single argument of type UpdateCloudNativeRcvAwsStorageSettingInput.
+- Returns UpdateCloudNativeRcvAwsStorageSettingReply.
 ### updatecloudnativestoragesetting
 Update storage settings for archiving AWS cloud native protected objects.
 
 - There is a single argument of type UpdateCloudNativeAwsStorageSettingInput.
 - Returns UpdateCloudNativeAwsStorageSettingReply.
 ### updateexocomputeconfigs
-Update AWS Exocompute configs.
+Updates Exocompute configurations for AWS cloud accounts.
 
 - There is a single argument of type UpdateAwsExocomputeConfigsInput.
 - Returns UpdateAwsExocomputeConfigsReply.
@@ -149,6 +203,11 @@ Update AWS Exocompute configs.
 Updates the role name for AWS IAM pair.
 
 - There is a single argument of type UpdateAwsIamPairInput.
+- Returns System.String.
+### updatekms
+Updates an existing AWS KMS connection; only the values provided change.
+
+- There is a single argument of type UpdateAwsKmsInput.
 - Returns System.String.
 ### updatetarget
 Updates an existing AWS archival target.
@@ -173,11 +232,17 @@ first step to set up native protection.
 
 - There is a single argument of type ValidateAndCreateAwsCloudAccountInput.
 - Returns ValidateAndCreateAwsCloudAccountReply.
+### validateandcreateorganization
+Validate and create an AWS Organization. If validation fails, no error is returned, and the cause is present in
+the "message" field of the return object. If validation succeeds, it initiates the creation of an AWS
+organization. This is the first step in setting up native protection using AWS Organizations.
+
+- There is a single argument of type ValidateAndCreateAwsOrganizationInput.
+- Returns ValidateAndCreateAwsOrganizationReply.
 ### validateandinitiateoutpostaccount
-AwsOutpostAccountValidateAndInitiate validates the request to set up an AWS
-Outpost account and, on successful validation, initiates the CloudFormation
-stack setup. On validation failure it returns the validation error in
-validate_response without initiating (no error is returned).
+Validates an AWS Outpost account setup and, if it passes, starts the
+CloudFormation stack setup. A validation failure is returned in the reply,
+not as an error.
 
 - There is a single argument of type ValidateAndInitiateAwsOutpostAccountInput.
 - Returns ValidateAndInitiateAwsOutpostAccountReply.

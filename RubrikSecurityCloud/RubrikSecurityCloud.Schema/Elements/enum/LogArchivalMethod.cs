@@ -19,10 +19,10 @@ namespace RubrikSecurityCloud.Types
         UNKNOWN,
 
         [EnumMember(Value = "LOGARCHMETH1")]
-        LOGARCHMET_H1,
+        LOGARCHMETH1,
 
         [EnumMember(Value = "LOGARCHMETH2")]
-        LOGARCHMET_H2
+        LOGARCHMETH2
 
 
     } // enum LogArchivalMethod

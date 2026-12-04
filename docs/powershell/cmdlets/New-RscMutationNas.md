@@ -17,26 +17,17 @@ Initiates the delete operation for the specified NAS shares.
 - There is a single argument of type BulkDeleteNasSharesInput.
 - Returns System.String.
 ### bulkdeletenassystems
-Delete multiple NAS systems
-
-Supported in v7.0+
-Triggers a delete of the specified NAS systems. Returns an asynchronous request to check their delete status.
+Starts deletion of the given NAS systems and returns the status of each asynchronous delete request.
 
 - There is a single argument of type BulkDeleteNasSystemsInput.
 - Returns BatchAsyncRequestStatus.
 ### bulkupdatenasshares
-Update properties of NAS shares
-
-Supported in v8.1+
-Update the properties of the specified NAS shares.
+Updates several NAS shares: export point, credentials, change tracking (Isilon changelist, NetApp SnapDiff, Nutanix Changed File Tracking), and the interfaces used for fileset jobs. Returns the updated shares and a connectivity check request for each; updateNasShares changes only change tracking.
 
 - There is a single argument of type BulkUpdateNasSharesInput.
 - Returns BulkUpdateNasSharesReply.
 ### deletenassystem
-Delete a registered NAS system
-
-Supported in v7.0+
-Delete a NAS system by specifying the NAS system ID.
+Starts deletion of a registered NAS system and returns the status of the asynchronous delete request.
 
 - There is a single argument of type DeleteNasSystemInput.
 - Returns AsyncRequestStatus.
@@ -49,10 +40,7 @@ Hide individually selected NAS shares by setting the "action" field to "Hide". R
 - There is a single argument of type HideRevealNasSharesInput.
 - Returns ResponseSuccess.
 ### refreshnassystems
-On-demand discovery of a list of NAS systems
-
-Supported in v7.0+
-Runs the NAS_DISCOVER job for autodiscovery/refresh of NAS systems.
+Starts rediscovery of the given NAS systems and returns the status of each discovery job.
 
 - There is a single argument of type RefreshNasSystemsInput.
 - Returns RefreshNasSystemsReply.
@@ -65,10 +53,7 @@ Register a NAS system such as a NetApp or an Isilon cluster to be protected.
 - There is a single argument of type RegisterNasSystemInput.
 - Returns RegisterNasSystemReply.
 ### updatenasshares
-Bulk update multiple NAS shares
-
-Supported in v7.0+
-Updates fields like changelist of multiple NAS shares.
+Turns change tracking on or off for several NAS shares: Isilon changelist, NetApp SnapDiff, or Nutanix Changed File Tracking. Returns nothing; use bulkUpdateNasShares for other share properties.
 
 - There is a single argument of type UpdateNasSharesInput.
 - Returns System.String.

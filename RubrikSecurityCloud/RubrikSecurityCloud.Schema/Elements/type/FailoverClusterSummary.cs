@@ -65,6 +65,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("slaAssignable")]
         public SlaAssignable? SlaAssignable { get; set; }
 
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        [JsonProperty("slaProtection")]
+        public SlaProtection? SlaProtection { get; set; }
+
 
         #endregion
 
@@ -83,7 +88,8 @@ namespace RubrikSecurityCloud.Types
         System.String? PrimaryClusterId = null,
         EffectiveSlaHolder? EffectiveSlaHolder = null,
         List<FailoverClusterNode>? Nodes = null,
-        SlaAssignable? SlaAssignable = null
+        SlaAssignable? SlaAssignable = null,
+        SlaProtection? SlaProtection = null
     ) 
     {
         if ( ConnectionStatus != null ) {
@@ -112,6 +118,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( SlaAssignable != null ) {
             this.SlaAssignable = SlaAssignable;
+        }
+        if ( SlaProtection != null ) {
+            this.SlaProtection = SlaProtection;
         }
         return this;
     }
@@ -214,6 +223,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "slaAssignable" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        if (this.SlaProtection != null) {
+            var fspec = this.SlaProtection.AsFieldSpec(conf.Child("slaProtection"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "slaProtection" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -382,6 +403,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.SlaAssignable != null && ec.Excludes("slaAssignable",false))
         {
             this.SlaAssignable = null;
+        }
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        if (ec.Includes("slaProtection",false))
+        {
+            if(this.SlaProtection == null) {
+
+                this.SlaProtection = new SlaProtection();
+                this.SlaProtection.ApplyExploratoryFieldSpec(ec.NewChild("slaProtection"));
+
+            } else {
+
+                this.SlaProtection.ApplyExploratoryFieldSpec(ec.NewChild("slaProtection"));
+
+            }
+        }
+        else if (this.SlaProtection != null && ec.Excludes("slaProtection",false))
+        {
+            this.SlaProtection = null;
         }
     }
 

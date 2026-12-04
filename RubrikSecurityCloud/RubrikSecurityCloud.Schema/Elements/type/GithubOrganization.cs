@@ -41,6 +41,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("objectType")]
         public HierarchyObjectTypeEnum? ObjectType { get; set; }
 
+        //      C# -> GitHubPersonalAccessTokenStatus? PatStatus
+        // GraphQL -> patStatus: GitHubPersonalAccessTokenStatus! (enum)
+        [JsonProperty("patStatus")]
+        public GitHubPersonalAccessTokenStatus? PatStatus { get; set; }
+
         //      C# -> DevopsHostType? RepoHostType
         // GraphQL -> repoHostType: DevopsHostType! (enum)
         [JsonProperty("repoHostType")]
@@ -253,6 +258,7 @@ namespace RubrikSecurityCloud.Types
         DevopsConnectionStatus? ConnectionStatus = null,
         DevopsOrgType? DevOpsOrgType = null,
         HierarchyObjectTypeEnum? ObjectType = null,
+        GitHubPersonalAccessTokenStatus? PatStatus = null,
         DevopsHostType? RepoHostType = null,
         PendingObjectPauseAssignmentStatus? RscPendingObjectPauseAssignment = null,
         SlaAssignmentTypeEnum? SlaAssignment = null,
@@ -301,6 +307,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( ObjectType != null ) {
             this.ObjectType = ObjectType;
+        }
+        if ( PatStatus != null ) {
+            this.PatStatus = PatStatus;
         }
         if ( RepoHostType != null ) {
             this.RepoHostType = RepoHostType;
@@ -455,6 +464,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "objectType\n" ;
             } else {
                 s += ind + "objectType\n" ;
+            }
+        }
+        //      C# -> GitHubPersonalAccessTokenStatus? PatStatus
+        // GraphQL -> patStatus: GitHubPersonalAccessTokenStatus! (enum)
+        if (this.PatStatus != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "patStatus\n" ;
+            } else {
+                s += ind + "patStatus\n" ;
             }
         }
         //      C# -> DevopsHostType? RepoHostType
@@ -903,6 +921,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.ObjectType != null && ec.Excludes("objectType",true))
         {
             this.ObjectType = null;
+        }
+        //      C# -> GitHubPersonalAccessTokenStatus? PatStatus
+        // GraphQL -> patStatus: GitHubPersonalAccessTokenStatus! (enum)
+        if (ec.Includes("patStatus",true))
+        {
+            if(this.PatStatus == null) {
+
+                this.PatStatus = new GitHubPersonalAccessTokenStatus();
+
+            } else {
+
+
+            }
+        }
+        else if (this.PatStatus != null && ec.Excludes("patStatus",true))
+        {
+            this.PatStatus = null;
         }
         //      C# -> DevopsHostType? RepoHostType
         // GraphQL -> repoHostType: DevopsHostType! (enum)

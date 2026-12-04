@@ -102,6 +102,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "LOG_TASKS")]
         LOG_TASKS,
 
+        [EnumMember(Value = "LOG_TASKS_INSTANCE")]
+        LOG_TASKS_INSTANCE,
+
         [EnumMember(Value = "MONITORING_ALL")]
         MONITORING_ALL,
 

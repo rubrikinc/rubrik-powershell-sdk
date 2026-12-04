@@ -54,7 +54,7 @@ The client secret for the service account.
 The namespace to which the network attachment definition object belongs.
 - maxConcurrentAgents: System.Int32
   - Supported in v9.6+
-Maximum number of kupr backup agents allowed to run concurrently against this Kubernetes cluster. Set to 0 (or omit) to leave the throttle unlimited.
+Maximum number of kupr backup agents allowed to run concurrently against this Kubernetes cluster. A positive value is required for the batched PVC workflow. Set to 0 (or omit) to disable the batched PVC workflow. This field then sets no limit on agents, but other throttle configs may still apply.
 - accessToken: System.String
   - Supported in v9.1+
 The access token for the service account.
@@ -79,6 +79,6 @@ The type of onboarding. It can be kubeconfig or manifest.
 The client ID for the service account.
 - pvcGroupingStrategy: System.String
   - Supported in v9.6+
-PVC grouping strategy used for multi-agent backup. Determines how PVCs are partitioned across kupr backup agents. One of: node_affinity, count, none. Defaults to node_affinity when omitted.
+PVC grouping strategy used for multi-agent backup. Determines how PVCs are partitioned across kupr backup agents. One of: node_affinity, count. Defaults to node_affinity when omitted.
 - loadBalancerAnnotations: ClusterAddLoadBalancerAnnotationInput
   - Annotations to set on the load balancer Service for the Kubernetes cluster. Only used when transport is loadbalancer. When non-empty, this map replaces the built-in per-distribution annotations entirely.

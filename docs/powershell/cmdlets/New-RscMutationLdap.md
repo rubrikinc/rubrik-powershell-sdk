@@ -16,7 +16,8 @@ Update the MFA settings for the given LDAP integration. Return true when the ope
 - There is a single argument of type SetLdapMfaSettingInput.
 - Returns System.Boolean.
 ### updateintegration
-Mutate LDAP integration.
+Creates or updates an LDAP directory integration used to sign users in, from the bind account, base DN,
+servers, and user and group search settings.
 
 - There are 13 arguments.
     - id - System.String: ID for your LDAP integration.

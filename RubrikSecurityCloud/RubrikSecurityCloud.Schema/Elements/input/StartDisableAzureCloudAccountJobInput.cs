@@ -19,13 +19,6 @@ namespace RubrikSecurityCloud.Types
     {
         #region members
 
-        //      C# -> CloudAccountFeature? Feature
-        // GraphQL -> feature: CloudAccountFeature! (enum)
-        [Required]
-        [JsonRequired]
-        [JsonProperty("feature")]
-        public CloudAccountFeature? Feature { get; set; }
-
         //      C# -> List<System.String>? CloudAccountIds
         // GraphQL -> cloudAccountIds: [UUID!]! (scalar)
         [Required]
@@ -33,15 +26,22 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("cloudAccountIds")]
         public List<System.String>? CloudAccountIds { get; set; }
 
-        //      C# -> System.String? SessionId
-        // GraphQL -> sessionId: UUID (scalar)
-        [JsonProperty("sessionId")]
-        public System.String? SessionId { get; set; }
+        //      C# -> CloudAccountFeature? Feature
+        // GraphQL -> feature: CloudAccountFeature! (enum)
+        [Required]
+        [JsonRequired]
+        [JsonProperty("feature")]
+        public CloudAccountFeature? Feature { get; set; }
 
         //      C# -> System.Boolean? DeleteSnapshots
         // GraphQL -> deleteSnapshots: Boolean (scalar)
         [JsonProperty("deleteSnapshots")]
         public System.Boolean? DeleteSnapshots { get; set; }
+
+        //      C# -> System.String? SessionId
+        // GraphQL -> sessionId: UUID (scalar)
+        [JsonProperty("sessionId")]
+        public System.String? SessionId { get; set; }
 
 
         #endregion

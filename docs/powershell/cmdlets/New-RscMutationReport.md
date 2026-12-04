@@ -1,5 +1,11 @@
 # New-RscMutationReport
 ## Subcommands
+### createpolaris
+Creates a saved report from a report type, room, charts, table, filters,
+and sort order.
+
+- There is a single argument of type CreatePolarisReportInput.
+- Returns CreatePolarisReportReply.
 ### createscheduled
 Create a scheduled report.
 
@@ -16,7 +22,9 @@ Delete a scheduled report.
 - There is a single argument of type DeleteScheduledReportInput.
 - Returns System.String.
 ### generaterecovery
-Generate recovery report for download.
+Starts generating a PDF report for one recovery and returns its reportId.
+Poll recoveryReport with that ID until the status is ACTIVE or
+GENERATION_FAILED; when it is ACTIVE, download the report from reportUrl.
 
 - There is a single argument of type GenerateRecoveryReportInput.
 - Returns GenerateRecoveryReportReply.
@@ -31,7 +39,9 @@ Send a scheduled report now asynchronously via email.
 - There is a single argument of type SendScheduledReportAsyncInput.
 - Returns AsyncDownloadReply.
 ### startclustermigrationjob
-Start a job to migrate reports from Rubrik cluster to RSC.
+Starts a job that migrates reports from a Rubrik cluster to Rubrik Security
+Cloud and returns its taskchain ID. Follow progress with
+clusterReportMigrationJobStatus.
 
 - There is a single argument of type StartClusterReportMigrationJobInput.
 - Returns StartClusterReportMigrationJobReply.
@@ -43,6 +53,11 @@ Update the properties for the database (SQL and Oracle) log backup delay email n
 
 - There is a single argument of type UpdateDatabaseLogReportingPropertiesForClusterInput.
 - Returns DbLogReportProperties.
+### updatepolaris
+Update the configuration of a report.
+
+- There is a single argument of type UpdatePolarisReportInput.
+- Returns System.String.
 ### updatescheduledreport
 Update a scheduled report.
 

@@ -1,0 +1,103 @@
+### GcpGcsBucket
+Represents a GCP GCS bucket.
+
+- id: System.String
+  - ID of the hierarchy object.
+- name: System.String
+  - Name of the hierarchy object.
+- objectType: HierarchyObjectTypeEnum
+  - Type of this object.
+- slaAssignment: SlaAssignmentTypeEnum
+  - SLA Domain assignment type for this object.
+- logicalPath: list of PathNodes
+  - Sequential list of the logical ancestors of this object.
+- physicalPath: list of PathNodes
+  - Sequential list of the physical ancestors of this object.
+- effectiveSlaSourceObject: PathNode
+  - Path node of the effective SLA Domain source.
+- securityMetadata: SecurityMetadata
+  - Security posture metadata.
+- cloudNativeId: System.String
+  - GCP Native ID of the object.
+- isRelic: System.Boolean
+  - Whether the object is a relic.
+- nativeName: System.String
+  - GCP Native name of the object.
+- labels: list of Labels
+  - List of labels that are assigned to the object.
+- bucketId: System.String
+  - Rubrik-generated unique identifier for the GCS bucket.
+- nativeId: System.String
+  - Cloud provider's native ID for the bucket.
+- projectId: System.String
+  - ID of the GCP project containing this bucket.
+- location: GcpRegion
+  - GCS location (region, dual-region, or multi-region).
+- storageClass: GcpStorageClass
+  - Storage class of the bucket.
+- isVersioningEnabled: System.Boolean
+  - Whether object versioning is enabled on the bucket.
+- hierarchicalNamespace: System.Boolean
+  - Whether hierarchical namespace (HNS) is enabled.
+- numberOfObjects: System.Int64
+  - Number of objects in the bucket. Unset when Cloud Monitoring did not
+report a value; 0 means an empty bucket.
+- bucketSizeBytes: System.Int64
+  - Total size of the bucket in bytes. Unset when Cloud Monitoring did not
+report a value; 0 means an empty bucket.
+- isExocomputeConfigured: System.Boolean
+  - Whether exocompute is configured for this bucket.
+- isProtectionOnboarded: System.Boolean
+  - Specifies whether a protection feature is onboarded for this GCS bucket.
+- gcpProjectDetails: GcpNativeProjectDetails
+  - Project details of the GCS bucket.
+- creationTime: DateTime
+  - Time the bucket was created in GCS.
+- authorizedOperations: list of PolarisSnappableAuthorizedOperationsEnums
+  - The authorized operations on the object.
+- gcpProject: GcpNativeProject
+  - GCP Project of the GCS bucket.
+- slaPauseStatus: System.Boolean
+  - Pause status of the effective SLA Domain of the hierarchy object.
+- effectiveSlaDomain: SlaDomain
+  - Effective SLA Domain of the hierarchy object.
+- effectiveRetentionSlaDomain: SlaDomain
+  - Effective retention of the SLA Domain of the hierarchy object.
+- configuredSlaDomain: SlaDomain
+  - SLA Domain configured for the hierarchy object.
+- rscNativeObjectPendingSla: CompactSlaDomain
+  - SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
+- rscPendingObjectPauseAssignment: PendingObjectPauseAssignmentStatus
+  - Pending pause or unpause assignment for RSC-native objects.
+- snapshotDistribution: SnapshotDistribution
+  - Distribution of the snapshots of the hierarchy object.
+- numWorkloadDescendants: System.Int32
+  - Number of descendant workloads of this object.
+- allTags: list of AssignedRscTags
+  - RSC tags to which this hierarchy object is assigned.
+- objectPauseStatus: ObjectPauseStatus
+  - Pause status of the hierarchy object.
+- objectBackupWindow: ObjectBackupWindowStatus
+  - Object-level backup window status of the hierarchy object.
+- legallyHeldSnapshotCount: System.Int32
+  - Number of snapshots on legal hold for this object.
+- futureLegalHoldInfo: FutureLegalHoldInfo
+  - Future legal hold rule configured for this object, if any.
+- allOrgs: list of Orgs
+  - Organizations to which this hierarchy object belongs.
+- snapshotConnection: PolarisSnapshotConnection
+  - The list of snapshots taken for this workload.
+- workloadSnapshotConnection: GenericSnapshotConnection
+  - The list of snapshots taken for this workload.
+- snapshotGroupByConnection: PolarisSnapshotGroupByConnection
+  - Group-by connection for the snapshots of this workload.
+- snapshotGroupByNewConnection: PolarisSnapshotGroupByNewConnection
+  - Group-by connection for the snapshots of this workload.
+- newestSnapshot: PolarisSnapshot
+  - The most recent snapshot of this workload.
+- oldestSnapshot: PolarisSnapshot
+  - The oldest snapshot of this workload.
+- onDemandSnapshotCount: System.Int32
+  - The number of on-demand snapshots.
+- newestIndexedSnapshot: PolarisSnapshot
+  - The latest snapshot that is indexed and unexpired, and therefore restorable.

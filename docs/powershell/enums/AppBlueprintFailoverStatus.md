@@ -1,10 +1,22 @@
 ### AppBlueprintFailoverStatus
-- Ready
-- InProgress
-- Paused
-- TestInProgress
-- TestPaused
-- Tested
-- TestPending
-- CleanupInProgress
-- TestCleanupInProgress
++
++
+
+- Ready - +
++
+- InProgress - +
++
+- Paused - +
++
+- TestInProgress - +
++
+- TestPaused - +
++
+- Tested - +
++
+- TestPending - +
++
+- CleanupInProgress - +
++
+- TestCleanupInProgress - +
++

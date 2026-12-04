@@ -18,6 +18,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "UNKNOWN")]
         UNKNOWN,
 
+        [EnumMember(Value = "CROWDSTRIKE_NG_SIEM")]
+        CROWDSTRIKE_NG_SIEM,
+
         [EnumMember(Value = "CUSTOM")]
         CUSTOM,
 

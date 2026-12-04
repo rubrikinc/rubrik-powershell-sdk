@@ -141,6 +141,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "GCP_CLOUD_SQL_INSTANCE")]
         GCP_CLOUD_SQL_INSTANCE,
 
+        [EnumMember(Value = "GCP_GCS_BUCKET")]
+        GCP_GCS_BUCKET,
+
         [EnumMember(Value = "GITHUB_ORG_PACKAGES_FIXED_OBJECT")]
         GITHUB_ORG_PACKAGES_FIXED_OBJECT,
 
@@ -368,6 +371,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "SALESFORCE_OBJECT")]
         SALESFORCE_OBJECT,
+
+        [EnumMember(Value = "SANGFOR_VIRTUAL_MACHINE")]
+        SANGFOR_VIRTUAL_MACHINE,
 
         [EnumMember(Value = "SAP_HANA_SYSTEM")]
         SAP_HANA_SYSTEM,

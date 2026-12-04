@@ -24,6 +24,8 @@ source (primary) cluster. False if the object resides on its source
 cluster. Null when the source cluster is unknown.
 - openstackId: System.String
   - Native OpenStack project ID.
+- proxyVmPolicy: OpenstackProxyVmPolicy
+  - The proxy virtual machine policy assigned directly to this object. Null when it has none of its own.
 - domain: OpenstackDomain
   - The OpenStack domain this project belongs to.
 - descendantConnection: OpenstackProjectDescendantTypeConnection

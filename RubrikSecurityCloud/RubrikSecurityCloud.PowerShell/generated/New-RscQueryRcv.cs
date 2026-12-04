@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 6
+    /// Create a new RscQuery object for any of the 11
     /// operations in the 'RCV' API domain:
-    /// AccountEntitlement, AccountEntitlements, EntitlementRunways, IsTriggerGrsTprConfigured, MigrationInfo, or PrivateEndpointConnections.
+    /// AccountEntitlement, AccountEntitlements, ClusterLocations, CustomerSpecificString, CustomerZonesDetailsList, EntitlementRunways, IsTriggerGrsTprConfigured, MigrationInfo, PrivateEndpointConnections, ReaderOwnerEncryptionKey, or Regions.
     /// </summary>
     /// <description>
     /// New-RscQueryRcv creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 6 operations
+    /// There are 11 operations
     /// in the 'RCV' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AccountEntitlement, AccountEntitlements, EntitlementRunways, IsTriggerGrsTprConfigured, MigrationInfo, or PrivateEndpointConnections.
+    /// one of: AccountEntitlement, AccountEntitlements, ClusterLocations, CustomerSpecificString, CustomerZonesDetailsList, EntitlementRunways, IsTriggerGrsTprConfigured, MigrationInfo, PrivateEndpointConnections, ReaderOwnerEncryptionKey, or Regions.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -123,6 +123,98 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: AllRcvAccountEntitlements
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the ClusterLocations operation
+    /// of the 'RCV' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Rcv
+    /// # API Operation: ClusterLocations
+    /// 
+    /// $query = New-RscQueryRcv -Operation ClusterLocations
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// # REQUIRED
+    /// $query.Var.cdmClusterUUID = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: RcvLocationBasicInfoConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CustomerSpecificString operation
+    /// of the 'RCV' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Rcv
+    /// # API Operation: CustomerSpecificString
+    /// 
+    /// $query = New-RscQueryRcv -Operation CustomerSpecificString
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CustomerZonesDetailsList operation
+    /// of the 'RCV' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Rcv
+    /// # API Operation: CustomerZonesDetailsList
+    /// 
+    /// $query = New-RscQueryRcv -Operation CustomerZonesDetailsList
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CustomerRcvZonesDetails
     /// 
     /// 
     /// 
@@ -248,6 +340,72 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     ///
     /// </example>
     ///
+    /// <example>
+    /// Runs the ReaderOwnerEncryptionKey operation
+    /// of the 'RCV' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Rcv
+    /// # API Operation: ReaderOwnerEncryptionKey
+    /// 
+    /// $query = New-RscQueryRcv -Operation ReaderOwnerEncryptionKey
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	readerLocationId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: QueryRcvReadersOwnerEncryptionKeyReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the Regions operation
+    /// of the 'RCV' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Rcv
+    /// # API Operation: Regions
+    /// 
+    /// $query = New-RscQueryRcv -Operation Regions
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.filter = @(
+    /// 	@{
+    /// 		# OPTIONAL
+    /// 		field = $someGetRCVRegionsFilterField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GetRCVRegionsFilterField]) for enum values.
+    /// 		# OPTIONAL
+    /// 		text = $someString
+    /// }
+    /// )
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GetRcvRegionsReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
     [CmdletBinding()]
     [Cmdlet(
         "New",
@@ -266,10 +424,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             [ValidateSet(
                 "AccountEntitlement",
                 "AccountEntitlements",
+                "ClusterLocations",
+                "CustomerSpecificString",
+                "CustomerZonesDetailsList",
                 "EntitlementRunways",
                 "IsTriggerGrsTprConfigured",
                 "MigrationInfo",
                 "PrivateEndpointConnections",
+                "ReaderOwnerEncryptionKey",
+                "Regions",
                 IgnoreCase = true)]
         public string Operation { get; set; } = "";
 
@@ -291,6 +454,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "AccountEntitlements":
                         this.ProcessRecord_AccountEntitlements();
                         break;
+                    case "ClusterLocations":
+                        this.ProcessRecord_ClusterLocations();
+                        break;
+                    case "CustomerSpecificString":
+                        this.ProcessRecord_CustomerSpecificString();
+                        break;
+                    case "CustomerZonesDetailsList":
+                        this.ProcessRecord_CustomerZonesDetailsList();
+                        break;
                     case "EntitlementRunways":
                         this.ProcessRecord_EntitlementRunways();
                         break;
@@ -302,6 +474,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "PrivateEndpointConnections":
                         this.ProcessRecord_PrivateEndpointConnections();
+                        break;
+                    case "ReaderOwnerEncryptionKey":
+                        this.ProcessRecord_ReaderOwnerEncryptionKey();
+                        break;
+                    case "Regions":
+                        this.ProcessRecord_Regions();
                         break;
                     default:
                         throw new Exception("Unknown Operation " + this.GetOp().OpName());
@@ -329,6 +507,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -AccountEntitlements";
             // Create new graphql operation allRcvAccountEntitlements
             InitQueryAllRcvAccountEntitlements();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // clusterRcvLocations.
+        internal void ProcessRecord_ClusterLocations()
+        {
+            this._logger.name += " -ClusterLocations";
+            // Create new graphql operation clusterRcvLocations
+            InitQueryClusterRcvLocations();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // rcvCustomerSpecificString.
+        internal void ProcessRecord_CustomerSpecificString()
+        {
+            this._logger.name += " -CustomerSpecificString";
+            // Create new graphql operation rcvCustomerSpecificString
+            InitQueryRcvCustomerSpecificString();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // customerRcvZonesDetailsList.
+        internal void ProcessRecord_CustomerZonesDetailsList()
+        {
+            this._logger.name += " -CustomerZonesDetailsList";
+            // Create new graphql operation customerRcvZonesDetailsList
+            InitQueryCustomerRcvZonesDetailsList();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -367,6 +572,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             InitQueryAllRcvPrivateEndpointConnections();
         }
 
+        // This parameter set invokes a single graphql operation:
+        // readerRcvOwnerEncryptionKey.
+        internal void ProcessRecord_ReaderOwnerEncryptionKey()
+        {
+            this._logger.name += " -ReaderOwnerEncryptionKey";
+            // Create new graphql operation readerRcvOwnerEncryptionKey
+            InitQueryReaderRcvOwnerEncryptionKey();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // rcvRegions.
+        internal void ProcessRecord_Regions()
+        {
+            this._logger.name += " -Regions";
+            // Create new graphql operation rcvRegions
+            InitQueryRcvRegions();
+        }
+
 
         // Create new GraphQL Query:
         // rcvAccountEntitlement: RcvAccountEntitlement!
@@ -400,6 +623,84 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "AllRcvAccountEntitlements",
                 Query.AllRcvAccountEntitlements,
                 Query.AllRcvAccountEntitlementsFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Query:
+        // clusterRcvLocations(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     sortOrder: SortOrder
+        //     cdmClusterUUID: UUID!
+        //   ): RcvLocationBasicInfoConnection!
+        internal void InitQueryClusterRcvLocations()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("sortOrder", "SortOrder"),
+                Tuple.Create("cdmClusterUUID", "UUID!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryClusterRcvLocations",
+                "($first: Int,$after: String,$last: Int,$before: String,$sortOrder: SortOrder,$cdmClusterUUID: UUID!)",
+                "RcvLocationBasicInfoConnection",
+                Query.ClusterRcvLocations,
+                Query.ClusterRcvLocationsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+# REQUIRED
+$query.Var.cdmClusterUUID = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // rcvCustomerSpecificString: String!
+        internal void InitQueryRcvCustomerSpecificString()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryRcvCustomerSpecificString",
+                "",
+                "System.String",
+                Query.RcvCustomerSpecificString,
+                Query.RcvCustomerSpecificStringFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Query:
+        // customerRcvZonesDetailsList: CustomerRcvZonesDetails!
+        internal void InitQueryCustomerRcvZonesDetailsList()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryCustomerRcvZonesDetailsList",
+                "",
+                "CustomerRcvZonesDetails",
+                Query.CustomerRcvZonesDetailsList,
+                Query.CustomerRcvZonesDetailsListFieldSpec,
                 @""
             );
         }
@@ -486,6 +787,56 @@ $query.Var.locationId = $someString"
                 Query.AllRcvPrivateEndpointConnectionsFieldSpec,
                 @"# REQUIRED
 $query.Var.input = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // readerRcvOwnerEncryptionKey(input: QueryRCVReadersOwnerEncryptionKeyInput!): QueryRCVReadersOwnerEncryptionKeyReply!
+        internal void InitQueryReaderRcvOwnerEncryptionKey()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "QueryRCVReadersOwnerEncryptionKeyInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryReaderRcvOwnerEncryptionKey",
+                "($input: QueryRCVReadersOwnerEncryptionKeyInput!)",
+                "QueryRcvReadersOwnerEncryptionKeyReply",
+                Query.ReaderRcvOwnerEncryptionKey,
+                Query.ReaderRcvOwnerEncryptionKeyFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	readerLocationId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // rcvRegions(filter: [GetRCVRegionsFilter!]): GetRCVRegionsReply!
+        internal void InitQueryRcvRegions()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("filter", "[GetRCVRegionsFilter!]"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryRcvRegions",
+                "($filter: [GetRCVRegionsFilter!])",
+                "GetRcvRegionsReply",
+                Query.RcvRegions,
+                Query.RcvRegionsFieldSpec,
+                @"# OPTIONAL
+$query.Var.filter = @(
+	@{
+		# OPTIONAL
+		field = $someGetRCVRegionsFilterField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GetRCVRegionsFilterField]) for enum values.
+		# OPTIONAL
+		text = $someString
+}
+)"
             );
         }
 

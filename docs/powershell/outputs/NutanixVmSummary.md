@@ -39,3 +39,5 @@ Describes any pending SLA Domain assignment on this object.
 The agent connection status.
 - protectionDate: DateTime
   - UTC timestamp for when the Nutanix virtual machine became protected by its current SLA Domain. Omitted if no SLA Domain has been assigned. The value resets every time the SLA Domain changes, including a reassignment to Unprotected.
+- slaProtection: SlaProtection
+  - How the Nutanix virtual machine is protected, computed by the Rubrik cluster from the effective SLA Domain of the virtual machine, including an SLA Domain inherited from a parent object. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the virtual machine.

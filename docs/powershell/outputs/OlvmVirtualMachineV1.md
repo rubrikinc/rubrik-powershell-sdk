@@ -58,6 +58,9 @@ cluster. Null when the source cluster is unknown.
 - powerStatus: OlvmVirtualMachinePowerStatus
   - Power status of the virtual machine. Unset until the cluster has synced a
 status OLVM reports as powered on, powered off or suspended.
+- currentHost: OlvmVirtualMachineCurrentHost
+  - Host the virtual machine is running on. Null when the virtual machine
+is powered off or its host is not available in RSC.
 - reportWorkload: Snappable
   - Contains statistics for the protected objects, including physical bytes and archive storage for virtual machine archival.
 - slaPauseStatus: System.Boolean

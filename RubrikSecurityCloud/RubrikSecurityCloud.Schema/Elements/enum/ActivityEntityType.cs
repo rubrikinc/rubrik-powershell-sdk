@@ -18,6 +18,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "IDENTITY")]
         IDENTITY,
 
+        [EnumMember(Value = "INTUNE")]
+        INTUNE,
+
         [EnumMember(Value = "SYSTEM")]
         SYSTEM,
 

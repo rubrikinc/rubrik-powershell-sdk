@@ -21,7 +21,8 @@ Determines whether to force a full for the next snapshot of a SQL Server databas
 In Rubrik cluster versions 5.2 and later, use 'MssqlSlaPatchProperties' instead.
 In Rubrik cluster versions 9.0 and later, use 'MssqlSlaRelatedProperties' instead.
 - mssqlSlaPatchProperties: MssqlSlaPatchPropertiesInput
-  - Supported in Rubrik cluster versions 5.2 and later. SLA Domain properties of a SQL Server database. In Rubrik cluster versions 9.0 and later, use 'MssqlSlaRelatedProperties' instead.
+  - Supported in Rubrik cluster versions 5.2 and later. SLA Domain properties of a SQL Server database.
+In Rubrik cluster versions 9.0 and later, use 'MssqlSlaRelatedProperties' instead.
 - mssqlSlaRelatedProperties: MssqlSlaRelatedPropertiesInput
   - Supported in Rubrik cluster versions 9.0 and later. Non-SLA-Domain properties of a SQL Server database.
 - shouldClearPostBackupScript: System.Boolean

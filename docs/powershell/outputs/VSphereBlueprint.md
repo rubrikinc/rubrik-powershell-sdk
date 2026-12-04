@@ -1,19 +1,46 @@
 ### VSphereBlueprint
-
++
++
 
 - cdmId: System.String
+  - +
++
 - children: list of VSphereVmChilds
+  - +
++
 - isRelic: System.Boolean
+  - +
++
 - status: AppBlueprintStatus
+  - +
++
 - rmStatus: AppBlueprintRmStatus
+  - +
++
 - currentFailoverStatus: AppBlueprintFailoverStatus
+  - +
++
 - lastFailoverStatus: AppBlueprintLastFailoverStatus
+  - +
++
 - lastFailoverTimeMillisOpt: System.Int64
+  - +
++
 - lastTestFailoverStatus: AppBlueprintLastFailoverStatus
+  - +
++
 - lastTestFailoverTimeMillisOpt: System.Int64
+  - +
++
 - isAssignedSlaSynced: System.Boolean
+  - +
++
 - isMount: System.Boolean
+  - +
++
 - mountTimeMillisOpt: System.Int64
+  - +
++
 - id: System.String
   - ID of the hierarchy object.
 - name: System.String

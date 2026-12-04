@@ -75,3 +75,9 @@ down to the containers beneath them.
 the cluster level; databases within the cluster inherit the cluster's
 SLA Domain.
 - M365_CONFIGS_OBJECT_TYPE - Microsoft 365 Configs Object.
+- GCP_GCS_BUCKET_OBJECT_TYPE - GCP Cloud Storage bucket object. SLA Domains are assignable at the
+project and bucket levels; the bucket is the object that is backed up.
+- SANGFOR_OBJECT_TYPE - Sangfor Cloud Platform SLA Domain object.
+- GCP_SPANNER_OBJECT_TYPE - GCP Spanner object. SLA Domains are assignable at the instance and
+database levels; the database is the object that is backed up, and an
+instance-level SLA Domain cascades to the databases beneath it.

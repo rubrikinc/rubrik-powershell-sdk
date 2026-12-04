@@ -26,6 +26,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("authorizedOperations")]
         public List<PolarisSnappableAuthorizedOperationsEnum>? AuthorizedOperations { get; set; }
 
+        //      C# -> CrpMonitoringStatus? CrpMonitoringStatus
+        // GraphQL -> crpMonitoringStatus: CrpMonitoringStatus (enum)
+        [JsonProperty("crpMonitoringStatus")]
+        public CrpMonitoringStatus? CrpMonitoringStatus { get; set; }
+
         //      C# -> List<AwsNativeRegion>? NonBackupRegionNames
         // GraphQL -> nonBackupRegionNames: [AwsNativeRegion!]! (enum)
         [JsonProperty("nonBackupRegionNames")]
@@ -367,6 +372,7 @@ namespace RubrikSecurityCloud.Types
 
     public AwsNativeDynamoDbTable Set(
         List<PolarisSnappableAuthorizedOperationsEnum>? AuthorizedOperations = null,
+        CrpMonitoringStatus? CrpMonitoringStatus = null,
         List<AwsNativeRegion>? NonBackupRegionNames = null,
         HierarchyObjectTypeEnum? ObjectType = null,
         AwsNativeRegion? Region = null,
@@ -417,6 +423,9 @@ namespace RubrikSecurityCloud.Types
     {
         if ( AuthorizedOperations != null ) {
             this.AuthorizedOperations = AuthorizedOperations;
+        }
+        if ( CrpMonitoringStatus != null ) {
+            this.CrpMonitoringStatus = CrpMonitoringStatus;
         }
         if ( NonBackupRegionNames != null ) {
             this.NonBackupRegionNames = NonBackupRegionNames;
@@ -577,6 +586,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "authorizedOperations\n" ;
             } else {
                 s += ind + "authorizedOperations\n" ;
+            }
+        }
+        //      C# -> CrpMonitoringStatus? CrpMonitoringStatus
+        // GraphQL -> crpMonitoringStatus: CrpMonitoringStatus (enum)
+        if (this.CrpMonitoringStatus != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "crpMonitoringStatus\n" ;
+            } else {
+                s += ind + "crpMonitoringStatus\n" ;
             }
         }
         //      C# -> List<AwsNativeRegion>? NonBackupRegionNames
@@ -1091,6 +1109,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.AuthorizedOperations != null && ec.Excludes("authorizedOperations",true))
         {
             this.AuthorizedOperations = null;
+        }
+        //      C# -> CrpMonitoringStatus? CrpMonitoringStatus
+        // GraphQL -> crpMonitoringStatus: CrpMonitoringStatus (enum)
+        if (ec.Includes("crpMonitoringStatus",true))
+        {
+            if(this.CrpMonitoringStatus == null) {
+
+                this.CrpMonitoringStatus = new CrpMonitoringStatus();
+
+            } else {
+
+
+            }
+        }
+        else if (this.CrpMonitoringStatus != null && ec.Excludes("crpMonitoringStatus",true))
+        {
+            this.CrpMonitoringStatus = null;
         }
         //      C# -> List<AwsNativeRegion>? NonBackupRegionNames
         // GraphQL -> nonBackupRegionNames: [AwsNativeRegion!]! (enum)

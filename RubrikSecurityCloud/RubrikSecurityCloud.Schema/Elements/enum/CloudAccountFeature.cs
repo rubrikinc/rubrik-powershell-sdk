@@ -144,8 +144,14 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "GCP_BIGQUERY_RESERVATION")]
         GCP_BIGQUERY_RESERVATION,
 
+        [EnumMember(Value = "GCP_GCS_PROTECTION")]
+        GCP_GCS_PROTECTION,
+
         [EnumMember(Value = "GCP_SHARED_VPC_HOST")]
         GCP_SHARED_VPC_HOST,
+
+        [EnumMember(Value = "GCP_SPANNER_PROTECTION")]
+        GCP_SPANNER_PROTECTION,
 
         [EnumMember(Value = "GITHUB_ACTIONS_PROTECTION")]
         GITHUB_ACTIONS_PROTECTION,

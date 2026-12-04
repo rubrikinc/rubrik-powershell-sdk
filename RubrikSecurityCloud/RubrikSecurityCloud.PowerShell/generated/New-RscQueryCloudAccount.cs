@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 12
+    /// Create a new RscQuery object for any of the 14
     /// operations in the 'Cloud Account' API domain:
-    /// Accounts, CloudAccount, CloudAccounts, CurrentFeaturePermissions, DevOpsListCurrentPermissions, DevOpsListLatestPermissions, ExocomputeMappings, GetListFilters, IamPairsByAndLocation, LatestFeaturePermissions, ListCertificateUsages, or WithExocomputeMappings.
+    /// Accounts, CloudAccount, CloudAccounts, CurrentFeaturePermissions, DevOpsListCurrentPermissions, DevOpsListLatestPermissions, ExocomputeMappings, ForceDeleteEligibility, GetListFilters, GetMissingPermissions, IamPairsByAndLocation, LatestFeaturePermissions, ListCertificateUsages, or WithExocomputeMappings.
     /// </summary>
     /// <description>
     /// New-RscQueryCloudAccount creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 12 operations
+    /// There are 14 operations
     /// in the 'Cloud Account' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: Accounts, CloudAccount, CloudAccounts, CurrentFeaturePermissions, DevOpsListCurrentPermissions, DevOpsListLatestPermissions, ExocomputeMappings, GetListFilters, IamPairsByAndLocation, LatestFeaturePermissions, ListCertificateUsages, or WithExocomputeMappings.
+    /// one of: Accounts, CloudAccount, CloudAccounts, CurrentFeaturePermissions, DevOpsListCurrentPermissions, DevOpsListLatestPermissions, ExocomputeMappings, ForceDeleteEligibility, GetListFilters, GetMissingPermissions, IamPairsByAndLocation, LatestFeaturePermissions, ListCertificateUsages, or WithExocomputeMappings.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -400,6 +400,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the ForceDeleteEligibility operation
+    /// of the 'Cloud Account' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    CloudAccount
+    /// # API Operation: ForceDeleteEligibility
+    /// 
+    /// $query = New-RscQueryCloudAccount -Operation ForceDeleteEligibility
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	cloudAccountId = $someString
+    /// 	# REQUIRED
+    /// 	cloudVendor = $someCloudVendor # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudVendor]) for enum values.
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ForceDeleteCloudAccountEligibilityReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the GetListFilters operation
     /// of the 'Cloud Account' API domain.
     /// <code>
@@ -427,6 +460,54 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: CloudAccountsGetListFiltersReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the GetMissingPermissions operation
+    /// of the 'Cloud Account' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    CloudAccount
+    /// # API Operation: GetMissingPermissions
+    /// 
+    /// $query = New-RscQueryCloudAccount -Operation GetMissingPermissions
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	cloudVendor = $someCloudVendor # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudVendor]) for enum values.
+    /// 	# REQUIRED
+    /// 	cloudAccountIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# REQUIRED
+    /// 	params = @{
+    /// 		# OPTIONAL
+    /// 		sessionBasedAuth = @{
+    /// 			# OPTIONAL
+    /// 			sessionId = $someString
+    /// 		}
+    /// 		# OPTIONAL
+    /// 		manualValidation = @{
+    /// 			# OPTIONAL
+    /// 			scriptOutput = $someString
+    /// 		}
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GetMissingPermissionsReply
     /// 
     /// 
     /// 
@@ -628,7 +709,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "DevOpsListCurrentPermissions",
                 "DevOpsListLatestPermissions",
                 "ExocomputeMappings",
+                "ForceDeleteEligibility",
                 "GetListFilters",
+                "GetMissingPermissions",
                 "IamPairsByAndLocation",
                 "LatestFeaturePermissions",
                 "ListCertificateUsages",
@@ -669,8 +752,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "ExocomputeMappings":
                         this.ProcessRecord_ExocomputeMappings();
                         break;
+                    case "ForceDeleteEligibility":
+                        this.ProcessRecord_ForceDeleteEligibility();
+                        break;
                     case "GetListFilters":
                         this.ProcessRecord_GetListFilters();
+                        break;
+                    case "GetMissingPermissions":
+                        this.ProcessRecord_GetMissingPermissions();
                         break;
                     case "IamPairsByAndLocation":
                         this.ProcessRecord_IamPairsByAndLocation();
@@ -758,12 +847,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // forceDeleteCloudAccountEligibility.
+        internal void ProcessRecord_ForceDeleteEligibility()
+        {
+            this._logger.name += " -ForceDeleteEligibility";
+            // Create new graphql operation forceDeleteCloudAccountEligibility
+            InitQueryForceDeleteCloudAccountEligibility();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // cloudAccountsGetListFilters.
         internal void ProcessRecord_GetListFilters()
         {
             this._logger.name += " -GetListFilters";
             // Create new graphql operation cloudAccountsGetListFilters
             InitQueryCloudAccountsGetListFilters();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // getCloudAccountsMissingPermissions.
+        internal void ProcessRecord_GetMissingPermissions()
+        {
+            this._logger.name += " -GetMissingPermissions";
+            // Create new graphql operation getCloudAccountsMissingPermissions
+            InitQueryGetCloudAccountsMissingPermissions();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1087,6 +1194,31 @@ $query.Var.exocomputeAccountIdsFilter = @(
         }
 
         // Create new GraphQL Query:
+        // forceDeleteCloudAccountEligibility(input: ForceDeleteCloudAccountEligibilityInput!): ForceDeleteCloudAccountEligibilityReply!
+        internal void InitQueryForceDeleteCloudAccountEligibility()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "ForceDeleteCloudAccountEligibilityInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryForceDeleteCloudAccountEligibility",
+                "($input: ForceDeleteCloudAccountEligibilityInput!)",
+                "ForceDeleteCloudAccountEligibilityReply",
+                Query.ForceDeleteCloudAccountEligibility,
+                Query.ForceDeleteCloudAccountEligibilityFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	cloudAccountId = $someString
+	# REQUIRED
+	cloudVendor = $someCloudVendor # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudVendor]) for enum values.
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
         // cloudAccountsGetListFilters(input: CloudAccountsGetListFiltersReq!): CloudAccountsGetListFiltersReply!
         internal void InitQueryCloudAccountsGetListFilters()
         {
@@ -1109,6 +1241,46 @@ $query.Var.input = @{
 	filterTypes = @(
 		$someCloudAccountFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFilterType]) for enum values.
 	)
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // getCloudAccountsMissingPermissions(input: GetMissingPermissionsInput!): GetMissingPermissionsReply!
+        internal void InitQueryGetCloudAccountsMissingPermissions()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GetMissingPermissionsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGetCloudAccountsMissingPermissions",
+                "($input: GetMissingPermissionsInput!)",
+                "GetMissingPermissionsReply",
+                Query.GetCloudAccountsMissingPermissions,
+                Query.GetCloudAccountsMissingPermissionsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	cloudVendor = $someCloudVendor # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudVendor]) for enum values.
+	# REQUIRED
+	cloudAccountIds = @(
+		$someString
+	)
+	# REQUIRED
+	params = @{
+		# OPTIONAL
+		sessionBasedAuth = @{
+			# OPTIONAL
+			sessionId = $someString
+		}
+		# OPTIONAL
+		manualValidation = @{
+			# OPTIONAL
+			scriptOutput = $someString
+		}
+	}
 }"
             );
         }

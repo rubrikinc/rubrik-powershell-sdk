@@ -16,12 +16,12 @@ A single Rubrik cluster can be the replication target for multiple source Rubrik
 - There is a single argument of type DisableReplicationPauseInput.
 - Returns ResponseSuccess.
 ### enablepause
-A single Rubrik cluster can be the replication target for multiple source Rubrik clusters. For each source cluster specified, this pauses replication from that source cluster to the target cluster.
+A single Rubrik cluster can be the replication target for multiple source Rubrik clusters. For each source cluster specified, this pauses replication from that source cluster to the target cluster. This operation may require quorum authorization.
 
 - There is a single argument of type EnablePerLocationPauseInputVariable.
 - Returns ResponseSuccess.
 ### updatenetworkthrottlebypass
-Update the throttle bypass configuration of a replication target location on a particular source.
+Updates the throttle bypass setting of a replication target on a source Rubrik cluster.
 
 - There is a single argument of type UpdateReplicationNetworkThrottleBypassInput.
 - Returns ResponseSuccess.

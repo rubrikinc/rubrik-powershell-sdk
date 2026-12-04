@@ -17,7 +17,7 @@ namespace RubrikSecurityCloud.Types
 {
     #region VsphereVm
  
-    public class VsphereVm: BaseType, CdmHierarchyObject, CdmHierarchySnappableNew, HierarchyObject, HierarchySnappable, RecoveryPlanChildWorkload, VcdDescendantType, VcdLogicalChildType, VcdOrgDescendantType, VcdOrgLogicalChildType, VcdOrgVdcDescendantType, VcdOrgVdcLogicalChildType, VcdTopLevelDescendantType, VcdVappDescendantType, VcdVappLogicalChildType, VsphereComputeClusterDescendantType, VsphereContentLibraryDescendantType, VsphereContentLibraryLibraryChildType, VsphereDatacenterDescendantType, VsphereDatacenterFolderDescendantType, VsphereFolderDescendantType, VsphereFolderLogicalChildType, VsphereHostDescendantType, VsphereHostPhysicalChildType, VsphereTagCategoryDescendantType, VsphereTagDescendantType, VsphereTagTagChildType, VsphereVcenterDescendantType
+    public class VsphereVm: BaseType, CdmHierarchyObject, CdmHierarchySnappableNew, HierarchyObject, HierarchySnappable, RecoveryPlanChildWorkload, VcdDescendantType, VcdLogicalChildType, VcdOrgDescendantType, VcdOrgLogicalChildType, VcdOrgVdcDescendantType, VcdOrgVdcLogicalChildType, VcdTopLevelDescendantType, VcdVappDescendantType, VcdVappLogicalChildType, VsphereComputeClusterDescendantType, VsphereContentLibraryDescendantType, VsphereContentLibraryLibraryChildType, VsphereDatacenterDescendantType, VsphereDatacenterFolderDescendantType, VsphereFolderDescendantType, VsphereFolderLogicalChildType, VsphereHostDescendantType, VsphereHostPhysicalChildType, VsphereNamespaceChildType, VsphereNamespaceDescendantType, VsphereSupervisorDescendantType, VsphereTagCategoryDescendantType, VsphereTagDescendantType, VsphereTagTagChildType, VsphereVcenterDescendantType
     {
         #region members
 
@@ -155,6 +155,11 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> isReplica: Boolean (scalar)
         [JsonProperty("isReplica")]
         public System.Boolean? IsReplica { get; set; }
+
+        //      C# -> System.Boolean? IsVcfaTenantKubeVm
+        // GraphQL -> isVcfaTenantKubeVm: Boolean! (scalar)
+        [JsonProperty("isVcfaTenantKubeVm")]
+        public System.Boolean? IsVcfaTenantKubeVm { get; set; }
 
         //      C# -> System.Boolean? IsVmServiceVm
         // GraphQL -> isVmServiceVm: Boolean! (scalar)
@@ -589,6 +594,7 @@ namespace RubrikSecurityCloud.Types
         System.Boolean? IsBlueprintChild = null,
         System.Boolean? IsRelic = null,
         System.Boolean? IsReplica = null,
+        System.Boolean? IsVcfaTenantKubeVm = null,
         System.Boolean? IsVmServiceVm = null,
         System.Int32? LegallyHeldSnapshotCount = null,
         System.String? Name = null,
@@ -723,6 +729,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( IsReplica != null ) {
             this.IsReplica = IsReplica;
+        }
+        if ( IsVcfaTenantKubeVm != null ) {
+            this.IsVcfaTenantKubeVm = IsVcfaTenantKubeVm;
         }
         if ( IsVmServiceVm != null ) {
             this.IsVmServiceVm = IsVmServiceVm;
@@ -1155,6 +1164,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "isReplica\n" ;
             } else {
                 s += ind + "isReplica\n" ;
+            }
+        }
+        //      C# -> System.Boolean? IsVcfaTenantKubeVm
+        // GraphQL -> isVcfaTenantKubeVm: Boolean! (scalar)
+        if (this.IsVcfaTenantKubeVm != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "isVcfaTenantKubeVm\n" ;
+            } else {
+                s += ind + "isVcfaTenantKubeVm\n" ;
             }
         }
         //      C# -> System.Boolean? IsVmServiceVm
@@ -2237,6 +2255,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.IsReplica != null && ec.Excludes("isReplica",true))
         {
             this.IsReplica = null;
+        }
+        //      C# -> System.Boolean? IsVcfaTenantKubeVm
+        // GraphQL -> isVcfaTenantKubeVm: Boolean! (scalar)
+        if (ec.Includes("isVcfaTenantKubeVm",true))
+        {
+            if(this.IsVcfaTenantKubeVm == null) {
+
+                this.IsVcfaTenantKubeVm = true;
+
+            } else {
+
+
+            }
+        }
+        else if (this.IsVcfaTenantKubeVm != null && ec.Excludes("isVcfaTenantKubeVm",true))
+        {
+            this.IsVcfaTenantKubeVm = null;
         }
         //      C# -> System.Boolean? IsVmServiceVm
         // GraphQL -> isVmServiceVm: Boolean! (scalar)

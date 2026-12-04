@@ -43,7 +43,7 @@ fragment GcpNativeGceInstancesFragment on GcpNativeGceInstanceConnection {
             name
           }
         }
-        gcpNativeProject {
+        gcpProject {
           id
           name
           nativeId

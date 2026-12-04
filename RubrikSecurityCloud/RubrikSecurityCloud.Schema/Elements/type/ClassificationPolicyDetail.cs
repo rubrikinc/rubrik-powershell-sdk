@@ -139,14 +139,14 @@ namespace RubrikSecurityCloud.Types
 
         public InlineVars() {
             Tuple<string, string>[] assignmentResourcesArgs = {
-                    Tuple.Create("searchObjectName", "String"),
-                    Tuple.Create("workloadTypes", "[DataGovObjectType!]"),
-                    Tuple.Create("sortOrder", "SortOrder"),
-                    Tuple.Create("directResourceAssignmentSortBy", "DirectResourceAssignmentSortBy"),
                     Tuple.Create("first", "Int"),
                     Tuple.Create("after", "String"),
                     Tuple.Create("last", "Int"),
                     Tuple.Create("before", "String"),
+                    Tuple.Create("searchObjectName", "String"),
+                    Tuple.Create("workloadTypes", "[DataGovObjectType!]"),
+                    Tuple.Create("sortOrder", "SortOrder"),
+                    Tuple.Create("directResourceAssignmentSortBy", "DirectResourceAssignmentSortBy"),
                 };
             this.AssignmentResources =
                 new RscGqlVars(null, assignmentResourcesArgs, null, true);

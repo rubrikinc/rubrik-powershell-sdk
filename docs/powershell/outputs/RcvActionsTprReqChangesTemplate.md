@@ -1,7 +1,10 @@
 ### RcvActionsTprReqChangesTemplate
+Rubrik Cloud Vault actions TPR requested-changes template.
+
 - vaultName: System.String
   - The name of the Rubrik Cloud Vault.
 - requestedAction: System.String
+  - Requested action.
 - vaultId: System.String
   - The ID of the Rubrik Cloud Vault.
 - currentTier: System.String

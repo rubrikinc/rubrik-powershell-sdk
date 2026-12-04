@@ -75,5 +75,9 @@ protection of Azure Artifacts feeds and the packages they hold.
 GitHub Actions workflow runs and run logs.
 - GITHUB_PACKAGES_PROTECTION - GITHUB_PACKAGES_PROTECTION refers to the feature enabling protection of
 the packages published to a GitHub organization.
+- GCP_GCS_PROTECTION - GCP_GCS_PROTECTION refers to the feature enabling
+protection of GCP Cloud Storage buckets.
+- GCP_SPANNER_PROTECTION - GCP_SPANNER_PROTECTION refers to the feature enabling discovery and
+protection of GCP Cloud Spanner databases.
 - ALL - All cloud account features.
 - FEATURE_UNSPECIFIED - Feature is not specified.

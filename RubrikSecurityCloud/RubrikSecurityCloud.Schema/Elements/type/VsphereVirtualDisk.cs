@@ -65,6 +65,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("size")]
         public System.Int64? Size { get; set; }
 
+        //      C# -> System.String? VirtualDeviceNode
+        // GraphQL -> virtualDeviceNode: String (scalar)
+        [JsonProperty("virtualDeviceNode")]
+        public System.String? VirtualDeviceNode { get; set; }
+
         //      C# -> System.String? VirtualMachineId
         // GraphQL -> virtualMachineId: String! (scalar)
         [JsonProperty("virtualMachineId")]
@@ -94,6 +99,7 @@ namespace RubrikSecurityCloud.Types
         System.String? Fid = null,
         System.String? FileName = null,
         System.Int64? Size = null,
+        System.String? VirtualDeviceNode = null,
         System.String? VirtualMachineId = null,
         VsphereDatastore? Datastore = null
     ) 
@@ -124,6 +130,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( Size != null ) {
             this.Size = Size;
+        }
+        if ( VirtualDeviceNode != null ) {
+            this.VirtualDeviceNode = VirtualDeviceNode;
         }
         if ( VirtualMachineId != null ) {
             this.VirtualMachineId = VirtualMachineId;
@@ -224,6 +233,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "size\n" ;
             } else {
                 s += ind + "size\n" ;
+            }
+        }
+        //      C# -> System.String? VirtualDeviceNode
+        // GraphQL -> virtualDeviceNode: String (scalar)
+        if (this.VirtualDeviceNode != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "virtualDeviceNode\n" ;
+            } else {
+                s += ind + "virtualDeviceNode\n" ;
             }
         }
         //      C# -> System.String? VirtualMachineId
@@ -406,6 +424,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.Size != null && ec.Excludes("size",true))
         {
             this.Size = null;
+        }
+        //      C# -> System.String? VirtualDeviceNode
+        // GraphQL -> virtualDeviceNode: String (scalar)
+        if (ec.Includes("virtualDeviceNode",true))
+        {
+            if(this.VirtualDeviceNode == null) {
+
+                this.VirtualDeviceNode = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.VirtualDeviceNode != null && ec.Excludes("virtualDeviceNode",true))
+        {
+            this.VirtualDeviceNode = null;
         }
         //      C# -> System.String? VirtualMachineId
         // GraphQL -> virtualMachineId: String! (scalar)

@@ -90,6 +90,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "GCP_CLOUD_SQL")]
         GCP_CLOUD_SQL,
 
+        [EnumMember(Value = "GCP_GCS")]
+        GCP_GCS,
+
         [EnumMember(Value = "GITHUB")]
         GITHUB,
 
@@ -209,6 +212,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "SALESFORCE")]
         SALESFORCE,
+
+        [EnumMember(Value = "SANGFOR")]
+        SANGFOR,
 
         [EnumMember(Value = "SAP_HANA")]
         SAP_HANA,

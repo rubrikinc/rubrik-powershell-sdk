@@ -19,6 +19,8 @@ Enables SQL Server log backup and restore using VDI.
 - enableDatabaseBatchSnapshots: HostConfigurationPropertyEnabled
   - Supported in v6.0+
 Specifies if SQL Server batch snapshots are enabled.
+- enableVmwareAcceleratedMssqlSnapshot: HostConfigurationPropertyEnabled
+  - Specifies whether the VMware-accelerated snapshot data path is enabled for MSSQL databases running on VMware VMs on this host.
 - useAf2ForHighDataFileCount: HostConfigurationPropertyEnabled
   - Supported in v9.4+
 Specifies whether to use AF2 for high data file count databases.

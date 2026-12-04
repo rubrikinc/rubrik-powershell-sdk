@@ -30,10 +30,32 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("groupByInfo")]
         public PolarisSnapshotGroupByInfo? GroupByInfo { get; set; }
 
+        [JsonProperty("vars")]
+        public InlineVars Vars { get; set; }
 
         #endregion
 
     #region methods
+    public class InlineVars {
+        public RscGqlVars PolarisSnapshotConnection { get; set; }
+
+
+        public InlineVars() {
+            Tuple<string, string>[] polarisSnapshotConnectionArgs = {
+                    Tuple.Create("first", "Int"),
+                    Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
+                };
+            this.PolarisSnapshotConnection =
+                new RscGqlVars(null, polarisSnapshotConnectionArgs, null, true);
+        }
+    }
+
+    public PolarisSnapshotGroupByNew()
+    {
+        this.Vars = new InlineVars();
+    }
 
     public override string GetGqlTypeName() {
         return "PolarisSnapshotGroupByNew";
@@ -72,7 +94,7 @@ namespace RubrikSecurityCloud.Types
                 if (conf.Flat) {
                     s += conf.Prefix + fspec;
                 } else {
-                    s += ind + "polarisSnapshotConnection" + " " + "{\n" + fspec + ind + "}\n" ;
+                    s += ind + "polarisSnapshotConnection" + "\n(" + this.Vars.PolarisSnapshotConnection.ToInlineArguments() + ")\n" + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }

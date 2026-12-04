@@ -100,7 +100,7 @@ namespace RubrikSecurityCloud.Types
         SR630,
 
         [EnumMember(Value = "THINKSERVERSD350")]
-        THINKSERVERS_D350,
+        THINKSERVERSD350,
 
         [EnumMember(Value = "THIRDPARTY")]
         THIRDPARTY,

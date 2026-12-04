@@ -31,7 +31,7 @@ namespace RubrikSecurityCloud.Types
         CUSTOM_HEADER,
 
         [EnumMember(Value = "OAUTH2")]
-        OAUT_H2,
+        OAUTH2,
 
         [EnumMember(Value = "URL")]
         URL

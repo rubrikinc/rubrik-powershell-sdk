@@ -25,7 +25,7 @@ namespace RubrikSecurityCloud.Types
         ASIA,
 
         [EnumMember(Value = "ASIA1")]
-        ASI_A1,
+        ASIA1,
 
         [EnumMember(Value = "ASIA_EAST1")]
         ASIA_EAST1,
@@ -57,26 +57,35 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "ASIA_SOUTHEAST3")]
         ASIA_SOUTHEAST3,
 
+        [EnumMember(Value = "AU")]
+        AU,
+
         [EnumMember(Value = "AUSTRALIA_SOUTHEAST1")]
         AUSTRALIA_SOUTHEAST1,
 
         [EnumMember(Value = "AUSTRALIA_SOUTHEAST2")]
         AUSTRALIA_SOUTHEAST2,
 
+        [EnumMember(Value = "CA")]
+        CA,
+
+        [EnumMember(Value = "DE")]
+        DE,
+
         [EnumMember(Value = "EU")]
         EU,
 
         [EnumMember(Value = "EUR4")]
-        EU_R4,
+        EUR4,
 
         [EnumMember(Value = "EUR5")]
-        EU_R5,
+        EUR5,
 
         [EnumMember(Value = "EUR7")]
-        EU_R7,
+        EUR7,
 
         [EnumMember(Value = "EUR8")]
-        EU_R8,
+        EUR8,
 
         [EnumMember(Value = "EUROPE_CENTRAL2")]
         EUROPE_CENTRAL2,
@@ -117,6 +126,12 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "EUROPE_WEST9")]
         EUROPE_WEST9,
 
+        [EnumMember(Value = "IN")]
+        IN,
+
+        [EnumMember(Value = "IT")]
+        IT,
+
         [EnumMember(Value = "ME_CENTRAL1")]
         ME_CENTRAL1,
 
@@ -127,7 +142,7 @@ namespace RubrikSecurityCloud.Types
         ME_WEST1,
 
         [EnumMember(Value = "NAM4")]
-        NA_M4,
+        NAM4,
 
         [EnumMember(Value = "NORTHAMERICA_NORTHEAST1")]
         NORTHAMERICA_NORTHEAST1,
@@ -151,19 +166,19 @@ namespace RubrikSecurityCloud.Types
         US,
 
         [EnumMember(Value = "USCENTRAL1")]
-        USCENTRA_L1,
+        USCENTRAL1,
 
         [EnumMember(Value = "USEAST1")]
-        USEAS_T1,
+        USEAST1,
 
         [EnumMember(Value = "USEAST4")]
-        USEAS_T4,
+        USEAST4,
 
         [EnumMember(Value = "USWEST1")]
-        USWES_T1,
+        USWEST1,
 
         [EnumMember(Value = "USWEST2")]
-        USWES_T2,
+        USWEST2,
 
         [EnumMember(Value = "US_EAST5")]
         US_EAST5,

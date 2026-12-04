@@ -27,11 +27,17 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "ACTIVE_DIRECTORY_FOREST")]
         ACTIVE_DIRECTORY_FOREST,
 
+        [EnumMember(Value = "AD_OBJECT_LOCK_POLICY")]
+        AD_OBJECT_LOCK_POLICY,
+
         [EnumMember(Value = "AGENT_CLOUD_ALERT")]
         AGENT_CLOUD_ALERT,
 
         [EnumMember(Value = "AGENT_CLOUD_CONNECTION")]
         AGENT_CLOUD_CONNECTION,
+
+        [EnumMember(Value = "AGENT_CLOUD_MCP_SERVER")]
+        AGENT_CLOUD_MCP_SERVER,
 
         [EnumMember(Value = "AGENT_CLOUD_POLICY")]
         AGENT_CLOUD_POLICY,
@@ -201,6 +207,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "CLOUD_DIRECT_NAS_SYSTEM")]
         CLOUD_DIRECT_NAS_SYSTEM,
 
+        [EnumMember(Value = "CLOUD_NATIVE_APPLICATION")]
+        CLOUD_NATIVE_APPLICATION,
+
         [EnumMember(Value = "CLOUD_NATIVE_TAG_RULE")]
         CLOUD_NATIVE_TAG_RULE,
 
@@ -290,6 +299,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "GCP_CLOUD_SQL_INSTANCE")]
         GCP_CLOUD_SQL_INSTANCE,
+
+        [EnumMember(Value = "GCP_GCS_BUCKET")]
+        GCP_GCS_BUCKET,
 
         [EnumMember(Value = "GCP_NATIVE_DISK")]
         GCP_NATIVE_DISK,
@@ -702,6 +714,27 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "SALESFORCE_ORGANIZATION")]
         SALESFORCE_ORGANIZATION,
 
+        [EnumMember(Value = "SANGFOR_AVAILABILITY_ZONE")]
+        SANGFOR_AVAILABILITY_ZONE,
+
+        [EnumMember(Value = "SANGFOR_CLUSTER")]
+        SANGFOR_CLUSTER,
+
+        [EnumMember(Value = "SANGFOR_DATASTORE")]
+        SANGFOR_DATASTORE,
+
+        [EnumMember(Value = "SANGFOR_HOST")]
+        SANGFOR_HOST,
+
+        [EnumMember(Value = "SANGFOR_NETWORK")]
+        SANGFOR_NETWORK,
+
+        [EnumMember(Value = "SANGFOR_SCP")]
+        SANGFOR_SCP,
+
+        [EnumMember(Value = "SANGFOR_VIRTUAL_MACHINE")]
+        SANGFOR_VIRTUAL_MACHINE,
+
         [EnumMember(Value = "SAP_HANA_DB")]
         SAP_HANA_DB,
 
@@ -795,14 +828,32 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "VMWARE_COMPUTE_CLUSTER")]
         VMWARE_COMPUTE_CLUSTER,
 
+        [EnumMember(Value = "VMWARE_HOST")]
+        VMWARE_HOST,
+
         [EnumMember(Value = "VMWARE_MOUNT")]
         VMWARE_MOUNT,
+
+        [EnumMember(Value = "VMWARE_NAMESPACE")]
+        VMWARE_NAMESPACE,
+
+        [EnumMember(Value = "VMWARE_SUPERVISOR")]
+        VMWARE_SUPERVISOR,
+
+        [EnumMember(Value = "VMWARE_TAG")]
+        VMWARE_TAG,
+
+        [EnumMember(Value = "VMWARE_TAG_CATEGORY")]
+        VMWARE_TAG_CATEGORY,
 
         [EnumMember(Value = "VMWARE_VM")]
         VMWARE_VM,
 
         [EnumMember(Value = "VOLUME_GROUP")]
         VOLUME_GROUP,
+
+        [EnumMember(Value = "WEBHOOK")]
+        WEBHOOK,
 
         [EnumMember(Value = "WINDOWS_FILESET")]
         WINDOWS_FILESET,

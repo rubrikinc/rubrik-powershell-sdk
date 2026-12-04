@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 24
+    /// Create a new RscQuery object for any of the 25
     /// operations in the 'Archival' API domain:
-    /// CreateGlacierReaderTarget, CreateManualTargetMapping, CreateS3CompatibleReaderTarget, CreateS3CompatibleTarget, DeleteTarget, DeleteTargetMapping, DisableTarget, EnableTarget, FilesetDownloadSnapshotFilesFromLocation, FilesetExportSnapshotFilesFromLocation, FinishMigration, PauseResumeUploadJob, PauseTarget, PromoteReaderTarget, RefreshReaderTarget, RegisterMigration, ResumeTarget, StartSalesforceJob, TerminateMigration, UpdateGlacierTarget, UpdateManualTargetMapping, UpdatePureStorageProtectionGroupQuiesceTargets, UpdateS3CompatibleTarget, or UpgradeCdmManagedTarget.
+    /// CreateGlacierReaderTarget, CreateManualTargetMapping, CreateS3CompatibleReaderTarget, CreateS3CompatibleTarget, DeleteTarget, DeleteTargetMapping, DisableTarget, EnableTarget, FilesetDownloadSnapshotFilesFromLocation, FilesetExportSnapshotFilesFromLocation, FinishMigration, PauseResumeUploadJob, PauseTarget, PreprocessEnablement, PromoteReaderTarget, RefreshReaderTarget, RegisterMigration, ResumeTarget, StartSalesforceJob, TerminateMigration, UpdateGlacierTarget, UpdateManualTargetMapping, UpdatePureStorageProtectionGroupQuiesceTargets, UpdateS3CompatibleTarget, or UpgradeCdmManagedTarget.
     /// </summary>
     /// <description>
     /// New-RscMutationArchival creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 24 operations
+    /// There are 25 operations
     /// in the 'Archival' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: CreateGlacierReaderTarget, CreateManualTargetMapping, CreateS3CompatibleReaderTarget, CreateS3CompatibleTarget, DeleteTarget, DeleteTargetMapping, DisableTarget, EnableTarget, FilesetDownloadSnapshotFilesFromLocation, FilesetExportSnapshotFilesFromLocation, FinishMigration, PauseResumeUploadJob, PauseTarget, PromoteReaderTarget, RefreshReaderTarget, RegisterMigration, ResumeTarget, StartSalesforceJob, TerminateMigration, UpdateGlacierTarget, UpdateManualTargetMapping, UpdatePureStorageProtectionGroupQuiesceTargets, UpdateS3CompatibleTarget, or UpgradeCdmManagedTarget.
+    /// one of: CreateGlacierReaderTarget, CreateManualTargetMapping, CreateS3CompatibleReaderTarget, CreateS3CompatibleTarget, DeleteTarget, DeleteTargetMapping, DisableTarget, EnableTarget, FilesetDownloadSnapshotFilesFromLocation, FilesetExportSnapshotFilesFromLocation, FinishMigration, PauseResumeUploadJob, PauseTarget, PreprocessEnablement, PromoteReaderTarget, RefreshReaderTarget, RegisterMigration, ResumeTarget, StartSalesforceJob, TerminateMigration, UpdateGlacierTarget, UpdateManualTargetMapping, UpdatePureStorageProtectionGroupQuiesceTargets, UpdateS3CompatibleTarget, or UpgradeCdmManagedTarget.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -676,6 +676,37 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the PreprocessEnablement operation
+    /// of the 'Archival' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Archival
+    /// # API Operation: PreprocessEnablement
+    /// 
+    /// $query = New-RscMutationArchival -Operation PreprocessEnablement
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	locationType = $someTargetType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TargetType]) for enum values.
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the PromoteReaderTarget operation
     /// of the 'Archival' API domain.
     /// <code>
@@ -1192,6 +1223,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "FinishMigration",
                 "PauseResumeUploadJob",
                 "PauseTarget",
+                "PreprocessEnablement",
                 "PromoteReaderTarget",
                 "RefreshReaderTarget",
                 "RegisterMigration",
@@ -1256,6 +1288,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "PauseTarget":
                         this.ProcessRecord_PauseTarget();
+                        break;
+                    case "PreprocessEnablement":
+                        this.ProcessRecord_PreprocessEnablement();
                         break;
                     case "PromoteReaderTarget":
                         this.ProcessRecord_PromoteReaderTarget();
@@ -1415,6 +1450,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -PauseTarget";
             // Create new graphql operation pauseTarget
             InitMutationPauseTarget();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // preprocessArchivalEnablement.
+        internal void ProcessRecord_PreprocessEnablement()
+        {
+            this._logger.name += " -PreprocessEnablement";
+            // Create new graphql operation preprocessArchivalEnablement
+            InitMutationPreprocessArchivalEnablement();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -2008,6 +2052,29 @@ $query.Var.input = @{
 $query.Var.input = @{
 	# OPTIONAL
 	id = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // preprocessArchivalEnablement(input: PreprocessArchivalEnablementInput!): Void
+        internal void InitMutationPreprocessArchivalEnablement()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "PreprocessArchivalEnablementInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationPreprocessArchivalEnablement",
+                "($input: PreprocessArchivalEnablementInput!)",
+                "System.String",
+                Mutation.PreprocessArchivalEnablement,
+                Mutation.PreprocessArchivalEnablementFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	locationType = $someTargetType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TargetType]) for enum values.
 }"
             );
         }

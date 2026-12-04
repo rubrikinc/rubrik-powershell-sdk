@@ -226,6 +226,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("resourceInfo")]
         public System.String? ResourceInfo { get; set; }
 
+        //      C# -> System.String? SerialNumber
+        // GraphQL -> serialNumber: String (scalar)
+        [JsonProperty("serialNumber")]
+        public System.String? SerialNumber { get; set; }
+
         //      C# -> System.Boolean? SlaPauseStatus
         // GraphQL -> slaPauseStatus: Boolean! (scalar)
         [JsonProperty("slaPauseStatus")]
@@ -383,6 +388,8 @@ namespace RubrikSecurityCloud.Types
             Tuple<string, string>[] descendantConnectionArgs = {
                     Tuple.Create("first", "Int"),
                     Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
                     Tuple.Create("sortBy", "HierarchySortByField"),
                     Tuple.Create("sortOrder", "SortOrder"),
                     Tuple.Create("typeFilter", "[HierarchyObjectTypeEnum!]"),
@@ -394,6 +401,8 @@ namespace RubrikSecurityCloud.Types
             Tuple<string, string>[] physicalChildConnectionArgs = {
                     Tuple.Create("first", "Int"),
                     Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
                     Tuple.Create("sortBy", "HierarchySortByField"),
                     Tuple.Create("sortOrder", "SortOrder"),
                     Tuple.Create("typeFilter", "[HierarchyObjectTypeEnum!]"),
@@ -456,6 +465,7 @@ namespace RubrikSecurityCloud.Types
         System.String? RbsVersion = null,
         System.Int32? ReplicatedObjectCount = null,
         System.String? ResourceInfo = null,
+        System.String? SerialNumber = null,
         System.Boolean? SlaPauseStatus = null,
         System.String? VfdState = null,
         List<Org>? AllOrgs = null,
@@ -606,6 +616,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( ResourceInfo != null ) {
             this.ResourceInfo = ResourceInfo;
+        }
+        if ( SerialNumber != null ) {
+            this.SerialNumber = SerialNumber;
         }
         if ( SlaPauseStatus != null ) {
             this.SlaPauseStatus = SlaPauseStatus;
@@ -1086,6 +1099,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "resourceInfo\n" ;
             } else {
                 s += ind + "resourceInfo\n" ;
+            }
+        }
+        //      C# -> System.String? SerialNumber
+        // GraphQL -> serialNumber: String (scalar)
+        if (this.SerialNumber != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "serialNumber\n" ;
+            } else {
+                s += ind + "serialNumber\n" ;
             }
         }
         //      C# -> System.Boolean? SlaPauseStatus
@@ -2127,6 +2149,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.ResourceInfo != null && ec.Excludes("resourceInfo",true))
         {
             this.ResourceInfo = null;
+        }
+        //      C# -> System.String? SerialNumber
+        // GraphQL -> serialNumber: String (scalar)
+        if (ec.Includes("serialNumber",true))
+        {
+            if(this.SerialNumber == null) {
+
+                this.SerialNumber = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.SerialNumber != null && ec.Excludes("serialNumber",true))
+        {
+            this.SerialNumber = null;
         }
         //      C# -> System.Boolean? SlaPauseStatus
         // GraphQL -> slaPauseStatus: Boolean! (scalar)

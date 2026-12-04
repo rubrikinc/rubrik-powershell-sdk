@@ -2,7 +2,8 @@
 Supported in v5.0+
 
 - datastoreName: System.String
-  - Required. Supported in v5.0+ Name of the datastore to assign to the exported virtual machine.
+  - Required. Supported in v5.0+
+Name of the datastore to assign to the exported virtual machine.
 - hostIpAddress: System.String
   - Required. Supported in v5.0+
 The IP address of the standalone ESXi host.

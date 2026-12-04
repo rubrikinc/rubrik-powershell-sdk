@@ -26,6 +26,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("authorizedOperations")]
         public List<PolarisSnappableAuthorizedOperationsEnum>? AuthorizedOperations { get; set; }
 
+        //      C# -> CrpMonitoringStatus? CrpMonitoringStatus
+        // GraphQL -> crpMonitoringStatus: CrpMonitoringStatus (enum)
+        [JsonProperty("crpMonitoringStatus")]
+        public CrpMonitoringStatus? CrpMonitoringStatus { get; set; }
+
         //      C# -> HierarchyObjectTypeEnum? ObjectType
         // GraphQL -> objectType: HierarchyObjectTypeEnum! (enum)
         [JsonProperty("objectType")]
@@ -392,6 +397,7 @@ namespace RubrikSecurityCloud.Types
 
     public AwsNativeS3Bucket Set(
         List<PolarisSnappableAuthorizedOperationsEnum>? AuthorizedOperations = null,
+        CrpMonitoringStatus? CrpMonitoringStatus = null,
         HierarchyObjectTypeEnum? ObjectType = null,
         AwsNativeRegion? Region = null,
         PendingObjectPauseAssignmentStatus? RscPendingObjectPauseAssignment = null,
@@ -447,6 +453,9 @@ namespace RubrikSecurityCloud.Types
     {
         if ( AuthorizedOperations != null ) {
             this.AuthorizedOperations = AuthorizedOperations;
+        }
+        if ( CrpMonitoringStatus != null ) {
+            this.CrpMonitoringStatus = CrpMonitoringStatus;
         }
         if ( ObjectType != null ) {
             this.ObjectType = ObjectType;
@@ -622,6 +631,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "authorizedOperations\n" ;
             } else {
                 s += ind + "authorizedOperations\n" ;
+            }
+        }
+        //      C# -> CrpMonitoringStatus? CrpMonitoringStatus
+        // GraphQL -> crpMonitoringStatus: CrpMonitoringStatus (enum)
+        if (this.CrpMonitoringStatus != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "crpMonitoringStatus\n" ;
+            } else {
+                s += ind + "crpMonitoringStatus\n" ;
             }
         }
         //      C# -> HierarchyObjectTypeEnum? ObjectType
@@ -1187,6 +1205,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.AuthorizedOperations != null && ec.Excludes("authorizedOperations",true))
         {
             this.AuthorizedOperations = null;
+        }
+        //      C# -> CrpMonitoringStatus? CrpMonitoringStatus
+        // GraphQL -> crpMonitoringStatus: CrpMonitoringStatus (enum)
+        if (ec.Includes("crpMonitoringStatus",true))
+        {
+            if(this.CrpMonitoringStatus == null) {
+
+                this.CrpMonitoringStatus = new CrpMonitoringStatus();
+
+            } else {
+
+
+            }
+        }
+        else if (this.CrpMonitoringStatus != null && ec.Excludes("crpMonitoringStatus",true))
+        {
+            this.CrpMonitoringStatus = null;
         }
         //      C# -> HierarchyObjectTypeEnum? ObjectType
         // GraphQL -> objectType: HierarchyObjectTypeEnum! (enum)

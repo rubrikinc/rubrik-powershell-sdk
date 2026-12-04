@@ -12,3 +12,9 @@ Represents a GCP permission group.
 - conditions: list of System.Strings
   - IAM conditions restricting permissions_with_conditions to Rubrik-managed resources.
 Multiple conditions are logically OR-ed together.
+- permissionsWithoutConditionsDetails: list of GcpPermissionDetailss
+  - Permissions required without condition, each with the reasons it is
+needed, in the same order as permissions_without_conditions.
+- permissionsWithConditionsDetails: list of GcpPermissionDetailss
+  - Permissions required with condition, each with the reasons it is needed,
+in the same order as permissions_with_conditions.

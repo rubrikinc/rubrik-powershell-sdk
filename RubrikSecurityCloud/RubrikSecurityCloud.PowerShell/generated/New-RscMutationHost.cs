@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 10
+    /// Create a new RscQuery object for any of the 11
     /// operations in the 'Host' API domain:
-    /// BulkDelete, BulkRefresh, BulkRegister, BulkRegisterAsync, BulkRegisterSecondary, BulkUpdate, ChangeVfd, ClearRbsNetworkLimit, Refresh, or SetRbsNetworkLimit.
+    /// BulkDelete, BulkRefresh, BulkRegister, BulkRegisterAsync, BulkRegisterSecondary, BulkUpdate, ChangeVfd, ClearRbsNetworkLimit, PromotePostForestRestore, Refresh, or SetRbsNetworkLimit.
     /// </summary>
     /// <description>
     /// New-RscMutationHost creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 10 operations
+    /// There are 11 operations
     /// in the 'Host' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: BulkDelete, BulkRefresh, BulkRegister, BulkRegisterAsync, BulkRegisterSecondary, BulkUpdate, ChangeVfd, ClearRbsNetworkLimit, Refresh, or SetRbsNetworkLimit.
+    /// one of: BulkDelete, BulkRefresh, BulkRegister, BulkRegisterAsync, BulkRegisterSecondary, BulkUpdate, ChangeVfd, ClearRbsNetworkLimit, PromotePostForestRestore, Refresh, or SetRbsNetworkLimit.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -295,6 +295,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// # REQUIRED
     /// $query.Var.input = @{
     /// 	# REQUIRED
+    /// 	clusterUuid = $someString
+    /// 	# REQUIRED
     /// 	hosts = @(
     /// 		@{
     /// 			# OPTIONAL
@@ -398,8 +400,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 			shouldMssqlSddThroughRba = $someBoolean
     /// 		}
     /// 	)
-    /// 	# REQUIRED
-    /// 	clusterUuid = $someString
     /// }
     /// 
     /// # Execute the query
@@ -672,6 +672,70 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the PromotePostForestRestore operation
+    /// of the 'Host' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Host
+    /// # API Operation: PromotePostForestRestore
+    /// 
+    /// $query = New-RscMutationHost -Operation PromotePostForestRestore
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	parentForestRestoreTaskchainId = $someString
+    /// 	# OPTIONAL
+    /// 	domainPromotionConfigs = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			domainSid = $someString
+    /// 			# REQUIRED
+    /// 			username = $someString
+    /// 			# REQUIRED
+    /// 			password = $someString
+    /// 			# OPTIONAL
+    /// 			hostPromotionConfigs = @(
+    /// 				@{
+    /// 					# REQUIRED
+    /// 					hostId = $someString
+    /// 					# OPTIONAL
+    /// 					dsrmPassword = $someString
+    /// 					# OPTIONAL
+    /// 					ifmSnapshotId = $someString
+    /// 				}
+    /// 			)
+    /// 		}
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	downloadConfigs = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			snapshotId = $someString
+    /// 			# REQUIRED
+    /// 			archivalLocationId = $someString
+    /// 			# REQUIRED
+    /// 			slaId = $someString
+    /// 		}
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: PromoteHostPostForestRestoreReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the Refresh operation
     /// of the 'Host' API domain.
     /// <code>
@@ -766,6 +830,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "BulkUpdate",
                 "ChangeVfd",
                 "ClearRbsNetworkLimit",
+                "PromotePostForestRestore",
                 "Refresh",
                 "SetRbsNetworkLimit",
                 IgnoreCase = true)]
@@ -806,6 +871,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "ClearRbsNetworkLimit":
                         this.ProcessRecord_ClearRbsNetworkLimit();
+                        break;
+                    case "PromotePostForestRestore":
+                        this.ProcessRecord_PromotePostForestRestore();
                         break;
                     case "Refresh":
                         this.ProcessRecord_Refresh();
@@ -893,6 +961,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -ClearRbsNetworkLimit";
             // Create new graphql operation clearHostRbsNetworkLimit
             InitMutationClearHostRbsNetworkLimit();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // promoteHostPostForestRestore.
+        internal void ProcessRecord_PromotePostForestRestore()
+        {
+            this._logger.name += " -PromotePostForestRestore";
+            // Create new graphql operation promoteHostPostForestRestore
+            InitMutationPromoteHostPostForestRestore();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1111,6 +1188,8 @@ $query.Var.input = @{
                 @"# REQUIRED
 $query.Var.input = @{
 	# REQUIRED
+	clusterUuid = $someString
+	# REQUIRED
 	hosts = @(
 		@{
 			# OPTIONAL
@@ -1214,8 +1293,6 @@ $query.Var.input = @{
 			shouldMssqlSddThroughRba = $someBoolean
 		}
 	)
-	# REQUIRED
-	clusterUuid = $someString
 }"
             );
         }
@@ -1440,6 +1517,62 @@ $query.Var.input = @{
 	# OPTIONAL
 	request = @(
 		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // promoteHostPostForestRestore(input: PromoteHostPostForestRestoreInput!): PromoteHostPostForestRestoreReply!
+        internal void InitMutationPromoteHostPostForestRestore()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "PromoteHostPostForestRestoreInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationPromoteHostPostForestRestore",
+                "($input: PromoteHostPostForestRestoreInput!)",
+                "PromoteHostPostForestRestoreReply",
+                Mutation.PromoteHostPostForestRestore,
+                Mutation.PromoteHostPostForestRestoreFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	parentForestRestoreTaskchainId = $someString
+	# OPTIONAL
+	domainPromotionConfigs = @(
+		@{
+			# REQUIRED
+			domainSid = $someString
+			# REQUIRED
+			username = $someString
+			# REQUIRED
+			password = $someString
+			# OPTIONAL
+			hostPromotionConfigs = @(
+				@{
+					# REQUIRED
+					hostId = $someString
+					# OPTIONAL
+					dsrmPassword = $someString
+					# OPTIONAL
+					ifmSnapshotId = $someString
+				}
+			)
+		}
+	)
+	# OPTIONAL
+	downloadConfigs = @(
+		@{
+			# REQUIRED
+			snapshotId = $someString
+			# REQUIRED
+			archivalLocationId = $someString
+			# REQUIRED
+			slaId = $someString
+		}
 	)
 }"
             );

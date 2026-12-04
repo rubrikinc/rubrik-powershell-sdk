@@ -18,6 +18,12 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "ACTIVE")]
         ACTIVE,
 
+        [EnumMember(Value = "DEGRADED_PRE_REPAIR")]
+        DEGRADED_PRE_REPAIR,
+
+        [EnumMember(Value = "DEGRADED_REPAIR")]
+        DEGRADED_REPAIR,
+
         [EnumMember(Value = "FAILED")]
         FAILED,
 

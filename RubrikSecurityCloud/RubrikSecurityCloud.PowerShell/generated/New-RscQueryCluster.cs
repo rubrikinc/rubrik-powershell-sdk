@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 59
+    /// Create a new RscQuery object for any of the 60
     /// operations in the 'Cluster' API domain:
-    /// CanIgnoreClusterRemovalPrechecks, CdmClusterConfigNamespaces, CdmClusterGlobalConfigParams, CdmClusterLocalConfigParams, CdmClusterNodes, CheckClusterRuSupport, CloudClusterInstanceProperties, CloudClusterNodesInstanceProperties, CloudClusterRecoveryValidation, CloudDirectClusterEndpoints, CloudDirectClusterLambdaConfig, Cluster, ClusterList, ComputeClusterStatus, Connected, Count, DefaultGateway, Dns, EncryptionInfo, ExocomputeGetClusterConnectionInfo, FloatingIps, FusionCompute, FusionComputeClusters, FusionComputeClustersAndHosts, FusionComputeRecoverableClustersAndHosts, GetCdmReleaseDetailsForClusterFromSupportPortal, GetGroupCountByCdmClusterStatus, GroupByList, ImageClassificationClusterConfigs, Ipmi, Ipv6Mode, IsCloudClusterDiskUpgradeAvailable, IsRemoveClusterTprConfigured, IsTotpAckNecessary, LicensesForClusterProductSummary, List, Missing, NetworkInterfaces, Nodes, NtpServers, OperationJobProgress, PostgreSqlDb, PostgreSqlDbClusters, PostgresDbClusterAsyncRequestStatus, PostgresDbClusterLiveMounts, Proxy, RadarClusterList, ReclaimableClusterStats, Refs, RegistrationProductInfo, ReplicationTargets, Routes, TotpAckStatus, TypeList, ValidateClusterLicenseCapacity, Vlans, WebCertsAndIpmis, Windows, or WithUpgradesInfo.
+    /// AreClusterAlertsPaused, CanIgnoreClusterRemovalPrechecks, CdmClusterConfigNamespaces, CdmClusterGlobalConfigParams, CdmClusterLocalConfigParams, CdmClusterNodes, CheckClusterRuSupport, CloudClusterInstanceProperties, CloudClusterNodesInstanceProperties, CloudClusterRecoveryValidation, CloudDirectClusterEndpoints, CloudDirectClusterLambdaConfig, Cluster, ClusterList, ComputeClusterStatus, Connected, Count, DefaultGateway, Dns, EncryptionInfo, ExocomputeGetClusterConnectionInfo, FloatingIps, FusionCompute, FusionComputeClusters, FusionComputeClustersAndHosts, FusionComputeRecoverableClustersAndHosts, GetCdmReleaseDetailsForClusterFromSupportPortal, GetGroupCountByCdmClusterStatus, GroupByList, ImageClassificationClusterConfigs, Ipmi, Ipv6Mode, IsCloudClusterDiskUpgradeAvailable, IsRemoveClusterTprConfigured, IsTotpAckNecessary, LicensesForClusterProductSummary, List, Missing, NetworkInterfaces, Nodes, NtpServers, OperationJobProgress, PostgreSqlDb, PostgreSqlDbClusters, PostgresDbClusterAsyncRequestStatus, PostgresDbClusterLiveMounts, Proxy, RadarClusterList, ReclaimableClusterStats, Refs, RegistrationProductInfo, ReplicationTargets, Routes, TotpAckStatus, TypeList, ValidateClusterLicenseCapacity, Vlans, WebCertsAndIpmis, Windows, or WithUpgradesInfo.
     /// </summary>
     /// <description>
     /// New-RscQueryCluster creates a new
@@ -35,15 +35,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 59 operations
+    /// There are 60 operations
     /// in the 'Cluster' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: CanIgnoreClusterRemovalPrechecks, CdmClusterConfigNamespaces, CdmClusterGlobalConfigParams, CdmClusterLocalConfigParams, CdmClusterNodes, CheckClusterRuSupport, CloudClusterInstanceProperties, CloudClusterNodesInstanceProperties, CloudClusterRecoveryValidation, CloudDirectClusterEndpoints, CloudDirectClusterLambdaConfig, Cluster, ClusterList, ComputeClusterStatus, Connected, Count, DefaultGateway, Dns, EncryptionInfo, ExocomputeGetClusterConnectionInfo, FloatingIps, FusionCompute, FusionComputeClusters, FusionComputeClustersAndHosts, FusionComputeRecoverableClustersAndHosts, GetCdmReleaseDetailsForClusterFromSupportPortal, GetGroupCountByCdmClusterStatus, GroupByList, ImageClassificationClusterConfigs, Ipmi, Ipv6Mode, IsCloudClusterDiskUpgradeAvailable, IsRemoveClusterTprConfigured, IsTotpAckNecessary, LicensesForClusterProductSummary, List, Missing, NetworkInterfaces, Nodes, NtpServers, OperationJobProgress, PostgreSqlDb, PostgreSqlDbClusters, PostgresDbClusterAsyncRequestStatus, PostgresDbClusterLiveMounts, Proxy, RadarClusterList, ReclaimableClusterStats, Refs, RegistrationProductInfo, ReplicationTargets, Routes, TotpAckStatus, TypeList, ValidateClusterLicenseCapacity, Vlans, WebCertsAndIpmis, Windows, or WithUpgradesInfo.
+    /// one of: AreClusterAlertsPaused, CanIgnoreClusterRemovalPrechecks, CdmClusterConfigNamespaces, CdmClusterGlobalConfigParams, CdmClusterLocalConfigParams, CdmClusterNodes, CheckClusterRuSupport, CloudClusterInstanceProperties, CloudClusterNodesInstanceProperties, CloudClusterRecoveryValidation, CloudDirectClusterEndpoints, CloudDirectClusterLambdaConfig, Cluster, ClusterList, ComputeClusterStatus, Connected, Count, DefaultGateway, Dns, EncryptionInfo, ExocomputeGetClusterConnectionInfo, FloatingIps, FusionCompute, FusionComputeClusters, FusionComputeClustersAndHosts, FusionComputeRecoverableClustersAndHosts, GetCdmReleaseDetailsForClusterFromSupportPortal, GetGroupCountByCdmClusterStatus, GroupByList, ImageClassificationClusterConfigs, Ipmi, Ipv6Mode, IsCloudClusterDiskUpgradeAvailable, IsRemoveClusterTprConfigured, IsTotpAckNecessary, LicensesForClusterProductSummary, List, Missing, NetworkInterfaces, Nodes, NtpServers, OperationJobProgress, PostgreSqlDb, PostgreSqlDbClusters, PostgresDbClusterAsyncRequestStatus, PostgresDbClusterLiveMounts, Proxy, RadarClusterList, ReclaimableClusterStats, Refs, RegistrationProductInfo, ReplicationTargets, Routes, TotpAckStatus, TypeList, ValidateClusterLicenseCapacity, Vlans, WebCertsAndIpmis, Windows, or WithUpgradesInfo.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscQueryCluster -CanIgnoreClusterRemovalPrechecks).Info().
+    /// (New-RscQueryCluster -AreClusterAlertsPaused).Info().
     /// Each operation also has its own set of fields that can be
     /// selected for retrieval. If you do not specify any fields,
     /// a set of default fields will be selected. The selection is
@@ -70,11 +70,42 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// To know what [RubrikSecurityCloud.Types] object to use
     /// for a specific operation,
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscQueryCluster -CanIgnoreClusterRemovalPrechecks).Info().
+    /// (New-RscQueryCluster -AreClusterAlertsPaused).Info().
     /// You can combine a -Field parameter with patching parameters.
     /// -Field is applied first, then -FilePatch, -AddField and -RemoveField.
     ///
     /// </description>
+    ///
+    /// <example>
+    /// Runs the AreClusterAlertsPaused operation
+    /// of the 'Cluster' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Cluster
+    /// # API Operation: AreClusterAlertsPaused
+    /// 
+    /// $query = New-RscQueryCluster -Operation AreClusterAlertsPaused
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	clusterUuid = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.Boolean
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
     ///
     /// <example>
     /// Runs the CanIgnoreClusterRemovalPrechecks operation
@@ -2906,6 +2937,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             ValueFromPipelineByPropertyName = true,
             ValueFromPipeline = true)]
             [ValidateSet(
+                "AreClusterAlertsPaused",
                 "CanIgnoreClusterRemovalPrechecks",
                 "CdmClusterConfigNamespaces",
                 "CdmClusterGlobalConfigParams",
@@ -2980,6 +3012,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             {
                 switch(this.GetOp().OpName())
                 {
+                    case "AreClusterAlertsPaused":
+                        this.ProcessRecord_AreClusterAlertsPaused();
+                        break;
                     case "CanIgnoreClusterRemovalPrechecks":
                         this.ProcessRecord_CanIgnoreClusterRemovalPrechecks();
                         break;
@@ -3165,6 +3200,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
            {
                 ThrowTerminatingException(ex);
            }
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // areClusterAlertsPaused.
+        internal void ProcessRecord_AreClusterAlertsPaused()
+        {
+            this._logger.name += " -AreClusterAlertsPaused";
+            // Create new graphql operation areClusterAlertsPaused
+            InitQueryAreClusterAlertsPaused();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -3698,6 +3742,29 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             InitQueryClusterWithUpgradesInfo();
         }
 
+
+        // Create new GraphQL Query:
+        // areClusterAlertsPaused(input: AreClusterAlertsPausedInput!): Boolean!
+        internal void InitQueryAreClusterAlertsPaused()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "AreClusterAlertsPausedInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAreClusterAlertsPaused",
+                "($input: AreClusterAlertsPausedInput!)",
+                "System.Boolean",
+                Query.AreClusterAlertsPaused,
+                Query.AreClusterAlertsPausedFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	clusterUuid = $someString
+}"
+            );
+        }
 
         // Create new GraphQL Query:
         // canIgnoreClusterRemovalPrechecks(clusterUuid: UUID!): IgnoreClusterRemovalPrecheckReply!

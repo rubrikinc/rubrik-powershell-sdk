@@ -30,6 +30,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("proxmox")]
         public ProxmoxEnvironmentDetails? Proxmox { get; set; }
 
+        //      C# -> SangforEnvironmentDetails? Sangfor
+        // GraphQL -> sangfor: SangforEnvironmentDetails (type)
+        [JsonProperty("sangfor")]
+        public SangforEnvironmentDetails? Sangfor { get; set; }
+
 
         #endregion
 
@@ -41,7 +46,8 @@ namespace RubrikSecurityCloud.Types
 
     public HypervisorEnvironmentTypeOneof Set(
         HpeVmeEnvironmentDetails? HpeVme = null,
-        ProxmoxEnvironmentDetails? Proxmox = null
+        ProxmoxEnvironmentDetails? Proxmox = null,
+        SangforEnvironmentDetails? Sangfor = null
     ) 
     {
         if ( HpeVme != null ) {
@@ -49,6 +55,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( Proxmox != null ) {
             this.Proxmox = Proxmox;
+        }
+        if ( Sangfor != null ) {
+            this.Sangfor = Sangfor;
         }
         return this;
     }
@@ -85,6 +94,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "proxmox" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> SangforEnvironmentDetails? Sangfor
+        // GraphQL -> sangfor: SangforEnvironmentDetails (type)
+        if (this.Sangfor != null) {
+            var fspec = this.Sangfor.AsFieldSpec(conf.Child("sangfor"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "sangfor" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -132,6 +153,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.Proxmox != null && ec.Excludes("proxmox",false))
         {
             this.Proxmox = null;
+        }
+        //      C# -> SangforEnvironmentDetails? Sangfor
+        // GraphQL -> sangfor: SangforEnvironmentDetails (type)
+        if (ec.Includes("sangfor",false))
+        {
+            if(this.Sangfor == null) {
+
+                this.Sangfor = new SangforEnvironmentDetails();
+                this.Sangfor.ApplyExploratoryFieldSpec(ec.NewChild("sangfor"));
+
+            } else {
+
+                this.Sangfor.ApplyExploratoryFieldSpec(ec.NewChild("sangfor"));
+
+            }
+        }
+        else if (this.Sangfor != null && ec.Excludes("sangfor",false))
+        {
+            this.Sangfor = null;
         }
     }
 

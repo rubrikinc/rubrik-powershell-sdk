@@ -17,3 +17,7 @@ be allowed in this status.
 - PRE_REMOVAL - Disk needs replacement. The disk is still readable but SDFS
 will drain the data gradually in the background.
 - READY_TO_REMOVE - Disk finished draining. User can unplug the disk.
+- DEGRADED_PRE_REPAIR - Disk is degraded but still serving data and needs repair (e.g.,
+sg_reset). The degraded-disk counterpart of PRE_REPAIR.
+- DEGRADED_REPAIR - Degraded disk is under repair (e.g., sg_reset). The degraded-disk
+counterpart of REPAIR.

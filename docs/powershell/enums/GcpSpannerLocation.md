@@ -1,0 +1,78 @@
+### GcpSpannerLocation
+GCP Cloud Spanner instance configuration locations. Each value is the
+Google-managed instance configuration name, upper-cased with '-' replaced
+by '_'. User-managed configurations (custom-*) map to CUSTOM.
+See https://docs.cloud.google.com/spanner/docs/instance-configurations.
+
+- CUSTOM - User-managed instance configuration (custom-*).
+- REGIONAL_NORTHAMERICA_NORTHEAST1 - Montreal, Canada.
+- REGIONAL_NORTHAMERICA_NORTHEAST2 - Toronto, Canada.
+- REGIONAL_NORTHAMERICA_SOUTH1 - Queretaro, Mexico.
+- REGIONAL_SOUTHAMERICA_EAST1 - Sao Paulo, Brazil.
+- REGIONAL_SOUTHAMERICA_WEST1 - Santiago, Chile.
+- REGIONAL_US_CENTRAL1 - Iowa.
+- REGIONAL_US_EAST1 - South Carolina.
+- REGIONAL_US_EAST4 - Northern Virginia.
+- REGIONAL_US_EAST5 - Columbus, Ohio.
+- REGIONAL_US_SOUTH1 - Dallas, Texas.
+- REGIONAL_US_WEST1 - Oregon.
+- REGIONAL_US_WEST2 - Los Angeles, California.
+- REGIONAL_US_WEST3 - Salt Lake City, Utah.
+- REGIONAL_US_WEST4 - Las Vegas, Nevada.
+- REGIONAL_EUROPE_CENTRAL2 - Warsaw, Poland.
+- REGIONAL_EUROPE_NORTH1 - Hamina, Finland.
+- REGIONAL_EUROPE_NORTH2 - Stockholm, Sweden.
+- REGIONAL_EUROPE_SOUTHWEST1 - Madrid, Spain.
+- REGIONAL_EUROPE_WEST1 - St. Ghislain, Belgium.
+- REGIONAL_EUROPE_WEST2 - London, England.
+- REGIONAL_EUROPE_WEST3 - Frankfurt, Germany.
+- REGIONAL_EUROPE_WEST4 - Eemshaven, Netherlands.
+- REGIONAL_EUROPE_WEST6 - Zurich, Switzerland.
+- REGIONAL_EUROPE_WEST8 - Milan, Italy.
+- REGIONAL_EUROPE_WEST9 - Paris, France.
+- REGIONAL_EUROPE_WEST10 - Berlin, Germany.
+- REGIONAL_EUROPE_WEST12 - Turin, Italy.
+- REGIONAL_ASIA_EAST1 - Changhua County, Taiwan.
+- REGIONAL_ASIA_EAST2 - Hong Kong.
+- REGIONAL_ASIA_NORTHEAST1 - Tokyo, Japan.
+- REGIONAL_ASIA_NORTHEAST2 - Osaka, Japan.
+- REGIONAL_ASIA_NORTHEAST3 - Seoul, South Korea.
+- REGIONAL_ASIA_SOUTH1 - Mumbai, India.
+- REGIONAL_ASIA_SOUTH2 - Delhi, India.
+- REGIONAL_ASIA_SOUTHEAST1 - Jurong West, Singapore.
+- REGIONAL_ASIA_SOUTHEAST2 - Jakarta, Indonesia.
+- REGIONAL_ASIA_SOUTHEAST3 - Bangkok, Thailand.
+- REGIONAL_AUSTRALIA_SOUTHEAST1 - Sydney, Australia.
+- REGIONAL_AUSTRALIA_SOUTHEAST2 - Melbourne, Australia.
+- REGIONAL_ME_CENTRAL1 - Doha, Qatar.
+- REGIONAL_ME_CENTRAL2 - Dammam, Saudi Arabia.
+- REGIONAL_ME_WEST1 - Tel Aviv, Israel.
+- REGIONAL_AFRICA_SOUTH1 - Johannesburg, South Africa.
+- DUAL_REGION_AUSTRALIA1 - Sydney and Melbourne, Australia.
+- DUAL_REGION_CANADA1 - Toronto and Montreal, Canada.
+- DUAL_REGION_GERMANY1 - Berlin and Frankfurt, Germany.
+- DUAL_REGION_INDIA1 - Mumbai and Delhi, India.
+- DUAL_REGION_JAPAN1 - Tokyo and Osaka, Japan.
+- ASIA1 - Tokyo and Osaka.
+- ASIA2 - Mumbai, Delhi and Singapore.
+- EUR3 - Belgium and Netherlands.
+- EUR5 - London and Belgium.
+- EUR6 - Netherlands and Frankfurt.
+- EUR7 - Milan and Frankfurt.
+- NAM3 - Northern Virginia and South Carolina.
+- NAM6 - Iowa and South Carolina.
+- NAM7 - Iowa and Northern Virginia.
+- NAM8 - Los Angeles and Oregon.
+- NAM9 - Northern Virginia and Iowa.
+- NAM10 - Iowa and Salt Lake City.
+- NAM11 - Iowa and South Carolina.
+- NAM12 - Iowa and Northern Virginia.
+- NAM13 - Oklahoma and Iowa.
+- NAM14 - Northern Virginia and Montreal.
+- NAM15 - Dallas and Northern Virginia.
+- NAM16 - Iowa and Northern Virginia.
+- NAM22 - Columbus and South Carolina.
+- NAM23 - Iowa and Las Vegas.
+- NAM24 - Northern Virginia and Oregon.
+- NAM_EUR_ASIA1 - Iowa, Oklahoma, Belgium and Taiwan.
+- NAM_EUR_ASIA3 - Iowa, South Carolina, Belgium, Netherlands and Taiwan.

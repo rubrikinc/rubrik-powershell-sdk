@@ -15,8 +15,15 @@ Deletes a GitHub cloud account for the specified organization.
 
 - There is a single argument of type DeleteGitHubCloudAccountInput.
 - Returns System.String.
+### forcedelete
+Starts a job that force-deletes a cloud account from Rubrik. Check first
+with forceDeleteCloudAccountEligibility; returns the job ID.
+
+- There is a single argument of type ForceDeleteCloudAccountInput.
+- Returns AsyncJobStatus.
 ### mapexocomputeaccount
-Map cloud accounts to an Exocompute account.
+Maps cloud accounts to an Exocompute account, so their protection tasks
+run on that account's Exocompute.
 
 - There is a single argument of type MapCloudAccountExocomputeAccountInput.
 - Returns MapCloudAccountExocomputeAccountReply.

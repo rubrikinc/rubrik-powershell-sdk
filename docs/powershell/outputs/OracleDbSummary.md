@@ -103,6 +103,9 @@ UTC timestamp for when the Oracle database became protected by its current SLA D
 - shouldUseSecureThriftForDataTransfer: System.Boolean
   - Supported in v9.4+
 Boolean value specifying whether to use secure thrift as the data transfer mechanism between the Rubrik cluster and the Oracle database instead of NFS. The default data transfer mechanism is NFS.
+- slaProtection: SlaProtection
+  - Supported in v9.7
+How the Oracle database or Data Guard group is protected, computed by the Rubrik cluster from the effective SLA Domain of the object, including an SLA Domain inherited from a parent object. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the object.
 - blackoutWindowStatus: BlackoutWindowStatus
   - Supported in v9.3+
 Status of the blackout window for the Oracle database.

@@ -20,6 +20,11 @@ namespace RubrikSecurityCloud.Types
     {
         #region members
 
+        //      C# -> DbParameterGroupDiffStatus? DiffStatus
+        // GraphQL -> diffStatus: DbParameterGroupDiffStatus! (enum)
+        [JsonProperty("diffStatus")]
+        public DbParameterGroupDiffStatus? DiffStatus { get; set; }
+
         //      C# -> AwsNativeRdsType? RdsType
         // GraphQL -> rdsType: AwsNativeRdsType! (enum)
         [JsonProperty("rdsType")]
@@ -29,6 +34,11 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> arn: String! (scalar)
         [JsonProperty("arn")]
         public System.String? Arn { get; set; }
+
+        //      C# -> System.Boolean? DiffTruncated
+        // GraphQL -> diffTruncated: Boolean! (scalar)
+        [JsonProperty("diffTruncated")]
+        public System.Boolean? DiffTruncated { get; set; }
 
         //      C# -> System.String? Family
         // GraphQL -> family: String! (scalar)
@@ -40,6 +50,16 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("name")]
         public System.String? Name { get; set; }
 
+        //      C# -> System.String? SourceParameterGroupName
+        // GraphQL -> sourceParameterGroupName: String! (scalar)
+        [JsonProperty("sourceParameterGroupName")]
+        public System.String? SourceParameterGroupName { get; set; }
+
+        //      C# -> List<DbParameterValueDiff>? DiffRows
+        // GraphQL -> diffRows: [DbParameterValueDiff!]! (type)
+        [JsonProperty("diffRows")]
+        public List<DbParameterValueDiff>? DiffRows { get; set; }
+
 
         #endregion
 
@@ -50,23 +70,39 @@ namespace RubrikSecurityCloud.Types
     }
 
     public DbParameterGroup Set(
+        DbParameterGroupDiffStatus? DiffStatus = null,
         AwsNativeRdsType? RdsType = null,
         System.String? Arn = null,
+        System.Boolean? DiffTruncated = null,
         System.String? Family = null,
-        System.String? Name = null
+        System.String? Name = null,
+        System.String? SourceParameterGroupName = null,
+        List<DbParameterValueDiff>? DiffRows = null
     ) 
     {
+        if ( DiffStatus != null ) {
+            this.DiffStatus = DiffStatus;
+        }
         if ( RdsType != null ) {
             this.RdsType = RdsType;
         }
         if ( Arn != null ) {
             this.Arn = Arn;
         }
+        if ( DiffTruncated != null ) {
+            this.DiffTruncated = DiffTruncated;
+        }
         if ( Family != null ) {
             this.Family = Family;
         }
         if ( Name != null ) {
             this.Name = Name;
+        }
+        if ( SourceParameterGroupName != null ) {
+            this.SourceParameterGroupName = SourceParameterGroupName;
+        }
+        if ( DiffRows != null ) {
+            this.DiffRows = DiffRows;
         }
         return this;
     }
@@ -82,6 +118,15 @@ namespace RubrikSecurityCloud.Types
         }
         string ind = conf.IndentStr();
         string s = "";
+        //      C# -> DbParameterGroupDiffStatus? DiffStatus
+        // GraphQL -> diffStatus: DbParameterGroupDiffStatus! (enum)
+        if (this.DiffStatus != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "diffStatus\n" ;
+            } else {
+                s += ind + "diffStatus\n" ;
+            }
+        }
         //      C# -> AwsNativeRdsType? RdsType
         // GraphQL -> rdsType: AwsNativeRdsType! (enum)
         if (this.RdsType != null) {
@@ -98,6 +143,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "arn\n" ;
             } else {
                 s += ind + "arn\n" ;
+            }
+        }
+        //      C# -> System.Boolean? DiffTruncated
+        // GraphQL -> diffTruncated: Boolean! (scalar)
+        if (this.DiffTruncated != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "diffTruncated\n" ;
+            } else {
+                s += ind + "diffTruncated\n" ;
             }
         }
         //      C# -> System.String? Family
@@ -118,6 +172,27 @@ namespace RubrikSecurityCloud.Types
                 s += ind + "name\n" ;
             }
         }
+        //      C# -> System.String? SourceParameterGroupName
+        // GraphQL -> sourceParameterGroupName: String! (scalar)
+        if (this.SourceParameterGroupName != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "sourceParameterGroupName\n" ;
+            } else {
+                s += ind + "sourceParameterGroupName\n" ;
+            }
+        }
+        //      C# -> List<DbParameterValueDiff>? DiffRows
+        // GraphQL -> diffRows: [DbParameterValueDiff!]! (type)
+        if (this.DiffRows != null) {
+            var fspec = this.DiffRows.AsFieldSpec(conf.Child("diffRows"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "diffRows" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
         return s;
     }
 
@@ -125,6 +200,23 @@ namespace RubrikSecurityCloud.Types
     
     public override void ApplyExploratoryFieldSpec(AutofieldContext ec)
     {
+        //      C# -> DbParameterGroupDiffStatus? DiffStatus
+        // GraphQL -> diffStatus: DbParameterGroupDiffStatus! (enum)
+        if (ec.Includes("diffStatus",true))
+        {
+            if(this.DiffStatus == null) {
+
+                this.DiffStatus = new DbParameterGroupDiffStatus();
+
+            } else {
+
+
+            }
+        }
+        else if (this.DiffStatus != null && ec.Excludes("diffStatus",true))
+        {
+            this.DiffStatus = null;
+        }
         //      C# -> AwsNativeRdsType? RdsType
         // GraphQL -> rdsType: AwsNativeRdsType! (enum)
         if (ec.Includes("rdsType",true))
@@ -159,6 +251,23 @@ namespace RubrikSecurityCloud.Types
         {
             this.Arn = null;
         }
+        //      C# -> System.Boolean? DiffTruncated
+        // GraphQL -> diffTruncated: Boolean! (scalar)
+        if (ec.Includes("diffTruncated",true))
+        {
+            if(this.DiffTruncated == null) {
+
+                this.DiffTruncated = true;
+
+            } else {
+
+
+            }
+        }
+        else if (this.DiffTruncated != null && ec.Excludes("diffTruncated",true))
+        {
+            this.DiffTruncated = null;
+        }
         //      C# -> System.String? Family
         // GraphQL -> family: String! (scalar)
         if (ec.Includes("family",true))
@@ -192,6 +301,42 @@ namespace RubrikSecurityCloud.Types
         else if (this.Name != null && ec.Excludes("name",true))
         {
             this.Name = null;
+        }
+        //      C# -> System.String? SourceParameterGroupName
+        // GraphQL -> sourceParameterGroupName: String! (scalar)
+        if (ec.Includes("sourceParameterGroupName",true))
+        {
+            if(this.SourceParameterGroupName == null) {
+
+                this.SourceParameterGroupName = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.SourceParameterGroupName != null && ec.Excludes("sourceParameterGroupName",true))
+        {
+            this.SourceParameterGroupName = null;
+        }
+        //      C# -> List<DbParameterValueDiff>? DiffRows
+        // GraphQL -> diffRows: [DbParameterValueDiff!]! (type)
+        if (ec.Includes("diffRows",false))
+        {
+            if(this.DiffRows == null) {
+
+                this.DiffRows = new List<DbParameterValueDiff>();
+                this.DiffRows.ApplyExploratoryFieldSpec(ec.NewChild("diffRows"));
+
+            } else {
+
+                this.DiffRows.ApplyExploratoryFieldSpec(ec.NewChild("diffRows"));
+
+            }
+        }
+        else if (this.DiffRows != null && ec.Excludes("diffRows",false))
+        {
+            this.DiffRows = null;
         }
     }
 

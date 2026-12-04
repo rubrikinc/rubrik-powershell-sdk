@@ -1,34 +1,22 @@
 # New-RscMutationSyslog
 ## Subcommands
 ### addexportrule
-Add a new syslog export rule
-
-Supported in v5.1+
-Adds a new rule specifying where to export the specified syslog information.
+Adds a syslog export rule on a Rubrik cluster (version 5.1 or later), naming the syslog server that receives its messages. Returns the new rule with its ID.
 
 - There is a single argument of type AddSyslogExportRuleInput.
 - Returns AddSyslogExportRuleReply.
 ### deleteexportrule
-Delete the specified syslog export rule
-
-Supported in v5.1+
-Delete the syslog export rule specified by the given id.
+Deletes a syslog export rule from a Rubrik cluster (version 5.1 or later), by the rule ID from syslogExportRules.
 
 - There is a single argument of type DeleteSyslogExportRuleInput.
 - Returns System.String.
 ### testexportrule
-Test the specified syslog export rule
-
-Supported in v5.1+
-Send a test message using the syslog export rule specified by the given id.
+Sends a test message from a Rubrik cluster (version 5.1 or later) to the syslog server described in the input, without saving a rule. Returns the message that was sent.
 
 - There is a single argument of type TestSyslogExportRuleInput.
 - Returns TestSyslogExportRuleReply.
 ### updateexportrule
-Update the specified syslog export rule
-
-Supported in v5.1+
-Update the syslog export rule specified by the given id.
+Updates a syslog export rule on a Rubrik cluster (version 5.1 or later), by the rule ID from syslogExportRules, and returns the updated rule.
 
 - There is a single argument of type UpdateSyslogExportRuleInput.
 - Returns UpdateSyslogExportRuleReply.

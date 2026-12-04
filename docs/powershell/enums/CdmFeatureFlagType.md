@@ -80,3 +80,4 @@ Cluster feature identifiers.
 - REPLICATION_TARGET_SETUP_UPDATE - Support for replication setup type update.
 - SAP_HANA_STATIC_RETENTION - Support for SAP HANA static retention.
 - VSPHERE_COMPUTE_VISIBILITY_DISABLED - Support for disabling the vSphere compute visibility filter.
+- CLOUD_REHYDRATION_SPEED_FOR_CDM_ARCHIVAL_SNAPSHOT_DOWNLOAD - Support for choosing the retrieval tier of an archival snapshot download.

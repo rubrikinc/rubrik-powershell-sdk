@@ -1,5 +1,10 @@
 # New-RscQueryCloudNative
 ## Subcommands
+### accountsforcloudtype
+Retrieves all the cloud accounts for the given cloud provider type.
+
+- There is a single argument of type CloudVendor.
+- Returns list of CloudNativeAccounts.
 ### application
 GetCloudNativeApplication gets a cloud native application by ID.
 
@@ -21,13 +26,8 @@ filters and sorting.
     - sortBy - ListCloudNativeApplicationsSortParam: Sort cloud applications.
 - Returns CloudNativeApplicationConnection.
 ### applicationsnapshots
-GetCloudNativeApplicationSnapshots returns the config
-snapshot and all workload snapshots for a cloud native
-application. Retrieves the config snapshot via
-allOptimizedSnapshots, resolves workloads from the
-config snapshot, then retrieves workload snapshots with
-per-workload-type filter policies (e.g., compute
-instances get all filters, databases get time-only).
+Returns a cloud native application's config snapshot and the snapshots of
+every workload in it.
 
 - There are 5 arguments.
     - applicationId - System.String: Application managed object ID.
@@ -56,21 +56,22 @@ A source snapshot that has no archival copy is reported as invalid rather than a
     - snapshotIds - list of System.Strings: List of snapshot IDs.
 - Returns CheckArchivedSnapshotsLockedReply.
 ### checklabelrulenameuniqueness
-Check if label rule name is unique or not
+Returns whether a label rule name is unused for the given object type.
 
 - There are 2 arguments.
     - ruleName - System.String: Name for the rule
     - objectType - CloudNativeLabelObjectType: Type of managed object on which label rule will be applied.
 - Returns IsCloudNativeTagRuleNameUniqueReply.
 ### checkrequiredpermissionsforfeature
-Queries whether Polaris has the required permissions for a particular feature.
+Checks whether Rubrik has the permissions a feature needs on a cloud
+account.
 
 - There are 2 arguments.
     - cloudNativeAccountId - System.String: Cloud-native account ID.
     - featurePermissionCheck - CloudNativeFeatureForPermissionsCheck: Feature for which required permissions have to be checked.
 - Returns System.Boolean.
 ### checktagrulenameuniqueness
-Check if tag rule name is unique or not
+Returns whether a tag rule name is unused for the given object type.
 
 - There are 2 arguments.
     - ruleName - System.String: Name for the rule
@@ -95,13 +96,13 @@ List of snapshots for which file recovery is feasible.
 - There is a single argument of type System.String.
 - Returns list of System.Strings.
 ### gatewaykmskeys
-GetCloudNativeGatewayKmsKeys returns a map of the region to the KMS key
-ARN for gateway encryption.
+Returns, per region, the ARN of the AWS KMS key Rubrik uses to re-encrypt
+snapshots copied into that region.
 
 - The gatewaykmskeys subcommand takes no arguments.
 - Returns GetCloudNativeGatewayKmsKeysReply.
 ### isfilerecoveryfeasible
-List of snapshots with their file recovery feasibility status
+Returns, for each given snapshot, whether files can be recovered from it.
 
 - There is a single argument of type list of System.Strings.
 - Returns ValidateCloudNativeFileRecoveryFeasibilityReply.
@@ -120,7 +121,8 @@ List of cloud native label keys matched by substring.
     - objectType - CloudNativeLabelObjectType: Type of managed object on which label rule will be applied.
 - Returns list of System.Strings.
 ### labelrules
-Cloud native label rules.
+Lists the cloud native label rules for an object type, with filtering and
+sorting.
 
 - There are 4 arguments.
     - objectType - CloudNativeLabelObjectType: Type of managed object on which label rule will be applied.
@@ -154,7 +156,8 @@ Details of snapshot types available for recovery.
 - There is a single argument of type System.String.
 - Returns CloudNativeSnapshotDetailsForRecoveryReply.
 ### snapshots
-List of all files and directories in a given path with the given prefix in name.
+Lists the files and folders under a path in a cloud native snapshot whose
+names start with the given prefix.
 
 - There are 7 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -166,7 +169,7 @@ List of all files and directories in a given path with the given prefix in name.
     - searchPrefix - System.String: Name prefix to search for files within a snapshot.
 - Returns SnapshotFileConnection.
 ### snapshottypedetails
-Details of the available snapshot types.
+Returns the snapshot types available for the given snapshot.
 
 - There is a single argument of type System.String.
 - Returns CloudNativeSnapshotTypeDetailsReply.
@@ -185,7 +188,8 @@ List of cloud native tag keys matched by substring.
     - maxCacheStalenessSeconds - System.Int32: Maximum tag-cache staleness the caller tolerates, in seconds. 0 uses the cache as-is; a positive value forces a fresh DB read (and cache refresh) when the cache is older than this.
 - Returns list of System.Strings.
 ### tagrules
-Cloud native tag rules.
+Lists the cloud native tag rules for an object type, with filtering and
+sorting.
 
 - There are 4 arguments.
     - objectType - CloudNativeTagObjectType: Type of managed object on which tag rule will be applied.
@@ -194,8 +198,7 @@ Cloud native tag rules.
     - sortOrder - SortOrder: Sorts the order of results.
 - Returns GetCloudNativeTagRulesReply.
 ### tagrulesobjecttype
-GetCloudNativeTagRulesObjectType returns the object type of the cloud
-native tag rule.
+Returns the object type a cloud native tag rule applies to.
 
 - There is a single argument of type GetCloudNativeTagRulesObjectTypeReq.
 - Returns GetCloudNativeTagRulesObjectTypeReply.
@@ -210,13 +213,14 @@ List of cloud native tag values matched by substring.
     - maxCacheStalenessSeconds - System.Int32: Maximum tag-cache staleness the caller tolerates, in seconds. 0 uses the cache as-is; a positive value forces a fresh DB read (and cache refresh) when the cache is older than this.
 - Returns list of System.Strings.
 ### workloadversionedfiles
-List all files and directories in a given snappable with the given prefix in name.
+Lists the files and folders in a cloud native workload whose name or path
+starts with the given text.
 
 - There are 6 arguments.
     - first - System.Int32: Returns the first n elements from the list.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
     - last - System.Int32: Returns the last n elements from the list.
     - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
-    - snappableId - System.String: Snappable ID.
+    - snappableId - System.String: ID of the workload.
     - searchQuery - System.String: Specify either the name or path prefix argument to search for files within a workload.
 - Returns CloudNativeVersionedFileConnection.

@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 9
+    /// Create a new RscQuery object for any of the 11
     /// operations in the 'Report' API domain:
-    /// CreateScheduled, DeleteCustom, DeleteScheduledReport, GenerateRecovery, SendPdf, SendScheduledReportAsync, StartClusterMigrationJob, UpdateDatabaseLogingPropertiesForCluster, or UpdateScheduledReport.
+    /// CreatePolaris, CreateScheduled, DeleteCustom, DeleteScheduledReport, GenerateRecovery, SendPdf, SendScheduledReportAsync, StartClusterMigrationJob, UpdateDatabaseLogingPropertiesForCluster, UpdatePolaris, or UpdateScheduledReport.
     /// </summary>
     /// <description>
     /// New-RscMutationReport creates a new
@@ -35,15 +35,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 9 operations
+    /// There are 11 operations
     /// in the 'Report' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: CreateScheduled, DeleteCustom, DeleteScheduledReport, GenerateRecovery, SendPdf, SendScheduledReportAsync, StartClusterMigrationJob, UpdateDatabaseLogingPropertiesForCluster, or UpdateScheduledReport.
+    /// one of: CreatePolaris, CreateScheduled, DeleteCustom, DeleteScheduledReport, GenerateRecovery, SendPdf, SendScheduledReportAsync, StartClusterMigrationJob, UpdateDatabaseLogingPropertiesForCluster, UpdatePolaris, or UpdateScheduledReport.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscMutationReport -CreateScheduled).Info().
+    /// (New-RscMutationReport -CreatePolaris).Info().
     /// Each operation also has its own set of fields that can be
     /// selected for retrieval. If you do not specify any fields,
     /// a set of default fields will be selected. The selection is
@@ -70,11 +70,104 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// To know what [RubrikSecurityCloud.Types] object to use
     /// for a specific operation,
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscMutationReport -CreateScheduled).Info().
+    /// (New-RscMutationReport -CreatePolaris).Info().
     /// You can combine a -Field parameter with patching parameters.
     /// -Field is applied first, then -FilePatch, -AddField and -RemoveField.
     ///
     /// </description>
+    ///
+    /// <example>
+    /// Runs the CreatePolaris operation
+    /// of the 'Report' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Report
+    /// # API Operation: CreatePolaris
+    /// 
+    /// $query = New-RscMutationReport -Operation CreatePolaris
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	name = $someString
+    /// 	# REQUIRED
+    /// 	reportViewType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	room = $someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+    /// 	# REQUIRED
+    /// 	charts = @(
+    /// 		$someChartViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartViewType]) for enum values.
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	chartConfigs = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			reportType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+    /// 			# REQUIRED
+    /// 			attributes = @(
+    /// 				$someReportAttribute # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportAttribute]) for enum values.
+    /// 			)
+    /// 			# REQUIRED
+    /// 			measures = @(
+    /// 				$someReportMeasure # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportMeasure]) for enum values.
+    /// 			)
+    /// 			# REQUIRED
+    /// 			chartType = $someChartType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartType]) for enum values.
+    /// 			# OPTIONAL
+    /// 			gridPosition = @{
+    /// 				# REQUIRED
+    /// 				x = $someInt
+    /// 				# REQUIRED
+    /// 				y = $someInt
+    /// 				# REQUIRED
+    /// 				w = $someInt
+    /// 				# REQUIRED
+    /// 				h = $someInt
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 		}
+    /// 	)
+    /// 	# REQUIRED
+    /// 	table = $someTableViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TableViewType]) for enum values.
+    /// 	# REQUIRED
+    /// 	filters = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			name = $someString
+    /// 			# OPTIONAL
+    /// 			values = @(
+    /// 				$someString
+    /// 			)
+    /// 			# OPTIONAL
+    /// 			operator = $someFilterOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FilterOperator]) for enum values.
+    /// 		}
+    /// 	)
+    /// 	# REQUIRED
+    /// 	sortBy = $someString
+    /// 	# OPTIONAL
+    /// 	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 	# OPTIONAL
+    /// 	formatConfig = @{
+    /// 		# OPTIONAL
+    /// 		dataSizeFormat = $someDataSizeFormatType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DataSizeFormatType]) for enum values.
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CreatePolarisReportReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
     ///
     /// <example>
     /// Runs the CreateScheduled operation
@@ -394,6 +487,105 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the UpdatePolaris operation
+    /// of the 'Report' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Report
+    /// # API Operation: UpdatePolaris
+    /// 
+    /// $query = New-RscMutationReport -Operation UpdatePolaris
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	reportId = $someInt64
+    /// 	# REQUIRED
+    /// 	name = $someString
+    /// 	# REQUIRED
+    /// 	reportViewType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	room = $someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+    /// 	# REQUIRED
+    /// 	charts = @(
+    /// 		$someChartViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartViewType]) for enum values.
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	chartConfigs = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			reportType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+    /// 			# REQUIRED
+    /// 			attributes = @(
+    /// 				$someReportAttribute # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportAttribute]) for enum values.
+    /// 			)
+    /// 			# REQUIRED
+    /// 			measures = @(
+    /// 				$someReportMeasure # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportMeasure]) for enum values.
+    /// 			)
+    /// 			# REQUIRED
+    /// 			chartType = $someChartType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartType]) for enum values.
+    /// 			# OPTIONAL
+    /// 			gridPosition = @{
+    /// 				# REQUIRED
+    /// 				x = $someInt
+    /// 				# REQUIRED
+    /// 				y = $someInt
+    /// 				# REQUIRED
+    /// 				w = $someInt
+    /// 				# REQUIRED
+    /// 				h = $someInt
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 		}
+    /// 	)
+    /// 	# REQUIRED
+    /// 	table = $someTableViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TableViewType]) for enum values.
+    /// 	# REQUIRED
+    /// 	filters = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			name = $someString
+    /// 			# OPTIONAL
+    /// 			values = @(
+    /// 				$someString
+    /// 			)
+    /// 			# OPTIONAL
+    /// 			operator = $someFilterOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FilterOperator]) for enum values.
+    /// 		}
+    /// 	)
+    /// 	# REQUIRED
+    /// 	sortBy = $someString
+    /// 	# OPTIONAL
+    /// 	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 	# OPTIONAL
+    /// 	displayableColumns = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	formatConfig = @{
+    /// 		# OPTIONAL
+    /// 		dataSizeFormat = $someDataSizeFormatType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DataSizeFormatType]) for enum values.
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the UpdateScheduledReport operation
     /// of the 'Report' API domain.
     /// <code>
@@ -477,6 +669,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             ValueFromPipelineByPropertyName = true,
             ValueFromPipeline = true)]
             [ValidateSet(
+                "CreatePolaris",
                 "CreateScheduled",
                 "DeleteCustom",
                 "DeleteScheduledReport",
@@ -485,6 +678,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "SendScheduledReportAsync",
                 "StartClusterMigrationJob",
                 "UpdateDatabaseLogingPropertiesForCluster",
+                "UpdatePolaris",
                 "UpdateScheduledReport",
                 IgnoreCase = true)]
         public string Operation { get; set; } = "";
@@ -501,6 +695,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             {
                 switch(this.GetOp().OpName())
                 {
+                    case "CreatePolaris":
+                        this.ProcessRecord_CreatePolaris();
+                        break;
                     case "CreateScheduled":
                         this.ProcessRecord_CreateScheduled();
                         break;
@@ -525,6 +722,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "UpdateDatabaseLogingPropertiesForCluster":
                         this.ProcessRecord_UpdateDatabaseLogingPropertiesForCluster();
                         break;
+                    case "UpdatePolaris":
+                        this.ProcessRecord_UpdatePolaris();
+                        break;
                     case "UpdateScheduledReport":
                         this.ProcessRecord_UpdateScheduledReport();
                         break;
@@ -536,6 +736,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
            {
                 ThrowTerminatingException(ex);
            }
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // createPolarisReport.
+        internal void ProcessRecord_CreatePolaris()
+        {
+            this._logger.name += " -CreatePolaris";
+            // Create new graphql operation createPolarisReport
+            InitMutationCreatePolarisReport();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -611,6 +820,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // updatePolarisReport.
+        internal void ProcessRecord_UpdatePolaris()
+        {
+            this._logger.name += " -UpdatePolaris";
+            // Create new graphql operation updatePolarisReport
+            InitMutationUpdatePolarisReport();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // updateScheduledReport.
         internal void ProcessRecord_UpdateScheduledReport()
         {
@@ -619,6 +837,91 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             InitMutationUpdateScheduledReport();
         }
 
+
+        // Create new GraphQL Mutation:
+        // createPolarisReport(input: CreatePolarisReportInput!): CreatePolarisReportReply!
+        internal void InitMutationCreatePolarisReport()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "CreatePolarisReportInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationCreatePolarisReport",
+                "($input: CreatePolarisReportInput!)",
+                "CreatePolarisReportReply",
+                Mutation.CreatePolarisReport,
+                Mutation.CreatePolarisReportFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	name = $someString
+	# REQUIRED
+	reportViewType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+	# OPTIONAL
+	room = $someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+	# REQUIRED
+	charts = @(
+		$someChartViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartViewType]) for enum values.
+	)
+	# OPTIONAL
+	chartConfigs = @(
+		@{
+			# REQUIRED
+			reportType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+			# REQUIRED
+			attributes = @(
+				$someReportAttribute # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportAttribute]) for enum values.
+			)
+			# REQUIRED
+			measures = @(
+				$someReportMeasure # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportMeasure]) for enum values.
+			)
+			# REQUIRED
+			chartType = $someChartType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartType]) for enum values.
+			# OPTIONAL
+			gridPosition = @{
+				# REQUIRED
+				x = $someInt
+				# REQUIRED
+				y = $someInt
+				# REQUIRED
+				w = $someInt
+				# REQUIRED
+				h = $someInt
+			}
+			# OPTIONAL
+			sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+		}
+	)
+	# REQUIRED
+	table = $someTableViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TableViewType]) for enum values.
+	# REQUIRED
+	filters = @(
+		@{
+			# REQUIRED
+			name = $someString
+			# OPTIONAL
+			values = @(
+				$someString
+			)
+			# OPTIONAL
+			operator = $someFilterOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FilterOperator]) for enum values.
+		}
+	)
+	# REQUIRED
+	sortBy = $someString
+	# OPTIONAL
+	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+	# OPTIONAL
+	formatConfig = @{
+		# OPTIONAL
+		dataSizeFormat = $someDataSizeFormatType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DataSizeFormatType]) for enum values.
+	}
+}"
+            );
+        }
 
         // Create new GraphQL Mutation:
         // createScheduledReport(input: CreateScheduledReportInput!): CreateScheduledReportReply!
@@ -868,6 +1171,97 @@ $query.Var.input = @{
 		logDelayThresholdInMin = $someInt64
 		# OPTIONAL
 		logDelayNotificationFrequencyInMin = $someInt64
+	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // updatePolarisReport(input: UpdatePolarisReportInput!): Void
+        internal void InitMutationUpdatePolarisReport()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdatePolarisReportInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdatePolarisReport",
+                "($input: UpdatePolarisReportInput!)",
+                "System.String",
+                Mutation.UpdatePolarisReport,
+                Mutation.UpdatePolarisReportFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	reportId = $someInt64
+	# REQUIRED
+	name = $someString
+	# REQUIRED
+	reportViewType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+	# OPTIONAL
+	room = $someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+	# REQUIRED
+	charts = @(
+		$someChartViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartViewType]) for enum values.
+	)
+	# OPTIONAL
+	chartConfigs = @(
+		@{
+			# REQUIRED
+			reportType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+			# REQUIRED
+			attributes = @(
+				$someReportAttribute # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportAttribute]) for enum values.
+			)
+			# REQUIRED
+			measures = @(
+				$someReportMeasure # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportMeasure]) for enum values.
+			)
+			# REQUIRED
+			chartType = $someChartType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartType]) for enum values.
+			# OPTIONAL
+			gridPosition = @{
+				# REQUIRED
+				x = $someInt
+				# REQUIRED
+				y = $someInt
+				# REQUIRED
+				w = $someInt
+				# REQUIRED
+				h = $someInt
+			}
+			# OPTIONAL
+			sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+		}
+	)
+	# REQUIRED
+	table = $someTableViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TableViewType]) for enum values.
+	# REQUIRED
+	filters = @(
+		@{
+			# REQUIRED
+			name = $someString
+			# OPTIONAL
+			values = @(
+				$someString
+			)
+			# OPTIONAL
+			operator = $someFilterOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FilterOperator]) for enum values.
+		}
+	)
+	# REQUIRED
+	sortBy = $someString
+	# OPTIONAL
+	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+	# OPTIONAL
+	displayableColumns = @(
+		$someString
+	)
+	# OPTIONAL
+	formatConfig = @{
+		# OPTIONAL
+		dataSizeFormat = $someDataSizeFormatType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DataSizeFormatType]) for enum values.
 	}
 }"
             );

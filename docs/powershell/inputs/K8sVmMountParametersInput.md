@@ -14,6 +14,10 @@ Name of the new virtual machine created by the mount operation. If not specified
 - targetClusterId: System.String
   - Required. Supported in v9.4+
 The UUID of the target Kubernetes cluster where the virtual machine should be mounted.
+- shouldMigrateImmediately: System.Boolean
+  - Specifies whether to migrate the storage of the Live Mount off Rubrik storage onto cluster-native storage as soon as the mount succeeds. The migration runs as a separate job and does not change the power state of the virtual machine. When the migration completes, the Live Mount is removed and the virtual machine stays on its new storage. If the migration cannot start, the Live Mount is kept. Default value is false.
+- storageMigrationConfig: K8sVmStorageMigrationConfigInput
+  - Destination of the storage migration that shouldMigrateImmediately starts. Used only when shouldMigrateImmediately is true. When omitted, every volume served by Rubrik storage moves to the cluster's default storage class, and the cluster chooses the volume and access modes.
 - targetNamespaceId: System.String
   - Required. Supported in v9.4+
 The UUID of the target Kubernetes namespace where the virtual machine should be mounted.

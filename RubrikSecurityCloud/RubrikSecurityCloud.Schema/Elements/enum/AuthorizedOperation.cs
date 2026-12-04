@@ -144,6 +144,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "DELETE_AZURE_CLOUD_ACCOUNT")]
         DELETE_AZURE_CLOUD_ACCOUNT,
 
+        [EnumMember(Value = "DELETE_CDM_KERBEROS_REALM")]
+        DELETE_CDM_KERBEROS_REALM,
+
         [EnumMember(Value = "DELETE_CHILD_ACCOUNTS")]
         DELETE_CHILD_ACCOUNTS,
 
@@ -194,6 +197,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "DOWNLOAD_VIRTUAL_MACHINE_FILE")]
         DOWNLOAD_VIRTUAL_MACHINE_FILE,
+
+        [EnumMember(Value = "EDIT_ALERT_POLICY")]
+        EDIT_ALERT_POLICY,
 
         [EnumMember(Value = "EDIT_AWS_CLOUD_ACCOUNT")]
         EDIT_AWS_CLOUD_ACCOUNT,
@@ -294,6 +300,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "MANAGE_CDM_ADMIN")]
         MANAGE_CDM_ADMIN,
 
+        [EnumMember(Value = "MANAGE_CDM_KERBEROS_REALM")]
+        MANAGE_CDM_KERBEROS_REALM,
+
         [EnumMember(Value = "MANAGE_CDM_USER")]
         MANAGE_CDM_USER,
 
@@ -374,6 +383,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "MANAGE_LOG_SHIPPING")]
         MANAGE_LOG_SHIPPING,
+
+        [EnumMember(Value = "MANAGE_M365_JOURNAL_MIGRATION")]
+        MANAGE_M365_JOURNAL_MIGRATION,
 
         [EnumMember(Value = "MANAGE_MAINTENANCE_MODE")]
         MANAGE_MAINTENANCE_MODE,
@@ -606,6 +618,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "VIEW_AGENT_CLOUD_SESSIONS")]
         VIEW_AGENT_CLOUD_SESSIONS,
 
+        [EnumMember(Value = "VIEW_ALERT_POLICY")]
+        VIEW_ALERT_POLICY,
+
         [EnumMember(Value = "VIEW_ALL_EVENTS")]
         VIEW_ALL_EVENTS,
 
@@ -632,6 +647,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "VIEW_CDM_CLUSTER_STORAGE_STAT")]
         VIEW_CDM_CLUSTER_STORAGE_STAT,
+
+        [EnumMember(Value = "VIEW_CDM_KERBEROS_REALM")]
+        VIEW_CDM_KERBEROS_REALM,
 
         [EnumMember(Value = "VIEW_CDM_NETWORK_SETTING")]
         VIEW_CDM_NETWORK_SETTING,
@@ -740,6 +758,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "VIEW_LICENSE_DASHBOARD")]
         VIEW_LICENSE_DASHBOARD,
+
+        [EnumMember(Value = "VIEW_M365_JOURNAL_MIGRATION")]
+        VIEW_M365_JOURNAL_MIGRATION,
 
         [EnumMember(Value = "VIEW_MODEL_ROUTER")]
         VIEW_MODEL_ROUTER,

@@ -74,6 +74,21 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("databaseLogRetentionInfo")]
         public DatabaseLogRetentionInfo? DatabaseLogRetentionInfo { get; set; }
 
+        //      C# -> System.String? TargetMappingId
+        // GraphQL -> targetMappingId: String (scalar)
+        [JsonProperty("targetMappingId")]
+        public System.String? TargetMappingId { get; set; }
+
+        //      C# -> System.Int32? CatchupWindowInDays
+        // GraphQL -> catchupWindowInDays: Int (scalar)
+        [JsonProperty("catchupWindowInDays")]
+        public System.Int32? CatchupWindowInDays { get; set; }
+
+        //      C# -> ReplicationCatchupBehavior? CatchupBehavior
+        // GraphQL -> catchupBehavior: ReplicationCatchupBehavior (enum)
+        [JsonProperty("catchupBehavior")]
+        public ReplicationCatchupBehavior? CatchupBehavior { get; set; }
+
 
         #endregion
 

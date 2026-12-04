@@ -190,6 +190,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("instances")]
         public List<OracleInstanceProperties>? Instances { get; set; }
 
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        [JsonProperty("slaProtection")]
+        public SlaProtection? SlaProtection { get; set; }
+
         //      C# -> CdmWorkload? Snappable
         // GraphQL -> snappable: CdmWorkload (type)
         [JsonProperty("snappable")]
@@ -239,6 +244,7 @@ namespace RubrikSecurityCloud.Types
         List<DataGuardGroupMember>? DataGuardGroupMembers = null,
         List<ManagedHierarchyObjectAncestor>? InfraPath = null,
         List<OracleInstanceProperties>? Instances = null,
+        SlaProtection? SlaProtection = null,
         CdmWorkload? Snappable = null
     ) 
     {
@@ -343,6 +349,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( Instances != null ) {
             this.Instances = Instances;
+        }
+        if ( SlaProtection != null ) {
+            this.SlaProtection = SlaProtection;
         }
         if ( Snappable != null ) {
             this.Snappable = Snappable;
@@ -682,6 +691,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "instances" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        if (this.SlaProtection != null) {
+            var fspec = this.SlaProtection.AsFieldSpec(conf.Child("slaProtection"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "slaProtection" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -1293,6 +1314,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.Instances != null && ec.Excludes("instances",false))
         {
             this.Instances = null;
+        }
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        if (ec.Includes("slaProtection",false))
+        {
+            if(this.SlaProtection == null) {
+
+                this.SlaProtection = new SlaProtection();
+                this.SlaProtection.ApplyExploratoryFieldSpec(ec.NewChild("slaProtection"));
+
+            } else {
+
+                this.SlaProtection.ApplyExploratoryFieldSpec(ec.NewChild("slaProtection"));
+
+            }
+        }
+        else if (this.SlaProtection != null && ec.Excludes("slaProtection",false))
+        {
+            this.SlaProtection = null;
         }
         //      C# -> CdmWorkload? Snappable
         // GraphQL -> snappable: CdmWorkload (type)

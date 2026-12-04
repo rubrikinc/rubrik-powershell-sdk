@@ -40,6 +40,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("region")]
         public System.String? Region { get; set; }
 
+        //      C# -> List<Tag>? Tags
+        // GraphQL -> tags: [Tag!]! (type)
+        [JsonProperty("tags")]
+        public List<Tag>? Tags { get; set; }
+
 
         #endregion
 
@@ -53,7 +58,8 @@ namespace RubrikSecurityCloud.Types
         AwsCloudAccountRegion? RegionEnum = null,
         System.String? Arn = null,
         System.String? Name = null,
-        System.String? Region = null
+        System.String? Region = null,
+        List<Tag>? Tags = null
     ) 
     {
         if ( RegionEnum != null ) {
@@ -67,6 +73,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( Region != null ) {
             this.Region = Region;
+        }
+        if ( Tags != null ) {
+            this.Tags = Tags;
         }
         return this;
     }
@@ -116,6 +125,18 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "region\n" ;
             } else {
                 s += ind + "region\n" ;
+            }
+        }
+        //      C# -> List<Tag>? Tags
+        // GraphQL -> tags: [Tag!]! (type)
+        if (this.Tags != null) {
+            var fspec = this.Tags.AsFieldSpec(conf.Child("tags"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "tags" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
             }
         }
         return s;
@@ -192,6 +213,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.Region != null && ec.Excludes("region",true))
         {
             this.Region = null;
+        }
+        //      C# -> List<Tag>? Tags
+        // GraphQL -> tags: [Tag!]! (type)
+        if (ec.Includes("tags",false))
+        {
+            if(this.Tags == null) {
+
+                this.Tags = new List<Tag>();
+                this.Tags.ApplyExploratoryFieldSpec(ec.NewChild("tags"));
+
+            } else {
+
+                this.Tags.ApplyExploratoryFieldSpec(ec.NewChild("tags"));
+
+            }
+        }
+        else if (this.Tags != null && ec.Excludes("tags",false))
+        {
+            this.Tags = null;
         }
     }
 

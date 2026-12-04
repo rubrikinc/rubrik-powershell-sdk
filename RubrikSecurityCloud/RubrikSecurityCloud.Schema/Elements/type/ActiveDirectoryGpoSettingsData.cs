@@ -35,6 +35,16 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("gpoId")]
         public System.String? GpoId { get; set; }
 
+        //      C# -> System.Boolean? HasMore
+        // GraphQL -> hasMore: Boolean (scalar)
+        [JsonProperty("hasMore")]
+        public System.Boolean? HasMore { get; set; }
+
+        //      C# -> System.Int32? Offset
+        // GraphQL -> offset: Int (scalar)
+        [JsonProperty("offset")]
+        public System.Int32? Offset { get; set; }
+
         //      C# -> System.String? SnapshotId
         // GraphQL -> snapshotId: String! (scalar)
         [JsonProperty("snapshotId")]
@@ -53,6 +63,8 @@ namespace RubrikSecurityCloud.Types
         System.String? Data = null,
         System.String? DomainSid = null,
         System.String? GpoId = null,
+        System.Boolean? HasMore = null,
+        System.Int32? Offset = null,
         System.String? SnapshotId = null
     ) 
     {
@@ -64,6 +76,12 @@ namespace RubrikSecurityCloud.Types
         }
         if ( GpoId != null ) {
             this.GpoId = GpoId;
+        }
+        if ( HasMore != null ) {
+            this.HasMore = HasMore;
+        }
+        if ( Offset != null ) {
+            this.Offset = Offset;
         }
         if ( SnapshotId != null ) {
             this.SnapshotId = SnapshotId;
@@ -107,6 +125,24 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "gpoId\n" ;
             } else {
                 s += ind + "gpoId\n" ;
+            }
+        }
+        //      C# -> System.Boolean? HasMore
+        // GraphQL -> hasMore: Boolean (scalar)
+        if (this.HasMore != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "hasMore\n" ;
+            } else {
+                s += ind + "hasMore\n" ;
+            }
+        }
+        //      C# -> System.Int32? Offset
+        // GraphQL -> offset: Int (scalar)
+        if (this.Offset != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "offset\n" ;
+            } else {
+                s += ind + "offset\n" ;
             }
         }
         //      C# -> System.String? SnapshotId
@@ -175,6 +211,40 @@ namespace RubrikSecurityCloud.Types
         else if (this.GpoId != null && ec.Excludes("gpoId",true))
         {
             this.GpoId = null;
+        }
+        //      C# -> System.Boolean? HasMore
+        // GraphQL -> hasMore: Boolean (scalar)
+        if (ec.Includes("hasMore",true))
+        {
+            if(this.HasMore == null) {
+
+                this.HasMore = true;
+
+            } else {
+
+
+            }
+        }
+        else if (this.HasMore != null && ec.Excludes("hasMore",true))
+        {
+            this.HasMore = null;
+        }
+        //      C# -> System.Int32? Offset
+        // GraphQL -> offset: Int (scalar)
+        if (ec.Includes("offset",true))
+        {
+            if(this.Offset == null) {
+
+                this.Offset = Int32.MinValue;
+
+            } else {
+
+
+            }
+        }
+        else if (this.Offset != null && ec.Excludes("offset",true))
+        {
+            this.Offset = null;
         }
         //      C# -> System.String? SnapshotId
         // GraphQL -> snapshotId: String! (scalar)

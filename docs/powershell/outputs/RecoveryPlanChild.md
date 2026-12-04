@@ -1,6 +1,10 @@
 ### RecoveryPlanChild
+
+
 - fid: System.String
 - bootPriority: System.Int32
+- workloadType: ObjectTypeEnum
+  - Workload type of the recovery plan child.
 - lastRecoveryPoint: System.Int64
   - Last recovery point.
 - workload: RecoveryPlanChildWorkload
@@ -17,5 +21,3 @@
   - Recovery specification of the child object.
 - recoveryInfo: ChildVmRecoveryInfo
   - The recovery info of the child virtual machine.
-- workloadType: ObjectTypeEnum
-  - Workload type of the recovery plan child.

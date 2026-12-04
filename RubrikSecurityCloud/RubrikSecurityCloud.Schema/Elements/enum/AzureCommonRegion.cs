@@ -22,7 +22,7 @@ namespace RubrikSecurityCloud.Types
         AUSTRALIACENTRAL,
 
         [EnumMember(Value = "AUSTRALIACENTRAL2")]
-        AUSTRALIACENTRA_L2,
+        AUSTRALIACENTRAL2,
 
         [EnumMember(Value = "AUSTRALIAEAST")]
         AUSTRALIAEAST,
@@ -61,13 +61,13 @@ namespace RubrikSecurityCloud.Types
         CHINAEAST,
 
         [EnumMember(Value = "CHINAEAST2")]
-        CHINAEAS_T2,
+        CHINAEAST2,
 
         [EnumMember(Value = "CHINANORTH")]
         CHINANORTH,
 
         [EnumMember(Value = "CHINANORTH2")]
-        CHINANORT_H2,
+        CHINANORTH2,
 
         [EnumMember(Value = "DENMARKEAST")]
         DENMARKEAST,
@@ -79,7 +79,7 @@ namespace RubrikSecurityCloud.Types
         EASTUS,
 
         [EnumMember(Value = "EASTUS2")]
-        EASTU_S2,
+        EASTUS2,
 
         [EnumMember(Value = "FRANCECENTRAL")]
         FRANCECENTRAL,
@@ -214,10 +214,10 @@ namespace RubrikSecurityCloud.Types
         WESTUS,
 
         [EnumMember(Value = "WESTUS2")]
-        WESTU_S2,
+        WESTUS2,
 
         [EnumMember(Value = "WESTUS3")]
-        WESTU_S3
+        WESTUS3
 
 
     } // enum AzureCommonRegion

@@ -37,4 +37,20 @@ Rubrik cluster node.
   - Timestamp of the last status change for the node.
 - assetId: System.String
   - Hardware serial number of the node. Absent for virtual and cloud nodes,
-and for Rubrik clusters below CDM 9.7.0.
+and for Rubrik clusters below CDM 9.7.0. On multi-node appliances every
+node in a chassis can report the same value; use boardSerialNumber to
+identify an individual node.
+- hardwareModel: System.String
+  - Hardware model of the node: the Rubrik orderable part number for a Rubrik
+appliance, for example RH-6408S-01, or the vendor's product name for
+third-party hardware, for example ProLiant Compute DL325 Gen12, and for
+models with no part number on record. Absent when unknown.
+- hardwareKind: ClusterNodeHardwareKind
+  - Whether the node is a Rubrik appliance or third-party hardware.
+- hardwareVendor: System.String
+  - Manufacturer of the node hardware, for example Supermicro or Dell Inc.
+- applianceNodeType: System.String
+  - Rubrik appliance node type, for example r6408S. Absent for third-party,
+virtual and cloud nodes.
+- boardSerialNumber: System.String
+  - Baseboard serial number; identifies the individual node.

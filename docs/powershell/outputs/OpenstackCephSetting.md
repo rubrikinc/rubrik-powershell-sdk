@@ -15,7 +15,8 @@ The ID of the OpenStack availability zone.
 The ID of the Ceph volume type.
 - keyring: System.String
   - Supported in v9.5+
-The Ceph keyring for authentication (optional).
+v9.5-v9.6: The Ceph keyring for authentication (optional).
+v9.7: The Ceph keyring for authentication (optional). Responses carry "<SECRET REDACTED>" when a keyring is stored. When an existing setting is updated, "<SECRET REDACTED>" keeps the stored keyring and an absent keyring removes it.
 - volumePoolName: System.String
   - Required. Supported in v9.5+
 The name of the Ceph volume pool.

@@ -293,6 +293,8 @@ namespace RubrikSecurityCloud.Types
             Tuple<string, string>[] cdmSnapshotsArgs = {
                     Tuple.Create("first", "Int"),
                     Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
                     Tuple.Create("sortOrder", "SortOrder"),
                     Tuple.Create("CdmSnapshotFilter", "[CdmSnapshotFilter!]"),
                     Tuple.Create("sortBy", "CdmSnapshotSortByEnum"),

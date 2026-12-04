@@ -18,3 +18,9 @@ ArchivalLocationForecast contains forecast data for a single archival location.
   - Timestamp of the most recent forecast refresh for this
 archival location. Unset if no forecast data is available
 yet.
+- forecastedBytes: System.Single
+  - Forecast storage at the last point of the forecast series, in bytes.
+Unset when the location has no fresh forecast.
+- growthPct: System.Single
+  - Growth from current_bytes to forecasted_bytes, in percent. Unset when
+forecasted_bytes is unset or current_bytes is 0.

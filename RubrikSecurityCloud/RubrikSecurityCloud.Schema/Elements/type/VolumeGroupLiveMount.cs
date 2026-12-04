@@ -110,6 +110,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("mountedVolumes")]
         public List<MountedVolume>? MountedVolumes { get; set; }
 
+        //      C# -> VolumeGroupLiveMountSelectedVolumesQuarantineStatus? SelectedVolumesQuarantineStatus
+        // GraphQL -> selectedVolumesQuarantineStatus: VolumeGroupLiveMountSelectedVolumesQuarantineStatus (type)
+        [JsonProperty("selectedVolumesQuarantineStatus")]
+        public VolumeGroupLiveMountSelectedVolumesQuarantineStatus? SelectedVolumesQuarantineStatus { get; set; }
+
         //      C# -> PhysicalHost? SourceHost
         // GraphQL -> sourceHost: PhysicalHost! (type)
         [JsonProperty("sourceHost")]
@@ -148,6 +153,7 @@ namespace RubrikSecurityCloud.Types
         AuthorizedOperations? AuthorizedOperations = null,
         Cluster? Cluster = null,
         List<MountedVolume>? MountedVolumes = null,
+        VolumeGroupLiveMountSelectedVolumesQuarantineStatus? SelectedVolumesQuarantineStatus = null,
         PhysicalHost? SourceHost = null,
         CdmSnapshot? SourceSnapshot = null
     ) 
@@ -205,6 +211,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( MountedVolumes != null ) {
             this.MountedVolumes = MountedVolumes;
+        }
+        if ( SelectedVolumesQuarantineStatus != null ) {
+            this.SelectedVolumesQuarantineStatus = SelectedVolumesQuarantineStatus;
         }
         if ( SourceHost != null ) {
             this.SourceHost = SourceHost;
@@ -394,6 +403,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "mountedVolumes" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> VolumeGroupLiveMountSelectedVolumesQuarantineStatus? SelectedVolumesQuarantineStatus
+        // GraphQL -> selectedVolumesQuarantineStatus: VolumeGroupLiveMountSelectedVolumesQuarantineStatus (type)
+        if (this.SelectedVolumesQuarantineStatus != null) {
+            var fspec = this.SelectedVolumesQuarantineStatus.AsFieldSpec(conf.Child("selectedVolumesQuarantineStatus"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "selectedVolumesQuarantineStatus" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -739,6 +760,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.MountedVolumes != null && ec.Excludes("mountedVolumes",false))
         {
             this.MountedVolumes = null;
+        }
+        //      C# -> VolumeGroupLiveMountSelectedVolumesQuarantineStatus? SelectedVolumesQuarantineStatus
+        // GraphQL -> selectedVolumesQuarantineStatus: VolumeGroupLiveMountSelectedVolumesQuarantineStatus (type)
+        if (ec.Includes("selectedVolumesQuarantineStatus",false))
+        {
+            if(this.SelectedVolumesQuarantineStatus == null) {
+
+                this.SelectedVolumesQuarantineStatus = new VolumeGroupLiveMountSelectedVolumesQuarantineStatus();
+                this.SelectedVolumesQuarantineStatus.ApplyExploratoryFieldSpec(ec.NewChild("selectedVolumesQuarantineStatus"));
+
+            } else {
+
+                this.SelectedVolumesQuarantineStatus.ApplyExploratoryFieldSpec(ec.NewChild("selectedVolumesQuarantineStatus"));
+
+            }
+        }
+        else if (this.SelectedVolumesQuarantineStatus != null && ec.Excludes("selectedVolumesQuarantineStatus",false))
+        {
+            this.SelectedVolumesQuarantineStatus = null;
         }
         //      C# -> PhysicalHost? SourceHost
         // GraphQL -> sourceHost: PhysicalHost! (type)

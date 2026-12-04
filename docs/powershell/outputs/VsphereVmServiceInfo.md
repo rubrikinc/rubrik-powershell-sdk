@@ -6,7 +6,8 @@ Placement of a vSphere virtual machine that a vSphere Supervisor manages.
 - namespace: PathNode
   - Namespace the virtual machine belongs to.
 - vmClassName: System.String
-  - Virtual machine class the virtual machine was deployed with.
+  - Virtual machine class the virtual machine was deployed with. Null when
+the class is unknown.
 - storageClassName: System.String
   - Storage class of the virtual machine disks.
 - zoneName: System.String

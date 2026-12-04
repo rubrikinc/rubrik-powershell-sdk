@@ -32,6 +32,8 @@ cluster. Null when the source cluster is unknown.
   - Specifies whether the Oracle failover service is archived.
 - descendantConnection: OracleFailoverServiceDescendantTypeConnection
   - List of descendants.
+- status: HostConnectionStatus
+  - Connection status of the failover cluster that the service belongs to. Null when it cannot be resolved.
 - slaPauseStatus: System.Boolean
   - Pause status of the effective SLA Domain of the hierarchy object.
 - effectiveSlaDomain: SlaDomain

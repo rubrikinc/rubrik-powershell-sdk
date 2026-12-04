@@ -1151,7 +1151,19 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 		# OPTIONAL
     /// 		targetVirtualMachineId = $someString
     /// 		# OPTIONAL
+    /// 		guestCredentialId = $someString
+    /// 		# OPTIONAL
     /// 		ignoreErrors = $someBoolean
+    /// 		# OPTIONAL
+    /// 		guestUsername = $someString
+    /// 		# OPTIONAL
+    /// 		shouldUseNgtPath = $someBoolean
+    /// 		# OPTIONAL
+    /// 		shouldSaveCredentials = $someBoolean
+    /// 		# OPTIONAL
+    /// 		guestPassword = $someString
+    /// 		# OPTIONAL
+    /// 		guestDescription = $someString
     /// 	}
     /// 	# REQUIRED
     /// 	id = $someString
@@ -1198,7 +1210,19 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 		# OPTIONAL
     /// 		targetVirtualMachineId = $someString
     /// 		# OPTIONAL
+    /// 		guestCredentialId = $someString
+    /// 		# OPTIONAL
     /// 		ignoreErrors = $someBoolean
+    /// 		# OPTIONAL
+    /// 		guestUsername = $someString
+    /// 		# OPTIONAL
+    /// 		shouldUseNgtPath = $someBoolean
+    /// 		# OPTIONAL
+    /// 		shouldSaveCredentials = $someBoolean
+    /// 		# OPTIONAL
+    /// 		guestPassword = $someString
+    /// 		# OPTIONAL
+    /// 		guestDescription = $someString
     /// 	}
     /// 	# REQUIRED
     /// 	snapshotId = $someString
@@ -2718,7 +2742,19 @@ $query.Var.input = @{
 		# OPTIONAL
 		targetVirtualMachineId = $someString
 		# OPTIONAL
+		guestCredentialId = $someString
+		# OPTIONAL
 		ignoreErrors = $someBoolean
+		# OPTIONAL
+		guestUsername = $someString
+		# OPTIONAL
+		shouldUseNgtPath = $someBoolean
+		# OPTIONAL
+		shouldSaveCredentials = $someBoolean
+		# OPTIONAL
+		guestPassword = $someString
+		# OPTIONAL
+		guestDescription = $someString
 	}
 	# REQUIRED
 	id = $someString
@@ -2757,7 +2793,19 @@ $query.Var.input = @{
 		# OPTIONAL
 		targetVirtualMachineId = $someString
 		# OPTIONAL
+		guestCredentialId = $someString
+		# OPTIONAL
 		ignoreErrors = $someBoolean
+		# OPTIONAL
+		guestUsername = $someString
+		# OPTIONAL
+		shouldUseNgtPath = $someBoolean
+		# OPTIONAL
+		shouldSaveCredentials = $someBoolean
+		# OPTIONAL
+		guestPassword = $someString
+		# OPTIONAL
+		guestDescription = $someString
 	}
 	# REQUIRED
 	snapshotId = $someString

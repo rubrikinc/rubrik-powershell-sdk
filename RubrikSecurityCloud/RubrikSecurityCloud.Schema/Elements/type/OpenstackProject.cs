@@ -186,6 +186,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("primaryClusterLocation")]
         public DataLocation? PrimaryClusterLocation { get; set; }
 
+        //      C# -> OpenstackProxyVmPolicy? ProxyVmPolicy
+        // GraphQL -> proxyVmPolicy: OpenstackProxyVmPolicy (type)
+        [JsonProperty("proxyVmPolicy")]
+        public OpenstackProxyVmPolicy? ProxyVmPolicy { get; set; }
+
         //      C# -> SecurityMetadata? SecurityMetadata
         // GraphQL -> securityMetadata: SecurityMetadata (type)
         [JsonProperty("securityMetadata")]
@@ -292,6 +297,7 @@ namespace RubrikSecurityCloud.Types
         PendingSnapshotsOfObjectDeletion? PendingObjectDeletionStatus = null,
         List<PathNode>? PhysicalPath = null,
         DataLocation? PrimaryClusterLocation = null,
+        OpenstackProxyVmPolicy? ProxyVmPolicy = null,
         SecurityMetadata? SecurityMetadata = null,
         SnapshotDistribution? SnapshotDistribution = null
     ) 
@@ -394,6 +400,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( PrimaryClusterLocation != null ) {
             this.PrimaryClusterLocation = PrimaryClusterLocation;
+        }
+        if ( ProxyVmPolicy != null ) {
+            this.ProxyVmPolicy = ProxyVmPolicy;
         }
         if ( SecurityMetadata != null ) {
             this.SecurityMetadata = SecurityMetadata;
@@ -777,6 +786,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "primaryClusterLocation" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> OpenstackProxyVmPolicy? ProxyVmPolicy
+        // GraphQL -> proxyVmPolicy: OpenstackProxyVmPolicy (type)
+        if (this.ProxyVmPolicy != null) {
+            var fspec = this.ProxyVmPolicy.AsFieldSpec(conf.Child("proxyVmPolicy"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "proxyVmPolicy" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -1433,6 +1454,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.PrimaryClusterLocation != null && ec.Excludes("primaryClusterLocation",false))
         {
             this.PrimaryClusterLocation = null;
+        }
+        //      C# -> OpenstackProxyVmPolicy? ProxyVmPolicy
+        // GraphQL -> proxyVmPolicy: OpenstackProxyVmPolicy (type)
+        if (ec.Includes("proxyVmPolicy",false))
+        {
+            if(this.ProxyVmPolicy == null) {
+
+                this.ProxyVmPolicy = new OpenstackProxyVmPolicy();
+                this.ProxyVmPolicy.ApplyExploratoryFieldSpec(ec.NewChild("proxyVmPolicy"));
+
+            } else {
+
+                this.ProxyVmPolicy.ApplyExploratoryFieldSpec(ec.NewChild("proxyVmPolicy"));
+
+            }
+        }
+        else if (this.ProxyVmPolicy != null && ec.Excludes("proxyVmPolicy",false))
+        {
+            this.ProxyVmPolicy = null;
         }
         //      C# -> SecurityMetadata? SecurityMetadata
         // GraphQL -> securityMetadata: SecurityMetadata (type)

@@ -144,14 +144,29 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "RADAR_CLU")]
         RADAR_CLU,
 
+        [EnumMember(Value = "RADAR_CLU_INVESTIGATION")]
+        RADAR_CLU_INVESTIGATION,
+
+        [EnumMember(Value = "RADAR_INVESTIGATION")]
+        RADAR_INVESTIGATION,
+
         [EnumMember(Value = "RADAR_NAS")]
         RADAR_NAS,
+
+        [EnumMember(Value = "RADAR_NAS_INVESTIGATION")]
+        RADAR_NAS_INVESTIGATION,
 
         [EnumMember(Value = "RADAR_O365")]
         RADAR_O365,
 
+        [EnumMember(Value = "RADAR_O365_INVESTIGATION")]
+        RADAR_O365_INVESTIGATION,
+
         [EnumMember(Value = "RADAR_UCL")]
         RADAR_UCL,
+
+        [EnumMember(Value = "RADAR_UCL_INVESTIGATION")]
+        RADAR_UCL_INVESTIGATION,
 
         [EnumMember(Value = "RCV")]
         RCV,

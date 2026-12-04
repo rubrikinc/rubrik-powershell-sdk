@@ -41,6 +41,16 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("targetClusterId")]
         public System.String? TargetClusterId { get; set; }
 
+        //      C# -> System.Boolean? ShouldMigrateImmediately
+        // GraphQL -> shouldMigrateImmediately: Boolean (scalar)
+        [JsonProperty("shouldMigrateImmediately")]
+        public System.Boolean? ShouldMigrateImmediately { get; set; }
+
+        //      C# -> K8sVmStorageMigrationConfigInput? StorageMigrationConfig
+        // GraphQL -> storageMigrationConfig: K8sVmStorageMigrationConfigInput (input)
+        [JsonProperty("storageMigrationConfig")]
+        public K8sVmStorageMigrationConfigInput? StorageMigrationConfig { get; set; }
+
         //      C# -> System.String? TargetNamespaceId
         // GraphQL -> targetNamespaceId: UUID! (scalar)
         [Required]

@@ -40,3 +40,7 @@ mapping is the correct request rather than a missing one.
   - Display name of the destination Azure Local cluster. Resolved from
 hyperv_cluster_id and recorded for the same reason as
 AzureLocalNicSpec.logical_network_name.
+- subscriptionName: System.String
+  - Display name of subscription_id, recorded when the plan is saved so
+recovery reports can show a recognizable name. Empty when the name could not be resolved;
+readers fall back to subscription_id.

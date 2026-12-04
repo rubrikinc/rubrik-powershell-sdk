@@ -684,6 +684,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 		# OPTIONAL
     /// 		vmId = $someInt
     /// 		# OPTIONAL
+    /// 		shouldDisconnectNetwork = $someBoolean
+    /// 		# OPTIONAL
     /// 		powerOn = $someBoolean
     /// 		# OPTIONAL
     /// 		storageId = $someString
@@ -700,8 +702,21 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 		snapshotId = $someString
     /// 		# REQUIRED
     /// 		nodeId = $someString
+    /// 		# OPTIONAL
+    /// 		nicNetworkMappings = @(
+    /// 			@{
+    /// 				# REQUIRED
+    /// 				nicKey = $someString
+    /// 				# REQUIRED
+    /// 				networkId = $someString
+    /// 			}
+    /// 		)
     /// 		# REQUIRED
     /// 		networkId = $someString
+    /// 		# OPTIONAL
+    /// 		shouldPreserveMacAddress = $someBoolean
+    /// 		# OPTIONAL
+    /// 		shouldRestoreDiskSettings = $someBoolean
     /// 		# OPTIONAL
     /// 		vmName = $someString
     /// 	}
@@ -1336,6 +1351,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 			}
     /// 		)
     /// 	}
+    /// 	# OPTIONAL
+    /// 	recoveryVolumeIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	amiAccountId = $someString
+    /// 	# OPTIONAL
+    /// 	amiRegionId = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
     /// }
     /// 
     /// # Execute the query
@@ -2729,6 +2752,8 @@ $query.Var.input = @{
 		# OPTIONAL
 		vmId = $someInt
 		# OPTIONAL
+		shouldDisconnectNetwork = $someBoolean
+		# OPTIONAL
 		powerOn = $someBoolean
 		# OPTIONAL
 		storageId = $someString
@@ -2745,8 +2770,21 @@ $query.Var.input = @{
 		snapshotId = $someString
 		# REQUIRED
 		nodeId = $someString
+		# OPTIONAL
+		nicNetworkMappings = @(
+			@{
+				# REQUIRED
+				nicKey = $someString
+				# REQUIRED
+				networkId = $someString
+			}
+		)
 		# REQUIRED
 		networkId = $someString
+		# OPTIONAL
+		shouldPreserveMacAddress = $someBoolean
+		# OPTIONAL
+		shouldRestoreDiskSettings = $someBoolean
 		# OPTIONAL
 		vmName = $someString
 	}
@@ -3293,6 +3331,14 @@ $query.Var.input = @{
 			}
 		)
 	}
+	# OPTIONAL
+	recoveryVolumeIds = @(
+		$someString
+	)
+	# OPTIONAL
+	amiAccountId = $someString
+	# OPTIONAL
+	amiRegionId = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
 }"
             );
         }

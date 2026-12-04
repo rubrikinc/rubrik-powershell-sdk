@@ -56,6 +56,13 @@ Command paths from all Startup and Shutdown machine scripts configured by
 this GPO (Scripts extension). Used to identify script commands that
 reference paths outside the GPO's own SYSVOL directory, indicating a
 potentially risky external script path.
+- GPO_SETTING_NAME_WSUS_INTRANET_UPDATE_URL - Windows Update settings (Administrative Templates).
+
+The WSUS server URL (WUServer) the "Specify intranet Microsoft update
+service location" administrative template points Windows clients at. Stored
+only when the GPO's Computer section reports that policy as Enabled, as a
+string. Used to identify clients that download updates from a WSUS server
+over plain HTTP, which lets an on-path attacker forge update metadata.
 - GPO_SETTING_NAME_SE_DEBUG_PRIVILEGE - The "Debug programs" (SeDebugPrivilege) user right, which lets its holder
 attach a debugger to any process and read or modify its memory, including
 processes that hold credentials.

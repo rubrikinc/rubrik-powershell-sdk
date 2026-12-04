@@ -1,15 +1,15 @@
 # New-RscQueryAwsNative
 ## Subcommands
 ### account
-Returns a single AWS Native account by its Rubrik FID.
+Returns an AWS account protected by Rubrik, by its Rubrik ID.
 
 - There are 3 arguments.
-    - awsNativeAccountRubrikId - System.String: Rubrik FID of the AWS Native account.
+    - awsNativeAccountRubrikId - System.String: Rubrik ID of the AWS account.
     - awsNativeProtectionFeature - AwsNativeProtectionFeature: Protection feature whose workload scopes the account's SLA.
     - includeSecurityMetadata - System.Boolean: Whether to include the object's security metadata in the response.
 - Returns AwsNativeAccount.
 ### accounts
-Lists the AWS Native accounts under the AWS-native hierarchy root.
+Lists the AWS accounts added to Rubrik for protection.
 
 - There are 11 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -30,30 +30,38 @@ archived EC2 instance snapshot to a target account and region.
 
 - There is a single argument of type AmiTypeForAwsNativeArchivedSnapshotExportInput.
 - Returns AmiTypeForAwsNativeArchivedSnapshotExportReply.
+### cidrmappings
+Maps the subnets of a backed-up VPC to subnets in a different CIDR block,
+for recovering into alternate address space. Returns how each source
+subnet maps to a target subnet.
+
+- There are 4 arguments.
+    - snapshotId - System.String: Snapshot ID.
+    - sourceVpcName - System.String: VPC name from backup to generate mappings for.
+    - sourceCidr - System.String: Source CIDR block from backup VPC.
+    - targetCidr - System.String: Target CIDR block to map to.
+- Returns GenerateCidrMappingsReply.
 ### dynamodbtable
-GetAwsNativeDynamoDbTable returns the AWS native DynamoDB table
-identified by the request's Rubrik ID.
+Returns an Amazon DynamoDB table protected by Rubrik, by its Rubrik ID.
 
 - There are 2 arguments.
     - dynamoDbTableRubrikId - System.String: Rubrik ID for the AWS DynamoDB table object.
     - includeSecurityMetadata - System.Boolean: Whether to include security metadata on the returned object.
 - Returns AwsNativeDynamoDbTable.
 ### dynamodbtablepointintimerestorewindow
-GetAwsNativeDynamoDbTablePointInTimeRestoreWindow returns the
-recoverable range for the DynamoDB table identified by its Rubrik ID,
-authorizing the caller against the table via authz-service.
+Returns the time range a DynamoDB table can be recovered to.
 
 - There is a single argument of type System.String.
 - Returns AwsNativeDynamoDbTablePointInTimeRestoreWindow.
 ### ebsvolume
-Returns a single AWS Native EBS volume by its Rubrik FID.
+Returns an Amazon EBS volume protected by Rubrik, by its Rubrik ID.
 
 - There are 2 arguments.
-    - ebsVolumeRubrikId - System.String: Rubrik FID of the EBS volume.
+    - ebsVolumeRubrikId - System.String: Rubrik ID of the EBS volume.
     - includeSecurityMetadata - System.Boolean: Whether to include the object's security metadata in the response.
 - Returns AwsNativeEbsVolume.
 ### ebsvolumes
-Lists the AWS Native EBS volumes under the AWS-native hierarchy root.
+Lists the Amazon EBS volumes in the AWS accounts added to Rubrik.
 
 - There are 8 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -66,8 +74,8 @@ Lists the AWS Native EBS volumes under the AWS-native hierarchy root.
     - includeSecurityMetadata - System.Boolean: Whether to include each object's security metadata in the response.
 - Returns AwsNativeEbsVolumeConnection.
 ### ebsvolumesbyname
-Lists the AWS Native EBS volumes under the AWS-native hierarchy root
-whose name or volume ID matches the given substring.
+Lists the Amazon EBS volumes in the AWS accounts added to Rubrik whose
+name or volume ID contains the given text.
 
 - There are 7 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -79,14 +87,14 @@ whose name or volume ID matches the given substring.
     - sortOrder - SortOrder: Direction the results are ordered in. Defaults to ascending.
 - Returns AwsNativeEbsVolumeConnection.
 ### ec2instance
-Returns a single AWS Native EC2 instance by its Rubrik FID.
+Returns an Amazon EC2 instance protected by Rubrik, by its Rubrik ID.
 
 - There are 2 arguments.
-    - ec2InstanceRubrikId - System.String: Rubrik FID of the EC2 instance.
+    - ec2InstanceRubrikId - System.String: Rubrik ID of the EC2 instance.
     - includeSecurityMetadata - System.Boolean: Whether to include the object's security metadata in the response.
 - Returns AwsNativeEc2Instance.
 ### ec2instances
-Lists the AWS Native EC2 instances under the AWS-native hierarchy root.
+Lists the Amazon EC2 instances in the AWS accounts added to Rubrik.
 
 - There are 9 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -100,8 +108,8 @@ Lists the AWS Native EC2 instances under the AWS-native hierarchy root.
     - includeSecurityMetadata - System.Boolean: Whether to include each object's security metadata in the response.
 - Returns AwsNativeEc2InstanceConnection.
 ### ec2instancesbyname
-Lists the AWS Native EC2 instances under the AWS-native hierarchy root
-whose name or instance ID matches the given substring.
+Lists the Amazon EC2 instances in the AWS accounts added to Rubrik whose
+name or instance ID contains the given text.
 
 - There are 8 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -134,6 +142,22 @@ Validates whether the given RDS launch configuration is orderable in AWS.
     - kmsKeyId - System.String: KMS Key ID; presence determines whether the instance is treated as encrypted.
     - iops - System.Int32: IOPS of the instance.
 - Returns System.Boolean.
+### lambdafunctionsbyregionfromaws
+ListAwsLambdaFunctions lists all Lambda functions in the given AWS account and region.
+This is used to discover and select Lambda functions for backup or recovery operations.
+Returns Lambda function names and ARNs.
+
+- There are 2 arguments.
+    - awsAccountRubrikId - System.String: Rubrik ID of the target AWS account.
+    - region - AwsNativeRegion: AWS region to list Lambda functions from.
+- Returns list of AwsNativeLambdaFunctionInfos.
+### outposts
+Retrieves AWS Outposts. If awsAccountRubrikId is provided, returns
+outposts for that single AWS account; if omitted, returns outposts
+across every AWS account the caller has access to.
+
+- There is a single argument of type System.String.
+- Returns list of AwsNativeOutposts.
 ### rdsexportdefaults
 Refers to the default values for the export operation of the RDS DB Instance in the AWS Native account.
 
@@ -156,14 +180,14 @@ region.
     - region - AwsNativeRegion: Restricts the result to buckets residing in this region.
 - Returns list of S3BucketDetailss.
 ### rdsinstance
-Returns a single AWS Native RDS instance by its Rubrik FID.
+Returns an Amazon RDS instance protected by Rubrik, by its Rubrik ID.
 
 - There are 2 arguments.
-    - rdsInstanceRubrikId - System.String: Rubrik FID of the RDS instance.
+    - rdsInstanceRubrikId - System.String: Rubrik ID of the RDS instance.
     - includeSecurityMetadata - System.Boolean: Whether to include the object's security metadata in the response.
 - Returns AwsNativeRdsInstance.
 ### rdsinstances
-Lists the AWS Native RDS instances under the AWS-native hierarchy root.
+Lists the Amazon RDS instances in the AWS accounts added to Rubrik.
 
 - There are 8 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -184,23 +208,35 @@ Point-in-Time (PiT) restore window of the RDS Instance in the AWS Native account
     - rdsInstanceName - System.String: Name of the RDS DB Instance.
     - rdsDatabaseRubrikId - System.String: The Rubrik ID for the AWS RDS database.
 - Returns AwsNativeRdsPointInTimeRestoreWindow.
+### regions
+Lists the AWS Native regions under the AWS-native hierarchy root.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - sortBy - AwsNativeRegionSortFields: Field of the region to order the results by. Defaults to the region name.
+    - sortOrder - SortOrder: Direction the results are ordered in. Defaults to ascending.
+    - regionFilters - AwsNativeRegionFilters: Narrows the results to the regions matching every filter supplied. Unset returns all regions holding AWS Native workloads.
+    - workloadLevelHierarchy - WorkloadLevelHierarchy: Workload hierarchy type the SLA information is scoped to, and the workload the non-empty filter counts. Unset means all sub-hierarchy types.
+- Returns AwsNativeRegionHierarchyObjectConnection.
 ### root
-Returns the root of the AWS Native hierarchy.
+Returns the top-level object for AWS workloads in Rubrik, from which AWS
+accounts and their workloads can be listed.
 
 - The root subcommand takes no arguments.
 - Returns AwsNativeRoot.
 ### s3bucket
-GetAwsNativeS3Bucket returns the hierarchy details for a single AWS
-native S3 bucket.
+Returns an Amazon S3 bucket protected by Rubrik, by its Rubrik ID.
 
 - There are 2 arguments.
     - s3BucketRubrikId - System.String: Rubrik ID of the S3 bucket.
     - includeSecurityMetadata - System.Boolean: Whether to include security metadata on the returned object.
 - Returns AwsNativeS3Bucket.
 ### validatedynamodbtablenameforrecovery
-ValidateAwsNativeDynamoDbTableNameForRecovery validates the recovery
-table name entered by the customer, authorizing the caller against the
-AWS Native account and gating on the DynamoDB feature flag.
+Checks whether a table name can be used to recover a DynamoDB table in
+the given AWS account and region.
 
 - There are 3 arguments.
     - awsAccountRubrikId - System.String: Rubrik ID for AWS account.
@@ -227,3 +263,21 @@ without an error message for all other failures.
     - region - AwsNativeRegion: Region in AWS.
     - rdsInstanceName - System.String: Name of the RDS DB Instance.
 - Returns ValidateAwsNativeRdsInstanceNameForExportReply.
+### validatevpcforrecovery
+Checks whether a target VPC can be used to recover the given snapshot,
+before the recovery starts.
+
+- There are 5 arguments.
+    - snapshotId - System.String: Snapshot ID to validate against.
+    - sourceVpcId - System.String: Source VPC ID from snapshot.
+    - targetVpcId - System.String: Target VPC ID to validate.
+    - awsAccountRubrikId - System.String: Rubrik ID of the target AWS account.
+    - region - AwsNativeRegion: AWS region.
+- Returns ValidateVpcForRecoveryReply.
+### vpcinfofromsnapshot
+GetVpcInfoFromSnapshot retrieves AWS VPC information from a snapshot.
+This shows VPC name, VPC ID, list of CIDR blocks, number of subnets,
+subnet information, and snapshot time.
+
+- There is a single argument of type System.String.
+- Returns list of AwsNativeVpcInfos.

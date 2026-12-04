@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 34
+    /// Create a new RscQuery object for any of the 45
     /// operations in the 'AWS' API domain:
-    /// AddAuthenticationServerBasedCloudAccount, AddIamUserBasedCloudAccount, BulkDeleteCloudAccountWithoutCft, CloudAccountsMigrateInitiate, CreateAccount, CreateAutomaticTargetMapping, CreateCloudNativeStorageSetting, CreateCluster, CreateExocomputeConfigs, CreateReaderTarget, CreateTarget, DeleteExocomputeConfigs, DisconnectExocomputeCluster, ExocomputeClusterConnect, FinalizeCloudAccountDeletion, FinalizeCloudAccountProtection, PatchAuthenticationServerBasedCloudAccount, PatchIamUserBasedCloudAccount, PrepareCloudAccountDeletion, PrepareFeatureUpdateForCloudAccount, RegisterFeatureArtifacts, StartExocomputeDisableJob, UpdateAccount, UpdateAutomaticTargetMapping, UpdateCloudAccount, UpdateCloudAccountFeature, UpdateCloudNativeStorageSetting, UpdateExocomputeConfigs, UpdateIamPair, UpdateTarget, UpgradeCloudAccountFeaturesWithoutCft, UpgradeIamUserBasedCloudAccountPermissions, ValidateAndCreateCloudAccount, or ValidateAndInitiateOutpostAccount.
+    /// AddAuthenticationServerBasedCloudAccount, AddIamUserBasedCloudAccount, AddKms, AddKmsWithCloudAccount, BulkDeleteCloudAccountWithoutCft, CloudAccountsMigrateInitiate, CreateAccount, CreateAutomaticTargetMapping, CreateCloudNativeRcvStorageSetting, CreateCloudNativeStorageSetting, CreateCluster, CreateExocomputeConfigs, CreateRcvLocationsFromTemplate, CreateRcvReaderTarget, CreateReaderTarget, CreateTarget, DeleteDataCenterKeyBasedCloudAccount, DeleteExocomputeConfigs, DisconnectExocomputeCluster, ExocomputeClusterConnect, FinalizeCloudAccountDeletion, FinalizeCloudAccountProtection, PatchAuthenticationServerBasedCloudAccount, PatchIamUserBasedCloudAccount, PrepareCloudAccountDeletion, PrepareFeatureUpdateForCloudAccount, RegisterFeatureArtifacts, RekeyArchivalLocationMasterKeyWithKmsKey, StartExocomputeDisableJob, TriggerCftStatusPolling, UpdateAccount, UpdateAutomaticTargetMapping, UpdateCloudAccount, UpdateCloudAccountFeature, UpdateCloudNativeRcvStorageSetting, UpdateCloudNativeStorageSetting, UpdateExocomputeConfigs, UpdateIamPair, UpdateKms, UpdateTarget, UpgradeCloudAccountFeaturesWithoutCft, UpgradeIamUserBasedCloudAccountPermissions, ValidateAndCreateCloudAccount, ValidateAndCreateOrganization, or ValidateAndInitiateOutpostAccount.
     /// </summary>
     /// <description>
     /// New-RscMutationAws creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 34 operations
+    /// There are 45 operations
     /// in the 'AWS' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AddAuthenticationServerBasedCloudAccount, AddIamUserBasedCloudAccount, BulkDeleteCloudAccountWithoutCft, CloudAccountsMigrateInitiate, CreateAccount, CreateAutomaticTargetMapping, CreateCloudNativeStorageSetting, CreateCluster, CreateExocomputeConfigs, CreateReaderTarget, CreateTarget, DeleteExocomputeConfigs, DisconnectExocomputeCluster, ExocomputeClusterConnect, FinalizeCloudAccountDeletion, FinalizeCloudAccountProtection, PatchAuthenticationServerBasedCloudAccount, PatchIamUserBasedCloudAccount, PrepareCloudAccountDeletion, PrepareFeatureUpdateForCloudAccount, RegisterFeatureArtifacts, StartExocomputeDisableJob, UpdateAccount, UpdateAutomaticTargetMapping, UpdateCloudAccount, UpdateCloudAccountFeature, UpdateCloudNativeStorageSetting, UpdateExocomputeConfigs, UpdateIamPair, UpdateTarget, UpgradeCloudAccountFeaturesWithoutCft, UpgradeIamUserBasedCloudAccountPermissions, ValidateAndCreateCloudAccount, or ValidateAndInitiateOutpostAccount.
+    /// one of: AddAuthenticationServerBasedCloudAccount, AddIamUserBasedCloudAccount, AddKms, AddKmsWithCloudAccount, BulkDeleteCloudAccountWithoutCft, CloudAccountsMigrateInitiate, CreateAccount, CreateAutomaticTargetMapping, CreateCloudNativeRcvStorageSetting, CreateCloudNativeStorageSetting, CreateCluster, CreateExocomputeConfigs, CreateRcvLocationsFromTemplate, CreateRcvReaderTarget, CreateReaderTarget, CreateTarget, DeleteDataCenterKeyBasedCloudAccount, DeleteExocomputeConfigs, DisconnectExocomputeCluster, ExocomputeClusterConnect, FinalizeCloudAccountDeletion, FinalizeCloudAccountProtection, PatchAuthenticationServerBasedCloudAccount, PatchIamUserBasedCloudAccount, PrepareCloudAccountDeletion, PrepareFeatureUpdateForCloudAccount, RegisterFeatureArtifacts, RekeyArchivalLocationMasterKeyWithKmsKey, StartExocomputeDisableJob, TriggerCftStatusPolling, UpdateAccount, UpdateAutomaticTargetMapping, UpdateCloudAccount, UpdateCloudAccountFeature, UpdateCloudNativeRcvStorageSetting, UpdateCloudNativeStorageSetting, UpdateExocomputeConfigs, UpdateIamPair, UpdateKms, UpdateTarget, UpgradeCloudAccountFeaturesWithoutCft, UpgradeIamUserBasedCloudAccountPermissions, ValidateAndCreateCloudAccount, ValidateAndCreateOrganization, or ValidateAndInitiateOutpostAccount.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -274,6 +274,100 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the AddKms operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: AddKms
+    /// 
+    /// $query = New-RscMutationAws -Operation AddKms
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	awsKms = @{
+    /// 		# REQUIRED
+    /// 		instanceName = $someString
+    /// 		# OPTIONAL
+    /// 		description = $someString
+    /// 		# REQUIRED
+    /// 		iamRoleArn = $someString
+    /// 		# OPTIONAL
+    /// 		externalIdOpt = $someString
+    /// 		# REQUIRED
+    /// 		accessKey = $someString
+    /// 		# REQUIRED
+    /// 		secretKey = $someString
+    /// 		# REQUIRED
+    /// 		region = $someString
+    /// 		# OPTIONAL
+    /// 		stsRegionEndpoint = $someString
+    /// 		# OPTIONAL
+    /// 		kmsRegionEndpoint = $someString
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AddAwsKmsReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the AddKmsWithCloudAccount operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: AddKmsWithCloudAccount
+    /// 
+    /// $query = New-RscMutationAws -Operation AddKmsWithCloudAccount
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	awsKms = @{
+    /// 		# REQUIRED
+    /// 		instanceName = $someString
+    /// 		# OPTIONAL
+    /// 		description = $someString
+    /// 		# REQUIRED
+    /// 		cloudAccountId = $someString
+    /// 		# REQUIRED
+    /// 		region = $someString
+    /// 		# OPTIONAL
+    /// 		stsRegionEndpoint = $someString
+    /// 		# OPTIONAL
+    /// 		kmsRegionEndpoint = $someString
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AddAwsKmsWithCloudAccountReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the BulkDeleteCloudAccountWithoutCft operation
     /// of the 'AWS' API domain.
     /// <code>
@@ -468,6 +562,56 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: TargetMapping
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CreateCloudNativeRcvStorageSetting operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: CreateCloudNativeRcvStorageSetting
+    /// 
+    /// $query = New-RscMutationAws -Operation CreateCloudNativeRcvStorageSetting
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	name = $someString
+    /// 	# REQUIRED
+    /// 	region = $someRcsRegionEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsRegionEnumType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	tier = $someRcsTierEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsTierEnumType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	redundancy = $someRcvRedundancy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcvRedundancy]) for enum values.
+    /// 	# REQUIRED
+    /// 	cloudNativeLocTemplateType = $someCloudNativeLocTemplateType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudNativeLocTemplateType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	enableSseWithCpk = $someBoolean
+    /// 	# OPTIONAL
+    /// 	encryptionKeyInDer = $someString
+    /// 	# OPTIONAL
+    /// 	awsKmsKey = @{
+    /// 		# REQUIRED
+    /// 		keyManagerId = $someString
+    /// 		# REQUIRED
+    /// 		keyId = $someString
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CreateCloudNativeRcvAwsStorageSettingReply
     /// 
     /// 
     /// 
@@ -852,6 +996,163 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the CreateRcvLocationsFromTemplate operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: CreateRcvLocationsFromTemplate
+    /// 
+    /// $query = New-RscMutationAws -Operation CreateRcvLocationsFromTemplate
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	name = $someString
+    /// 	# REQUIRED
+    /// 	tier = $someRcsTierEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsTierEnumType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	redundancy = $someRcvRedundancy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcvRedundancy]) for enum values.
+    /// 	# REQUIRED
+    /// 	region = $someRcsRegionEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsRegionEnumType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	rsaKey = $someString
+    /// 	# OPTIONAL
+    /// 	clusterUuidList = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	shouldBypassProxy = $someBoolean
+    /// 	# OPTIONAL
+    /// 	awsKmsKey = @{
+    /// 		# REQUIRED
+    /// 		keyManagerId = $someString
+    /// 		# REQUIRED
+    /// 		keyId = $someString
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	enableSseWithCpk = $someBoolean
+    /// 	# OPTIONAL
+    /// 	proxySettings = @{
+    /// 		# OPTIONAL
+    /// 		proxyServer = $someString
+    /// 		# OPTIONAL
+    /// 		portNumber = $someInt
+    /// 		# OPTIONAL
+    /// 		username = $someString
+    /// 		# OPTIONAL
+    /// 		password = $someString
+    /// 		# OPTIONAL
+    /// 		protocol = $someString
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	shouldBypassProxyForDatapaths = $someBoolean
+    /// 	# OPTIONAL
+    /// 	privateConnectivity = @{
+    /// 		# OPTIONAL
+    /// 		s3EndpointHost = $someString
+    /// 		# OPTIONAL
+    /// 		stsEndpointHost = $someString
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	allowList = @{
+    /// 		# REQUIRED
+    /// 		clusterUuid = $someString
+    /// 		# REQUIRED
+    /// 		ips = @(
+    /// 			$someString
+    /// 		)
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;Target&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CreateRcvReaderTarget operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: CreateRcvReaderTarget
+    /// 
+    /// $query = New-RscMutationAws -Operation CreateRcvReaderTarget
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	clusterUuid = $someString
+    /// 	# REQUIRED
+    /// 	readerLocationName = $someString
+    /// 	# REQUIRED
+    /// 	rcvAwsArchivalLocationName = $someString
+    /// 	# REQUIRED
+    /// 	readerRetrievalMethod = $someReaderRetrievalMethod # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReaderRetrievalMethod]) for enum values.
+    /// 	# OPTIONAL
+    /// 	archivalDataSourceIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	proxySettings = @{
+    /// 		# OPTIONAL
+    /// 		proxyServer = $someString
+    /// 		# OPTIONAL
+    /// 		portNumber = $someInt
+    /// 		# OPTIONAL
+    /// 		username = $someString
+    /// 		# OPTIONAL
+    /// 		password = $someString
+    /// 		# OPTIONAL
+    /// 		protocol = $someString
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	shouldBypassProxyForDatapaths = $someBoolean
+    /// 	# OPTIONAL
+    /// 	privateConnectivity = @{
+    /// 		# OPTIONAL
+    /// 		s3EndpointHost = $someString
+    /// 		# OPTIONAL
+    /// 		stsEndpointHost = $someString
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	allowList = @{
+    /// 		# REQUIRED
+    /// 		clusterUuid = $someString
+    /// 		# REQUIRED
+    /// 		ips = @(
+    /// 			$someString
+    /// 		)
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: Target
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the CreateReaderTarget operation
     /// of the 'AWS' API domain.
     /// <code>
@@ -1089,6 +1390,37 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: Target
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the DeleteDataCenterKeyBasedCloudAccount operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: DeleteDataCenterKeyBasedCloudAccount
+    /// 
+    /// $query = New-RscMutationAws -Operation DeleteDataCenterKeyBasedCloudAccount
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	cloudAccountId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -1756,6 +2088,46 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the RekeyArchivalLocationMasterKeyWithKmsKey operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: RekeyArchivalLocationMasterKeyWithKmsKey
+    /// 
+    /// $query = New-RscMutationAws -Operation RekeyArchivalLocationMasterKeyWithKmsKey
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	locationId = $someString
+    /// 	# OPTIONAL
+    /// 	existingRsaKey = $someString
+    /// 	# REQUIRED
+    /// 	newAwsKmsKeyIdentifier = @{
+    /// 		# REQUIRED
+    /// 		keyManagerId = $someString
+    /// 		# REQUIRED
+    /// 		keyId = $someString
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: RekeyArchivalLocationReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the StartExocomputeDisableJob operation
     /// of the 'AWS' API domain.
     /// <code>
@@ -1779,6 +2151,41 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: AsyncJobStatus
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the TriggerCftStatusPolling operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: TriggerCftStatusPolling
+    /// 
+    /// $query = New-RscMutationAws -Operation TriggerCftStatusPolling
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	awsCloudAccountId = $someString
+    /// 	# OPTIONAL
+    /// 	features = @(
+    /// 		$someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -1966,6 +2373,41 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the UpdateCloudNativeRcvStorageSetting operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: UpdateCloudNativeRcvStorageSetting
+    /// 
+    /// $query = New-RscMutationAws -Operation UpdateCloudNativeRcvStorageSetting
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	id = $someString
+    /// 	# REQUIRED
+    /// 	name = $someString
+    /// 	# OPTIONAL
+    /// 	rcvTierOpt = $someRcsTierEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsTierEnumType]) for enum values.
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: UpdateCloudNativeRcvAwsStorageSettingReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the UpdateCloudNativeStorageSetting operation
     /// of the 'AWS' API domain.
     /// <code>
@@ -2132,6 +2574,51 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 	awsIamPairId = $someString
     /// 	# OPTIONAL
     /// 	awsIamRoleName = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the UpdateKms operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: UpdateKms
+    /// 
+    /// $query = New-RscMutationAws -Operation UpdateKms
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	kmsKeyVaultId = $someString
+    /// 	# OPTIONAL
+    /// 	instanceName = $someString
+    /// 	# OPTIONAL
+    /// 	description = $someString
+    /// 	# OPTIONAL
+    /// 	accessKey = $someString
+    /// 	# OPTIONAL
+    /// 	secretKey = $someString
+    /// 	# OPTIONAL
+    /// 	externalId = $someString
+    /// 	# OPTIONAL
+    /// 	stsRegionEndpoint = $someString
+    /// 	# OPTIONAL
+    /// 	kmsRegionEndpoint = $someString
     /// }
     /// 
     /// # Execute the query
@@ -2486,6 +2973,45 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the ValidateAndCreateOrganization operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: ValidateAndCreateOrganization
+    /// 
+    /// $query = New-RscMutationAws -Operation ValidateAndCreateOrganization
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	awsOrgName = $someString
+    /// 	# OPTIONAL
+    /// 	cloudType = $someAwsCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsCloudType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	accessKey = $someString
+    /// 	# OPTIONAL
+    /// 	secretKey = $someString
+    /// 	# OPTIONAL
+    /// 	securityToken = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ValidateAndCreateAwsOrganizationReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the ValidateAndInitiateOutpostAccount operation
     /// of the 'AWS' API domain.
     /// <code>
@@ -2536,15 +3062,21 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             [ValidateSet(
                 "AddAuthenticationServerBasedCloudAccount",
                 "AddIamUserBasedCloudAccount",
+                "AddKms",
+                "AddKmsWithCloudAccount",
                 "BulkDeleteCloudAccountWithoutCft",
                 "CloudAccountsMigrateInitiate",
                 "CreateAccount",
                 "CreateAutomaticTargetMapping",
+                "CreateCloudNativeRcvStorageSetting",
                 "CreateCloudNativeStorageSetting",
                 "CreateCluster",
                 "CreateExocomputeConfigs",
+                "CreateRcvLocationsFromTemplate",
+                "CreateRcvReaderTarget",
                 "CreateReaderTarget",
                 "CreateTarget",
+                "DeleteDataCenterKeyBasedCloudAccount",
                 "DeleteExocomputeConfigs",
                 "DisconnectExocomputeCluster",
                 "ExocomputeClusterConnect",
@@ -2555,18 +3087,23 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "PrepareCloudAccountDeletion",
                 "PrepareFeatureUpdateForCloudAccount",
                 "RegisterFeatureArtifacts",
+                "RekeyArchivalLocationMasterKeyWithKmsKey",
                 "StartExocomputeDisableJob",
+                "TriggerCftStatusPolling",
                 "UpdateAccount",
                 "UpdateAutomaticTargetMapping",
                 "UpdateCloudAccount",
                 "UpdateCloudAccountFeature",
+                "UpdateCloudNativeRcvStorageSetting",
                 "UpdateCloudNativeStorageSetting",
                 "UpdateExocomputeConfigs",
                 "UpdateIamPair",
+                "UpdateKms",
                 "UpdateTarget",
                 "UpgradeCloudAccountFeaturesWithoutCft",
                 "UpgradeIamUserBasedCloudAccountPermissions",
                 "ValidateAndCreateCloudAccount",
+                "ValidateAndCreateOrganization",
                 "ValidateAndInitiateOutpostAccount",
                 IgnoreCase = true)]
         public string Operation { get; set; } = "";
@@ -2589,6 +3126,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "AddIamUserBasedCloudAccount":
                         this.ProcessRecord_AddIamUserBasedCloudAccount();
                         break;
+                    case "AddKms":
+                        this.ProcessRecord_AddKms();
+                        break;
+                    case "AddKmsWithCloudAccount":
+                        this.ProcessRecord_AddKmsWithCloudAccount();
+                        break;
                     case "BulkDeleteCloudAccountWithoutCft":
                         this.ProcessRecord_BulkDeleteCloudAccountWithoutCft();
                         break;
@@ -2601,6 +3144,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "CreateAutomaticTargetMapping":
                         this.ProcessRecord_CreateAutomaticTargetMapping();
                         break;
+                    case "CreateCloudNativeRcvStorageSetting":
+                        this.ProcessRecord_CreateCloudNativeRcvStorageSetting();
+                        break;
                     case "CreateCloudNativeStorageSetting":
                         this.ProcessRecord_CreateCloudNativeStorageSetting();
                         break;
@@ -2610,11 +3156,20 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "CreateExocomputeConfigs":
                         this.ProcessRecord_CreateExocomputeConfigs();
                         break;
+                    case "CreateRcvLocationsFromTemplate":
+                        this.ProcessRecord_CreateRcvLocationsFromTemplate();
+                        break;
+                    case "CreateRcvReaderTarget":
+                        this.ProcessRecord_CreateRcvReaderTarget();
+                        break;
                     case "CreateReaderTarget":
                         this.ProcessRecord_CreateReaderTarget();
                         break;
                     case "CreateTarget":
                         this.ProcessRecord_CreateTarget();
+                        break;
+                    case "DeleteDataCenterKeyBasedCloudAccount":
+                        this.ProcessRecord_DeleteDataCenterKeyBasedCloudAccount();
                         break;
                     case "DeleteExocomputeConfigs":
                         this.ProcessRecord_DeleteExocomputeConfigs();
@@ -2646,8 +3201,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "RegisterFeatureArtifacts":
                         this.ProcessRecord_RegisterFeatureArtifacts();
                         break;
+                    case "RekeyArchivalLocationMasterKeyWithKmsKey":
+                        this.ProcessRecord_RekeyArchivalLocationMasterKeyWithKmsKey();
+                        break;
                     case "StartExocomputeDisableJob":
                         this.ProcessRecord_StartExocomputeDisableJob();
+                        break;
+                    case "TriggerCftStatusPolling":
+                        this.ProcessRecord_TriggerCftStatusPolling();
                         break;
                     case "UpdateAccount":
                         this.ProcessRecord_UpdateAccount();
@@ -2661,6 +3222,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "UpdateCloudAccountFeature":
                         this.ProcessRecord_UpdateCloudAccountFeature();
                         break;
+                    case "UpdateCloudNativeRcvStorageSetting":
+                        this.ProcessRecord_UpdateCloudNativeRcvStorageSetting();
+                        break;
                     case "UpdateCloudNativeStorageSetting":
                         this.ProcessRecord_UpdateCloudNativeStorageSetting();
                         break;
@@ -2669,6 +3233,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "UpdateIamPair":
                         this.ProcessRecord_UpdateIamPair();
+                        break;
+                    case "UpdateKms":
+                        this.ProcessRecord_UpdateKms();
                         break;
                     case "UpdateTarget":
                         this.ProcessRecord_UpdateTarget();
@@ -2681,6 +3248,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "ValidateAndCreateCloudAccount":
                         this.ProcessRecord_ValidateAndCreateCloudAccount();
+                        break;
+                    case "ValidateAndCreateOrganization":
+                        this.ProcessRecord_ValidateAndCreateOrganization();
                         break;
                     case "ValidateAndInitiateOutpostAccount":
                         this.ProcessRecord_ValidateAndInitiateOutpostAccount();
@@ -2711,6 +3281,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -AddIamUserBasedCloudAccount";
             // Create new graphql operation addAwsIamUserBasedCloudAccount
             InitMutationAddAwsIamUserBasedCloudAccount();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // addAwsKms.
+        internal void ProcessRecord_AddKms()
+        {
+            this._logger.name += " -AddKms";
+            // Create new graphql operation addAwsKms
+            InitMutationAddAwsKms();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // addAwsKmsWithCloudAccount.
+        internal void ProcessRecord_AddKmsWithCloudAccount()
+        {
+            this._logger.name += " -AddKmsWithCloudAccount";
+            // Create new graphql operation addAwsKmsWithCloudAccount
+            InitMutationAddAwsKmsWithCloudAccount();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -2750,6 +3338,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // createCloudNativeRcvAwsStorageSetting.
+        internal void ProcessRecord_CreateCloudNativeRcvStorageSetting()
+        {
+            this._logger.name += " -CreateCloudNativeRcvStorageSetting";
+            // Create new graphql operation createCloudNativeRcvAwsStorageSetting
+            InitMutationCreateCloudNativeRcvAwsStorageSetting();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // createCloudNativeAwsStorageSetting.
         internal void ProcessRecord_CreateCloudNativeStorageSetting()
         {
@@ -2777,6 +3374,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // createRcvAwsLocationsFromTemplate.
+        internal void ProcessRecord_CreateRcvLocationsFromTemplate()
+        {
+            this._logger.name += " -CreateRcvLocationsFromTemplate";
+            // Create new graphql operation createRcvAwsLocationsFromTemplate
+            InitMutationCreateRcvAwsLocationsFromTemplate();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // createRcvAwsReaderTarget.
+        internal void ProcessRecord_CreateRcvReaderTarget()
+        {
+            this._logger.name += " -CreateRcvReaderTarget";
+            // Create new graphql operation createRcvAwsReaderTarget
+            InitMutationCreateRcvAwsReaderTarget();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // createAwsReaderTarget.
         internal void ProcessRecord_CreateReaderTarget()
         {
@@ -2792,6 +3407,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -CreateTarget";
             // Create new graphql operation createAwsTarget
             InitMutationCreateAwsTarget();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // deleteAwsDataCenterKeyBasedCloudAccount.
+        internal void ProcessRecord_DeleteDataCenterKeyBasedCloudAccount()
+        {
+            this._logger.name += " -DeleteDataCenterKeyBasedCloudAccount";
+            // Create new graphql operation deleteAwsDataCenterKeyBasedCloudAccount
+            InitMutationDeleteAwsDataCenterKeyBasedCloudAccount();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -2885,12 +3509,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // rekeyArchivalLocationMasterKeyWithAwsKmsKey.
+        internal void ProcessRecord_RekeyArchivalLocationMasterKeyWithKmsKey()
+        {
+            this._logger.name += " -RekeyArchivalLocationMasterKeyWithKmsKey";
+            // Create new graphql operation rekeyArchivalLocationMasterKeyWithAwsKmsKey
+            InitMutationRekeyArchivalLocationMasterKeyWithAwsKmsKey();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // startAwsExocomputeDisableJob.
         internal void ProcessRecord_StartExocomputeDisableJob()
         {
             this._logger.name += " -StartExocomputeDisableJob";
             // Create new graphql operation startAwsExocomputeDisableJob
             InitMutationStartAwsExocomputeDisableJob();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // awsTriggerCftStatusPolling.
+        internal void ProcessRecord_TriggerCftStatusPolling()
+        {
+            this._logger.name += " -TriggerCftStatusPolling";
+            // Create new graphql operation awsTriggerCftStatusPolling
+            InitMutationAwsTriggerCftStatusPolling();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -2930,6 +3572,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // updateCloudNativeRcvAwsStorageSetting.
+        internal void ProcessRecord_UpdateCloudNativeRcvStorageSetting()
+        {
+            this._logger.name += " -UpdateCloudNativeRcvStorageSetting";
+            // Create new graphql operation updateCloudNativeRcvAwsStorageSetting
+            InitMutationUpdateCloudNativeRcvAwsStorageSetting();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // updateCloudNativeAwsStorageSetting.
         internal void ProcessRecord_UpdateCloudNativeStorageSetting()
         {
@@ -2954,6 +3605,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -UpdateIamPair";
             // Create new graphql operation updateAwsIamPair
             InitMutationUpdateAwsIamPair();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // updateAwsKms.
+        internal void ProcessRecord_UpdateKms()
+        {
+            this._logger.name += " -UpdateKms";
+            // Create new graphql operation updateAwsKms
+            InitMutationUpdateAwsKms();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -2990,6 +3650,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -ValidateAndCreateCloudAccount";
             // Create new graphql operation validateAndCreateAwsCloudAccount
             InitMutationValidateAndCreateAwsCloudAccount();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // validateAndCreateAwsOrganization.
+        internal void ProcessRecord_ValidateAndCreateOrganization()
+        {
+            this._logger.name += " -ValidateAndCreateOrganization";
+            // Create new graphql operation validateAndCreateAwsOrganization
+            InitMutationValidateAndCreateAwsOrganization();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -3184,6 +3853,84 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // addAwsKms(input: AddAwsKmsInput!): AddAwsKmsReply!
+        internal void InitMutationAddAwsKms()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "AddAwsKmsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationAddAwsKms",
+                "($input: AddAwsKmsInput!)",
+                "AddAwsKmsReply",
+                Mutation.AddAwsKms,
+                Mutation.AddAwsKmsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	awsKms = @{
+		# REQUIRED
+		instanceName = $someString
+		# OPTIONAL
+		description = $someString
+		# REQUIRED
+		iamRoleArn = $someString
+		# OPTIONAL
+		externalIdOpt = $someString
+		# REQUIRED
+		accessKey = $someString
+		# REQUIRED
+		secretKey = $someString
+		# REQUIRED
+		region = $someString
+		# OPTIONAL
+		stsRegionEndpoint = $someString
+		# OPTIONAL
+		kmsRegionEndpoint = $someString
+	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // addAwsKmsWithCloudAccount(input: AddAwsKmsWithCloudAccountInput!): AddAwsKmsWithCloudAccountReply!
+        internal void InitMutationAddAwsKmsWithCloudAccount()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "AddAwsKmsWithCloudAccountInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationAddAwsKmsWithCloudAccount",
+                "($input: AddAwsKmsWithCloudAccountInput!)",
+                "AddAwsKmsWithCloudAccountReply",
+                Mutation.AddAwsKmsWithCloudAccount,
+                Mutation.AddAwsKmsWithCloudAccountFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	awsKms = @{
+		# REQUIRED
+		instanceName = $someString
+		# OPTIONAL
+		description = $someString
+		# REQUIRED
+		cloudAccountId = $someString
+		# REQUIRED
+		region = $someString
+		# OPTIONAL
+		stsRegionEndpoint = $someString
+		# OPTIONAL
+		kmsRegionEndpoint = $someString
+	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // bulkDeleteAwsCloudAccountWithoutCft(input: BulkDeleteAwsCloudAccountWithoutCftInput!): BulkDeleteAwsCloudAccountWithoutCftReply!
         internal void InitMutationBulkDeleteAwsCloudAccountWithoutCft()
         {
@@ -3349,6 +4096,48 @@ $query.Var.input = @{
 	)
 	# OPTIONAL
 	awsComputeSettingsId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // createCloudNativeRcvAwsStorageSetting(input: CreateCloudNativeRcvAwsStorageSettingInput!): CreateCloudNativeRcvAwsStorageSettingReply!
+        internal void InitMutationCreateCloudNativeRcvAwsStorageSetting()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "CreateCloudNativeRcvAwsStorageSettingInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationCreateCloudNativeRcvAwsStorageSetting",
+                "($input: CreateCloudNativeRcvAwsStorageSettingInput!)",
+                "CreateCloudNativeRcvAwsStorageSettingReply",
+                Mutation.CreateCloudNativeRcvAwsStorageSetting,
+                Mutation.CreateCloudNativeRcvAwsStorageSettingFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	name = $someString
+	# REQUIRED
+	region = $someRcsRegionEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsRegionEnumType]) for enum values.
+	# OPTIONAL
+	tier = $someRcsTierEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsTierEnumType]) for enum values.
+	# OPTIONAL
+	redundancy = $someRcvRedundancy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcvRedundancy]) for enum values.
+	# REQUIRED
+	cloudNativeLocTemplateType = $someCloudNativeLocTemplateType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudNativeLocTemplateType]) for enum values.
+	# OPTIONAL
+	enableSseWithCpk = $someBoolean
+	# OPTIONAL
+	encryptionKeyInDer = $someString
+	# OPTIONAL
+	awsKmsKey = @{
+		# REQUIRED
+		keyManagerId = $someString
+		# REQUIRED
+		keyId = $someString
+	}
 }"
             );
         }
@@ -3706,6 +4495,147 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // createRcvAwsLocationsFromTemplate(input: CreateRcvAwsLocationsFromTemplateInput!): [Target!]!
+        internal void InitMutationCreateRcvAwsLocationsFromTemplate()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "CreateRcvAwsLocationsFromTemplateInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationCreateRcvAwsLocationsFromTemplate",
+                "($input: CreateRcvAwsLocationsFromTemplateInput!)",
+                "List<Target>",
+                Mutation.CreateRcvAwsLocationsFromTemplate,
+                Mutation.CreateRcvAwsLocationsFromTemplateFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	name = $someString
+	# REQUIRED
+	tier = $someRcsTierEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsTierEnumType]) for enum values.
+	# OPTIONAL
+	redundancy = $someRcvRedundancy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcvRedundancy]) for enum values.
+	# REQUIRED
+	region = $someRcsRegionEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsRegionEnumType]) for enum values.
+	# OPTIONAL
+	rsaKey = $someString
+	# OPTIONAL
+	clusterUuidList = @(
+		$someString
+	)
+	# OPTIONAL
+	shouldBypassProxy = $someBoolean
+	# OPTIONAL
+	awsKmsKey = @{
+		# REQUIRED
+		keyManagerId = $someString
+		# REQUIRED
+		keyId = $someString
+	}
+	# OPTIONAL
+	enableSseWithCpk = $someBoolean
+	# OPTIONAL
+	proxySettings = @{
+		# OPTIONAL
+		proxyServer = $someString
+		# OPTIONAL
+		portNumber = $someInt
+		# OPTIONAL
+		username = $someString
+		# OPTIONAL
+		password = $someString
+		# OPTIONAL
+		protocol = $someString
+	}
+	# OPTIONAL
+	shouldBypassProxyForDatapaths = $someBoolean
+	# OPTIONAL
+	privateConnectivity = @{
+		# OPTIONAL
+		s3EndpointHost = $someString
+		# OPTIONAL
+		stsEndpointHost = $someString
+	}
+	# OPTIONAL
+	allowList = @{
+		# REQUIRED
+		clusterUuid = $someString
+		# REQUIRED
+		ips = @(
+			$someString
+		)
+	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // createRcvAwsReaderTarget(input: CreateRcvAwsReaderTargetInput!): Target!
+        internal void InitMutationCreateRcvAwsReaderTarget()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "CreateRcvAwsReaderTargetInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationCreateRcvAwsReaderTarget",
+                "($input: CreateRcvAwsReaderTargetInput!)",
+                "Target",
+                Mutation.CreateRcvAwsReaderTarget,
+                Mutation.CreateRcvAwsReaderTargetFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	clusterUuid = $someString
+	# REQUIRED
+	readerLocationName = $someString
+	# REQUIRED
+	rcvAwsArchivalLocationName = $someString
+	# REQUIRED
+	readerRetrievalMethod = $someReaderRetrievalMethod # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReaderRetrievalMethod]) for enum values.
+	# OPTIONAL
+	archivalDataSourceIds = @(
+		$someString
+	)
+	# OPTIONAL
+	proxySettings = @{
+		# OPTIONAL
+		proxyServer = $someString
+		# OPTIONAL
+		portNumber = $someInt
+		# OPTIONAL
+		username = $someString
+		# OPTIONAL
+		password = $someString
+		# OPTIONAL
+		protocol = $someString
+	}
+	# OPTIONAL
+	shouldBypassProxyForDatapaths = $someBoolean
+	# OPTIONAL
+	privateConnectivity = @{
+		# OPTIONAL
+		s3EndpointHost = $someString
+		# OPTIONAL
+		stsEndpointHost = $someString
+	}
+	# OPTIONAL
+	allowList = @{
+		# REQUIRED
+		clusterUuid = $someString
+		# REQUIRED
+		ips = @(
+			$someString
+		)
+	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // createAwsReaderTarget(input: CreateAwsReaderTargetInput!): Target!
         internal void InitMutationCreateAwsReaderTarget()
         {
@@ -3930,6 +4860,29 @@ $query.Var.input = @{
 		# REQUIRED
 		keyId = $someString
 	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // deleteAwsDataCenterKeyBasedCloudAccount(input: DeleteAwsDataCenterKeyBasedCloudAccountInput!): Void
+        internal void InitMutationDeleteAwsDataCenterKeyBasedCloudAccount()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DeleteAwsDataCenterKeyBasedCloudAccountInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDeleteAwsDataCenterKeyBasedCloudAccount",
+                "($input: DeleteAwsDataCenterKeyBasedCloudAccountInput!)",
+                "System.String",
+                Mutation.DeleteAwsDataCenterKeyBasedCloudAccount,
+                Mutation.DeleteAwsDataCenterKeyBasedCloudAccountFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	cloudAccountId = $someString
 }"
             );
         }
@@ -4514,6 +5467,38 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // rekeyArchivalLocationMasterKeyWithAwsKmsKey(input: RekeyArchivalLocationMasterKeyWithAwsKmsKeyInput!): RekeyArchivalLocationReply!
+        internal void InitMutationRekeyArchivalLocationMasterKeyWithAwsKmsKey()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "RekeyArchivalLocationMasterKeyWithAwsKmsKeyInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationRekeyArchivalLocationMasterKeyWithAwsKmsKey",
+                "($input: RekeyArchivalLocationMasterKeyWithAwsKmsKeyInput!)",
+                "RekeyArchivalLocationReply",
+                Mutation.RekeyArchivalLocationMasterKeyWithAwsKmsKey,
+                Mutation.RekeyArchivalLocationMasterKeyWithAwsKmsKeyFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	locationId = $someString
+	# OPTIONAL
+	existingRsaKey = $someString
+	# REQUIRED
+	newAwsKmsKeyIdentifier = @{
+		# REQUIRED
+		keyManagerId = $someString
+		# REQUIRED
+		keyId = $someString
+	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // startAwsExocomputeDisableJob(input: StartAwsExocomputeDisableJobInput!): AsyncJobStatus!
         internal void InitMutationStartAwsExocomputeDisableJob()
         {
@@ -4532,6 +5517,33 @@ $query.Var.input = @{
 $query.Var.input = @{
 	# REQUIRED
 	cloudAccountId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // awsTriggerCftStatusPolling(input: AwsTriggerCftStatusPollingInput!): Void
+        internal void InitMutationAwsTriggerCftStatusPolling()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "AwsTriggerCftStatusPollingInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationAwsTriggerCftStatusPolling",
+                "($input: AwsTriggerCftStatusPollingInput!)",
+                "System.String",
+                Mutation.AwsTriggerCftStatusPolling,
+                Mutation.AwsTriggerCftStatusPollingFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	awsCloudAccountId = $someString
+	# OPTIONAL
+	features = @(
+		$someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+	)
 }"
             );
         }
@@ -4679,6 +5691,33 @@ $query.Var.input = @{
 	stackArn = $someString
 	# OPTIONAL
 	awsAccountName = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // updateCloudNativeRcvAwsStorageSetting(input: UpdateCloudNativeRcvAwsStorageSettingInput!): UpdateCloudNativeRcvAwsStorageSettingReply!
+        internal void InitMutationUpdateCloudNativeRcvAwsStorageSetting()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateCloudNativeRcvAwsStorageSettingInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateCloudNativeRcvAwsStorageSetting",
+                "($input: UpdateCloudNativeRcvAwsStorageSettingInput!)",
+                "UpdateCloudNativeRcvAwsStorageSettingReply",
+                Mutation.UpdateCloudNativeRcvAwsStorageSetting,
+                Mutation.UpdateCloudNativeRcvAwsStorageSettingFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	id = $someString
+	# REQUIRED
+	name = $someString
+	# OPTIONAL
+	rcvTierOpt = $someRcsTierEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsTierEnumType]) for enum values.
 }"
             );
         }
@@ -4836,6 +5875,43 @@ $query.Var.input = @{
 	awsIamPairId = $someString
 	# OPTIONAL
 	awsIamRoleName = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // updateAwsKms(input: UpdateAwsKmsInput!): Void
+        internal void InitMutationUpdateAwsKms()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateAwsKmsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateAwsKms",
+                "($input: UpdateAwsKmsInput!)",
+                "System.String",
+                Mutation.UpdateAwsKms,
+                Mutation.UpdateAwsKmsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	kmsKeyVaultId = $someString
+	# OPTIONAL
+	instanceName = $someString
+	# OPTIONAL
+	description = $someString
+	# OPTIONAL
+	accessKey = $someString
+	# OPTIONAL
+	secretKey = $someString
+	# OPTIONAL
+	externalId = $someString
+	# OPTIONAL
+	stsRegionEndpoint = $someString
+	# OPTIONAL
+	kmsRegionEndpoint = $someString
 }"
             );
         }
@@ -5143,6 +6219,37 @@ $query.Var.input = @{
 	roleChainingAccountId = $someString
 	# OPTIONAL
 	serviceType = $someAwsCloudAccountServiceType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsCloudAccountServiceType]) for enum values.
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // validateAndCreateAwsOrganization(input: ValidateAndCreateAwsOrganizationInput!): ValidateAndCreateAwsOrganizationReply!
+        internal void InitMutationValidateAndCreateAwsOrganization()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "ValidateAndCreateAwsOrganizationInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationValidateAndCreateAwsOrganization",
+                "($input: ValidateAndCreateAwsOrganizationInput!)",
+                "ValidateAndCreateAwsOrganizationReply",
+                Mutation.ValidateAndCreateAwsOrganization,
+                Mutation.ValidateAndCreateAwsOrganizationFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	awsOrgName = $someString
+	# OPTIONAL
+	cloudType = $someAwsCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsCloudType]) for enum values.
+	# OPTIONAL
+	accessKey = $someString
+	# OPTIONAL
+	secretKey = $someString
+	# OPTIONAL
+	securityToken = $someString
 }"
             );
         }

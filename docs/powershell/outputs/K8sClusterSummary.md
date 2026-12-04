@@ -56,6 +56,8 @@ In-cluster Rubrik workload components (persistent and on-demand). Null on list r
 - maxConcurrentAgents: System.Int32
   - Supported in v9.6+
 Maximum number of kupr backup agents allowed to run concurrently. Omitted when FF is off.
+- slaProtection: SlaProtection
+  - How the Kubernetes cluster is protected, computed by the Rubrik cluster. Use this, not effectiveSlaId, to display the protection of the cluster.
 - dataPathTransport: System.String
   - Supported in v9.6+
 Transport type used for RBA data movers. Set to pernodeproxy when the per-node backup proxy DaemonSet routes data traffic. Null for clusters without per-node-proxy configured.
@@ -96,7 +98,7 @@ Effective SLA domain ID inherited or directly assigned.
 The type of onboarding. It can be kubeconfig or manifest.
 - pvcGroupingStrategy: System.String
   - Supported in v9.6+
-PVC grouping strategy (node_affinity | count | none). Omitted when FF is off.
+PVC grouping strategy (node_affinity | count). Omitted when FF is off.
 - status: System.String
   - Required. Supported in v9.0+
 Connection status of the Kubernetes cluster.

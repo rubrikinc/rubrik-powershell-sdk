@@ -25,6 +25,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("excludedDiskIds")]
         public List<System.String>? ExcludedDiskIds { get; set; }
 
+        //      C# -> System.String? GuestCredentialId
+        // GraphQL -> guestCredentialId: String (scalar)
+        [JsonProperty("guestCredentialId")]
+        public System.String? GuestCredentialId { get; set; }
+
         //      C# -> System.Boolean? IsAgentRegistered
         // GraphQL -> isAgentRegistered: Boolean! (scalar)
         [JsonProperty("isAgentRegistered")]
@@ -66,6 +71,7 @@ namespace RubrikSecurityCloud.Types
 
     public NutanixVmDetail Set(
         List<System.String>? ExcludedDiskIds = null,
+        System.String? GuestCredentialId = null,
         System.Boolean? IsAgentRegistered = null,
         System.Boolean? IsPaused = null,
         BlackoutWindowResponseInfo? BlackoutWindowResponseInfo = null,
@@ -76,6 +82,9 @@ namespace RubrikSecurityCloud.Types
     {
         if ( ExcludedDiskIds != null ) {
             this.ExcludedDiskIds = ExcludedDiskIds;
+        }
+        if ( GuestCredentialId != null ) {
+            this.GuestCredentialId = GuestCredentialId;
         }
         if ( IsAgentRegistered != null ) {
             this.IsAgentRegistered = IsAgentRegistered;
@@ -116,6 +125,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "excludedDiskIds\n" ;
             } else {
                 s += ind + "excludedDiskIds\n" ;
+            }
+        }
+        //      C# -> System.String? GuestCredentialId
+        // GraphQL -> guestCredentialId: String (scalar)
+        if (this.GuestCredentialId != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "guestCredentialId\n" ;
+            } else {
+                s += ind + "guestCredentialId\n" ;
             }
         }
         //      C# -> System.Boolean? IsAgentRegistered
@@ -207,6 +225,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.ExcludedDiskIds != null && ec.Excludes("excludedDiskIds",true))
         {
             this.ExcludedDiskIds = null;
+        }
+        //      C# -> System.String? GuestCredentialId
+        // GraphQL -> guestCredentialId: String (scalar)
+        if (ec.Includes("guestCredentialId",true))
+        {
+            if(this.GuestCredentialId == null) {
+
+                this.GuestCredentialId = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.GuestCredentialId != null && ec.Excludes("guestCredentialId",true))
+        {
+            this.GuestCredentialId = null;
         }
         //      C# -> System.Boolean? IsAgentRegistered
         // GraphQL -> isAgentRegistered: Boolean! (scalar)

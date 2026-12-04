@@ -4,6 +4,7 @@ A protection task.
 - id: System.String
   - ID of the failover job.
 - taskchainId: System.String
+  - Taskchain ID of the failover job.
 - appBlueprintId: System.String
   - ID of the associated appblueprint.
 - source: System.String

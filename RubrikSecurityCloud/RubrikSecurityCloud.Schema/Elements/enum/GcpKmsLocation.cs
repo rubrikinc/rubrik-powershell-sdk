@@ -25,7 +25,7 @@ namespace RubrikSecurityCloud.Types
         ASIA,
 
         [EnumMember(Value = "ASIA1")]
-        ASI_A1,
+        ASIA1,
 
         [EnumMember(Value = "ASIA_EAST1")]
         ASIA_EAST1,
@@ -73,22 +73,22 @@ namespace RubrikSecurityCloud.Types
         DE,
 
         [EnumMember(Value = "EUR3")]
-        EU_R3,
+        EUR3,
 
         [EnumMember(Value = "EUR4")]
-        EU_R4,
+        EUR4,
 
         [EnumMember(Value = "EUR5")]
-        EU_R5,
+        EUR5,
 
         [EnumMember(Value = "EUR6")]
-        EU_R6,
+        EUR6,
 
         [EnumMember(Value = "EUR7")]
-        EU_R7,
+        EUR7,
 
         [EnumMember(Value = "EUR8")]
-        EU_R8,
+        EUR8,
 
         [EnumMember(Value = "EUROPE")]
         EUROPE,
@@ -154,31 +154,31 @@ namespace RubrikSecurityCloud.Types
         ME_WEST1,
 
         [EnumMember(Value = "NAM10")]
-        NA_M10,
+        NAM10,
 
         [EnumMember(Value = "NAM11")]
-        NA_M11,
+        NAM11,
 
         [EnumMember(Value = "NAM12")]
-        NA_M12,
+        NAM12,
 
         [EnumMember(Value = "NAM3")]
-        NA_M3,
+        NAM3,
 
         [EnumMember(Value = "NAM4")]
-        NA_M4,
+        NAM4,
 
         [EnumMember(Value = "NAM6")]
-        NA_M6,
+        NAM6,
 
         [EnumMember(Value = "NAM7")]
-        NA_M7,
+        NAM7,
 
         [EnumMember(Value = "NAM8")]
-        NA_M8,
+        NAM8,
 
         [EnumMember(Value = "NAM9")]
-        NA_M9,
+        NAM9,
 
         [EnumMember(Value = "NAM_EUR_ASIA1")]
         NAM_EUR_ASIA1,

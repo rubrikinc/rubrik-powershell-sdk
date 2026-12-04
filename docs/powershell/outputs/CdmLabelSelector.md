@@ -1,6 +1,7 @@
 ### CdmLabelSelector
 Supported in v9.6+
-A Kubernetes-style label selector for entry-point workload filtering.
+v9.6: A Kubernetes-style label selector for entry-point workload filtering.
+v9.7: A Kubernetes-style label selector, evaluated against namespace labels.
 
 - matchExpressions: list of CdmLabelSelectorRequirements
   - List of label selector requirements. All requirements must be satisfied for a match.

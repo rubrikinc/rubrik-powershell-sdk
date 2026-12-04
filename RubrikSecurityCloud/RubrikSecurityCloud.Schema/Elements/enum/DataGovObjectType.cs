@@ -99,6 +99,27 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "GCP_NATIVE_GCE_INSTANCE")]
         GCP_NATIVE_GCE_INSTANCE,
 
+        [EnumMember(Value = "HPE_VME_CLOUD")]
+        HPE_VME_CLOUD,
+
+        [EnumMember(Value = "HPE_VME_CLUSTER")]
+        HPE_VME_CLUSTER,
+
+        [EnumMember(Value = "HPE_VME_GROUP")]
+        HPE_VME_GROUP,
+
+        [EnumMember(Value = "HPE_VME_HOST")]
+        HPE_VME_HOST,
+
+        [EnumMember(Value = "HPE_VME_MANAGER")]
+        HPE_VME_MANAGER,
+
+        [EnumMember(Value = "HPE_VME_ROOT")]
+        HPE_VME_ROOT,
+
+        [EnumMember(Value = "HPE_VME_VIRTUAL_MACHINE")]
+        HPE_VME_VIRTUAL_MACHINE,
+
         [EnumMember(Value = "HYPERV_CLUSTER")]
         HYPERV_CLUSTER,
 

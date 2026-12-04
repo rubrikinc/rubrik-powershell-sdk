@@ -17,7 +17,7 @@ namespace RubrikSecurityCloud.Types
 {
     #region VsphereNamespace
  
-    public class VsphereNamespace: BaseType, CdmHierarchyObject, HierarchyObject, VsphereSupervisorDescendantType, VsphereVcenterDescendantType
+    public class VsphereNamespace: BaseType, CdmHierarchyObject, HierarchyObject, VcfaProjectChildType, VsphereSupervisorChildType, VsphereSupervisorDescendantType, VsphereVcenterDescendantType, VsphereVcenterSupervisorChildType
     {
         #region members
 
@@ -111,8 +111,13 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("slaPauseStatus")]
         public System.Boolean? SlaPauseStatus { get; set; }
 
+        //      C# -> System.String? SnapshotConsistencySource
+        // GraphQL -> snapshotConsistencySource: String (scalar)
+        [JsonProperty("snapshotConsistencySource")]
+        public System.String? SnapshotConsistencySource { get; set; }
+
         //      C# -> System.String? SupervisorId
-        // GraphQL -> supervisorId: UUID! (scalar)
+        // GraphQL -> supervisorId: UUID (scalar)
         [JsonProperty("supervisorId")]
         public System.String? SupervisorId { get; set; }
 
@@ -120,6 +125,11 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> vCenterId: UUID! (scalar)
         [JsonProperty("vCenterId")]
         public System.String? VcenterId { get; set; }
+
+        //      C# -> System.String? VcfaProjectFid
+        // GraphQL -> vcfaProjectFid: UUID (scalar)
+        [JsonProperty("vcfaProjectFid")]
+        public System.String? VcfaProjectFid { get; set; }
 
         //      C# -> List<Org>? AllOrgs
         // GraphQL -> allOrgs: [Org!]! (type)
@@ -140,6 +150,11 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> crossAccountReplicatedObjectInfos: [CrossAccountReplicatedObjectInfo!] (type)
         [JsonProperty("crossAccountReplicatedObjectInfos")]
         public List<CrossAccountReplicatedObjectInfo>? CrossAccountReplicatedObjectInfos { get; set; }
+
+        //      C# -> VsphereNamespaceDescendantTypeConnection? DescendantConnection
+        // GraphQL -> descendantConnection: VsphereNamespaceDescendantTypeConnection! (type)
+        [JsonProperty("descendantConnection")]
+        public VsphereNamespaceDescendantTypeConnection? DescendantConnection { get; set; }
 
         //      C# -> PathNode? EffectiveSlaSourceObject
         // GraphQL -> effectiveSlaSourceObject: PathNode (type)
@@ -196,6 +211,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("snapshotDistribution")]
         public SnapshotDistribution? SnapshotDistribution { get; set; }
 
+        //      C# -> VsphereNamespaceChildTypeConnection? SupervisorChildConnection
+        // GraphQL -> supervisorChildConnection: VsphereNamespaceChildTypeConnection! (type)
+        [JsonProperty("supervisorChildConnection")]
+        public VsphereNamespaceChildTypeConnection? SupervisorChildConnection { get; set; }
+
         [JsonProperty("vars")]
         public InlineVars Vars { get; set; }
 
@@ -204,6 +224,10 @@ namespace RubrikSecurityCloud.Types
     #region methods
     public class InlineVars {
         public RscGqlVars NumWorkloadDescendants { get; set; }
+
+        public RscGqlVars DescendantConnection { get; set; }
+
+        public RscGqlVars SupervisorChildConnection { get; set; }
 
 
         public InlineVars() {
@@ -216,6 +240,32 @@ namespace RubrikSecurityCloud.Types
                 };
             this.NumWorkloadDescendants =
                 new RscGqlVars(null, numWorkloadDescendantsArgs, null, true);
+            Tuple<string, string>[] descendantConnectionArgs = {
+                    Tuple.Create("first", "Int"),
+                    Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
+                    Tuple.Create("sortBy", "HierarchySortByField"),
+                    Tuple.Create("sortOrder", "SortOrder"),
+                    Tuple.Create("typeFilter", "[HierarchyObjectTypeEnum!]"),
+                    Tuple.Create("filter", "[Filter!]"),
+                    Tuple.Create("workloadHierarchy", "WorkloadLevelHierarchy"),
+                };
+            this.DescendantConnection =
+                new RscGqlVars(null, descendantConnectionArgs, null, true);
+            Tuple<string, string>[] supervisorChildConnectionArgs = {
+                    Tuple.Create("first", "Int"),
+                    Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
+                    Tuple.Create("sortBy", "HierarchySortByField"),
+                    Tuple.Create("sortOrder", "SortOrder"),
+                    Tuple.Create("typeFilter", "[HierarchyObjectTypeEnum!]"),
+                    Tuple.Create("filter", "[Filter!]"),
+                    Tuple.Create("workloadHierarchy", "WorkloadLevelHierarchy"),
+                };
+            this.SupervisorChildConnection =
+                new RscGqlVars(null, supervisorChildConnectionArgs, null, true);
         }
     }
 
@@ -247,12 +297,15 @@ namespace RubrikSecurityCloud.Types
         System.Int32? NumWorkloadDescendants = null,
         System.Int32? ReplicatedObjectCount = null,
         System.Boolean? SlaPauseStatus = null,
+        System.String? SnapshotConsistencySource = null,
         System.String? SupervisorId = null,
         System.String? VcenterId = null,
+        System.String? VcfaProjectFid = null,
         List<Org>? AllOrgs = null,
         List<AssignedRscTag>? AllTags = null,
         Cluster? Cluster = null,
         List<CrossAccountReplicatedObjectInfo>? CrossAccountReplicatedObjectInfos = null,
+        VsphereNamespaceDescendantTypeConnection? DescendantConnection = null,
         PathNode? EffectiveSlaSourceObject = null,
         FutureLegalHoldInfo? FutureLegalHoldInfo = null,
         LatestUserNote? LatestUserNote = null,
@@ -263,7 +316,8 @@ namespace RubrikSecurityCloud.Types
         List<PathNode>? PhysicalPath = null,
         DataLocation? PrimaryClusterLocation = null,
         SecurityMetadata? SecurityMetadata = null,
-        SnapshotDistribution? SnapshotDistribution = null
+        SnapshotDistribution? SnapshotDistribution = null,
+        VsphereNamespaceChildTypeConnection? SupervisorChildConnection = null
     ) 
     {
         if ( AuthorizedOperations != null ) {
@@ -320,11 +374,17 @@ namespace RubrikSecurityCloud.Types
         if ( SlaPauseStatus != null ) {
             this.SlaPauseStatus = SlaPauseStatus;
         }
+        if ( SnapshotConsistencySource != null ) {
+            this.SnapshotConsistencySource = SnapshotConsistencySource;
+        }
         if ( SupervisorId != null ) {
             this.SupervisorId = SupervisorId;
         }
         if ( VcenterId != null ) {
             this.VcenterId = VcenterId;
+        }
+        if ( VcfaProjectFid != null ) {
+            this.VcfaProjectFid = VcfaProjectFid;
         }
         if ( AllOrgs != null ) {
             this.AllOrgs = AllOrgs;
@@ -337,6 +397,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( CrossAccountReplicatedObjectInfos != null ) {
             this.CrossAccountReplicatedObjectInfos = CrossAccountReplicatedObjectInfos;
+        }
+        if ( DescendantConnection != null ) {
+            this.DescendantConnection = DescendantConnection;
         }
         if ( EffectiveSlaSourceObject != null ) {
             this.EffectiveSlaSourceObject = EffectiveSlaSourceObject;
@@ -370,6 +433,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( SnapshotDistribution != null ) {
             this.SnapshotDistribution = SnapshotDistribution;
+        }
+        if ( SupervisorChildConnection != null ) {
+            this.SupervisorChildConnection = SupervisorChildConnection;
         }
         return this;
     }
@@ -567,8 +633,17 @@ namespace RubrikSecurityCloud.Types
                 s += ind + "slaPauseStatus\n" ;
             }
         }
+        //      C# -> System.String? SnapshotConsistencySource
+        // GraphQL -> snapshotConsistencySource: String (scalar)
+        if (this.SnapshotConsistencySource != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "snapshotConsistencySource\n" ;
+            } else {
+                s += ind + "snapshotConsistencySource\n" ;
+            }
+        }
         //      C# -> System.String? SupervisorId
-        // GraphQL -> supervisorId: UUID! (scalar)
+        // GraphQL -> supervisorId: UUID (scalar)
         if (this.SupervisorId != null) {
             if (conf.Flat) {
                 s += conf.Prefix + "supervisorId\n" ;
@@ -583,6 +658,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "vCenterId\n" ;
             } else {
                 s += ind + "vCenterId\n" ;
+            }
+        }
+        //      C# -> System.String? VcfaProjectFid
+        // GraphQL -> vcfaProjectFid: UUID (scalar)
+        if (this.VcfaProjectFid != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "vcfaProjectFid\n" ;
+            } else {
+                s += ind + "vcfaProjectFid\n" ;
             }
         }
         //      C# -> List<Org>? AllOrgs
@@ -630,6 +714,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "crossAccountReplicatedObjectInfos" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> VsphereNamespaceDescendantTypeConnection? DescendantConnection
+        // GraphQL -> descendantConnection: VsphereNamespaceDescendantTypeConnection! (type)
+        if (this.DescendantConnection != null) {
+            var fspec = this.DescendantConnection.AsFieldSpec(conf.Child("descendantConnection"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "descendantConnection" + "\n(" + this.Vars.DescendantConnection.ToInlineArguments() + ")\n" + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -762,6 +858,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "snapshotDistribution" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> VsphereNamespaceChildTypeConnection? SupervisorChildConnection
+        // GraphQL -> supervisorChildConnection: VsphereNamespaceChildTypeConnection! (type)
+        if (this.SupervisorChildConnection != null) {
+            var fspec = this.SupervisorChildConnection.AsFieldSpec(conf.Child("supervisorChildConnection"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "supervisorChildConnection" + "\n(" + this.Vars.SupervisorChildConnection.ToInlineArguments() + ")\n" + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -1108,8 +1216,25 @@ namespace RubrikSecurityCloud.Types
         {
             this.SlaPauseStatus = null;
         }
+        //      C# -> System.String? SnapshotConsistencySource
+        // GraphQL -> snapshotConsistencySource: String (scalar)
+        if (ec.Includes("snapshotConsistencySource",true))
+        {
+            if(this.SnapshotConsistencySource == null) {
+
+                this.SnapshotConsistencySource = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.SnapshotConsistencySource != null && ec.Excludes("snapshotConsistencySource",true))
+        {
+            this.SnapshotConsistencySource = null;
+        }
         //      C# -> System.String? SupervisorId
-        // GraphQL -> supervisorId: UUID! (scalar)
+        // GraphQL -> supervisorId: UUID (scalar)
         if (ec.Includes("supervisorId",true))
         {
             if(this.SupervisorId == null) {
@@ -1141,6 +1266,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.VcenterId != null && ec.Excludes("vCenterId",true))
         {
             this.VcenterId = null;
+        }
+        //      C# -> System.String? VcfaProjectFid
+        // GraphQL -> vcfaProjectFid: UUID (scalar)
+        if (ec.Includes("vcfaProjectFid",true))
+        {
+            if(this.VcfaProjectFid == null) {
+
+                this.VcfaProjectFid = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.VcfaProjectFid != null && ec.Excludes("vcfaProjectFid",true))
+        {
+            this.VcfaProjectFid = null;
         }
         //      C# -> List<Org>? AllOrgs
         // GraphQL -> allOrgs: [Org!]! (type)
@@ -1217,6 +1359,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.CrossAccountReplicatedObjectInfos != null && ec.Excludes("crossAccountReplicatedObjectInfos",false))
         {
             this.CrossAccountReplicatedObjectInfos = null;
+        }
+        //      C# -> VsphereNamespaceDescendantTypeConnection? DescendantConnection
+        // GraphQL -> descendantConnection: VsphereNamespaceDescendantTypeConnection! (type)
+        if (ec.Includes("descendantConnection",false))
+        {
+            if(this.DescendantConnection == null) {
+
+                this.DescendantConnection = new VsphereNamespaceDescendantTypeConnection();
+                this.DescendantConnection.ApplyExploratoryFieldSpec(ec.NewChild("descendantConnection"));
+
+            } else {
+
+                this.DescendantConnection.ApplyExploratoryFieldSpec(ec.NewChild("descendantConnection"));
+
+            }
+        }
+        else if (this.DescendantConnection != null && ec.Excludes("descendantConnection",false))
+        {
+            this.DescendantConnection = null;
         }
         //      C# -> PathNode? EffectiveSlaSourceObject
         // GraphQL -> effectiveSlaSourceObject: PathNode (type)
@@ -1426,6 +1587,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.SnapshotDistribution != null && ec.Excludes("snapshotDistribution",false))
         {
             this.SnapshotDistribution = null;
+        }
+        //      C# -> VsphereNamespaceChildTypeConnection? SupervisorChildConnection
+        // GraphQL -> supervisorChildConnection: VsphereNamespaceChildTypeConnection! (type)
+        if (ec.Includes("supervisorChildConnection",false))
+        {
+            if(this.SupervisorChildConnection == null) {
+
+                this.SupervisorChildConnection = new VsphereNamespaceChildTypeConnection();
+                this.SupervisorChildConnection.ApplyExploratoryFieldSpec(ec.NewChild("supervisorChildConnection"));
+
+            } else {
+
+                this.SupervisorChildConnection.ApplyExploratoryFieldSpec(ec.NewChild("supervisorChildConnection"));
+
+            }
+        }
+        else if (this.SupervisorChildConnection != null && ec.Excludes("supervisorChildConnection",false))
+        {
+            this.SupervisorChildConnection = null;
         }
     }
 

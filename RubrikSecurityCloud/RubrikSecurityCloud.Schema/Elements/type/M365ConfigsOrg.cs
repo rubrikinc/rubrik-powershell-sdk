@@ -121,6 +121,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("storageRegion")]
         public System.String? StorageRegion { get; set; }
 
+        //      C# -> System.String? Url
+        // GraphQL -> url: URL (scalar)
+        [JsonProperty("url")]
+        public System.String? Url { get; set; }
+
         //      C# -> List<Org>? AllOrgs
         // GraphQL -> allOrgs: [Org!]! (type)
         [JsonProperty("allOrgs")]
@@ -201,6 +206,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("storageRegions")]
         public SaasAppsOrgStorageLocations? StorageRegions { get; set; }
 
+        //      C# -> List<M365ConfigsWorkloadStats>? WorkloadStats
+        // GraphQL -> workloadStats: [M365ConfigsWorkloadStats!]! (type)
+        [JsonProperty("workloadStats")]
+        public List<M365ConfigsWorkloadStats>? WorkloadStats { get; set; }
+
         [JsonProperty("vars")]
         public InlineVars Vars { get; set; }
 
@@ -254,6 +264,7 @@ namespace RubrikSecurityCloud.Types
         System.Int32? NumWorkloadDescendants = null,
         System.Boolean? SlaPauseStatus = null,
         System.String? StorageRegion = null,
+        System.String? Url = null,
         List<Org>? AllOrgs = null,
         List<AssignedRscTag>? AllTags = null,
         ApiUsageInfo? ApiUsage = null,
@@ -269,7 +280,8 @@ namespace RubrikSecurityCloud.Types
         SaasAppsOrgInfo? SaasAppsOrgInfo = null,
         SecurityMetadata? SecurityMetadata = null,
         SnapshotDistribution? SnapshotDistribution = null,
-        SaasAppsOrgStorageLocations? StorageRegions = null
+        SaasAppsOrgStorageLocations? StorageRegions = null,
+        List<M365ConfigsWorkloadStats>? WorkloadStats = null
     ) 
     {
         if ( AuthorizedOperations != null ) {
@@ -332,6 +344,9 @@ namespace RubrikSecurityCloud.Types
         if ( StorageRegion != null ) {
             this.StorageRegion = StorageRegion;
         }
+        if ( Url != null ) {
+            this.Url = Url;
+        }
         if ( AllOrgs != null ) {
             this.AllOrgs = AllOrgs;
         }
@@ -379,6 +394,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( StorageRegions != null ) {
             this.StorageRegions = StorageRegions;
+        }
+        if ( WorkloadStats != null ) {
+            this.WorkloadStats = WorkloadStats;
         }
         return this;
     }
@@ -586,6 +604,15 @@ namespace RubrikSecurityCloud.Types
                 s += ind + "storageRegion\n" ;
             }
         }
+        //      C# -> System.String? Url
+        // GraphQL -> url: URL (scalar)
+        if (this.Url != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "url\n" ;
+            } else {
+                s += ind + "url\n" ;
+            }
+        }
         //      C# -> List<Org>? AllOrgs
         // GraphQL -> allOrgs: [Org!]! (type)
         if (this.AllOrgs != null) {
@@ -775,6 +802,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "storageRegions" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> List<M365ConfigsWorkloadStats>? WorkloadStats
+        // GraphQL -> workloadStats: [M365ConfigsWorkloadStats!]! (type)
+        if (this.WorkloadStats != null) {
+            var fspec = this.WorkloadStats.AsFieldSpec(conf.Child("workloadStats"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "workloadStats" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -1146,6 +1185,23 @@ namespace RubrikSecurityCloud.Types
         {
             this.StorageRegion = null;
         }
+        //      C# -> System.String? Url
+        // GraphQL -> url: URL (scalar)
+        if (ec.Includes("url",true))
+        {
+            if(this.Url == null) {
+
+                this.Url = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.Url != null && ec.Excludes("url",true))
+        {
+            this.Url = null;
+        }
         //      C# -> List<Org>? AllOrgs
         // GraphQL -> allOrgs: [Org!]! (type)
         if (ec.Includes("allOrgs",false))
@@ -1449,6 +1505,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.StorageRegions != null && ec.Excludes("storageRegions",false))
         {
             this.StorageRegions = null;
+        }
+        //      C# -> List<M365ConfigsWorkloadStats>? WorkloadStats
+        // GraphQL -> workloadStats: [M365ConfigsWorkloadStats!]! (type)
+        if (ec.Includes("workloadStats",false))
+        {
+            if(this.WorkloadStats == null) {
+
+                this.WorkloadStats = new List<M365ConfigsWorkloadStats>();
+                this.WorkloadStats.ApplyExploratoryFieldSpec(ec.NewChild("workloadStats"));
+
+            } else {
+
+                this.WorkloadStats.ApplyExploratoryFieldSpec(ec.NewChild("workloadStats"));
+
+            }
+        }
+        else if (this.WorkloadStats != null && ec.Excludes("workloadStats",false))
+        {
+            this.WorkloadStats = null;
         }
     }
 

@@ -56,3 +56,5 @@ Inventory workloads that are supported on Rubrik.
 - IRISDB_ROOT - The root of the IRIS DB sub-hierarchy.
 - HPE_VME_ROOT - HPE Virtual Machine Essentials root.
 - M365_CONFIGS_ROOT - M365 Configs root.
+- SANGFOR_ROOT - Sangfor Cloud Platform root.
+- ENTRA_CONNECT_ROOT - Entra Connect root.

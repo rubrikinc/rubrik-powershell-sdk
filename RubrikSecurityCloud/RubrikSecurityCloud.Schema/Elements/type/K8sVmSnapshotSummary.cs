@@ -20,6 +20,16 @@ namespace RubrikSecurityCloud.Types
     {
         #region members
 
+        //      C# -> System.Boolean? IsVmArchived
+        // GraphQL -> isVmArchived: Boolean (scalar)
+        [JsonProperty("isVmArchived")]
+        public System.Boolean? IsVmArchived { get; set; }
+
+        //      C# -> System.String? K8SclusterUuid
+        // GraphQL -> k8SClusterUuid: String (scalar)
+        [JsonProperty("k8SClusterUuid")]
+        public System.String? K8SclusterUuid { get; set; }
+
         //      C# -> System.String? Metadata
         // GraphQL -> metadata: String! (scalar)
         [JsonProperty("metadata")]
@@ -29,6 +39,16 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> name: String! (scalar)
         [JsonProperty("name")]
         public System.String? Name { get; set; }
+
+        //      C# -> System.String? VmId
+        // GraphQL -> vmId: String (scalar)
+        [JsonProperty("vmId")]
+        public System.String? VmId { get; set; }
+
+        //      C# -> System.String? VmNamespaceName
+        // GraphQL -> vmNamespaceName: String (scalar)
+        [JsonProperty("vmNamespaceName")]
+        public System.String? VmNamespaceName { get; set; }
 
         //      C# -> BaseSnapshotSummary? BaseSnapshotSummary
         // GraphQL -> baseSnapshotSummary: BaseSnapshotSummary (type)
@@ -45,16 +65,32 @@ namespace RubrikSecurityCloud.Types
     }
 
     public K8sVmSnapshotSummary Set(
+        System.Boolean? IsVmArchived = null,
+        System.String? K8SclusterUuid = null,
         System.String? Metadata = null,
         System.String? Name = null,
+        System.String? VmId = null,
+        System.String? VmNamespaceName = null,
         BaseSnapshotSummary? BaseSnapshotSummary = null
     ) 
     {
+        if ( IsVmArchived != null ) {
+            this.IsVmArchived = IsVmArchived;
+        }
+        if ( K8SclusterUuid != null ) {
+            this.K8SclusterUuid = K8SclusterUuid;
+        }
         if ( Metadata != null ) {
             this.Metadata = Metadata;
         }
         if ( Name != null ) {
             this.Name = Name;
+        }
+        if ( VmId != null ) {
+            this.VmId = VmId;
+        }
+        if ( VmNamespaceName != null ) {
+            this.VmNamespaceName = VmNamespaceName;
         }
         if ( BaseSnapshotSummary != null ) {
             this.BaseSnapshotSummary = BaseSnapshotSummary;
@@ -73,6 +109,24 @@ namespace RubrikSecurityCloud.Types
         }
         string ind = conf.IndentStr();
         string s = "";
+        //      C# -> System.Boolean? IsVmArchived
+        // GraphQL -> isVmArchived: Boolean (scalar)
+        if (this.IsVmArchived != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "isVmArchived\n" ;
+            } else {
+                s += ind + "isVmArchived\n" ;
+            }
+        }
+        //      C# -> System.String? K8SclusterUuid
+        // GraphQL -> k8SClusterUuid: String (scalar)
+        if (this.K8SclusterUuid != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "k8SClusterUuid\n" ;
+            } else {
+                s += ind + "k8SClusterUuid\n" ;
+            }
+        }
         //      C# -> System.String? Metadata
         // GraphQL -> metadata: String! (scalar)
         if (this.Metadata != null) {
@@ -89,6 +143,24 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "name\n" ;
             } else {
                 s += ind + "name\n" ;
+            }
+        }
+        //      C# -> System.String? VmId
+        // GraphQL -> vmId: String (scalar)
+        if (this.VmId != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "vmId\n" ;
+            } else {
+                s += ind + "vmId\n" ;
+            }
+        }
+        //      C# -> System.String? VmNamespaceName
+        // GraphQL -> vmNamespaceName: String (scalar)
+        if (this.VmNamespaceName != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "vmNamespaceName\n" ;
+            } else {
+                s += ind + "vmNamespaceName\n" ;
             }
         }
         //      C# -> BaseSnapshotSummary? BaseSnapshotSummary
@@ -110,6 +182,40 @@ namespace RubrikSecurityCloud.Types
     
     public override void ApplyExploratoryFieldSpec(AutofieldContext ec)
     {
+        //      C# -> System.Boolean? IsVmArchived
+        // GraphQL -> isVmArchived: Boolean (scalar)
+        if (ec.Includes("isVmArchived",true))
+        {
+            if(this.IsVmArchived == null) {
+
+                this.IsVmArchived = true;
+
+            } else {
+
+
+            }
+        }
+        else if (this.IsVmArchived != null && ec.Excludes("isVmArchived",true))
+        {
+            this.IsVmArchived = null;
+        }
+        //      C# -> System.String? K8SclusterUuid
+        // GraphQL -> k8SClusterUuid: String (scalar)
+        if (ec.Includes("k8SClusterUuid",true))
+        {
+            if(this.K8SclusterUuid == null) {
+
+                this.K8SclusterUuid = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.K8SclusterUuid != null && ec.Excludes("k8SClusterUuid",true))
+        {
+            this.K8SclusterUuid = null;
+        }
         //      C# -> System.String? Metadata
         // GraphQL -> metadata: String! (scalar)
         if (ec.Includes("metadata",true))
@@ -143,6 +249,40 @@ namespace RubrikSecurityCloud.Types
         else if (this.Name != null && ec.Excludes("name",true))
         {
             this.Name = null;
+        }
+        //      C# -> System.String? VmId
+        // GraphQL -> vmId: String (scalar)
+        if (ec.Includes("vmId",true))
+        {
+            if(this.VmId == null) {
+
+                this.VmId = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.VmId != null && ec.Excludes("vmId",true))
+        {
+            this.VmId = null;
+        }
+        //      C# -> System.String? VmNamespaceName
+        // GraphQL -> vmNamespaceName: String (scalar)
+        if (ec.Includes("vmNamespaceName",true))
+        {
+            if(this.VmNamespaceName == null) {
+
+                this.VmNamespaceName = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.VmNamespaceName != null && ec.Excludes("vmNamespaceName",true))
+        {
+            this.VmNamespaceName = null;
         }
         //      C# -> BaseSnapshotSummary? BaseSnapshotSummary
         // GraphQL -> baseSnapshotSummary: BaseSnapshotSummary (type)

@@ -90,3 +90,6 @@ The additional details specific to SLA Managed Volumes.
 - protectionDate: DateTime
   - Supported in v9.7
 UTC timestamp for when the Managed Volume became protected by its current SLA Domain. Omitted if no SLA Domain has been assigned. The value resets every time the SLA Domain changes, including a reassignment to Unprotected.
+- slaProtection: SlaProtection
+  - Supported in v9.7
+How the Managed Volume is protected, computed by the Rubrik cluster from the stored effective SLA Domain of the Managed Volume. A Managed Volume has no parent to inherit an SLA Domain from. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the Managed Volume.

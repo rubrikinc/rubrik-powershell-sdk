@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 12
+    /// Create a new RscQuery object for any of the 14
     /// operations in the 'Certificates' API domain:
-    /// AddClusterCertificate, AddGlobalCertificate, Delete, DeleteCsr, DeleteGlobalCertificate, GenerateCsr, MarkAgentSecondary, SetSso, SetWebSigned, Update, UpdateGlobalCertificate, or UpdateHost.
+    /// Add, AddClusterCertificate, AddGlobalCertificate, Delete, DeleteCsr, DeleteGlobalCertificate, GenerateCsr, MarkAgentSecondary, SetSso, SetWebSigned, Update, UpdateAuthoritySettings, UpdateGlobalCertificate, or UpdateHost.
     /// </summary>
     /// <description>
     /// New-RscMutationCertificate creates a new
@@ -35,15 +35,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 12 operations
+    /// There are 14 operations
     /// in the 'Certificates' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AddClusterCertificate, AddGlobalCertificate, Delete, DeleteCsr, DeleteGlobalCertificate, GenerateCsr, MarkAgentSecondary, SetSso, SetWebSigned, Update, UpdateGlobalCertificate, or UpdateHost.
+    /// one of: Add, AddClusterCertificate, AddGlobalCertificate, Delete, DeleteCsr, DeleteGlobalCertificate, GenerateCsr, MarkAgentSecondary, SetSso, SetWebSigned, Update, UpdateAuthoritySettings, UpdateGlobalCertificate, or UpdateHost.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscMutationCertificate -AddClusterCertificate).Info().
+    /// (New-RscMutationCertificate -Add).Info().
     /// Each operation also has its own set of fields that can be
     /// selected for retrieval. If you do not specify any fields,
     /// a set of default fields will be selected. The selection is
@@ -70,11 +70,47 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// To know what [RubrikSecurityCloud.Types] object to use
     /// for a specific operation,
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscMutationCertificate -AddClusterCertificate).Info().
+    /// (New-RscMutationCertificate -Add).Info().
     /// You can combine a -Field parameter with patching parameters.
     /// -Field is applied first, then -FilePatch, -AddField and -RemoveField.
     ///
     /// </description>
+    ///
+    /// <example>
+    /// Runs the Add operation
+    /// of the 'Certificates' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Certificate
+    /// # API Operation: Add
+    /// 
+    /// $query = New-RscMutationCertificate -Operation Add
+    /// 
+    /// # REQUIRED
+    /// $query.Var.name = $someString
+    /// # OPTIONAL
+    /// $query.Var.description = $someString
+    /// # OPTIONAL
+    /// $query.Var.csrId = $someInt64
+    /// # OPTIONAL
+    /// $query.Var.privateKey = $someString
+    /// # REQUIRED
+    /// $query.Var.certificate = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.Int64
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
     ///
     /// <example>
     /// Runs the AddClusterCertificate operation
@@ -462,6 +498,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the UpdateAuthoritySettings operation
+    /// of the 'Certificates' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Certificate
+    /// # API Operation: UpdateAuthoritySettings
+    /// 
+    /// $query = New-RscMutationCertificate -Operation UpdateAuthoritySettings
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	issuedCertificateLifetimeInDays = $someInt
+    /// 	# OPTIONAL
+    /// 	renewBeforeExpirationInDays = $someInt
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the UpdateGlobalCertificate operation
     /// of the 'Certificates' API domain.
     /// <code>
@@ -552,6 +621,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             ValueFromPipelineByPropertyName = true,
             ValueFromPipeline = true)]
             [ValidateSet(
+                "Add",
                 "AddClusterCertificate",
                 "AddGlobalCertificate",
                 "Delete",
@@ -562,6 +632,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "SetSso",
                 "SetWebSigned",
                 "Update",
+                "UpdateAuthoritySettings",
                 "UpdateGlobalCertificate",
                 "UpdateHost",
                 IgnoreCase = true)]
@@ -579,6 +650,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             {
                 switch(this.GetOp().OpName())
                 {
+                    case "Add":
+                        this.ProcessRecord_Add();
+                        break;
                     case "AddClusterCertificate":
                         this.ProcessRecord_AddClusterCertificate();
                         break;
@@ -609,6 +683,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "Update":
                         this.ProcessRecord_Update();
                         break;
+                    case "UpdateAuthoritySettings":
+                        this.ProcessRecord_UpdateAuthoritySettings();
+                        break;
                     case "UpdateGlobalCertificate":
                         this.ProcessRecord_UpdateGlobalCertificate();
                         break;
@@ -623,6 +700,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
            {
                 ThrowTerminatingException(ex);
            }
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // addCertificate.
+        internal void ProcessRecord_Add()
+        {
+            this._logger.name += " -Add";
+            // Create new graphql operation addCertificate
+            InitMutationAddCertificate();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -716,6 +802,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // updateCertificateAuthoritySettings.
+        internal void ProcessRecord_UpdateAuthoritySettings()
+        {
+            this._logger.name += " -UpdateAuthoritySettings";
+            // Create new graphql operation updateCertificateAuthoritySettings
+            InitMutationUpdateCertificateAuthoritySettings();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // updateGlobalCertificate.
         internal void ProcessRecord_UpdateGlobalCertificate()
         {
@@ -733,6 +828,44 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             InitMutationUpdateCertificateHost();
         }
 
+
+        // Create new GraphQL Mutation:
+        // addCertificate(
+        //     name: String!
+        //     description: String
+        //     csrId: Long
+        //     privateKey: String
+        //     certificate: String!
+        //   ): Long!
+        internal void InitMutationAddCertificate()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("name", "String!"),
+                Tuple.Create("description", "String"),
+                Tuple.Create("csrId", "Long"),
+                Tuple.Create("privateKey", "String"),
+                Tuple.Create("certificate", "String!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationAddCertificate",
+                "($name: String!,$description: String,$csrId: Long,$privateKey: String,$certificate: String!)",
+                "System.Int64",
+                Mutation.AddCertificate,
+                Mutation.AddCertificateFieldSpec,
+                @"# REQUIRED
+$query.Var.name = $someString
+# OPTIONAL
+$query.Var.description = $someString
+# OPTIONAL
+$query.Var.csrId = $someInt64
+# OPTIONAL
+$query.Var.privateKey = $someString
+# REQUIRED
+$query.Var.certificate = $someString"
+            );
+        }
 
         // Create new GraphQL Mutation:
         // addClusterCertificate(input: AddClusterCertificateInput!): AddClusterCertificateReply!
@@ -1066,6 +1199,31 @@ $query.Var.name = $someString
 $query.Var.description = $someString
 # OPTIONAL
 $query.Var.certificate = $someString"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // updateCertificateAuthoritySettings(input: UpdateCertificateAuthoritySettingsInput!): Void
+        internal void InitMutationUpdateCertificateAuthoritySettings()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateCertificateAuthoritySettingsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateCertificateAuthoritySettings",
+                "($input: UpdateCertificateAuthoritySettingsInput!)",
+                "System.String",
+                Mutation.UpdateCertificateAuthoritySettings,
+                Mutation.UpdateCertificateAuthoritySettingsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	issuedCertificateLifetimeInDays = $someInt
+	# OPTIONAL
+	renewBeforeExpirationInDays = $someInt
+}"
             );
         }
 

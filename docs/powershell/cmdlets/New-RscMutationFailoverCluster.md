@@ -1,66 +1,42 @@
 # New-RscMutationFailoverCluster
 ## Subcommands
 ### bulkdelete
-Delete the provided failover clusters
-
-Supported in v5.3+
-Delete the provided failover clusters.
+Deletes the given host failover clusters. Existing snapshots are kept by default, set preserveSnapshots to false to delete them.
 
 - There is a single argument of type BulkDeleteFailoverClusterInput.
 - Returns ResponseSuccess.
 ### bulkdeleteapp
-Delete failover cluster applications
-
-Supported in v5.3+
-Delete failover cluster applications from Rubrik cluster.
+Deletes the given failover cluster apps from a Rubrik cluster. Existing snapshots are kept by default, set preserveSnapshots to false to delete them.
 
 - There is a single argument of type BulkDeleteFailoverClusterAppInput.
 - Returns ResponseSuccess.
 ### create
-Create a failover cluster
-
-Supported in v5.2+
-Create a failover cluster.
+Creates a host failover cluster from a group of Windows or Linux hosts on a Rubrik cluster, optionally assigning an SLA Domain, and returns its details.
 
 - There is a single argument of type CreateFailoverClusterInput.
 - Returns CreateFailoverClusterReply.
 ### createapp
-Create a failover cluster app
-
-Supported in v5.2+
-Create a failover cluster app.
+Creates an app on a host failover cluster so it can be protected, and returns its details.
 
 - There is a single argument of type CreateFailoverClusterAppInput.
 - Returns CreateFailoverClusterAppReply.
 ### delete
-Delete a failover cluster
-
-Supported in v5.2+
-Delete a failover cluster.
+Deletes a host failover cluster. Existing snapshots are kept by default, set preserveSnapshots to false to delete them.
 
 - There is a single argument of type DeleteFailoverClusterInput.
 - Returns ResponseSuccess.
 ### deleteapp
-Delete a failover cluster app
-
-Supported in v5.2+
-Delete a failover cluster app.
+Deletes a failover cluster app. Existing snapshots are kept by default, set preserveSnapshots to false to delete them.
 
 - There is a single argument of type DeleteFailoverClusterAppInput.
 - Returns ResponseSuccess.
 ### update
-Update a failover cluster
-
-Supported in v5.2+
-Update failover cluster with specified properties.
+Changes a host failover cluster's name, hosts, or SLA Domain.
 
 - There is a single argument of type UpdateFailoverClusterInput.
 - Returns UpdateFailoverClusterReply.
 ### updateapp
-Update a failover cluster app
-
-Supported in v5.2+
-Update the failover cluster app with specified properties.
+Changes a failover cluster app's name, cluster, source, or SLA Domain.
 
 - There is a single argument of type UpdateFailoverClusterAppInput.
 - Returns UpdateFailoverClusterAppReply.

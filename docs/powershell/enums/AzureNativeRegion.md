@@ -66,3 +66,5 @@ Azure native regions.
 - BELGIUM_CENTRAL - Azure native region is Belgium Central.
 - DENMARK_EAST - Azure native region is Denmark East.
 - INDIA_SOUTH_CENTRAL - Azure native region is India South Central.
+- NEW_ZEALAND_NORTH - Azure native region is New Zealand North.
+- TAIWAN_NORTH - Azure native region is Taiwan North.

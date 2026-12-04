@@ -33,6 +33,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("domainConfigs")]
         public List<DomainRecoveryInput>? DomainConfigs { get; set; }
 
+        //      C# -> List<SnapshotDownloadInput>? DownloadConfigs
+        // GraphQL -> downloadConfigs: [SnapshotDownloadInput!] (input)
+        [JsonProperty("downloadConfigs")]
+        public List<SnapshotDownloadInput>? DownloadConfigs { get; set; }
+
 
         #endregion
 

@@ -50,6 +50,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("subscriptionId")]
         public System.String? SubscriptionId { get; set; }
 
+        //      C# -> System.String? SubscriptionName
+        // GraphQL -> subscriptionName: String! (scalar)
+        [JsonProperty("subscriptionName")]
+        public System.String? SubscriptionName { get; set; }
+
         //      C# -> List<HypervAzureLocalNicSpec>? Nics
         // GraphQL -> nics: [HypervAzureLocalNicSpec!]! (type)
         [JsonProperty("nics")]
@@ -71,6 +76,7 @@ namespace RubrikSecurityCloud.Types
         System.String? HypervClusterId = null,
         System.String? ResourceGroup = null,
         System.String? SubscriptionId = null,
+        System.String? SubscriptionName = null,
         List<HypervAzureLocalNicSpec>? Nics = null
     ) 
     {
@@ -91,6 +97,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( SubscriptionId != null ) {
             this.SubscriptionId = SubscriptionId;
+        }
+        if ( SubscriptionName != null ) {
+            this.SubscriptionName = SubscriptionName;
         }
         if ( Nics != null ) {
             this.Nics = Nics;
@@ -161,6 +170,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "subscriptionId\n" ;
             } else {
                 s += ind + "subscriptionId\n" ;
+            }
+        }
+        //      C# -> System.String? SubscriptionName
+        // GraphQL -> subscriptionName: String! (scalar)
+        if (this.SubscriptionName != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "subscriptionName\n" ;
+            } else {
+                s += ind + "subscriptionName\n" ;
             }
         }
         //      C# -> List<HypervAzureLocalNicSpec>? Nics
@@ -283,6 +301,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.SubscriptionId != null && ec.Excludes("subscriptionId",true))
         {
             this.SubscriptionId = null;
+        }
+        //      C# -> System.String? SubscriptionName
+        // GraphQL -> subscriptionName: String! (scalar)
+        if (ec.Includes("subscriptionName",true))
+        {
+            if(this.SubscriptionName == null) {
+
+                this.SubscriptionName = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.SubscriptionName != null && ec.Excludes("subscriptionName",true))
+        {
+            this.SubscriptionName = null;
         }
         //      C# -> List<HypervAzureLocalNicSpec>? Nics
         // GraphQL -> nics: [HypervAzureLocalNicSpec!]! (type)

@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 7
+    /// Create a new RscQuery object for any of the 8
     /// operations in the 'Activity series' API domain:
-    /// ActivitySeries, CrowdstrikeAlertSummary, CrowdstrikeCaseSummary, List, SessionInTimeoutInSeconds, UserFileTimeline, or UserTimeline.
+    /// ActivitySeries, CrowdstrikeAlertSummary, CrowdstrikeCaseSummary, GroupByList, List, SessionInTimeoutInSeconds, UserFileTimeline, or UserTimeline.
     /// </summary>
     /// <description>
     /// New-RscQueryActivitySeries creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 7 operations
+    /// There are 8 operations
     /// in the 'Activity series' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: ActivitySeries, CrowdstrikeAlertSummary, CrowdstrikeCaseSummary, List, SessionInTimeoutInSeconds, UserFileTimeline, or UserTimeline.
+    /// one of: ActivitySeries, CrowdstrikeAlertSummary, CrowdstrikeCaseSummary, GroupByList, List, SessionInTimeoutInSeconds, UserFileTimeline, or UserTimeline.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -160,6 +160,92 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: CrowdstrikeCaseActivitySummary
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the GroupByList operation
+    /// of the 'Activity series' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    ActivitySeries
+    /// # API Operation: GroupByList
+    /// 
+    /// $query = New-RscQueryActivitySeries -Operation GroupByList
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.groupBy = $someActivitySeriesGroupByEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivitySeriesGroupByEnum]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.filters = @{
+    /// 	# OPTIONAL
+    /// 	lastActivityStatus = @(
+    /// 		$someActivityStatusEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivityStatusEnum]) for enum values.
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	lastActivityType = @(
+    /// 		$someActivityTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivityTypeEnum]) for enum values.
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	severity = @(
+    /// 		$someActivitySeverityEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivitySeverityEnum]) for enum values.
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	objectName = $someString
+    /// 	# OPTIONAL
+    /// 	objectType = @(
+    /// 		$someActivityObjectTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivityObjectTypeEnum]) for enum values.
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	startTimeGt = $someDateTime
+    /// 	# OPTIONAL
+    /// 	startTimeLt = $someDateTime
+    /// 	# OPTIONAL
+    /// 	lastUpdatedGt = $someDateTime
+    /// 	# OPTIONAL
+    /// 	lastUpdatedLt = $someDateTime
+    /// 	# OPTIONAL
+    /// 	cluster = @{
+    /// 		# OPTIONAL
+    /// 		id = @(
+    /// 			$someString
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		type = @(
+    /// 			$someClusterTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ClusterTypeEnum]) for enum values.
+    /// 		)
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	objectFids = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	ancestorId = $someString
+    /// 	# OPTIONAL
+    /// 	searchTerm = $someString
+    /// }
+    /// # OPTIONAL
+    /// $query.Var.timezoneOffset = $someSingle
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ActivitySeriesGroupByConnection
     /// 
     /// 
     /// 
@@ -399,6 +485,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "ActivitySeries",
                 "CrowdstrikeAlertSummary",
                 "CrowdstrikeCaseSummary",
+                "GroupByList",
                 "List",
                 "SessionInTimeoutInSeconds",
                 "UserFileTimeline",
@@ -426,6 +513,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "CrowdstrikeCaseSummary":
                         this.ProcessRecord_CrowdstrikeCaseSummary();
+                        break;
+                    case "GroupByList":
+                        this.ProcessRecord_GroupByList();
                         break;
                     case "List":
                         this.ProcessRecord_List();
@@ -474,6 +564,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -CrowdstrikeCaseSummary";
             // Create new graphql operation crowdstrikeCaseActivitySummary
             InitQueryCrowdstrikeCaseActivitySummary();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // activitySeriesGroupByConnection.
+        internal void ProcessRecord_GroupByList()
+        {
+            this._logger.name += " -GroupByList";
+            // Create new graphql operation activitySeriesGroupByConnection
+            InitQueryActivitySeriesGroupByConnection();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -577,6 +676,98 @@ $query.Var.detectionId = $someString"
 $query.Var.detectionIds = @(
 	$someString
 )"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // activitySeriesGroupByConnection(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     groupBy: ActivitySeriesGroupByEnum!
+        //     filters: ActivitySeriesFilterInput
+        //     timezoneOffset: Float = 0.0
+        //   ): ActivitySeriesGroupByConnection!
+        internal void InitQueryActivitySeriesGroupByConnection()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("groupBy", "ActivitySeriesGroupByEnum!"),
+                Tuple.Create("filters", "ActivitySeriesFilterInput"),
+                Tuple.Create("timezoneOffset", "Float"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryActivitySeriesGroupByConnection",
+                "($first: Int,$after: String,$last: Int,$before: String,$groupBy: ActivitySeriesGroupByEnum!,$filters: ActivitySeriesFilterInput,$timezoneOffset: Float)",
+                "ActivitySeriesGroupByConnection",
+                Query.ActivitySeriesGroupByConnection,
+                Query.ActivitySeriesGroupByConnectionFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.groupBy = $someActivitySeriesGroupByEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivitySeriesGroupByEnum]) for enum values.
+# OPTIONAL
+$query.Var.filters = @{
+	# OPTIONAL
+	lastActivityStatus = @(
+		$someActivityStatusEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivityStatusEnum]) for enum values.
+	)
+	# OPTIONAL
+	lastActivityType = @(
+		$someActivityTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivityTypeEnum]) for enum values.
+	)
+	# OPTIONAL
+	severity = @(
+		$someActivitySeverityEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivitySeverityEnum]) for enum values.
+	)
+	# OPTIONAL
+	objectName = $someString
+	# OPTIONAL
+	objectType = @(
+		$someActivityObjectTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivityObjectTypeEnum]) for enum values.
+	)
+	# OPTIONAL
+	startTimeGt = $someDateTime
+	# OPTIONAL
+	startTimeLt = $someDateTime
+	# OPTIONAL
+	lastUpdatedGt = $someDateTime
+	# OPTIONAL
+	lastUpdatedLt = $someDateTime
+	# OPTIONAL
+	cluster = @{
+		# OPTIONAL
+		id = @(
+			$someString
+		)
+		# OPTIONAL
+		type = @(
+			$someClusterTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ClusterTypeEnum]) for enum values.
+		)
+	}
+	# OPTIONAL
+	objectFids = @(
+		$someString
+	)
+	# OPTIONAL
+	ancestorId = $someString
+	# OPTIONAL
+	searchTerm = $someString
+}
+# OPTIONAL
+$query.Var.timezoneOffset = $someSingle"
             );
         }
 

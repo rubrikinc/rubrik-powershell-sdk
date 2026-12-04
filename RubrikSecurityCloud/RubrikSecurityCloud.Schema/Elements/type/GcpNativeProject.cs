@@ -81,6 +81,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("diskCount")]
         public System.Int32? DiskCount { get; set; }
 
+        //      C# -> System.Int32? GcsBucketCount
+        // GraphQL -> gcsBucketCount: Int! (scalar)
+        [JsonProperty("gcsBucketCount")]
+        public System.Int32? GcsBucketCount { get; set; }
+
         //      C# -> System.String? Id
         // GraphQL -> id: UUID! (scalar)
         [JsonProperty("id")]
@@ -135,6 +140,11 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> slaPauseStatus: Boolean! (scalar)
         [JsonProperty("slaPauseStatus")]
         public System.Boolean? SlaPauseStatus { get; set; }
+
+        //      C# -> System.Int32? SpannerDatabaseCount
+        // GraphQL -> spannerDatabaseCount: Int! (scalar)
+        [JsonProperty("spannerDatabaseCount")]
+        public System.Int32? SpannerDatabaseCount { get; set; }
 
         //      C# -> System.Int32? SqlInstanceCount
         // GraphQL -> sqlInstanceCount: Int! (scalar)
@@ -259,6 +269,8 @@ namespace RubrikSecurityCloud.Types
             Tuple<string, string>[] logicalChildConnectionArgs = {
                     Tuple.Create("first", "Int"),
                     Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
                     Tuple.Create("sortBy", "HierarchySortByField"),
                     Tuple.Create("sortOrder", "SortOrder"),
                     Tuple.Create("typeFilter", "[HierarchyObjectTypeEnum!]"),
@@ -292,6 +304,7 @@ namespace RubrikSecurityCloud.Types
         System.String? CloudAccountId = null,
         System.String? CloudNativeId = null,
         System.Int32? DiskCount = null,
+        System.Int32? GcsBucketCount = null,
         System.String? Id = null,
         System.Boolean? IsRelic = null,
         DateTime? LastRefreshedAt = null,
@@ -303,6 +316,7 @@ namespace RubrikSecurityCloud.Types
         System.String? OrganizationName = null,
         System.String? ProjectNumber = null,
         System.Boolean? SlaPauseStatus = null,
+        System.Int32? SpannerDatabaseCount = null,
         System.Int32? SqlInstanceCount = null,
         System.Int32? VmCount = null,
         List<Org>? AllOrgs = null,
@@ -358,6 +372,9 @@ namespace RubrikSecurityCloud.Types
         if ( DiskCount != null ) {
             this.DiskCount = DiskCount;
         }
+        if ( GcsBucketCount != null ) {
+            this.GcsBucketCount = GcsBucketCount;
+        }
         if ( Id != null ) {
             this.Id = Id;
         }
@@ -390,6 +407,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( SlaPauseStatus != null ) {
             this.SlaPauseStatus = SlaPauseStatus;
+        }
+        if ( SpannerDatabaseCount != null ) {
+            this.SpannerDatabaseCount = SpannerDatabaseCount;
         }
         if ( SqlInstanceCount != null ) {
             this.SqlInstanceCount = SqlInstanceCount;
@@ -576,6 +596,15 @@ namespace RubrikSecurityCloud.Types
                 s += ind + "diskCount\n" ;
             }
         }
+        //      C# -> System.Int32? GcsBucketCount
+        // GraphQL -> gcsBucketCount: Int! (scalar)
+        if (this.GcsBucketCount != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "gcsBucketCount\n" ;
+            } else {
+                s += ind + "gcsBucketCount\n" ;
+            }
+        }
         //      C# -> System.String? Id
         // GraphQL -> id: UUID! (scalar)
         if (this.Id != null) {
@@ -673,6 +702,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "slaPauseStatus\n" ;
             } else {
                 s += ind + "slaPauseStatus\n" ;
+            }
+        }
+        //      C# -> System.Int32? SpannerDatabaseCount
+        // GraphQL -> spannerDatabaseCount: Int! (scalar)
+        if (this.SpannerDatabaseCount != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "spannerDatabaseCount\n" ;
+            } else {
+                s += ind + "spannerDatabaseCount\n" ;
             }
         }
         //      C# -> System.Int32? SqlInstanceCount
@@ -1105,6 +1143,23 @@ namespace RubrikSecurityCloud.Types
         {
             this.DiskCount = null;
         }
+        //      C# -> System.Int32? GcsBucketCount
+        // GraphQL -> gcsBucketCount: Int! (scalar)
+        if (ec.Includes("gcsBucketCount",true))
+        {
+            if(this.GcsBucketCount == null) {
+
+                this.GcsBucketCount = Int32.MinValue;
+
+            } else {
+
+
+            }
+        }
+        else if (this.GcsBucketCount != null && ec.Excludes("gcsBucketCount",true))
+        {
+            this.GcsBucketCount = null;
+        }
         //      C# -> System.String? Id
         // GraphQL -> id: UUID! (scalar)
         if (ec.Includes("id",true))
@@ -1291,6 +1346,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.SlaPauseStatus != null && ec.Excludes("slaPauseStatus",true))
         {
             this.SlaPauseStatus = null;
+        }
+        //      C# -> System.Int32? SpannerDatabaseCount
+        // GraphQL -> spannerDatabaseCount: Int! (scalar)
+        if (ec.Includes("spannerDatabaseCount",true))
+        {
+            if(this.SpannerDatabaseCount == null) {
+
+                this.SpannerDatabaseCount = Int32.MinValue;
+
+            } else {
+
+
+            }
+        }
+        else if (this.SpannerDatabaseCount != null && ec.Excludes("spannerDatabaseCount",true))
+        {
+            this.SpannerDatabaseCount = null;
         }
         //      C# -> System.Int32? SqlInstanceCount
         // GraphQL -> sqlInstanceCount: Int! (scalar)

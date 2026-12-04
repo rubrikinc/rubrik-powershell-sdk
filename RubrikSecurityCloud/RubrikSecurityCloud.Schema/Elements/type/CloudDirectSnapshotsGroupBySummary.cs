@@ -35,10 +35,32 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("groupByInfo")]
         public TimeRangeWithUnit? GroupByInfo { get; set; }
 
+        [JsonProperty("vars")]
+        public InlineVars Vars { get; set; }
 
         #endregion
 
     #region methods
+    public class InlineVars {
+        public RscGqlVars CloudDirectSnapshots { get; set; }
+
+
+        public InlineVars() {
+            Tuple<string, string>[] cloudDirectSnapshotsArgs = {
+                    Tuple.Create("first", "Int"),
+                    Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
+                };
+            this.CloudDirectSnapshots =
+                new RscGqlVars(null, cloudDirectSnapshotsArgs, null, true);
+        }
+    }
+
+    public CloudDirectSnapshotsGroupBySummary()
+    {
+        this.Vars = new InlineVars();
+    }
 
     public override string GetGqlTypeName() {
         return "CloudDirectSnapshotsGroupBySummary";
@@ -90,7 +112,7 @@ namespace RubrikSecurityCloud.Types
                 if (conf.Flat) {
                     s += conf.Prefix + fspec;
                 } else {
-                    s += ind + "cloudDirectSnapshots" + " " + "{\n" + fspec + ind + "}\n" ;
+                    s += ind + "cloudDirectSnapshots" + "\n(" + this.Vars.CloudDirectSnapshots.ToInlineArguments() + ")\n" + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }

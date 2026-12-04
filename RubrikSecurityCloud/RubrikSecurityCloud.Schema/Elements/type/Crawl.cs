@@ -134,6 +134,8 @@ namespace RubrikSecurityCloud.Types
     public class InlineVars {
         public RscGqlVars CrawlObj { get; set; }
 
+        public RscGqlVars CrawlObjConnection { get; set; }
+
         public RscGqlVars FileResultConnection { get; set; }
 
 
@@ -143,6 +145,14 @@ namespace RubrikSecurityCloud.Types
                 };
             this.CrawlObj =
                 new RscGqlVars(null, crawlObjArgs, null, true);
+            Tuple<string, string>[] crawlObjConnectionArgs = {
+                    Tuple.Create("first", "Int"),
+                    Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
+                };
+            this.CrawlObjConnection =
+                new RscGqlVars(null, crawlObjConnectionArgs, null, true);
             Tuple<string, string>[] fileResultConnectionArgs = {
                     Tuple.Create("first", "Int"),
                     Tuple.Create("after", "String"),
@@ -436,7 +446,7 @@ namespace RubrikSecurityCloud.Types
                 if (conf.Flat) {
                     s += conf.Prefix + fspec;
                 } else {
-                    s += ind + "crawlObjConnection" + " " + "{\n" + fspec + ind + "}\n" ;
+                    s += ind + "crawlObjConnection" + "\n(" + this.Vars.CrawlObjConnection.ToInlineArguments() + ")\n" + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }

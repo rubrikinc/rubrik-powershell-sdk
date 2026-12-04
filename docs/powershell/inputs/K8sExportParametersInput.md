@@ -29,7 +29,8 @@ Specifies the run strategy of the exported virtual machine.
 The UUID of the target Kubernetes cluster to which the resources should be exported.
 - shouldDeleteNamespaceIfExportFailed: System.Boolean
   - Supported in v9.1+
-Specifies whether to delete exported namespace if the export failed. By default, this value is false.
+v9.1-v9.5: Specifies whether to delete exported namespace if the export failed. By default, this value is false.
+v9.6+: Specifies whether to delete exported namespace if the export failed. By default, this value is false. Requires the kupr service account to have delete permission on namespaces; the shipped ClusterRole does not grant it, in which case a Warning event is recorded and the namespace is kept. Only namespaces created by this job are deleted.
 - ignoreErrors: System.Boolean
   - Supported in v9.0+
 Specifies whether to ignore errors during the export operation. By default, this value is false.

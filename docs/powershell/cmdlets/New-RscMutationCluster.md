@@ -31,6 +31,12 @@ Start an asynchronous job to create an instance of PostgreSQL database cluster.
 
 - There is a single argument of type AddPostgreSqlDbClusterInput.
 - Returns AddPostgreSqlDbClusterReply.
+### bulkrotateclusterencryptionkey
+Schedules a one-time data-at-rest encryption key rotation on several Rubrik clusters and
+returns its job ID and task chain ID. The target key type must be TPM or KMIP.
+
+- There is a single argument of type BulkRotateClusterEncryptionKeyInput.
+- Returns BulkRotateClusterEncryptionKeyReply.
 ### deleteclusterroute
 Delete an existing route
 
@@ -71,7 +77,8 @@ Connects an Exocompute cluster to RSC and retrieves the Kubernetes configuration
 - There is a single argument of type ExocomputeClusterConnectInput.
 - Returns ExocomputeClusterConnectReply.
 ### generateclusterregistrationtoken
-Generate a JWT that can be used to register clusters with Rubrik. If ManagedByRubrikArg is not given, the product type is inferred automatically.
+Generates a token (JWT) that registers a Rubrik cluster with this account. When the input does not say
+whether Rubrik manages the cluster, the product type is inferred.
 
 - There is a single argument of type GenerateClusterRegistrationTokenInput.
 - Returns ClusterRegistrationToken.
@@ -88,6 +95,11 @@ Start an asynchronous job to update the properties of the PostgreSQL database cl
 
 - There is a single argument of type PatchPostgresDbClusterInput.
 - Returns PatchPostgresDbClusterResponse.
+### pauseclusteralerts
+Pauses email and webhook alert notifications for a Rubrik cluster until unpauseClusterAlerts is called; the pause has no expiry. Pausing a paused cluster keeps it paused, and areClusterAlertsPaused reads the state.
+
+- There is a single argument of type PauseClusterAlertsInput.
+- Returns System.String.
 ### pitrestorepostgresqldb
 Point-in-time recovery of the specified PostgreSQL database cluster to host
 
@@ -139,7 +151,7 @@ Replace a removed node with a new node.
 - There is a single argument of type ReplaceClusterNodeInput.
 - Returns ReplaceClusterNodeReply.
 ### requestpersistentexo
-Requests a persistent Exocompute clusters for a region configuration in a cloud account.
+Requests a persistent Exocompute cluster for a region configuration in a cloud account.
 
 - There is a single argument of type RequestPersistentExoclusterInput.
 - Returns RequestPersistentExoclusterReply.
@@ -170,6 +182,12 @@ Updates the connection status of a missing cluster.
 
 - There is a single argument of type SetMissingClusterStatusInput.
 - Returns SetMissingClusterStatusReply.
+### syncrotateclusterencryptionkey
+Starts a one-time data-at-rest encryption key rotation on one Rubrik cluster and returns
+the cluster job ID. Shared clusters are not supported.
+
+- There is a single argument of type SyncRotateClusterEncryptionKeyInput.
+- Returns System.String.
 ### takeondemandpostgresqldbclustersnapshot
 Create an on-demand snapshot for the PostgreSQL database cluster
 
@@ -178,6 +196,11 @@ Initiates a job to take an on-demand snapshot of a specified PostgreSQL database
 
 - There is a single argument of type TakeOnDemandPostgreSQLDbClusterSnapshotInput.
 - Returns AsyncRequestStatus.
+### unpauseclusteralerts
+Resumes alert notifications for a Rubrik cluster paused with pauseClusterAlerts, for events and audits that arrive after the call. Unpausing a cluster that is not paused has no effect.
+
+- There is a single argument of type UnpauseClusterAlertsInput.
+- Returns System.String.
 ### updateclusterdefaultaddress
 Update the default address of a Rubrik cluster.
 

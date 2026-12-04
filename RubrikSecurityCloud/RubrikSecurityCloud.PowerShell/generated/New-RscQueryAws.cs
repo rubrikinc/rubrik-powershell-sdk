@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 38
+    /// Create a new RscQuery object for any of the 50
     /// operations in the 'AWS' API domain:
-    /// ArtifactsToDelete, AvailabilityZonesByRegion, BatchSupportedRdsDatabaseInstanceClasses, CdmVersions, CloudAccountConfigs, CloudAccountListSecurityGroups, CloudAccountListSubnets, CloudAccountListVpcs, CloudAccountWithFeatures, CloudAccountsWithFeatures, DbParameterGroupsByRegion, DbSubnetGroupsByRegion, Ec2InstanceTypesByRegion, Ec2KeyPairsByRegion, EligibleAccountsForMigrationToOrg, ExocomputeConfigs, ExocomputeGetClusterConnectionInfo, InstanceProfileNames, IsS3BucketNameAvailable, KmsEncryptionKeysByRegion, LatestPermissionsByPermissionsGroup, MarketplaceSubscriptionInfo, OptionGroupsByRegion, PermissionDiff, PermissionPolicies, RdsInstanceDetails, RegionDetails, Regions, S3BucketStateForRecovery, S3Buckets, S3BucketsDetails, SupportedEksVersions, SupportedRdsDatabaseInstanceClasses, TrustPolicy, ValidateCreateClusterInput, ValidatePermissions, Vpcs, or VpcsByRegion.
+    /// ArtifactsToDelete, AvailabilityZonesByRegion, BatchSupportedRdsDatabaseInstanceClasses, CdmVersions, CloudAccountConfigs, CloudAccountListKMSKeys, CloudAccountListSecurityGroups, CloudAccountListSubnets, CloudAccountListVpcs, CloudAccountWithFeatures, CloudAccountsFeaturesWithExoConfigs, CloudAccountsWithFeatures, DbParameterGroupsByRegion, DbSubnetGroupsByRegion, Ec2DedicatedHostsByRegion, Ec2InstanceTypesByRegion, Ec2InstanceTypesFromByAz, Ec2KeyPairsByRegion, EligibleAccountsForMigrationToOrg, ExocomputeConfigs, ExocomputeGetClusterConnectionInfo, ExocomputeKmsMappingStatus, GetCustomerOrg, GetSecretRegionEnabledState, InstanceProfileNames, IsS3BucketNameAvailable, KeyIdsInKms, KmsEncryptionKeysByRegion, KmsRegions, LatestPermissionsByPermissionsGroup, ListOrgChildren, MarketplaceSubscriptionInfo, OptionGroupsByRegion, OrgEnabledFeatures, OrgsForCloudType, PermissionDiff, PermissionPolicies, RdsInstanceDetails, RegionDetails, Regions, S3BucketStateForRecovery, S3Buckets, S3BucketsDetails, SupportedEksVersions, SupportedRdsDatabaseInstanceClasses, TrustPolicy, ValidateCreateClusterInput, ValidatePermissions, Vpcs, or VpcsByRegion.
     /// </summary>
     /// <description>
     /// New-RscQueryAws creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 38 operations
+    /// There are 50 operations
     /// in the 'AWS' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: ArtifactsToDelete, AvailabilityZonesByRegion, BatchSupportedRdsDatabaseInstanceClasses, CdmVersions, CloudAccountConfigs, CloudAccountListSecurityGroups, CloudAccountListSubnets, CloudAccountListVpcs, CloudAccountWithFeatures, CloudAccountsWithFeatures, DbParameterGroupsByRegion, DbSubnetGroupsByRegion, Ec2InstanceTypesByRegion, Ec2KeyPairsByRegion, EligibleAccountsForMigrationToOrg, ExocomputeConfigs, ExocomputeGetClusterConnectionInfo, InstanceProfileNames, IsS3BucketNameAvailable, KmsEncryptionKeysByRegion, LatestPermissionsByPermissionsGroup, MarketplaceSubscriptionInfo, OptionGroupsByRegion, PermissionDiff, PermissionPolicies, RdsInstanceDetails, RegionDetails, Regions, S3BucketStateForRecovery, S3Buckets, S3BucketsDetails, SupportedEksVersions, SupportedRdsDatabaseInstanceClasses, TrustPolicy, ValidateCreateClusterInput, ValidatePermissions, Vpcs, or VpcsByRegion.
+    /// one of: ArtifactsToDelete, AvailabilityZonesByRegion, BatchSupportedRdsDatabaseInstanceClasses, CdmVersions, CloudAccountConfigs, CloudAccountListKMSKeys, CloudAccountListSecurityGroups, CloudAccountListSubnets, CloudAccountListVpcs, CloudAccountWithFeatures, CloudAccountsFeaturesWithExoConfigs, CloudAccountsWithFeatures, DbParameterGroupsByRegion, DbSubnetGroupsByRegion, Ec2DedicatedHostsByRegion, Ec2InstanceTypesByRegion, Ec2InstanceTypesFromByAz, Ec2KeyPairsByRegion, EligibleAccountsForMigrationToOrg, ExocomputeConfigs, ExocomputeGetClusterConnectionInfo, ExocomputeKmsMappingStatus, GetCustomerOrg, GetSecretRegionEnabledState, InstanceProfileNames, IsS3BucketNameAvailable, KeyIdsInKms, KmsEncryptionKeysByRegion, KmsRegions, LatestPermissionsByPermissionsGroup, ListOrgChildren, MarketplaceSubscriptionInfo, OptionGroupsByRegion, OrgEnabledFeatures, OrgsForCloudType, PermissionDiff, PermissionPolicies, RdsInstanceDetails, RegionDetails, Regions, S3BucketStateForRecovery, S3Buckets, S3BucketsDetails, SupportedEksVersions, SupportedRdsDatabaseInstanceClasses, TrustPolicy, ValidateCreateClusterInput, ValidatePermissions, Vpcs, or VpcsByRegion.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -259,6 +259,38 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the CloudAccountListKMSKeys operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: CloudAccountListKMSKeys
+    /// 
+    /// $query = New-RscQueryAws -Operation CloudAccountListKMSKeys
+    /// 
+    /// # REQUIRED
+    /// $query.Var.cloudAccountUuid = $someString
+    /// # REQUIRED
+    /// $query.Var.feature = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+    /// # REQUIRED
+    /// $query.Var.region = $someAwsRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsRegion]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AwsCloudAccountListKmsKeysResponse
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the CloudAccountListSecurityGroups operation
     /// of the 'AWS' API domain.
     /// <code>
@@ -396,6 +428,57 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the CloudAccountsFeaturesWithExoConfigs operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: CloudAccountsFeaturesWithExoConfigs
+    /// 
+    /// $query = New-RscQueryAws -Operation CloudAccountsFeaturesWithExoConfigs
+    /// 
+    /// # REQUIRED
+    /// $query.Var.awsCloudAccountsArg = @{
+    /// 	# REQUIRED
+    /// 	feature = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+    /// 	# REQUIRED
+    /// 	statusFilters = @(
+    /// 		$someCloudAccountStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountStatus]) for enum values.
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	columnSearchFilter = $someString
+    /// 	# OPTIONAL
+    /// 	featuresToFilterOut = @(
+    /// 		$someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	operation = $someOperation # Call [Enum]::GetValues([RubrikSecurityCloud.Types.Operation]) for enum values.
+    /// 	# OPTIONAL
+    /// 	includeInternalFeatures = $someBoolean
+    /// 	# OPTIONAL
+    /// 	serviceTypeFilter = @(
+    /// 		$someAwsCloudAccountServiceType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsCloudAccountServiceType]) for enum values.
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	awsAdminAccountFilter = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;AwsCloudAccountFeaturesWithExoConfigs&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the CloudAccountsWithFeatures operation
     /// of the 'AWS' API domain.
     /// <code>
@@ -469,6 +552,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $query.Var.dbEngineVersion = $someString
     /// # OPTIONAL
     /// $query.Var.rdsType = $someAwsNativeRdsType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRdsType]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.snapshotId = $someString
     /// 
     /// # Execute the query
     /// 
@@ -513,6 +598,44 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the Ec2DedicatedHostsByRegion operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: Ec2DedicatedHostsByRegion
+    /// 
+    /// $query = New-RscQueryAws -Operation Ec2DedicatedHostsByRegion
+    /// 
+    /// # REQUIRED
+    /// $query.Var.awsAccountRubrikId = $someString
+    /// # REQUIRED
+    /// $query.Var.region = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.availabilityZoneFilter = @(
+    /// 	$someString
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.stateFilter = @(
+    /// 	$someAwsNativeEc2DedicatedHostState # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeEc2DedicatedHostState]) for enum values.
+    /// )
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;AwsNativeEc2DedicatedHost&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the Ec2InstanceTypesByRegion operation
     /// of the 'AWS' API domain.
     /// <code>
@@ -537,6 +660,43 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: List&lt;AwsNativeEc2InstanceTypeOffering&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the Ec2InstanceTypesFromByAz operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: Ec2InstanceTypesFromByAz
+    /// 
+    /// $query = New-RscQueryAws -Operation Ec2InstanceTypesFromByAz
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	awsAccountRubrikId = $someString
+    /// 	# REQUIRED
+    /// 	region = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
+    /// 	# REQUIRED
+    /// 	availabilityZones = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GetEc2InstanceTypesByAzReply
     /// 
     /// 
     /// 
@@ -678,6 +838,95 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the ExocomputeKmsMappingStatus operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: ExocomputeKmsMappingStatus
+    /// 
+    /// $query = New-RscQueryAws -Operation ExocomputeKmsMappingStatus
+    /// 
+    /// # REQUIRED
+    /// $query.Var.applicationCloudAccountIds = @(
+    /// 	$someString
+    /// )
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AwsExocomputeKmsMappingStatusReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the GetCustomerOrg operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: GetCustomerOrg
+    /// 
+    /// $query = New-RscQueryAws -Operation GetCustomerOrg
+    /// 
+    /// # REQUIRED
+    /// $query.Var.awsOrganizationUuid = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AwsCustomerOrgReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the GetSecretRegionEnabledState operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: GetSecretRegionEnabledState
+    /// 
+    /// $query = New-RscQueryAws -Operation GetSecretRegionEnabledState
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	clusterUuid = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GetAwsSecretRegionEnabledStateReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the InstanceProfileNames operation
     /// of the 'AWS' API domain.
     /// <code>
@@ -740,6 +989,34 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the KeyIdsInKms operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: KeyIdsInKms
+    /// 
+    /// $query = New-RscQueryAws -Operation KeyIdsInKms
+    /// 
+    /// # REQUIRED
+    /// $query.Var.kmsKeyVaultId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;System.String&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the KmsEncryptionKeysByRegion operation
     /// of the 'AWS' API domain.
     /// <code>
@@ -772,6 +1049,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the KmsRegions operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: KmsRegions
+    /// 
+    /// $query = New-RscQueryAws -Operation KmsRegions
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ListAwsKmsRegionsReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the LatestPermissionsByPermissionsGroup operation
     /// of the 'AWS' API domain.
     /// <code>
@@ -796,6 +1100,55 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: List&lt;AwsFeaturePermissions&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the ListOrgChildren operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: ListOrgChildren
+    /// 
+    /// $query = New-RscQueryAws -Operation ListOrgChildren
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	orgUUID = $someString
+    /// 	# OPTIONAL
+    /// 	idPath = $someString
+    /// 	# OPTIONAL
+    /// 	displayPath = $someString
+    /// 	# OPTIONAL
+    /// 	searchPrefix = $someString
+    /// }
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someAwsOrgChildrenSortFields # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsOrgChildrenSortFields]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OrgEntityConnection
     /// 
     /// 
     /// 
@@ -878,6 +1231,96 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: List&lt;OptionGroup&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OrgEnabledFeatures operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: OrgEnabledFeatures
+    /// 
+    /// $query = New-RscQueryAws -Operation OrgEnabledFeatures
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	orgId = $someString
+    /// 	# REQUIRED
+    /// 	isMigrationFlow = $someBoolean
+    /// 	# OPTIONAL
+    /// 	newFeatures = @(
+    /// 		$someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	toBeDeletedFeatures = @(
+    /// 		$someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	awsCloudAccounts = @(
+    /// 		@{
+    /// 			# OPTIONAL
+    /// 			id = $someString
+    /// 			# OPTIONAL
+    /// 			nativeId = $someString
+    /// 			# OPTIONAL
+    /// 			accountName = $someString
+    /// 			# OPTIONAL
+    /// 			seamlessFlowEnabled = $someBoolean
+    /// 			# OPTIONAL
+    /// 			cloudType = $someAwsCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsCloudType]) for enum values.
+    /// 			# OPTIONAL
+    /// 			orgName = $someString
+    /// 			# OPTIONAL
+    /// 			outpostAwsNativeId = $someString
+    /// 			# OPTIONAL
+    /// 			orgId = $someString
+    /// 		}
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AwsOrgEnabledFeaturesReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OrgsForCloudType operation
+    /// of the 'AWS' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Aws
+    /// # API Operation: OrgsForCloudType
+    /// 
+    /// $query = New-RscQueryAws -Operation OrgsForCloudType
+    /// 
+    /// # REQUIRED
+    /// $query.Var.awsCloudType = $someAwsCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsCloudType]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AwsCustomerOrgsReply
     /// 
     /// 
     /// 
@@ -1181,6 +1624,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $query.Var.awsAccountRubrikId = $someString
     /// # OPTIONAL
     /// $query.Var.region = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.includeTags = $someBoolean
     /// 
     /// # Execute the query
     /// 
@@ -1662,24 +2107,36 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "BatchSupportedRdsDatabaseInstanceClasses",
                 "CdmVersions",
                 "CloudAccountConfigs",
+                "CloudAccountListKMSKeys",
                 "CloudAccountListSecurityGroups",
                 "CloudAccountListSubnets",
                 "CloudAccountListVpcs",
                 "CloudAccountWithFeatures",
+                "CloudAccountsFeaturesWithExoConfigs",
                 "CloudAccountsWithFeatures",
                 "DbParameterGroupsByRegion",
                 "DbSubnetGroupsByRegion",
+                "Ec2DedicatedHostsByRegion",
                 "Ec2InstanceTypesByRegion",
+                "Ec2InstanceTypesFromByAz",
                 "Ec2KeyPairsByRegion",
                 "EligibleAccountsForMigrationToOrg",
                 "ExocomputeConfigs",
                 "ExocomputeGetClusterConnectionInfo",
+                "ExocomputeKmsMappingStatus",
+                "GetCustomerOrg",
+                "GetSecretRegionEnabledState",
                 "InstanceProfileNames",
                 "IsS3BucketNameAvailable",
+                "KeyIdsInKms",
                 "KmsEncryptionKeysByRegion",
+                "KmsRegions",
                 "LatestPermissionsByPermissionsGroup",
+                "ListOrgChildren",
                 "MarketplaceSubscriptionInfo",
                 "OptionGroupsByRegion",
+                "OrgEnabledFeatures",
+                "OrgsForCloudType",
                 "PermissionDiff",
                 "PermissionPolicies",
                 "RdsInstanceDetails",
@@ -1725,6 +2182,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "CloudAccountConfigs":
                         this.ProcessRecord_CloudAccountConfigs();
                         break;
+                    case "CloudAccountListKMSKeys":
+                        this.ProcessRecord_CloudAccountListKMSKeys();
+                        break;
                     case "CloudAccountListSecurityGroups":
                         this.ProcessRecord_CloudAccountListSecurityGroups();
                         break;
@@ -1737,6 +2197,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "CloudAccountWithFeatures":
                         this.ProcessRecord_CloudAccountWithFeatures();
                         break;
+                    case "CloudAccountsFeaturesWithExoConfigs":
+                        this.ProcessRecord_CloudAccountsFeaturesWithExoConfigs();
+                        break;
                     case "CloudAccountsWithFeatures":
                         this.ProcessRecord_CloudAccountsWithFeatures();
                         break;
@@ -1746,8 +2209,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "DbSubnetGroupsByRegion":
                         this.ProcessRecord_DbSubnetGroupsByRegion();
                         break;
+                    case "Ec2DedicatedHostsByRegion":
+                        this.ProcessRecord_Ec2DedicatedHostsByRegion();
+                        break;
                     case "Ec2InstanceTypesByRegion":
                         this.ProcessRecord_Ec2InstanceTypesByRegion();
+                        break;
+                    case "Ec2InstanceTypesFromByAz":
+                        this.ProcessRecord_Ec2InstanceTypesFromByAz();
                         break;
                     case "Ec2KeyPairsByRegion":
                         this.ProcessRecord_Ec2KeyPairsByRegion();
@@ -1761,23 +2230,47 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "ExocomputeGetClusterConnectionInfo":
                         this.ProcessRecord_ExocomputeGetClusterConnectionInfo();
                         break;
+                    case "ExocomputeKmsMappingStatus":
+                        this.ProcessRecord_ExocomputeKmsMappingStatus();
+                        break;
+                    case "GetCustomerOrg":
+                        this.ProcessRecord_GetCustomerOrg();
+                        break;
+                    case "GetSecretRegionEnabledState":
+                        this.ProcessRecord_GetSecretRegionEnabledState();
+                        break;
                     case "InstanceProfileNames":
                         this.ProcessRecord_InstanceProfileNames();
                         break;
                     case "IsS3BucketNameAvailable":
                         this.ProcessRecord_IsS3BucketNameAvailable();
                         break;
+                    case "KeyIdsInKms":
+                        this.ProcessRecord_KeyIdsInKms();
+                        break;
                     case "KmsEncryptionKeysByRegion":
                         this.ProcessRecord_KmsEncryptionKeysByRegion();
                         break;
+                    case "KmsRegions":
+                        this.ProcessRecord_KmsRegions();
+                        break;
                     case "LatestPermissionsByPermissionsGroup":
                         this.ProcessRecord_LatestPermissionsByPermissionsGroup();
+                        break;
+                    case "ListOrgChildren":
+                        this.ProcessRecord_ListOrgChildren();
                         break;
                     case "MarketplaceSubscriptionInfo":
                         this.ProcessRecord_MarketplaceSubscriptionInfo();
                         break;
                     case "OptionGroupsByRegion":
                         this.ProcessRecord_OptionGroupsByRegion();
+                        break;
+                    case "OrgEnabledFeatures":
+                        this.ProcessRecord_OrgEnabledFeatures();
+                        break;
+                    case "OrgsForCloudType":
+                        this.ProcessRecord_OrgsForCloudType();
                         break;
                     case "PermissionDiff":
                         this.ProcessRecord_PermissionDiff();
@@ -1880,6 +2373,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // AwsCloudAccountListKMSKeys.
+        internal void ProcessRecord_CloudAccountListKMSKeys()
+        {
+            this._logger.name += " -CloudAccountListKMSKeys";
+            // Create new graphql operation AwsCloudAccountListKMSKeys
+            InitQueryAwsCloudAccountListKmsKeys();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // awsCloudAccountListSecurityGroups.
         internal void ProcessRecord_CloudAccountListSecurityGroups()
         {
@@ -1916,6 +2418,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // allAwsCloudAccountsFeaturesWithExoConfigs.
+        internal void ProcessRecord_CloudAccountsFeaturesWithExoConfigs()
+        {
+            this._logger.name += " -CloudAccountsFeaturesWithExoConfigs";
+            // Create new graphql operation allAwsCloudAccountsFeaturesWithExoConfigs
+            InitQueryAllAwsCloudAccountsFeaturesWithExoConfigs();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // allAwsCloudAccountsWithFeatures.
         internal void ProcessRecord_CloudAccountsWithFeatures()
         {
@@ -1943,12 +2454,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // allEc2DedicatedHostsByRegionFromAws.
+        internal void ProcessRecord_Ec2DedicatedHostsByRegion()
+        {
+            this._logger.name += " -Ec2DedicatedHostsByRegion";
+            // Create new graphql operation allEc2DedicatedHostsByRegionFromAws
+            InitQueryAllEc2DedicatedHostsByRegionFromAws();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // allEc2InstanceTypesByRegionFromAws.
         internal void ProcessRecord_Ec2InstanceTypesByRegion()
         {
             this._logger.name += " -Ec2InstanceTypesByRegion";
             // Create new graphql operation allEc2InstanceTypesByRegionFromAws
             InitQueryAllEc2InstanceTypesByRegionFromAws();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // ec2InstanceTypesFromAwsByAz.
+        internal void ProcessRecord_Ec2InstanceTypesFromByAz()
+        {
+            this._logger.name += " -Ec2InstanceTypesFromByAz";
+            // Create new graphql operation ec2InstanceTypesFromAwsByAz
+            InitQueryEc2InstanceTypesFromAwsByAz();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1988,6 +2517,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // awsExocomputeKmsMappingStatus.
+        internal void ProcessRecord_ExocomputeKmsMappingStatus()
+        {
+            this._logger.name += " -ExocomputeKmsMappingStatus";
+            // Create new graphql operation awsExocomputeKmsMappingStatus
+            InitQueryAwsExocomputeKmsMappingStatus();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // getAwsCustomerOrg.
+        internal void ProcessRecord_GetCustomerOrg()
+        {
+            this._logger.name += " -GetCustomerOrg";
+            // Create new graphql operation getAwsCustomerOrg
+            InitQueryGetAwsCustomerOrg();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // getAwsSecretRegionEnabledState.
+        internal void ProcessRecord_GetSecretRegionEnabledState()
+        {
+            this._logger.name += " -GetSecretRegionEnabledState";
+            // Create new graphql operation getAwsSecretRegionEnabledState
+            InitQueryGetAwsSecretRegionEnabledState();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // allAwsInstanceProfileNames.
         internal void ProcessRecord_InstanceProfileNames()
         {
@@ -2006,6 +2562,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // keyIdsInAwsKms.
+        internal void ProcessRecord_KeyIdsInKms()
+        {
+            this._logger.name += " -KeyIdsInKms";
+            // Create new graphql operation keyIdsInAwsKms
+            InitQueryKeyIdsInAwsKms();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // allKmsEncryptionKeysByRegionFromAws.
         internal void ProcessRecord_KmsEncryptionKeysByRegion()
         {
@@ -2015,12 +2580,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // awsKmsRegions.
+        internal void ProcessRecord_KmsRegions()
+        {
+            this._logger.name += " -KmsRegions";
+            // Create new graphql operation awsKmsRegions
+            InitQueryAwsKmsRegions();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // allAWSLatestPermissionsByPermissionsGroup.
         internal void ProcessRecord_LatestPermissionsByPermissionsGroup()
         {
             this._logger.name += " -LatestPermissionsByPermissionsGroup";
             // Create new graphql operation allAWSLatestPermissionsByPermissionsGroup
             InitQueryAllAwsLatestPermissionsByPermissionsGroup();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // listAwsOrgChildren.
+        internal void ProcessRecord_ListOrgChildren()
+        {
+            this._logger.name += " -ListOrgChildren";
+            // Create new graphql operation listAwsOrgChildren
+            InitQueryListAwsOrgChildren();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -2039,6 +2622,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -OptionGroupsByRegion";
             // Create new graphql operation allOptionGroupsByRegionFromAws
             InitQueryAllOptionGroupsByRegionFromAws();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // awsOrgEnabledFeatures.
+        internal void ProcessRecord_OrgEnabledFeatures()
+        {
+            this._logger.name += " -OrgEnabledFeatures";
+            // Create new graphql operation awsOrgEnabledFeatures
+            InitQueryAwsOrgEnabledFeatures();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // allAWSOrgsForCloudType.
+        internal void ProcessRecord_OrgsForCloudType()
+        {
+            this._logger.name += " -OrgsForCloudType";
+            // Create new graphql operation allAWSOrgsForCloudType
+            InitQueryAllAwsOrgsForCloudType();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -2324,6 +2925,32 @@ $query.Var.awsCloudAccountsArg = @{
         }
 
         // Create new GraphQL Query:
+        // AwsCloudAccountListKMSKeys(cloudAccountUuid: UUID!, feature: CloudAccountFeature!, region: AwsRegion!): AwsCloudAccountListKMSKeysResponse!
+        internal void InitQueryAwsCloudAccountListKmsKeys()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("cloudAccountUuid", "UUID!"),
+                Tuple.Create("feature", "CloudAccountFeature!"),
+                Tuple.Create("region", "AwsRegion!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAwsCloudAccountListKmsKeys",
+                "($cloudAccountUuid: UUID!,$feature: CloudAccountFeature!,$region: AwsRegion!)",
+                "AwsCloudAccountListKmsKeysResponse",
+                Query.AwsCloudAccountListKmsKeys,
+                Query.AwsCloudAccountListKmsKeysFieldSpec,
+                @"# REQUIRED
+$query.Var.cloudAccountUuid = $someString
+# REQUIRED
+$query.Var.feature = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+# REQUIRED
+$query.Var.region = $someAwsRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsRegion]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
         // awsCloudAccountListSecurityGroups(
         //     cloudAccountUuid: UUID!
         //     feature: CloudAccountFeature!
@@ -2448,6 +3075,49 @@ $query.Var.awsCloudAccountArg = @{
         }
 
         // Create new GraphQL Query:
+        // allAwsCloudAccountsFeaturesWithExoConfigs(awsCloudAccountsArg: AwsCloudAccountsWithFeaturesInput!): [AwsCloudAccountFeaturesWithExoConfigs!]!
+        internal void InitQueryAllAwsCloudAccountsFeaturesWithExoConfigs()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("awsCloudAccountsArg", "AwsCloudAccountsWithFeaturesInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllAwsCloudAccountsFeaturesWithExoConfigs",
+                "($awsCloudAccountsArg: AwsCloudAccountsWithFeaturesInput!)",
+                "List<AwsCloudAccountFeaturesWithExoConfigs>",
+                Query.AllAwsCloudAccountsFeaturesWithExoConfigs,
+                Query.AllAwsCloudAccountsFeaturesWithExoConfigsFieldSpec,
+                @"# REQUIRED
+$query.Var.awsCloudAccountsArg = @{
+	# REQUIRED
+	feature = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+	# REQUIRED
+	statusFilters = @(
+		$someCloudAccountStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountStatus]) for enum values.
+	)
+	# OPTIONAL
+	columnSearchFilter = $someString
+	# OPTIONAL
+	featuresToFilterOut = @(
+		$someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+	)
+	# OPTIONAL
+	operation = $someOperation # Call [Enum]::GetValues([RubrikSecurityCloud.Types.Operation]) for enum values.
+	# OPTIONAL
+	includeInternalFeatures = $someBoolean
+	# OPTIONAL
+	serviceTypeFilter = @(
+		$someAwsCloudAccountServiceType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsCloudAccountServiceType]) for enum values.
+	)
+	# OPTIONAL
+	awsAdminAccountFilter = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
         // allAwsCloudAccountsWithFeatures(awsCloudAccountsArg: AwsCloudAccountsWithFeaturesInput!): [AwsCloudAccountWithFeatures!]!
         internal void InitQueryAllAwsCloudAccountsWithFeatures()
         {
@@ -2497,6 +3167,7 @@ $query.Var.awsCloudAccountsArg = @{
         //     dbEngine: AwsNativeRdsDbEngine!
         //     dbEngineVersion: String!
         //     rdsType: AwsNativeRdsType
+        //     snapshotId: String
         //   ): [DbParameterGroup!]!
         internal void InitQueryAllDbParameterGroupsByRegionFromAws()
         {
@@ -2506,12 +3177,13 @@ $query.Var.awsCloudAccountsArg = @{
                 Tuple.Create("dbEngine", "AwsNativeRdsDbEngine!"),
                 Tuple.Create("dbEngineVersion", "String!"),
                 Tuple.Create("rdsType", "AwsNativeRdsType"),
+                Tuple.Create("snapshotId", "String"),
             };
             Initialize(
                 argDefs,
                 "query",
                 "QueryAllDbParameterGroupsByRegionFromAws",
-                "($awsAccountRubrikId: UUID!,$region: AwsNativeRegion!,$dbEngine: AwsNativeRdsDbEngine!,$dbEngineVersion: String!,$rdsType: AwsNativeRdsType)",
+                "($awsAccountRubrikId: UUID!,$region: AwsNativeRegion!,$dbEngine: AwsNativeRdsDbEngine!,$dbEngineVersion: String!,$rdsType: AwsNativeRdsType,$snapshotId: String)",
                 "List<DbParameterGroup>",
                 Query.AllDbParameterGroupsByRegionFromAws,
                 Query.AllDbParameterGroupsByRegionFromAwsFieldSpec,
@@ -2524,7 +3196,9 @@ $query.Var.dbEngine = $someAwsNativeRdsDbEngine # Call [Enum]::GetValues([Rubrik
 # REQUIRED
 $query.Var.dbEngineVersion = $someString
 # OPTIONAL
-$query.Var.rdsType = $someAwsNativeRdsType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRdsType]) for enum values."
+$query.Var.rdsType = $someAwsNativeRdsType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRdsType]) for enum values.
+# OPTIONAL
+$query.Var.snapshotId = $someString"
             );
         }
 
@@ -2552,6 +3226,44 @@ $query.Var.region = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurit
         }
 
         // Create new GraphQL Query:
+        // allEc2DedicatedHostsByRegionFromAws(
+        //     awsAccountRubrikId: UUID!
+        //     region: AwsNativeRegion!
+        //     availabilityZoneFilter: [String!]
+        //     stateFilter: [AwsNativeEc2DedicatedHostState!]
+        //   ): [AwsNativeEc2DedicatedHost!]!
+        internal void InitQueryAllEc2DedicatedHostsByRegionFromAws()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("awsAccountRubrikId", "UUID!"),
+                Tuple.Create("region", "AwsNativeRegion!"),
+                Tuple.Create("availabilityZoneFilter", "[String!]"),
+                Tuple.Create("stateFilter", "[AwsNativeEc2DedicatedHostState!]"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllEc2DedicatedHostsByRegionFromAws",
+                "($awsAccountRubrikId: UUID!,$region: AwsNativeRegion!,$availabilityZoneFilter: [String!],$stateFilter: [AwsNativeEc2DedicatedHostState!])",
+                "List<AwsNativeEc2DedicatedHost>",
+                Query.AllEc2DedicatedHostsByRegionFromAws,
+                Query.AllEc2DedicatedHostsByRegionFromAwsFieldSpec,
+                @"# REQUIRED
+$query.Var.awsAccountRubrikId = $someString
+# REQUIRED
+$query.Var.region = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
+# OPTIONAL
+$query.Var.availabilityZoneFilter = @(
+	$someString
+)
+# OPTIONAL
+$query.Var.stateFilter = @(
+	$someAwsNativeEc2DedicatedHostState # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeEc2DedicatedHostState]) for enum values.
+)"
+            );
+        }
+
+        // Create new GraphQL Query:
         // allEc2InstanceTypesByRegionFromAws(awsAccountRubrikId: UUID!, region: AwsNativeRegion!, outpostArn: String): [AwsNativeEc2InstanceTypeOffering!]!
         internal void InitQueryAllEc2InstanceTypesByRegionFromAws()
         {
@@ -2574,6 +3286,35 @@ $query.Var.awsAccountRubrikId = $someString
 $query.Var.region = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
 # OPTIONAL
 $query.Var.outpostArn = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // ec2InstanceTypesFromAwsByAz(input: GetEc2InstanceTypesByAzReq!): GetEc2InstanceTypesByAzReply!
+        internal void InitQueryEc2InstanceTypesFromAwsByAz()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GetEc2InstanceTypesByAzReq!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryEc2InstanceTypesFromAwsByAz",
+                "($input: GetEc2InstanceTypesByAzReq!)",
+                "GetEc2InstanceTypesByAzReply",
+                Query.Ec2InstanceTypesFromAwsByAz,
+                Query.Ec2InstanceTypesFromAwsByAzFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	awsAccountRubrikId = $someString
+	# REQUIRED
+	region = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
+	# REQUIRED
+	availabilityZones = @(
+		$someString
+	)
+}"
             );
         }
 
@@ -2691,6 +3432,71 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Query:
+        // awsExocomputeKmsMappingStatus(applicationCloudAccountIds: [UUID!]!): AwsExocomputeKmsMappingStatusReply!
+        internal void InitQueryAwsExocomputeKmsMappingStatus()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("applicationCloudAccountIds", "[UUID!]!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAwsExocomputeKmsMappingStatus",
+                "($applicationCloudAccountIds: [UUID!]!)",
+                "AwsExocomputeKmsMappingStatusReply",
+                Query.AwsExocomputeKmsMappingStatus,
+                Query.AwsExocomputeKmsMappingStatusFieldSpec,
+                @"# REQUIRED
+$query.Var.applicationCloudAccountIds = @(
+	$someString
+)"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // getAwsCustomerOrg(awsOrganizationUuid: UUID!): AwsCustomerOrgReply!
+        internal void InitQueryGetAwsCustomerOrg()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("awsOrganizationUuid", "UUID!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGetAwsCustomerOrg",
+                "($awsOrganizationUuid: UUID!)",
+                "AwsCustomerOrgReply",
+                Query.GetAwsCustomerOrg,
+                Query.GetAwsCustomerOrgFieldSpec,
+                @"# REQUIRED
+$query.Var.awsOrganizationUuid = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // getAwsSecretRegionEnabledState(input: GetAwsSecretRegionEnabledStateInput!): GetAwsSecretRegionEnabledStateReply!
+        internal void InitQueryGetAwsSecretRegionEnabledState()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GetAwsSecretRegionEnabledStateInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGetAwsSecretRegionEnabledState",
+                "($input: GetAwsSecretRegionEnabledStateInput!)",
+                "GetAwsSecretRegionEnabledStateReply",
+                Query.GetAwsSecretRegionEnabledState,
+                Query.GetAwsSecretRegionEnabledStateFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	clusterUuid = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
         // allAwsInstanceProfileNames(cloudAccountId: String!, region: String!): [String!]!
         internal void InitQueryAllAwsInstanceProfileNames()
         {
@@ -2740,6 +3546,26 @@ $query.Var.feature = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSe
         }
 
         // Create new GraphQL Query:
+        // keyIdsInAwsKms(kmsKeyVaultId: UUID!): [String!]!
+        internal void InitQueryKeyIdsInAwsKms()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("kmsKeyVaultId", "UUID!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryKeyIdsInAwsKms",
+                "($kmsKeyVaultId: UUID!)",
+                "List<System.String>",
+                Query.KeyIdsInAwsKms,
+                Query.KeyIdsInAwsKmsFieldSpec,
+                @"# REQUIRED
+$query.Var.kmsKeyVaultId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
         // allKmsEncryptionKeysByRegionFromAws(awsAccountRubrikId: UUID!, region: AwsNativeRegion!, feature: CloudAccountFeature): [KmsEncryptionKey!]!
         internal void InitQueryAllKmsEncryptionKeysByRegionFromAws()
         {
@@ -2766,6 +3592,24 @@ $query.Var.feature = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSe
         }
 
         // Create new GraphQL Query:
+        // awsKmsRegions: ListAwsKmsRegionsReply!
+        internal void InitQueryAwsKmsRegions()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAwsKmsRegions",
+                "",
+                "ListAwsKmsRegionsReply",
+                Query.AwsKmsRegions,
+                Query.AwsKmsRegionsFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Query:
         // allAWSLatestPermissionsByPermissionsGroup(features: [CloudAccountFeature!]!, serviceType: AwsCloudAccountServiceType): [AwsFeaturePermissions!]!
         internal void InitQueryAllAwsLatestPermissionsByPermissionsGroup()
         {
@@ -2787,6 +3631,61 @@ $query.Var.features = @(
 )
 # OPTIONAL
 $query.Var.serviceType = $someAwsCloudAccountServiceType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsCloudAccountServiceType]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // listAwsOrgChildren(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     input: ListAwsOrgChildrenInput!
+        //     sortBy: AwsOrgChildrenSortFields
+        //     sortOrder: SortOrder
+        //   ): OrgEntityConnection!
+        internal void InitQueryListAwsOrgChildren()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("input", "ListAwsOrgChildrenInput!"),
+                Tuple.Create("sortBy", "AwsOrgChildrenSortFields"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryListAwsOrgChildren",
+                "($first: Int,$after: String,$last: Int,$before: String,$input: ListAwsOrgChildrenInput!,$sortBy: AwsOrgChildrenSortFields,$sortOrder: SortOrder)",
+                "OrgEntityConnection",
+                Query.ListAwsOrgChildren,
+                Query.ListAwsOrgChildrenFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	orgUUID = $someString
+	# OPTIONAL
+	idPath = $someString
+	# OPTIONAL
+	displayPath = $someString
+	# OPTIONAL
+	searchPrefix = $someString
+}
+# OPTIONAL
+$query.Var.sortBy = $someAwsOrgChildrenSortFields # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsOrgChildrenSortFields]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
             );
         }
 
@@ -2863,6 +3762,80 @@ $query.Var.dbEngine = $someAwsNativeRdsDbEngine # Call [Enum]::GetValues([Rubrik
 $query.Var.majorEngineVersion = $someString
 # REQUIRED
 $query.Var.dbEngineVersion = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // awsOrgEnabledFeatures(input: GetAwsOrgFeaturesInput!): AwsOrgEnabledFeaturesReply!
+        internal void InitQueryAwsOrgEnabledFeatures()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GetAwsOrgFeaturesInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAwsOrgEnabledFeatures",
+                "($input: GetAwsOrgFeaturesInput!)",
+                "AwsOrgEnabledFeaturesReply",
+                Query.AwsOrgEnabledFeatures,
+                Query.AwsOrgEnabledFeaturesFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	orgId = $someString
+	# REQUIRED
+	isMigrationFlow = $someBoolean
+	# OPTIONAL
+	newFeatures = @(
+		$someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+	)
+	# OPTIONAL
+	toBeDeletedFeatures = @(
+		$someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+	)
+	# OPTIONAL
+	awsCloudAccounts = @(
+		@{
+			# OPTIONAL
+			id = $someString
+			# OPTIONAL
+			nativeId = $someString
+			# OPTIONAL
+			accountName = $someString
+			# OPTIONAL
+			seamlessFlowEnabled = $someBoolean
+			# OPTIONAL
+			cloudType = $someAwsCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsCloudType]) for enum values.
+			# OPTIONAL
+			orgName = $someString
+			# OPTIONAL
+			outpostAwsNativeId = $someString
+			# OPTIONAL
+			orgId = $someString
+		}
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // allAWSOrgsForCloudType(awsCloudType: AwsCloudType!): AwsCustomerOrgsReply!
+        internal void InitQueryAllAwsOrgsForCloudType()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("awsCloudType", "AwsCloudType!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllAwsOrgsForCloudType",
+                "($awsCloudType: AwsCloudType!)",
+                "AwsCustomerOrgsReply",
+                Query.AllAwsOrgsForCloudType,
+                Query.AllAwsOrgsForCloudTypeFieldSpec,
+                @"# REQUIRED
+$query.Var.awsCloudType = $someAwsCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsCloudType]) for enum values."
             );
         }
 
@@ -3108,25 +4081,28 @@ $query.Var.awsAccountRubrikId = $someString"
         }
 
         // Create new GraphQL Query:
-        // allS3BucketsDetailsFromAws(awsAccountRubrikId: UUID!, region: AwsNativeRegion): [S3BucketDetails!]!
+        // allS3BucketsDetailsFromAws(awsAccountRubrikId: UUID!, region: AwsNativeRegion, includeTags: Boolean): [S3BucketDetails!]!
         internal void InitQueryAllS3BucketsDetailsFromAws()
         {
             Tuple<string, string>[] argDefs = {
                 Tuple.Create("awsAccountRubrikId", "UUID!"),
                 Tuple.Create("region", "AwsNativeRegion"),
+                Tuple.Create("includeTags", "Boolean"),
             };
             Initialize(
                 argDefs,
                 "query",
                 "QueryAllS3BucketsDetailsFromAws",
-                "($awsAccountRubrikId: UUID!,$region: AwsNativeRegion)",
+                "($awsAccountRubrikId: UUID!,$region: AwsNativeRegion,$includeTags: Boolean)",
                 "List<S3BucketDetails>",
                 Query.AllS3BucketsDetailsFromAws,
                 Query.AllS3BucketsDetailsFromAwsFieldSpec,
                 @"# REQUIRED
 $query.Var.awsAccountRubrikId = $someString
 # OPTIONAL
-$query.Var.region = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values."
+$query.Var.region = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
+# OPTIONAL
+$query.Var.includeTags = $someBoolean"
             );
         }
 

@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 6
+    /// Create a new RscQuery object for any of the 11
     /// operations in the 'Active Directory' API domain:
-    /// CreateDownloadFilesJob, CreateLiveMount, CreateUnmount, ModifyLiveMount, RestoreForestV2, or RestoreObjects.
+    /// AcknowledgeForestRestoreFailedHealthChecks, CancelForestRestore, CreateDownloadFilesJob, CreateLiveMount, CreateUnmount, ModifyLiveMount, RestoreForest, RestoreForestV2, RestoreObjects, RunForestRestoreFailedHealthChecks, or StartSnapshotComparison.
     /// </summary>
     /// <description>
     /// New-RscMutationActiveDirectory creates a new
@@ -35,15 +35,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 6 operations
+    /// There are 11 operations
     /// in the 'Active Directory' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: CreateDownloadFilesJob, CreateLiveMount, CreateUnmount, ModifyLiveMount, RestoreForestV2, or RestoreObjects.
+    /// one of: AcknowledgeForestRestoreFailedHealthChecks, CancelForestRestore, CreateDownloadFilesJob, CreateLiveMount, CreateUnmount, ModifyLiveMount, RestoreForest, RestoreForestV2, RestoreObjects, RunForestRestoreFailedHealthChecks, or StartSnapshotComparison.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscMutationActiveDirectory -CreateDownloadFilesJob).Info().
+    /// (New-RscMutationActiveDirectory -AcknowledgeForestRestoreFailedHealthChecks).Info().
     /// Each operation also has its own set of fields that can be
     /// selected for retrieval. If you do not specify any fields,
     /// a set of default fields will be selected. The selection is
@@ -70,11 +70,97 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// To know what [RubrikSecurityCloud.Types] object to use
     /// for a specific operation,
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscMutationActiveDirectory -CreateDownloadFilesJob).Info().
+    /// (New-RscMutationActiveDirectory -AcknowledgeForestRestoreFailedHealthChecks).Info().
     /// You can combine a -Field parameter with patching parameters.
     /// -Field is applied first, then -FilePatch, -AddField and -RemoveField.
     ///
     /// </description>
+    ///
+    /// <example>
+    /// Runs the AcknowledgeForestRestoreFailedHealthChecks operation
+    /// of the 'Active Directory' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    ActiveDirectory
+    /// # API Operation: AcknowledgeForestRestoreFailedHealthChecks
+    /// 
+    /// $query = New-RscMutationActiveDirectory -Operation AcknowledgeForestRestoreFailedHealthChecks
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	taskchainUuid = $someString
+    /// 	# OPTIONAL
+    /// 	promoteHosts = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			hostId = $someString
+    /// 			# OPTIONAL
+    /// 			steps = @(
+    /// 				$someForestRecoveryStep # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ForestRecoveryStep]) for enum values.
+    /// 			)
+    /// 		}
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	forestRestores = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			dcId = $someString
+    /// 			# OPTIONAL
+    /// 			steps = @(
+    /// 				$someForestRecoveryStep # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ForestRecoveryStep]) for enum values.
+    /// 			)
+    /// 		}
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CancelForestRestore operation
+    /// of the 'Active Directory' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    ActiveDirectory
+    /// # API Operation: CancelForestRestore
+    /// 
+    /// $query = New-RscMutationActiveDirectory -Operation CancelForestRestore
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	jobInstanceId = $someString
+    /// 	# OPTIONAL
+    /// 	eventSeriesId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: StopJobInstanceReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
     ///
     /// <example>
     /// Runs the CreateDownloadFilesJob operation
@@ -255,6 +341,168 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the RestoreForest operation
+    /// of the 'Active Directory' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    ActiveDirectory
+    /// # API Operation: RestoreForest
+    /// 
+    /// $query = New-RscMutationActiveDirectory -Operation RestoreForest
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	forestName = $someString
+    /// 	# REQUIRED
+    /// 	recoverJobConfigs = @(
+    /// 		@{
+    /// 			# OPTIONAL
+    /// 			isRootDc = $someBoolean
+    /// 			# REQUIRED
+    /// 			cdmJobConfig = @{
+    /// 				# OPTIONAL
+    /// 				recoveryMethod = $someRecoveryMethod # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RecoveryMethod]) for enum values.
+    /// 				# OPTIONAL
+    /// 				clientDnsRecoveryType = $someDnsRecoveryType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DnsRecoveryType]) for enum values.
+    /// 				# OPTIONAL
+    /// 				shouldRebuildGc = $someBoolean
+    /// 				# OPTIONAL
+    /// 				dsrmAdminPassword = $someString
+    /// 				# OPTIONAL
+    /// 				dnsDelegationConfigs = @(
+    /// 					@{
+    /// 						# OPTIONAL
+    /// 						nameserverStaticIp = $someString
+    /// 						# REQUIRED
+    /// 						nameserverFqdn = $someString
+    /// 						# REQUIRED
+    /// 						zoneName = $someString
+    /// 						# REQUIRED
+    /// 						nameserverIp = $someString
+    /// 					}
+    /// 				)
+    /// 				# OPTIONAL
+    /// 				clientDnsStaticIps = @(
+    /// 					$someString
+    /// 				)
+    /// 				# REQUIRED
+    /// 				snapshotId = $someString
+    /// 				# OPTIONAL
+    /// 				isBmr = $someBoolean
+    /// 				# OPTIONAL
+    /// 				shouldCleanupUnrecoveredDcMetadata = $someBoolean
+    /// 				# OPTIONAL
+    /// 				trustSecret = $someString
+    /// 				# OPTIONAL
+    /// 				winTimeServers = @(
+    /// 					$someString
+    /// 				)
+    /// 				# OPTIONAL
+    /// 				recoveredDcInfo = @(
+    /// 					@{
+    /// 						# REQUIRED
+    /// 						fqdn = $someString
+    /// 						# REQUIRED
+    /// 						domainSid = $someString
+    /// 						# REQUIRED
+    /// 						dcIp = $someString
+    /// 						# REQUIRED
+    /// 						postRestoreHostIp = $someString
+    /// 						# REQUIRED
+    /// 						domainName = $someString
+    /// 					}
+    /// 				)
+    /// 				# OPTIONAL
+    /// 				clientDnsIps = @(
+    /// 					$someString
+    /// 				)
+    /// 				# OPTIONAL
+    /// 				networkInterfaceSetting = $someNetworkInterfaceSetting # Call [Enum]::GetValues([RubrikSecurityCloud.Types.NetworkInterfaceSetting]) for enum values.
+    /// 				# OPTIONAL
+    /// 				dcsToCleanUp = @(
+    /// 					$someString
+    /// 				)
+    /// 				# OPTIONAL
+    /// 				fsmoRoles = @(
+    /// 					$someDomainControllerOperationMasterRoles # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DomainControllerOperationMasterRoles]) for enum values.
+    /// 				)
+    /// 				# OPTIONAL
+    /// 				password = $someString
+    /// 				# OPTIONAL
+    /// 				unRecoveredDcInfo = @(
+    /// 					@{
+    /// 						# REQUIRED
+    /// 						fqdn = $someString
+    /// 						# REQUIRED
+    /// 						domainSid = $someString
+    /// 						# REQUIRED
+    /// 						domainName = $someString
+    /// 					}
+    /// 				)
+    /// 				# OPTIONAL
+    /// 				hostId = $someString
+    /// 				# OPTIONAL
+    /// 				shouldResetKerberos = $someBoolean
+    /// 				# OPTIONAL
+    /// 				username = $someString
+    /// 			}
+    /// 		}
+    /// 	)
+    /// 	# REQUIRED
+    /// 	promoteJobConfigs = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			domainId = $someString
+    /// 			# REQUIRED
+    /// 			cdmJobConfig = @{
+    /// 				# REQUIRED
+    /// 				dsrmModeAdminPassword = $someString
+    /// 				# REQUIRED
+    /// 				replicationSourceDcFqdn = $someString
+    /// 				# OPTIONAL
+    /// 				clientDnsStaticIps = @(
+    /// 					$someString
+    /// 				)
+    /// 				# OPTIONAL
+    /// 				snapshotId = $someString
+    /// 				# OPTIONAL
+    /// 				dcStaticIps = $someString
+    /// 				# OPTIONAL
+    /// 				dcIp = $someString
+    /// 				# OPTIONAL
+    /// 				clientDnsIps = @(
+    /// 					$someString
+    /// 				)
+    /// 				# REQUIRED
+    /// 				password = $someString
+    /// 				# REQUIRED
+    /// 				hostId = $someString
+    /// 				# REQUIRED
+    /// 				domainName = $someString
+    /// 				# REQUIRED
+    /// 				username = $someString
+    /// 			}
+    /// 		}
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CreateOnDemandJobReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the RestoreForestV2 operation
     /// of the 'Active Directory' API domain.
     /// <code>
@@ -327,6 +575,17 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 					ifmSnapshotId = $someString
     /// 				}
     /// 			)
+    /// 		}
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	downloadConfigs = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			snapshotId = $someString
+    /// 			# REQUIRED
+    /// 			archivalLocationId = $someString
+    /// 			# REQUIRED
+    /// 			slaId = $someString
     /// 		}
     /// 	)
     /// }
@@ -435,6 +694,128 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     ///
     /// </example>
     ///
+    /// <example>
+    /// Runs the RunForestRestoreFailedHealthChecks operation
+    /// of the 'Active Directory' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    ActiveDirectory
+    /// # API Operation: RunForestRestoreFailedHealthChecks
+    /// 
+    /// $query = New-RscMutationActiveDirectory -Operation RunForestRestoreFailedHealthChecks
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	taskchainUuid = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: RunActiveDirectoryForestRestoreFailedHealthChecksReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the StartSnapshotComparison operation
+    /// of the 'Active Directory' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    ActiveDirectory
+    /// # API Operation: StartSnapshotComparison
+    /// 
+    /// $query = New-RscMutationActiveDirectory -Operation StartSnapshotComparison
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	source = @{
+    /// 		# OPTIONAL
+    /// 		ref = @{
+    /// 			# OPTIONAL
+    /// 			snapshotId = $someString
+    /// 			# OPTIONAL
+    /// 			downloadConfig = @{
+    /// 				# REQUIRED
+    /// 				snapshotId = $someString
+    /// 				# OPTIONAL
+    /// 				downloadConfig = @{
+    /// 					# OPTIONAL
+    /// 					cloudRehydrationSpeed = $someCloudStorageRehydrationSpeed # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudStorageRehydrationSpeed]) for enum values.
+    /// 					# OPTIONAL
+    /// 					slaId = $someString
+    /// 				}
+    /// 				# REQUIRED
+    /// 				locationId = $someString
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			odsConfig = @{
+    /// 				# OPTIONAL
+    /// 				slaId = $someString
+    /// 			}
+    /// 		}
+    /// 	}
+    /// 	# REQUIRED
+    /// 	target = @{
+    /// 		# OPTIONAL
+    /// 		ref = @{
+    /// 			# OPTIONAL
+    /// 			snapshotId = $someString
+    /// 			# OPTIONAL
+    /// 			downloadConfig = @{
+    /// 				# REQUIRED
+    /// 				snapshotId = $someString
+    /// 				# OPTIONAL
+    /// 				downloadConfig = @{
+    /// 					# OPTIONAL
+    /// 					cloudRehydrationSpeed = $someCloudStorageRehydrationSpeed # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudStorageRehydrationSpeed]) for enum values.
+    /// 					# OPTIONAL
+    /// 					slaId = $someString
+    /// 				}
+    /// 				# REQUIRED
+    /// 				locationId = $someString
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			odsConfig = @{
+    /// 				# OPTIONAL
+    /// 				slaId = $someString
+    /// 			}
+    /// 		}
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	whiteListAttribute = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	blackListAttribute = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: StartActiveDirectorySnapshotComparisonReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
     [CmdletBinding()]
     [Cmdlet(
         "New",
@@ -451,12 +832,17 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             ValueFromPipelineByPropertyName = true,
             ValueFromPipeline = true)]
             [ValidateSet(
+                "AcknowledgeForestRestoreFailedHealthChecks",
+                "CancelForestRestore",
                 "CreateDownloadFilesJob",
                 "CreateLiveMount",
                 "CreateUnmount",
                 "ModifyLiveMount",
+                "RestoreForest",
                 "RestoreForestV2",
                 "RestoreObjects",
+                "RunForestRestoreFailedHealthChecks",
+                "StartSnapshotComparison",
                 IgnoreCase = true)]
         public string Operation { get; set; } = "";
 
@@ -472,6 +858,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             {
                 switch(this.GetOp().OpName())
                 {
+                    case "AcknowledgeForestRestoreFailedHealthChecks":
+                        this.ProcessRecord_AcknowledgeForestRestoreFailedHealthChecks();
+                        break;
+                    case "CancelForestRestore":
+                        this.ProcessRecord_CancelForestRestore();
+                        break;
                     case "CreateDownloadFilesJob":
                         this.ProcessRecord_CreateDownloadFilesJob();
                         break;
@@ -484,11 +876,20 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "ModifyLiveMount":
                         this.ProcessRecord_ModifyLiveMount();
                         break;
+                    case "RestoreForest":
+                        this.ProcessRecord_RestoreForest();
+                        break;
                     case "RestoreForestV2":
                         this.ProcessRecord_RestoreForestV2();
                         break;
                     case "RestoreObjects":
                         this.ProcessRecord_RestoreObjects();
+                        break;
+                    case "RunForestRestoreFailedHealthChecks":
+                        this.ProcessRecord_RunForestRestoreFailedHealthChecks();
+                        break;
+                    case "StartSnapshotComparison":
+                        this.ProcessRecord_StartSnapshotComparison();
                         break;
                     default:
                         throw new Exception("Unknown Operation " + this.GetOp().OpName());
@@ -498,6 +899,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
            {
                 ThrowTerminatingException(ex);
            }
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // acknowledgeActiveDirectoryForestRestoreFailedHealthChecks.
+        internal void ProcessRecord_AcknowledgeForestRestoreFailedHealthChecks()
+        {
+            this._logger.name += " -AcknowledgeForestRestoreFailedHealthChecks";
+            // Create new graphql operation acknowledgeActiveDirectoryForestRestoreFailedHealthChecks
+            InitMutationAcknowledgeActiveDirectoryForestRestoreFailedHealthChecks();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // cancelActiveDirectoryForestRestore.
+        internal void ProcessRecord_CancelForestRestore()
+        {
+            this._logger.name += " -CancelForestRestore";
+            // Create new graphql operation cancelActiveDirectoryForestRestore
+            InitMutationCancelActiveDirectoryForestRestore();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -537,6 +956,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // restoreActiveDirectoryForest.
+        internal void ProcessRecord_RestoreForest()
+        {
+            this._logger.name += " -RestoreForest";
+            // Create new graphql operation restoreActiveDirectoryForest
+            InitMutationRestoreActiveDirectoryForest();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // restoreActiveDirectoryForestV2.
         internal void ProcessRecord_RestoreForestV2()
         {
@@ -554,6 +982,94 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             InitMutationRestoreActiveDirectoryObjects();
         }
 
+        // This parameter set invokes a single graphql operation:
+        // runActiveDirectoryForestRestoreFailedHealthChecks.
+        internal void ProcessRecord_RunForestRestoreFailedHealthChecks()
+        {
+            this._logger.name += " -RunForestRestoreFailedHealthChecks";
+            // Create new graphql operation runActiveDirectoryForestRestoreFailedHealthChecks
+            InitMutationRunActiveDirectoryForestRestoreFailedHealthChecks();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // startActiveDirectorySnapshotComparison.
+        internal void ProcessRecord_StartSnapshotComparison()
+        {
+            this._logger.name += " -StartSnapshotComparison";
+            // Create new graphql operation startActiveDirectorySnapshotComparison
+            InitMutationStartActiveDirectorySnapshotComparison();
+        }
+
+
+        // Create new GraphQL Mutation:
+        // acknowledgeActiveDirectoryForestRestoreFailedHealthChecks(input: AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksInput!): AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksReply!
+        internal void InitMutationAcknowledgeActiveDirectoryForestRestoreFailedHealthChecks()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationAcknowledgeActiveDirectoryForestRestoreFailedHealthChecks",
+                "($input: AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksInput!)",
+                "AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksReply",
+                Mutation.AcknowledgeActiveDirectoryForestRestoreFailedHealthChecks,
+                Mutation.AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	taskchainUuid = $someString
+	# OPTIONAL
+	promoteHosts = @(
+		@{
+			# REQUIRED
+			hostId = $someString
+			# OPTIONAL
+			steps = @(
+				$someForestRecoveryStep # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ForestRecoveryStep]) for enum values.
+			)
+		}
+	)
+	# OPTIONAL
+	forestRestores = @(
+		@{
+			# REQUIRED
+			dcId = $someString
+			# OPTIONAL
+			steps = @(
+				$someForestRecoveryStep # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ForestRecoveryStep]) for enum values.
+			)
+		}
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // cancelActiveDirectoryForestRestore(input: StopJobInstanceInput!): StopJobInstanceReply!
+        internal void InitMutationCancelActiveDirectoryForestRestore()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "StopJobInstanceInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationCancelActiveDirectoryForestRestore",
+                "($input: StopJobInstanceInput!)",
+                "StopJobInstanceReply",
+                Mutation.CancelActiveDirectoryForestRestore,
+                Mutation.CancelActiveDirectoryForestRestoreFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	jobInstanceId = $someString
+	# OPTIONAL
+	eventSeriesId = $someString
+}"
+            );
+        }
 
         // Create new GraphQL Mutation:
         // createActiveDirectoryDownloadFilesJob(input: CreateActiveDirectoryDownloadFilesJobInput!): AsyncRequestStatus!
@@ -702,6 +1218,160 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // restoreActiveDirectoryForest(input: RestoreActiveDirectoryForestInput!): CreateOnDemandJobReply!
+        internal void InitMutationRestoreActiveDirectoryForest()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "RestoreActiveDirectoryForestInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationRestoreActiveDirectoryForest",
+                "($input: RestoreActiveDirectoryForestInput!)",
+                "CreateOnDemandJobReply",
+                Mutation.RestoreActiveDirectoryForest,
+                Mutation.RestoreActiveDirectoryForestFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	forestName = $someString
+	# REQUIRED
+	recoverJobConfigs = @(
+		@{
+			# OPTIONAL
+			isRootDc = $someBoolean
+			# REQUIRED
+			cdmJobConfig = @{
+				# OPTIONAL
+				recoveryMethod = $someRecoveryMethod # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RecoveryMethod]) for enum values.
+				# OPTIONAL
+				clientDnsRecoveryType = $someDnsRecoveryType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DnsRecoveryType]) for enum values.
+				# OPTIONAL
+				shouldRebuildGc = $someBoolean
+				# OPTIONAL
+				dsrmAdminPassword = $someString
+				# OPTIONAL
+				dnsDelegationConfigs = @(
+					@{
+						# OPTIONAL
+						nameserverStaticIp = $someString
+						# REQUIRED
+						nameserverFqdn = $someString
+						# REQUIRED
+						zoneName = $someString
+						# REQUIRED
+						nameserverIp = $someString
+					}
+				)
+				# OPTIONAL
+				clientDnsStaticIps = @(
+					$someString
+				)
+				# REQUIRED
+				snapshotId = $someString
+				# OPTIONAL
+				isBmr = $someBoolean
+				# OPTIONAL
+				shouldCleanupUnrecoveredDcMetadata = $someBoolean
+				# OPTIONAL
+				trustSecret = $someString
+				# OPTIONAL
+				winTimeServers = @(
+					$someString
+				)
+				# OPTIONAL
+				recoveredDcInfo = @(
+					@{
+						# REQUIRED
+						fqdn = $someString
+						# REQUIRED
+						domainSid = $someString
+						# REQUIRED
+						dcIp = $someString
+						# REQUIRED
+						postRestoreHostIp = $someString
+						# REQUIRED
+						domainName = $someString
+					}
+				)
+				# OPTIONAL
+				clientDnsIps = @(
+					$someString
+				)
+				# OPTIONAL
+				networkInterfaceSetting = $someNetworkInterfaceSetting # Call [Enum]::GetValues([RubrikSecurityCloud.Types.NetworkInterfaceSetting]) for enum values.
+				# OPTIONAL
+				dcsToCleanUp = @(
+					$someString
+				)
+				# OPTIONAL
+				fsmoRoles = @(
+					$someDomainControllerOperationMasterRoles # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DomainControllerOperationMasterRoles]) for enum values.
+				)
+				# OPTIONAL
+				password = $someString
+				# OPTIONAL
+				unRecoveredDcInfo = @(
+					@{
+						# REQUIRED
+						fqdn = $someString
+						# REQUIRED
+						domainSid = $someString
+						# REQUIRED
+						domainName = $someString
+					}
+				)
+				# OPTIONAL
+				hostId = $someString
+				# OPTIONAL
+				shouldResetKerberos = $someBoolean
+				# OPTIONAL
+				username = $someString
+			}
+		}
+	)
+	# REQUIRED
+	promoteJobConfigs = @(
+		@{
+			# REQUIRED
+			domainId = $someString
+			# REQUIRED
+			cdmJobConfig = @{
+				# REQUIRED
+				dsrmModeAdminPassword = $someString
+				# REQUIRED
+				replicationSourceDcFqdn = $someString
+				# OPTIONAL
+				clientDnsStaticIps = @(
+					$someString
+				)
+				# OPTIONAL
+				snapshotId = $someString
+				# OPTIONAL
+				dcStaticIps = $someString
+				# OPTIONAL
+				dcIp = $someString
+				# OPTIONAL
+				clientDnsIps = @(
+					$someString
+				)
+				# REQUIRED
+				password = $someString
+				# REQUIRED
+				hostId = $someString
+				# REQUIRED
+				domainName = $someString
+				# REQUIRED
+				username = $someString
+			}
+		}
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // restoreActiveDirectoryForestV2(input: RestoreActiveDirectoryForestV2Input!): RestoreActiveDirectoryForestV2Reply!
         internal void InitMutationRestoreActiveDirectoryForestV2()
         {
@@ -776,6 +1446,17 @@ $query.Var.input = @{
 					ifmSnapshotId = $someString
 				}
 			)
+		}
+	)
+	# OPTIONAL
+	downloadConfigs = @(
+		@{
+			# REQUIRED
+			snapshotId = $someString
+			# REQUIRED
+			archivalLocationId = $someString
+			# REQUIRED
+			slaId = $someString
 		}
 	)
 }"
@@ -862,6 +1543,112 @@ $query.Var.input = @{
 		# OPTIONAL
 		nameConflict = $someActiveDirectoryObjectNameConflictOption # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActiveDirectoryObjectNameConflictOption]) for enum values.
 	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // runActiveDirectoryForestRestoreFailedHealthChecks(input: RunActiveDirectoryForestRestoreFailedHealthChecksInput!): RunActiveDirectoryForestRestoreFailedHealthChecksReply!
+        internal void InitMutationRunActiveDirectoryForestRestoreFailedHealthChecks()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "RunActiveDirectoryForestRestoreFailedHealthChecksInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationRunActiveDirectoryForestRestoreFailedHealthChecks",
+                "($input: RunActiveDirectoryForestRestoreFailedHealthChecksInput!)",
+                "RunActiveDirectoryForestRestoreFailedHealthChecksReply",
+                Mutation.RunActiveDirectoryForestRestoreFailedHealthChecks,
+                Mutation.RunActiveDirectoryForestRestoreFailedHealthChecksFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	taskchainUuid = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // startActiveDirectorySnapshotComparison(input: StartActiveDirectorySnapshotComparisonInput!): StartActiveDirectorySnapshotComparisonReply!
+        internal void InitMutationStartActiveDirectorySnapshotComparison()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "StartActiveDirectorySnapshotComparisonInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationStartActiveDirectorySnapshotComparison",
+                "($input: StartActiveDirectorySnapshotComparisonInput!)",
+                "StartActiveDirectorySnapshotComparisonReply",
+                Mutation.StartActiveDirectorySnapshotComparison,
+                Mutation.StartActiveDirectorySnapshotComparisonFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	source = @{
+		# OPTIONAL
+		ref = @{
+			# OPTIONAL
+			snapshotId = $someString
+			# OPTIONAL
+			downloadConfig = @{
+				# REQUIRED
+				snapshotId = $someString
+				# OPTIONAL
+				downloadConfig = @{
+					# OPTIONAL
+					cloudRehydrationSpeed = $someCloudStorageRehydrationSpeed # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudStorageRehydrationSpeed]) for enum values.
+					# OPTIONAL
+					slaId = $someString
+				}
+				# REQUIRED
+				locationId = $someString
+			}
+			# OPTIONAL
+			odsConfig = @{
+				# OPTIONAL
+				slaId = $someString
+			}
+		}
+	}
+	# REQUIRED
+	target = @{
+		# OPTIONAL
+		ref = @{
+			# OPTIONAL
+			snapshotId = $someString
+			# OPTIONAL
+			downloadConfig = @{
+				# REQUIRED
+				snapshotId = $someString
+				# OPTIONAL
+				downloadConfig = @{
+					# OPTIONAL
+					cloudRehydrationSpeed = $someCloudStorageRehydrationSpeed # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudStorageRehydrationSpeed]) for enum values.
+					# OPTIONAL
+					slaId = $someString
+				}
+				# REQUIRED
+				locationId = $someString
+			}
+			# OPTIONAL
+			odsConfig = @{
+				# OPTIONAL
+				slaId = $someString
+			}
+		}
+	}
+	# OPTIONAL
+	whiteListAttribute = @(
+		$someString
+	)
+	# OPTIONAL
+	blackListAttribute = @(
+		$someString
+	)
 }"
             );
         }

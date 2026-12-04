@@ -148,6 +148,21 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("customTags")]
         public TagsInput? CustomTags { get; set; }
 
+        //      C# -> List<System.String>? RecoveryVolumeIds
+        // GraphQL -> recoveryVolumeIds: [String!] (scalar)
+        [JsonProperty("recoveryVolumeIds")]
+        public List<System.String>? RecoveryVolumeIds { get; set; }
+
+        //      C# -> System.String? AmiAccountId
+        // GraphQL -> amiAccountId: UUID (scalar)
+        [JsonProperty("amiAccountId")]
+        public System.String? AmiAccountId { get; set; }
+
+        //      C# -> AwsNativeRegion? AmiRegionId
+        // GraphQL -> amiRegionId: AwsNativeRegion (enum)
+        [JsonProperty("amiRegionId")]
+        public AwsNativeRegion? AmiRegionId { get; set; }
+
 
         #endregion
 

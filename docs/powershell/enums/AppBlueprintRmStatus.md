@@ -1,5 +1,12 @@
 ### AppBlueprintRmStatus
-- NotConfigured
-- Configured
-- Invalid
-- MissingVms
++
++
+
+- NotConfigured - +
++
+- Configured - +
++
+- Invalid - +
++
+- MissingVms - +
++

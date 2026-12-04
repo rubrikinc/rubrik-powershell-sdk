@@ -35,7 +35,8 @@ Indicates whether to backup only from the PRIMARY Data Guard member or from any 
   - Supported in v8.0+
 Details about the PDBs that are part of the CDB.
 - sectionSizeInGb: System.Int32
-  - Supported in Rubrik CDM version 9.0 and later. Specifies the section size, in gigabytes, to be used during database backup.
+  - Supported in Rubrik CDM version 9.0 and later.
+Specifies the section size, in gigabytes, to be used during database backup.
 - latestRecoveryPointV50: System.String
   - The time stamp of the most recent recovery point for this database.
 - latestRecoveryPointV51: System.String

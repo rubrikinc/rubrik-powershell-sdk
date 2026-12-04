@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 21
+    /// Create a new RscQuery object for any of the 29
     /// operations in the 'Report' API domain:
-    /// CloudDirectEventSeriesTask, CloudDirectJobRecentErrors, ClusterMigrationCount, ClusterMigrationJobStatus, ClusterMigrationStatus, Custom, CustomReports, Data, DatabaseLogForCluster, DatabaseLogingPropertiesForCluster, GenerateCloudDirectTask, HealthCheckError, Objects, Recovery, ScheduledReport, ScheduledReports, SkippedTeamsSite, Sonar, SonarContent, SonarRow, or TemplatesByCategories.
+    /// ChartData, Chema, CloudDirectEventSeriesTask, CloudDirectJobRecentErrors, ClusterMigrationCount, ClusterMigrationJobStatus, ClusterMigrationStatus, Custom, CustomReports, Data, DatabaseLogForCluster, DatabaseLogingPropertiesForCluster, GenerateCloudDirectTask, GenerateNasMigration, HealthCheckError, Objects, PolarisConfig, PolarisTableIntrospection, Polarischema, Recovery, RscConfigs, ScheduledReport, ScheduledReports, SkippedTeamsSite, Sonar, SonarContent, SonarRow, TableData, or TemplatesByCategories.
     /// </summary>
     /// <description>
     /// New-RscQueryReport creates a new
@@ -35,15 +35,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 21 operations
+    /// There are 29 operations
     /// in the 'Report' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: CloudDirectEventSeriesTask, CloudDirectJobRecentErrors, ClusterMigrationCount, ClusterMigrationJobStatus, ClusterMigrationStatus, Custom, CustomReports, Data, DatabaseLogForCluster, DatabaseLogingPropertiesForCluster, GenerateCloudDirectTask, HealthCheckError, Objects, Recovery, ScheduledReport, ScheduledReports, SkippedTeamsSite, Sonar, SonarContent, SonarRow, or TemplatesByCategories.
+    /// one of: ChartData, Chema, CloudDirectEventSeriesTask, CloudDirectJobRecentErrors, ClusterMigrationCount, ClusterMigrationJobStatus, ClusterMigrationStatus, Custom, CustomReports, Data, DatabaseLogForCluster, DatabaseLogingPropertiesForCluster, GenerateCloudDirectTask, GenerateNasMigration, HealthCheckError, Objects, PolarisConfig, PolarisTableIntrospection, Polarischema, Recovery, RscConfigs, ScheduledReport, ScheduledReports, SkippedTeamsSite, Sonar, SonarContent, SonarRow, TableData, or TemplatesByCategories.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscQueryReport -CloudDirectEventSeriesTask).Info().
+    /// (New-RscQueryReport -ChartData).Info().
     /// Each operation also has its own set of fields that can be
     /// selected for retrieval. If you do not specify any fields,
     /// a set of default fields will be selected. The selection is
@@ -70,11 +70,122 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// To know what [RubrikSecurityCloud.Types] object to use
     /// for a specific operation,
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscQueryReport -CloudDirectEventSeriesTask).Info().
+    /// (New-RscQueryReport -ChartData).Info().
     /// You can combine a -Field parameter with patching parameters.
     /// -Field is applied first, then -FilePatch, -AddField and -RemoveField.
     ///
     /// </description>
+    ///
+    /// <example>
+    /// Runs the ChartData operation
+    /// of the 'Report' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Report
+    /// # API Operation: ChartData
+    /// 
+    /// $query = New-RscQueryReport -Operation ChartData
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.chartView = $someChartViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartViewType]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.chartConfig = @{
+    /// 	# REQUIRED
+    /// 	reportType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+    /// 	# REQUIRED
+    /// 	attributes = @(
+    /// 		$someReportAttribute # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportAttribute]) for enum values.
+    /// 	)
+    /// 	# REQUIRED
+    /// 	measures = @(
+    /// 		$someReportMeasure # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportMeasure]) for enum values.
+    /// 	)
+    /// 	# REQUIRED
+    /// 	chartType = $someChartType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	gridPosition = @{
+    /// 		# REQUIRED
+    /// 		x = $someInt
+    /// 		# REQUIRED
+    /// 		y = $someInt
+    /// 		# REQUIRED
+    /// 		w = $someInt
+    /// 		# REQUIRED
+    /// 		h = $someInt
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// }
+    /// # REQUIRED
+    /// $query.Var.reportRoom = $someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.filters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		name = $someString
+    /// 		# OPTIONAL
+    /// 		values = @(
+    /// 			$someString
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		operator = $someFilterOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FilterOperator]) for enum values.
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.timezone = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ChartDataResult
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the Chema operation
+    /// of the 'Report' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Report
+    /// # API Operation: Chema
+    /// 
+    /// $query = New-RscQueryReport -Operation Chema
+    /// 
+    /// # REQUIRED
+    /// $query.Var.dataView = $someDataViewTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DataViewTypeEnum]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.timezone = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ReportSchema
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
     ///
     /// <example>
     /// Runs the CloudDirectEventSeriesTask operation
@@ -515,6 +626,44 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the GenerateNasMigration operation
+    /// of the 'Report' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Report
+    /// # API Operation: GenerateNasMigration
+    /// 
+    /// $query = New-RscQueryReport -Operation GenerateNasMigration
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.hostIds = @(
+    /// 	$someString
+    /// )
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: NasMigrationHostDetailConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the HealthCheckError operation
     /// of the 'Report' API domain.
     /// <code>
@@ -599,6 +748,101 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the PolarisConfig operation
+    /// of the 'Report' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Report
+    /// # API Operation: PolarisConfig
+    /// 
+    /// $query = New-RscQueryReport -Operation PolarisConfig
+    /// 
+    /// # REQUIRED
+    /// $query.Var.reportID = $someInt
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: PolarisReportConfig
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the PolarisTableIntrospection operation
+    /// of the 'Report' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Report
+    /// # API Operation: PolarisTableIntrospection
+    /// 
+    /// $query = New-RscQueryReport -Operation PolarisTableIntrospection
+    /// 
+    /// # REQUIRED
+    /// $query.Var.tableView = $someTableViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TableViewType]) for enum values.
+    /// # REQUIRED
+    /// $query.Var.reportRoom = $someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.reportId = $someInt64
+    /// # OPTIONAL
+    /// $query.Var.formatConfig = @{
+    /// 	# OPTIONAL
+    /// 	dataSizeFormat = $someDataSizeFormatType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DataSizeFormatType]) for enum values.
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: PolarisReportTableIntrospection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the Polarischema operation
+    /// of the 'Report' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Report
+    /// # API Operation: Polarischema
+    /// 
+    /// $query = New-RscQueryReport -Operation Polarischema
+    /// 
+    /// # REQUIRED
+    /// $query.Var.polarisReportViewType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+    /// # REQUIRED
+    /// $query.Var.reportRoom = $someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: PolarisReportSchema
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the Recovery operation
     /// of the 'Report' API domain.
     /// <code>
@@ -622,6 +866,49 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: RecoveryReport
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the RscConfigs operation
+    /// of the 'Report' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Report
+    /// # API Operation: RscConfigs
+    /// 
+    /// $query = New-RscQueryReport -Operation RscConfigs
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.polarisReportsFilters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		field = $somePolarisReportsFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportsFilterType]) for enum values.
+    /// 		# OPTIONAL
+    /// 		text = $someString
+    /// 		# OPTIONAL
+    /// 		reportViewTypes = @(
+    /// 			$somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		reportRooms = @(
+    /// 			$someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+    /// 		)
+    /// }
+    /// )
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;PolarisReportConfig&gt;
     /// 
     /// 
     /// 
@@ -896,6 +1183,74 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the TableData operation
+    /// of the 'Report' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Report
+    /// # API Operation: TableData
+    /// 
+    /// $query = New-RscQueryReport -Operation TableData
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.tableView = $someTableViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TableViewType]) for enum values.
+    /// # REQUIRED
+    /// $query.Var.reportRoom = $someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.filters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		name = $someString
+    /// 		# OPTIONAL
+    /// 		values = @(
+    /// 			$someString
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		operator = $someFilterOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FilterOperator]) for enum values.
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someString
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.timezone = $someString
+    /// # OPTIONAL
+    /// $query.Var.formatConfig = @{
+    /// 	# OPTIONAL
+    /// 	dataSizeFormat = $someDataSizeFormatType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DataSizeFormatType]) for enum values.
+    /// }
+    /// # OPTIONAL
+    /// $query.Var.columns = @(
+    /// 	$someString
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.reportId = $someInt
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: RowConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the TemplatesByCategories operation
     /// of the 'Report' API domain.
     /// <code>
@@ -946,6 +1301,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             ValueFromPipelineByPropertyName = true,
             ValueFromPipeline = true)]
             [ValidateSet(
+                "ChartData",
+                "Chema",
                 "CloudDirectEventSeriesTask",
                 "CloudDirectJobRecentErrors",
                 "ClusterMigrationCount",
@@ -957,15 +1314,21 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "DatabaseLogForCluster",
                 "DatabaseLogingPropertiesForCluster",
                 "GenerateCloudDirectTask",
+                "GenerateNasMigration",
                 "HealthCheckError",
                 "Objects",
+                "PolarisConfig",
+                "PolarisTableIntrospection",
+                "Polarischema",
                 "Recovery",
+                "RscConfigs",
                 "ScheduledReport",
                 "ScheduledReports",
                 "SkippedTeamsSite",
                 "Sonar",
                 "SonarContent",
                 "SonarRow",
+                "TableData",
                 "TemplatesByCategories",
                 IgnoreCase = true)]
         public string Operation { get; set; } = "";
@@ -982,6 +1345,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             {
                 switch(this.GetOp().OpName())
                 {
+                    case "ChartData":
+                        this.ProcessRecord_ChartData();
+                        break;
+                    case "Chema":
+                        this.ProcessRecord_Chema();
+                        break;
                     case "CloudDirectEventSeriesTask":
                         this.ProcessRecord_CloudDirectEventSeriesTask();
                         break;
@@ -1015,14 +1384,29 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "GenerateCloudDirectTask":
                         this.ProcessRecord_GenerateCloudDirectTask();
                         break;
+                    case "GenerateNasMigration":
+                        this.ProcessRecord_GenerateNasMigration();
+                        break;
                     case "HealthCheckError":
                         this.ProcessRecord_HealthCheckError();
                         break;
                     case "Objects":
                         this.ProcessRecord_Objects();
                         break;
+                    case "PolarisConfig":
+                        this.ProcessRecord_PolarisConfig();
+                        break;
+                    case "PolarisTableIntrospection":
+                        this.ProcessRecord_PolarisTableIntrospection();
+                        break;
+                    case "Polarischema":
+                        this.ProcessRecord_Polarischema();
+                        break;
                     case "Recovery":
                         this.ProcessRecord_Recovery();
+                        break;
+                    case "RscConfigs":
+                        this.ProcessRecord_RscConfigs();
                         break;
                     case "ScheduledReport":
                         this.ProcessRecord_ScheduledReport();
@@ -1042,6 +1426,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "SonarRow":
                         this.ProcessRecord_SonarRow();
                         break;
+                    case "TableData":
+                        this.ProcessRecord_TableData();
+                        break;
                     case "TemplatesByCategories":
                         this.ProcessRecord_TemplatesByCategories();
                         break;
@@ -1053,6 +1440,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
            {
                 ThrowTerminatingException(ex);
            }
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // reportChartData.
+        internal void ProcessRecord_ChartData()
+        {
+            this._logger.name += " -ChartData";
+            // Create new graphql operation reportChartData
+            InitQueryReportChartData();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // reportSchema.
+        internal void ProcessRecord_Chema()
+        {
+            this._logger.name += " -Chema";
+            // Create new graphql operation reportSchema
+            InitQueryReportSchema();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1155,6 +1560,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // generateNasMigrationReport.
+        internal void ProcessRecord_GenerateNasMigration()
+        {
+            this._logger.name += " -GenerateNasMigration";
+            // Create new graphql operation generateNasMigrationReport
+            InitQueryGenerateNasMigrationReport();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // healthCheckErrorReport.
         internal void ProcessRecord_HealthCheckError()
         {
@@ -1173,12 +1587,48 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // polarisReportConfig.
+        internal void ProcessRecord_PolarisConfig()
+        {
+            this._logger.name += " -PolarisConfig";
+            // Create new graphql operation polarisReportConfig
+            InitQueryPolarisReportConfig();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // polarisReportTableIntrospection.
+        internal void ProcessRecord_PolarisTableIntrospection()
+        {
+            this._logger.name += " -PolarisTableIntrospection";
+            // Create new graphql operation polarisReportTableIntrospection
+            InitQueryPolarisReportTableIntrospection();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // polarisReportSchema.
+        internal void ProcessRecord_Polarischema()
+        {
+            this._logger.name += " -Polarischema";
+            // Create new graphql operation polarisReportSchema
+            InitQueryPolarisReportSchema();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // recoveryReport.
         internal void ProcessRecord_Recovery()
         {
             this._logger.name += " -Recovery";
             // Create new graphql operation recoveryReport
             InitQueryRecoveryReport();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // allRscReportConfigs.
+        internal void ProcessRecord_RscConfigs()
+        {
+            this._logger.name += " -RscConfigs";
+            // Create new graphql operation allRscReportConfigs
+            InitQueryAllRscReportConfigs();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1236,6 +1686,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // reportTableData.
+        internal void ProcessRecord_TableData()
+        {
+            this._logger.name += " -TableData";
+            // Create new graphql operation reportTableData
+            InitQueryReportTableData();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // allReportTemplatesByCategories.
         internal void ProcessRecord_TemplatesByCategories()
         {
@@ -1244,6 +1703,120 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             InitQueryAllReportTemplatesByCategories();
         }
 
+
+        // Create new GraphQL Query:
+        // reportChartData(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     chartView: ChartViewType!
+        //     chartConfig: ReportChartConfigInput
+        //     reportRoom: ReportRoomType! = REPORT_ROOM_NONE
+        //     filters: [ReportFilterInput!]
+        //     timezone: String
+        //   ): ChartDataResult!
+        internal void InitQueryReportChartData()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("chartView", "ChartViewType!"),
+                Tuple.Create("chartConfig", "ReportChartConfigInput"),
+                Tuple.Create("reportRoom", "ReportRoomType!"),
+                Tuple.Create("filters", "[ReportFilterInput!]"),
+                Tuple.Create("timezone", "String"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryReportChartData",
+                "($first: Int,$after: String,$last: Int,$before: String,$chartView: ChartViewType!,$chartConfig: ReportChartConfigInput,$reportRoom: ReportRoomType!,$filters: [ReportFilterInput!],$timezone: String)",
+                "ChartDataResult",
+                Query.ReportChartData,
+                Query.ReportChartDataFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.chartView = $someChartViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartViewType]) for enum values.
+# OPTIONAL
+$query.Var.chartConfig = @{
+	# REQUIRED
+	reportType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+	# REQUIRED
+	attributes = @(
+		$someReportAttribute # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportAttribute]) for enum values.
+	)
+	# REQUIRED
+	measures = @(
+		$someReportMeasure # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportMeasure]) for enum values.
+	)
+	# REQUIRED
+	chartType = $someChartType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartType]) for enum values.
+	# OPTIONAL
+	gridPosition = @{
+		# REQUIRED
+		x = $someInt
+		# REQUIRED
+		y = $someInt
+		# REQUIRED
+		w = $someInt
+		# REQUIRED
+		h = $someInt
+	}
+	# OPTIONAL
+	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+}
+# REQUIRED
+$query.Var.reportRoom = $someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+# OPTIONAL
+$query.Var.filters = @(
+	@{
+		# REQUIRED
+		name = $someString
+		# OPTIONAL
+		values = @(
+			$someString
+		)
+		# OPTIONAL
+		operator = $someFilterOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FilterOperator]) for enum values.
+}
+)
+# OPTIONAL
+$query.Var.timezone = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // reportSchema(dataView: DataViewTypeEnum!, timezone: String): ReportSchema!
+        internal void InitQueryReportSchema()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("dataView", "DataViewTypeEnum!"),
+                Tuple.Create("timezone", "String"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryReportSchema",
+                "($dataView: DataViewTypeEnum!,$timezone: String)",
+                "ReportSchema",
+                Query.ReportSchema,
+                Query.ReportSchemaFieldSpec,
+                @"# REQUIRED
+$query.Var.dataView = $someDataViewTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DataViewTypeEnum]) for enum values.
+# OPTIONAL
+$query.Var.timezone = $someString"
+            );
+        }
 
         // Create new GraphQL Query:
         // cloudDirectEventSeriesTaskReport(eventSeriesId: String!, clusterId: UUID!, objectId: UUID!): CloudDirectEventSeriesTaskReportReply!
@@ -1653,6 +2226,46 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Query:
+        // generateNasMigrationReport(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     hostIds: [String!]!
+        //   ): NasMigrationHostDetailConnection!
+        internal void InitQueryGenerateNasMigrationReport()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("hostIds", "[String!]!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGenerateNasMigrationReport",
+                "($first: Int,$after: String,$last: Int,$before: String,$hostIds: [String!]!)",
+                "NasMigrationHostDetailConnection",
+                Query.GenerateNasMigrationReport,
+                Query.GenerateNasMigrationReportFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.hostIds = @(
+	$someString
+)"
+            );
+        }
+
+        // Create new GraphQL Query:
         // healthCheckErrorReport(input: GetHealthCheckErrorReportReq!): GetHealthCheckErrorReportReply!
         internal void InitQueryHealthCheckErrorReport()
         {
@@ -1735,6 +2348,86 @@ $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCl
         }
 
         // Create new GraphQL Query:
+        // polarisReportConfig(reportID: Int!): PolarisReportConfig!
+        internal void InitQueryPolarisReportConfig()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("reportID", "Int!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryPolarisReportConfig",
+                "($reportID: Int!)",
+                "PolarisReportConfig",
+                Query.PolarisReportConfig,
+                Query.PolarisReportConfigFieldSpec,
+                @"# REQUIRED
+$query.Var.reportID = $someInt"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // polarisReportTableIntrospection(
+        //     tableView: TableViewType!
+        //     reportRoom: ReportRoomType! = REPORT_ROOM_NONE
+        //     reportId: Long
+        //     formatConfig: FormatInput
+        //   ): PolarisReportTableIntrospection!
+        internal void InitQueryPolarisReportTableIntrospection()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("tableView", "TableViewType!"),
+                Tuple.Create("reportRoom", "ReportRoomType!"),
+                Tuple.Create("reportId", "Long"),
+                Tuple.Create("formatConfig", "FormatInput"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryPolarisReportTableIntrospection",
+                "($tableView: TableViewType!,$reportRoom: ReportRoomType!,$reportId: Long,$formatConfig: FormatInput)",
+                "PolarisReportTableIntrospection",
+                Query.PolarisReportTableIntrospection,
+                Query.PolarisReportTableIntrospectionFieldSpec,
+                @"# REQUIRED
+$query.Var.tableView = $someTableViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TableViewType]) for enum values.
+# REQUIRED
+$query.Var.reportRoom = $someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+# OPTIONAL
+$query.Var.reportId = $someInt64
+# OPTIONAL
+$query.Var.formatConfig = @{
+	# OPTIONAL
+	dataSizeFormat = $someDataSizeFormatType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DataSizeFormatType]) for enum values.
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // polarisReportSchema(polarisReportViewType: PolarisReportViewType!, reportRoom: ReportRoomType! = REPORT_ROOM_NONE): PolarisReportSchema!
+        internal void InitQueryPolarisReportSchema()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("polarisReportViewType", "PolarisReportViewType!"),
+                Tuple.Create("reportRoom", "ReportRoomType!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryPolarisReportSchema",
+                "($polarisReportViewType: PolarisReportViewType!,$reportRoom: ReportRoomType!)",
+                "PolarisReportSchema",
+                Query.PolarisReportSchema,
+                Query.PolarisReportSchemaFieldSpec,
+                @"# REQUIRED
+$query.Var.polarisReportViewType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+# REQUIRED
+$query.Var.reportRoom = $someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
         // recoveryReport(input: RecoveryReportInput!): RecoveryReport!
         internal void InitQueryRecoveryReport()
         {
@@ -1754,6 +2447,41 @@ $query.Var.input = @{
 	# REQUIRED
 	reportId = $someString
 }"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // allRscReportConfigs(polarisReportsFilters: [PolarisReportsFilterInput!]): [PolarisReportConfig!]!
+        internal void InitQueryAllRscReportConfigs()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("polarisReportsFilters", "[PolarisReportsFilterInput!]"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllRscReportConfigs",
+                "($polarisReportsFilters: [PolarisReportsFilterInput!])",
+                "List<PolarisReportConfig>",
+                Query.AllRscReportConfigs,
+                Query.AllRscReportConfigsFieldSpec,
+                @"# OPTIONAL
+$query.Var.polarisReportsFilters = @(
+	@{
+		# REQUIRED
+		field = $somePolarisReportsFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportsFilterType]) for enum values.
+		# OPTIONAL
+		text = $someString
+		# OPTIONAL
+		reportViewTypes = @(
+			$somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+		)
+		# OPTIONAL
+		reportRooms = @(
+			$someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+		)
+}
+)"
             );
         }
 
@@ -2034,6 +2762,92 @@ $query.Var.filter = @(
 )
 # OPTIONAL
 $query.Var.endTime = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // reportTableData(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     tableView: TableViewType!
+        //     reportRoom: ReportRoomType! = REPORT_ROOM_NONE
+        //     filters: [ReportFilterInput!]
+        //     sortBy: String
+        //     sortOrder: SortOrder
+        //     timezone: String
+        //     formatConfig: FormatInput
+        //     columns: [String!]
+        //     reportId: Int
+        //   ): RowConnection!
+        internal void InitQueryReportTableData()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("tableView", "TableViewType!"),
+                Tuple.Create("reportRoom", "ReportRoomType!"),
+                Tuple.Create("filters", "[ReportFilterInput!]"),
+                Tuple.Create("sortBy", "String"),
+                Tuple.Create("sortOrder", "SortOrder"),
+                Tuple.Create("timezone", "String"),
+                Tuple.Create("formatConfig", "FormatInput"),
+                Tuple.Create("columns", "[String!]"),
+                Tuple.Create("reportId", "Int"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryReportTableData",
+                "($first: Int,$after: String,$last: Int,$before: String,$tableView: TableViewType!,$reportRoom: ReportRoomType!,$filters: [ReportFilterInput!],$sortBy: String,$sortOrder: SortOrder,$timezone: String,$formatConfig: FormatInput,$columns: [String!],$reportId: Int)",
+                "RowConnection",
+                Query.ReportTableData,
+                Query.ReportTableDataFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.tableView = $someTableViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TableViewType]) for enum values.
+# REQUIRED
+$query.Var.reportRoom = $someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+# OPTIONAL
+$query.Var.filters = @(
+	@{
+		# REQUIRED
+		name = $someString
+		# OPTIONAL
+		values = @(
+			$someString
+		)
+		# OPTIONAL
+		operator = $someFilterOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FilterOperator]) for enum values.
+}
+)
+# OPTIONAL
+$query.Var.sortBy = $someString
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+# OPTIONAL
+$query.Var.timezone = $someString
+# OPTIONAL
+$query.Var.formatConfig = @{
+	# OPTIONAL
+	dataSizeFormat = $someDataSizeFormatType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DataSizeFormatType]) for enum values.
+}
+# OPTIONAL
+$query.Var.columns = @(
+	$someString
+)
+# OPTIONAL
+$query.Var.reportId = $someInt"
             );
         }
 

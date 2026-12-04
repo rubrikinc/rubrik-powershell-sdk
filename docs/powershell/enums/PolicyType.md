@@ -14,3 +14,4 @@ For identity-related events, such as changes to group memberships and GPOs
 - POLICY_TYPE_SAAS_ACTIVITY - SaaS activity policy type.
 For activity events ingested from SaaS applications, such as a user
 deleting a chat in Anthropic Claude.
+- POLICY_TYPE_OKTA_ITP - Okta Identity Threat Protection (ITP) policy type.

@@ -31,3 +31,5 @@ The Rubrik cluster's encryption-at-rest information.
   - Specifies whether the Rubrik cluster is hosted in the cloud.
 - clusterProductType: ClusterProductType
   - The product type of the Rubrik cluster.
+- isKmipClientConfigured: System.Boolean
+  - Specifies if KMIP client credentials are configured on the Rubrik cluster.

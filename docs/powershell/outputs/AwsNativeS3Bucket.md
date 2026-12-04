@@ -57,6 +57,11 @@ AWS native S3 Bucket.
   - Whether Critical Resource Protection forwards deletion events from this
 resource's region. Unset when that could not be determined: CRP is not
 licensed, or the read failed.
+- crpMonitoringStatus: CrpMonitoringStatus
+  - Infrastructure Monitoring status of this resource: whether its deletion
+is alerted on and, when opted in but not, the first setup it needs. Null
+when Critical Resource Protection is not enabled or the status could not
+be read.
 - authorizedOperations: list of PolarisSnappableAuthorizedOperationsEnums
   - The authorized operations on the object.
 - awsNativeAccount: AwsNativeAccount

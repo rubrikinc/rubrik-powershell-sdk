@@ -1,4 +1,6 @@
 ### VSphereVMNicSpec
+
+
 - key: System.String
 - isPrimaryNic: System.Boolean
 - networkType: NetworkType

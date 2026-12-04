@@ -71,6 +71,8 @@ An Oracle database.
   - Supported in v9.5+. Specifies the RMAN RATE parameter in megabytes per second to limit log backup throughput per channel.
 - isZeroRpoEnabled: System.Boolean
   - Supported in v9.6+. Indicates whether Zero RPO (near-zero recovery point) protection is enabled on this database. Null if the database has no ZRPO configuration.
+- failoverServiceId: System.String
+  - CDM ID of the Oracle failover service this database belongs to. Null when the database is not in a failover service.
 - dataGuardGroup: OracleDataGuardGroup
   - The Oracle Data Guard Group corresponding to the Oracle Data Guard member database.
 - liveMounts: OracleLiveMountConnection

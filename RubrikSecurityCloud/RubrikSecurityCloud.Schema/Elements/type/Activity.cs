@@ -75,6 +75,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("progress")]
         public System.String? Progress { get; set; }
 
+        //      C# -> System.String? TemplateName
+        // GraphQL -> templateName: String! (scalar)
+        [JsonProperty("templateName")]
+        public System.String? TemplateName { get; set; }
+
         //      C# -> DateTime? Time
         // GraphQL -> time: DateTime! (scalar)
         [JsonProperty("time")]
@@ -106,6 +111,7 @@ namespace RubrikSecurityCloud.Types
         System.String? Message = null,
         System.String? ObjectId = null,
         System.String? Progress = null,
+        System.String? TemplateName = null,
         DateTime? Time = null,
         ActivitySeries? ActivitySeries = null
     ) 
@@ -142,6 +148,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( Progress != null ) {
             this.Progress = Progress;
+        }
+        if ( TemplateName != null ) {
+            this.TemplateName = TemplateName;
         }
         if ( Time != null ) {
             this.Time = Time;
@@ -260,6 +269,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "progress\n" ;
             } else {
                 s += ind + "progress\n" ;
+            }
+        }
+        //      C# -> System.String? TemplateName
+        // GraphQL -> templateName: String! (scalar)
+        if (this.TemplateName != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "templateName\n" ;
+            } else {
+                s += ind + "templateName\n" ;
             }
         }
         //      C# -> DateTime? Time
@@ -476,6 +494,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.Progress != null && ec.Excludes("progress",true))
         {
             this.Progress = null;
+        }
+        //      C# -> System.String? TemplateName
+        // GraphQL -> templateName: String! (scalar)
+        if (ec.Includes("templateName",true))
+        {
+            if(this.TemplateName == null) {
+
+                this.TemplateName = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.TemplateName != null && ec.Excludes("templateName",true))
+        {
+            this.TemplateName = null;
         }
         //      C# -> DateTime? Time
         // GraphQL -> time: DateTime! (scalar)

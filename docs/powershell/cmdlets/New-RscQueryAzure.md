@@ -73,7 +73,7 @@ Checks if we can unmap the archival location from the subscription.
     - unmappingValidationType - UnmappingValidationType: Unmapping validation type.
 - Returns CheckAzurePersistentStorageSubscriptionCanUnmapReply.
 ### cloudaccountdetailsforfeature
-Retrieves the cloud account details from azure customer feature ID.
+Returns the Azure cloud account linked to a Rubrik Azure feature ID: the subscription ID, tenant domain, Azure cloud type, and permission groups. SAP HANA systems on Azure carry this ID as azureFeatureId.
 
 - There is a single argument of type System.String.
 - Returns AzureCloudAccountDetailsForFeatureReply.
@@ -157,12 +157,43 @@ Compares the live Entra ID and snapshot attributes of an Azure AD object.
 
 - There is a single argument of type CompareAzureAdObjectAttributesInput.
 - Returns CompareObjectAttributesResponse.
+### devopscheckifauthenticationmechanismvalidfororg
+Returns which authentication mechanisms, OAuth or non-OAuth, can be
+used to add a new Azure DevOps organization under the given Azure AD
+tenant. All Azure DevOps organizations in a tenant must use the same
+mechanism: after the first organization is added, only that mechanism
+remains valid. Both mechanisms are valid when the tenant has no Azure
+DevOps organizations. Call this before choosing an onboarding flow.
+
+- There are 2 arguments.
+    - tenantId - System.String: Azure AD (Entra ID) tenant identifier whose existing onboarding (if any) is being probed.
+    - cloudType - AzureCloudType: Azure cloud environment the tenant belongs to. Required because stored app credentials are partitioned by cloud type.
+- Returns AzureDevOpsCheckIfAuthenticationMechanismValidForOrgReply.
 ### devopsconnectionstatussummary
-AzureDevOpsOrgConnectionStatusSummary returns the connection status of
-all the Azure DevOps cloud accounts for a given organization.
+Returns the connection status of every Azure DevOps cloud account in an
+organization.
 
 - The devopsconnectionstatussummary subcommand takes no arguments.
 - Returns AzureDevOpsConnectionStatusSummaryReply.
+### devopsdevcollabsnapshotsbyrepository
+QueryAzureDevOpsDevCollabSnapshotsByRepository lists developer-collaboration
+snapshots for the given Azure DevOps repository. Callers must supply both the
+repository and the ID of the project that owns it.
+
+- There are 9 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - repositoryId - System.String: Managed object UUID of the Azure DevOps repository.
+    - projectId - System.String: Managed object UUID of the Azure DevOps project that owns
+the repository.
+    - timeRange - DevOpsTimeRangeFilter: Time range filter for the snapshots. Either start_time or
+end_time may be omitted; omitting start_time returns all snapshots up to
+end_time, omitting end_time returns all snapshots from start_time onward.
+    - sortOrder - HierarchySortOrder: Sort order for the snapshots.
+    - paginationParam - Pagination: Pagination parameters for the query.
+- Returns DevOpsSnapshotConnection.
 ### devopsorganization
 Query Azure DevOps organization object.
 
@@ -245,7 +276,7 @@ List of all Azure Disk Encryption Sets in a region using Azure's native subscrip
     - region - AzureNativeRegion: The azure region.
 - Returns list of AzureNativeDiskEncryptionSets.
 ### encryptionkeys
-List of all Encryption Keys in an Azure Key Vault.
+Lists the encryption keys in an Azure Key Vault.
 
 - There is a single argument of type AzureEncryptionKeysInput.
 - Returns list of AzureEncryptionKeys.
@@ -257,11 +288,25 @@ Retrieves a list of Azure Exocompute configurations filtered by a cloud account 
     - cloudAccountIDs - list of System.Strings: IDs of cloud accounts.
 - Returns list of AzureExocomputeConfigsInAccounts.
 ### exocomputenetworksetuptemplate
-GetAzureExocomputeNetworkSetupTemplate retrieves the ARM templates for
-creating VNet, Subnet, and NSG in the regions provided in the request.
+Returns the Azure Resource Manager templates that create the virtual
+network, subnet, and network security group Exocompute needs in each
+requested region.
 
 - There is a single argument of type GetAzureExocomputeNetworkSetupTemplateReq.
 - Returns GetAzureExocomputeNetworkSetupTemplateReply.
+### generatedevopsonboardingscript
+Generates bash and PowerShell onboarding scripts for adding Azure
+DevOps organizations without OAuth. Run either script to create
+Rubrik's permission groups in each Azure DevOps organization, and to add
+the Service Principal of the app whose credentials you stored with
+azureSetRubrikCustomerAppForAzureDevops to those groups with a Basic
+access level. The scripts authenticate with your Azure CLI session
+(`az login`), so no Personal Access Token is needed. Run the script
+before calling addAzureDevOpsCloudAccountWithoutOauth or
+upgradeAzureDevOpsCloudAccountWithoutOauth.
+
+- There is a single argument of type GenerateAzureDevOpsOnboardingScriptReq.
+- Returns GenerateAzureDevOpsOnboardingScriptReply.
 ### hasrelicadsnapshot
 Checks if Microsoft Entra ID has relic snapshots.
 
@@ -280,21 +325,30 @@ Specifies whether the given storage account name is valid and available in Azure
     - azureSubscriptionRubrikId - System.String: Rubrik ID of the Azure Subscription.
     - storageAccountName - System.String: A unique name for the storage account. Storage account names must be between 3 and 24 characters in length and may contain numbers and lowercase letters only.
 - Returns System.Boolean.
+### keynamesinkeyvault
+Lists the key names in the given Azure Key Vault connection. Use
+keyVersionsForKeyNameInAzureKeyVault for the versions of one key.
+
+- There is a single argument of type System.String.
+- Returns list of System.Strings.
 ### keyvaultsbyregion
 List of all Azure Key Vaults in a region.
 
 - There is a single argument of type AzureKeyVaultsInput.
 - Returns list of AzureKeyVaults.
+### keyversionsforkeynameinkeyvault
+Get information for a specific key in the Azure Key Vault.
+
+- There is a single argument of type GetKeyVersionsOfAzureKeyInput.
+- Returns list of KeyVersionInAzureKeyVaults.
 ### listmanagementgrouphierarchy
-AzureListManagementGroupHierarchy lists the flattened management groups
-hierarchy under a given management group. If should_recurse is false, the
-hierarchy is limited upto 1 level.
+Lists, as a flat list, the management groups under a given Azure
+management group; only direct children unless shouldRecurse is true.
 
 - There is a single argument of type AzureListManagementGroupHierarchyReq.
 - Returns AzureListManagementGroupHierarchyReply.
 ### listmanagementgroups
-AzureListManagementGroups lists all the management groups that a user
-has read access to.
+Lists the Azure management groups the user can read.
 
 - There is a single argument of type AzureListManagementGroupsReq.
 - Returns AzureListManagementGroupsReply.
@@ -346,18 +400,18 @@ Retrieves a paginated list of all Azure Postgres Flexible Servers.
     - azurePostgresFlexibleServerFilters - AzurePostgresFlexibleServerFilters: Filters for listing Azure Postgres Flexible Servers.
 - Returns AzurePostgresFlexibleServerConnection.
 ### rcvblimigrationdetails
-ListRCVAzureBLIMigrationDetails lists blob immutability migration details
-of RCV Azure locations.
+Lists Rubrik Cloud Vault Azure locations that do not yet use blob-level
+immutability, with each location's migration status, Rubrik cluster,
+storage usage, and any reason migration is unavailable.
 
 - There are 7 arguments.
     - first - System.Int32: Returns the first n elements from the list.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
     - last - System.Int32: Returns the last n elements from the list.
     - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
-    - BliMigrationDetailsFilter - RcvBliMigrationFilter: Filters for listing BLI migration details
-for RCV Azure BLI migration details.
-    - sortBy - RcvBliMigrationDetailsSortByField: Sort by field for BLI migration details.
-    - sortOrder - SortOrder: Sort order (ASC/DESC) for BLI migration details.
+    - BliMigrationDetailsFilter - RcvBliMigrationFilter: Filters locations by migration status and other fields.
+    - sortBy - RcvBliMigrationDetailsSortByField: Field to sort the results by.
+    - sortOrder - SortOrder: Sort order (ascending or descending).
 - Returns RcvBliMigrationDetailsConnection.
 ### regions
 Gets the Azure regions for the given subscription.
@@ -600,6 +654,25 @@ Validates Azure cluster create request.
 
 - There is a single argument of type CreateAzureClusterInput.
 - Returns ValidationReply.
+### validatedevopsprojectname
+Checks whether a name can be used for a new project in an Azure DevOps
+organization, for example before recovering a project to a new name.
+The name must follow Azure DevOps project naming rules and must not
+match an existing project in the organization. An unusable name is
+reported in the reply with the reason, not as an error.
+
+- There are 2 arguments.
+    - orgId - System.String: RSC ID of the Azure DevOps organization.
+    - projectName - System.String: Project name to check.
+- Returns ValidateAzureDevOpsProjectNameReply.
+### validatedevopsrepositoryname
+ValidateAzureDevOpsRepositoryName validates the name of the repository.
+
+- There are 3 arguments.
+    - orgId - System.String: The ID of the organization.
+    - projectId - System.String: The ID of the project.
+    - repositoryName - System.String: The name of the repository to validate.
+- Returns ValidateAzureDevOpsRepositoryNameReply.
 ### vnets
 Gets the VNets for the given subscription.
 

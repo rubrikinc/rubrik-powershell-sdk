@@ -19,10 +19,10 @@ namespace RubrikSecurityCloud.Types
         UNKNOWN,
 
         [EnumMember(Value = "BOND0")]
-        BON_D0,
+        BOND0,
 
         [EnumMember(Value = "BOND1")]
-        BON_D1,
+        BOND1,
 
         [EnumMember(Value = "CUSTOM")]
         CUSTOM,

@@ -11,18 +11,12 @@ Release snapshots from quarantine.
 - There is a single argument of type BatchReleaseFromQuarantineSnapshotInput.
 - Returns BatchReleaseFromQuarantineSnapshotReply.
 ### bulktierexistings
-Bulk tier existing snapshots to cold storage
-
-Supported in v6.0+
-Schedules a job to tier existing snapshots of the specified objects to cold storage.
+Starts a job on a Rubrik cluster (version 6.0 or later) that tiers existing snapshots of the given objects to cold storage. When no archival location is given, snapshots of protected objects are tiered in the archival location of their SLA Domain, and snapshots of relics and unprotected objects are tiered in all archival locations. Returns the status of the asynchronous request.
 
 - There is a single argument of type BulkTierExistingSnapshotsInput.
 - Returns AsyncRequestStatus.
 ### createdomaincontroller
-On-demand snapshot of an Active Directory Domain Controller
-
-Supported in v9.0+
-Initiates an on-demand snapshot job of a specified Active Directory Domain Controller.
+Starts an on-demand snapshot of an Active Directory domain controller; track it with activeDirectoryAsyncRequestStatus.
 
 - There is a single argument of type CreateDomainControllerSnapshotInput.
 - Returns AsyncRequestStatus.
@@ -35,10 +29,7 @@ Download a snapshot from archival.
 - There is a single argument of type CreateDownloadSnapshotForVolumeGroupInput.
 - Returns AsyncRequestStatus.
 ### createfileset
-Initiate an on-demand backup for a fileset
-
-Supported in v5.0+
-Create an on-demand backup request for the given fileset.
+Starts an on-demand backup of a fileset; poll the returned request ID with filesetRequestStatus.
 
 - There is a single argument of type CreateFilesetSnapshotInput.
 - Returns AsyncRequestStatus.
@@ -69,11 +60,7 @@ Deletes the Rubrik Security Cloud on-demand snapshot by ID.
 - There is a single argument of type DeleteCloudWorkloadSnapshotInput.
 - Returns System.Boolean.
 ### deletefilesetsnapshots
-Delete all snapshots of a fileset
-
-Supported in v5.0+
-Delete all snapshots that were created based on a fileset by providing the fileset ID.
-Requires an unprotected fileset. Remove the fileset from all SLA Domains.
+Deletes the snapshots of a fileset. Snapshots under a retention lock or legal hold are kept in whole or in part. The request fails, and nothing is deleted, if the fileset has an SLA Domain (including one inherited from its host), or if a snapshot is in a read-only location or on an archival location whose immutability lock has not expired.
 
 - There is a single argument of type DeleteFilesetSnapshotsInput.
 - Returns ResponseSuccess.
@@ -118,18 +105,12 @@ Export a Pure Storage protection group from a snapshot.
 - There is a single argument of type ExportPureStorageProtectionGroupSnapshotInput.
 - Returns AsyncRequestStatus.
 ### filesetdownloadfiles
-Download files from a fileset backup
-
-Supported in v5.0+
-Start an asynchronous job to download multiple files and folders from a specified fileset backup. The response returns an asynchronous request ID. Get the URL for downloading the ZIP file including the specific files/folders by sending a GET request to 'fileset/request/{id}'.
+Starts a job that packages files and folders from a fileset snapshot into a ZIP file for download; poll the returned request ID with filesetRequestStatus to get the download link.
 
 - There is a single argument of type FilesetDownloadSnapshotFilesInput.
 - Returns AsyncRequestStatus.
 ### filesetexportfiles
-Create an export job to export multiple files or directories
-
-Supported in v5.0+
-Starts a job that exports one or more files or folders from a fileset backup to the destination host. Returns the job status as of the job creation time. This job status includes the job ID.
+Starts a job that exports files or folders from a fileset snapshot to a destination host; poll the returned request ID with filesetRequestStatus.
 
 - There is a single argument of type FilesetExportSnapshotFilesInput.
 - Returns AsyncRequestStatus.
@@ -141,9 +122,8 @@ today.
 - There is a single argument of type RecoverGlueIcebergTableSnapshotInput.
 - Returns RecoverGlueIcebergTableSnapshotReply.
 ### recovers3tablesicebergtable
-Schedules an on-demand job to recover an S3 Tables Iceberg table
-snapshot and returns the taskchain id. Per-arm, per-FID RBAC runs
-ahead of the handler.
+Starts a job that recovers an Amazon S3 Tables Iceberg table from a
+snapshot. Returns the job ID.
 
 - There is a single argument of type RecoverS3TablesIcebergTableSnapshotInput.
 - Returns RecoverS3TablesIcebergTableSnapshotReply.
@@ -156,10 +136,7 @@ Request a full snapshot to be taken for the next backup job of a Pure Storage pr
 - There is a single argument of type RequestPureStorageProtectionGroupForceFullSnapshotInput.
 - Returns RequestPureStorageProtectionGroupForceFullSnapshotReply.
 ### restoredomaincontroller
-Initiate Active Directory restore job
-
-Supported in v9.0+
-Initiates a job to restore Active Directory snapshots to their corresponding Domain Controllers or alternate hosts. Returns the job instance ID.
+Starts a job that restores Active Directory snapshots to their domain controllers or to alternate hosts; track it with activeDirectoryAsyncRequestStatus.
 
 - There is a single argument of type RestoreDomainControllerSnapshotInput.
 - Returns AsyncRequestStatus.
@@ -188,22 +165,20 @@ Restore files to the original host.
 - There is a single argument of type RestoreVolumeGroupSnapshotFilesInput.
 - Returns AsyncRequestStatus.
 ### startec2instanceexportjob
-StartEc2InstanceSnapshotExportJob starts an on-demand job that exports an
-EC2 instance snapshot into a new EC2 instance, optionally in a different
-AWS account and region.
+Starts a job that exports an EC2 instance snapshot to a new EC2
+instance, optionally in another AWS account and region.
 
 - There is a single argument of type StartEc2InstanceSnapshotExportJobInput.
 - Returns AsyncJobStatus.
 ### startrecoverdynamodbjob
-Starts an on-demand snapshot recovery job for the specified AWS DynamoDB
-table. Returns the ID of the taskchain initiated for the recovery job.
+Starts a job that recovers a DynamoDB table from a snapshot. Returns the
+job ID.
 
 - There is a single argument of type StartRecoverDynamoDBSnapshotJobInput.
 - Returns AsyncJobStatus.
 ### startrecovers3job
-StartRecoverS3SnapshotJob schedules an on-demand job to recover an AWS S3
-bucket from a snapshot or a point in time, resolving which of the two the
-caller asked for from the snapshot id and restore date on the input.
+Starts a job that recovers an S3 bucket from a snapshot or to a point in
+time; pass a snapshot ID or a restore date.
 
 - There is a single argument of type StartRecoverS3SnapshotJobInput.
 - Returns AsyncJobStatus.
@@ -229,17 +204,16 @@ Takes on-demand snapshots for the provided workloads.
 - There is a single argument of type TakeSaasOnDemandSnapshotInput.
 - Returns BatchAsyncJobStatus.
 ### uploaddatabasetoblobstore
-Start a job to upload a database snapshot to a target blobstore.
-The taskchain creates the target blobstore location (Azure container or
-storage account, S3 bucket and so on) first if it does not already exist.
-Only Azure SQL persistent snapshots can be uploaded to a target storage
+Starts a job that uploads a database snapshot to a storage target, such
+as an Azure storage container or an S3 bucket, creating the target first
+if needed. Only Azure SQL persistent snapshots can go to an Azure storage
 account.
 
 - There is a single argument of type UploadDatabaseSnapshotToBlobstoreInput.
 - Returns AsyncJobStatus.
 ### uploadondemand
-UploadSnapshotOnDemand triggers an on-demand upload of a snapshot to
-a new archival location specified by the SLA Domain.
+Starts an on-demand upload of a snapshot to the archival location of an
+SLA Domain, and returns the ID of the request on the Rubrik cluster.
 
 - There is a single argument of type UploadSnapshotOnDemandInput.
 - Returns UploadSnapshotOnDemandReply.

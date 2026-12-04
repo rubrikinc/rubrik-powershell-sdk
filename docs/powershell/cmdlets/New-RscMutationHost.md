@@ -37,7 +37,7 @@ Update properties for multiple hosts in bulk.
 - There is a single argument of type BulkUpdateHostInput.
 - Returns BulkUpdateHostReply.
 ### changevfd
-Install or uninstall volume filter driver on hosts.
+Installs or uninstalls the Rubrik volume filter driver on the given hosts.
 
 - There is a single argument of type ChangeVfdOnHostInput.
 - Returns ChangeVfdOnHostReply.
@@ -46,6 +46,12 @@ Clear RBS network throttle limits for hosts.
 
 - There is a single argument of type ClearHostRbsNetworkLimitInput.
 - Returns ClearHostRbsNetworkLimitReply.
+### promotepostforestrestore
+Promotes more hosts to domain controllers in a forest after its recovery completes, as a separate job linked to
+that recovery. Returns the job ID; track it with adForestRestoreChildJobStatuses.
+
+- There is a single argument of type PromoteHostPostForestRestoreInput.
+- Returns PromoteHostPostForestRestoreReply.
 ### refresh
 Refresh a single host.
 

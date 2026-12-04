@@ -1,10 +1,18 @@
 # New-RscMutationCertificate
 ## Subcommands
-### addclustercertificate
-Import a certificate
+### add
+Imports a certificate into RSC certificate management and returns the ID of the new certificate. Pass the
+private key, or the ID of the certificate signing request (CSR) that RSC generated for it with generateCsr.
 
-Supported in v5.1+
-Import a certificate.
+- There are 5 arguments.
+    - name - System.String: Certificate name.
+    - description - System.String: Certificate description.
+    - csrId - System.Int64: ID of the certificate signing request from generateCsr; omit when passing privateKey.
+    - privateKey - System.String: Certificate private key.
+    - certificate - System.String: Certificate.
+- Returns System.Int64.
+### addclustercertificate
+Imports a certificate into a Rubrik cluster. Requires Rubrik cluster version 5.1 or later.
 
 - There is a single argument of type AddClusterCertificateInput.
 - Returns AddClusterCertificateReply.
@@ -29,7 +37,8 @@ Delete an existing global certificate.
 - There is a single argument of type DeleteGlobalCertificateInput.
 - Returns DeleteGlobalCertificateReply.
 ### generatecsr
-Generate CSR.
+Generates a certificate signing request (CSR) and its private key in RSC for the given subject details.
+Use the CSR to get a signed certificate, then import it with addCertificate.
 
 - There are 11 arguments.
     - name - System.String: Name for your CSR.
@@ -53,15 +62,13 @@ Mark a secondary cluster certificate to be asynchronously synced to all Rubrik B
 - There is a single argument of type MarkAgentSecondaryCertificateInput.
 - Returns MarkAgentSecondaryCertificateReply.
 ### setsso
-Set User defined SSO certs.
+Sets a certificate you uploaded as the single sign-on (SSO) signing or encryption certificate for the
+caller's organization.
 
 - There is a single argument of type SetSsoCertificateInput.
 - Returns System.String.
 ### setwebsigned
-Set a signed certificate for Web server
-
-Supported in v5.3+
-Setting the given certificate for each node's web server to use.
+Sets a signed certificate for the web server on every node of a Rubrik cluster. Runs asynchronously and returns a request status.
 
 - There is a single argument of type SetWebSignedCertificateInput.
 - Returns AsyncRequestStatus.
@@ -74,6 +81,12 @@ Edit Certificate.
     - description - System.String: Certificate description.
     - certificate - System.String: Certificate.
 - Returns System.Boolean.
+### updateauthoritysettings
+Updates the account's Rubrik certificate authority settings and pushes them to connected Rubrik clusters:
+certificate lifetime and renewal lead time, in days.
+
+- There is a single argument of type UpdateCertificateAuthoritySettingsInput.
+- Returns System.String.
 ### updateglobalcertificate
 Edit an existing global certificate.
 

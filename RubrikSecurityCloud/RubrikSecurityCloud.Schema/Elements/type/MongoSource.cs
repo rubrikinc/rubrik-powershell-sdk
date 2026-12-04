@@ -41,6 +41,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("managementType")]
         public MongoManagementType? ManagementType { get; set; }
 
+        //      C# -> MongoNodePreference? NodePreference
+        // GraphQL -> nodePreference: MongoNodePreference (enum)
+        [JsonProperty("nodePreference")]
+        public MongoNodePreference? NodePreference { get; set; }
+
         //      C# -> HierarchyObjectTypeEnum? ObjectType
         // GraphQL -> objectType: HierarchyObjectTypeEnum! (enum)
         [JsonProperty("objectType")]
@@ -505,6 +510,7 @@ namespace RubrikSecurityCloud.Types
         PendingObjectPauseAssignmentStatus? CdmPendingObjectPauseAssignment = null,
         MongoDiscoveryStatus? DiscoveryStatus = null,
         MongoManagementType? ManagementType = null,
+        MongoNodePreference? NodePreference = null,
         HierarchyObjectTypeEnum? ObjectType = null,
         SlaAssignmentTypeEnum? SlaAssignment = null,
         MongoSourceType? SourceType = null,
@@ -580,6 +586,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( ManagementType != null ) {
             this.ManagementType = ManagementType;
+        }
+        if ( NodePreference != null ) {
+            this.NodePreference = NodePreference;
         }
         if ( ObjectType != null ) {
             this.ObjectType = ObjectType;
@@ -815,6 +824,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "managementType\n" ;
             } else {
                 s += ind + "managementType\n" ;
+            }
+        }
+        //      C# -> MongoNodePreference? NodePreference
+        // GraphQL -> nodePreference: MongoNodePreference (enum)
+        if (this.NodePreference != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "nodePreference\n" ;
+            } else {
+                s += ind + "nodePreference\n" ;
             }
         }
         //      C# -> HierarchyObjectTypeEnum? ObjectType
@@ -1571,6 +1589,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.ManagementType != null && ec.Excludes("managementType",true))
         {
             this.ManagementType = null;
+        }
+        //      C# -> MongoNodePreference? NodePreference
+        // GraphQL -> nodePreference: MongoNodePreference (enum)
+        if (ec.Includes("nodePreference",true))
+        {
+            if(this.NodePreference == null) {
+
+                this.NodePreference = new MongoNodePreference();
+
+            } else {
+
+
+            }
+        }
+        else if (this.NodePreference != null && ec.Excludes("nodePreference",true))
+        {
+            this.NodePreference = null;
         }
         //      C# -> HierarchyObjectTypeEnum? ObjectType
         // GraphQL -> objectType: HierarchyObjectTypeEnum! (enum)

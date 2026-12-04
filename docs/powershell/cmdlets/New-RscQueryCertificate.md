@@ -12,6 +12,12 @@ Global certificates that can be assigned to an organization.
     - sortBy - GlobalCertificateSortBy: Field on which to sort the certificates.
     - input - GlobalCertificatesQueryInput: Input to list global certificates.
 - Returns GlobalCertificateConnection.
+### authoritysettings
+Returns the account's Rubrik certificate authority settings: how many days issued Rubrik Backup Service
+certificates stay valid, and how many days before expiry they renew.
+
+- The authoritysettings subcommand takes no arguments.
+- Returns CertificateAuthoritySettingsReply.
 ### certificates
 Browse certificates.
 
@@ -34,10 +40,7 @@ Certificates having private key.
     - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
 - Returns CertificateConnection.
 ### clustercertificates
-Get all certificates
-
-Supported in v5.1+
-Get all certificates.
+Lists the certificates stored on a Rubrik cluster.
 
 - There is a single argument of type QueryCertificatesInput.
 - Returns CertificateSummaryListResponse.
@@ -79,6 +82,11 @@ Metadata of a certificate.
 
 - There is a single argument of type GetCertificateInfoInput.
 - Returns GetCertificateInfoReply.
+### runrotationprechecks
+Run pre-checks for certificate rotation.
+
+- There is a single argument of type RunCertificateRotationPrechecksInput.
+- Returns RunCertificateRotationPrechecksReply.
 ### signingrequest
 Get Certificate Signing Request (CSR).
 
@@ -96,3 +104,9 @@ Browse Certificate Signing Requests (CSRs).
     - sortBy - CertMgmtSortBy: Certificate manager argument to sort by.
     - searchTerm - System.String: Search for a CSR.
 - Returns CsrConnection.
+### validate
+Checks that a PEM certificate matches its private key, or a certificate signing request from generateCsr,
+and that its name is not already used.
+
+- There is a single argument of type ValidateCertificateInput.
+- Returns ValidateCertificateReply.

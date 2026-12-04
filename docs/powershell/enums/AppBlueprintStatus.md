@@ -1,6 +1,14 @@
 ### AppBlueprintStatus
-- Creating
-- Ready
-- Updating
-- Deleting
-- Deleted
++
++
+
+- Creating - +
++
+- Ready - +
++
+- Updating - +
++
+- Deleting - +
++
+- Deleted - +
++

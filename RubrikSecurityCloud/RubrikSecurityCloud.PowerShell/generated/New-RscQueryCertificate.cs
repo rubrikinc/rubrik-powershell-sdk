@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 11
+    /// Create a new RscQuery object for any of the 14
     /// operations in the 'Certificates' API domain:
-    /// AssignableGlobalCertificates, Certificates, CertificatesWithKey, ClusterCertificates, ClusterCsr, ClusterWebSigned, GlobalCertificate, GlobalCertificates, Info, SigningRequest, or SigningRequests.
+    /// AssignableGlobalCertificates, AuthoritySettings, Certificates, CertificatesWithKey, ClusterCertificates, ClusterCsr, ClusterWebSigned, GlobalCertificate, GlobalCertificates, Info, RunRotationPrechecks, SigningRequest, SigningRequests, or Validate.
     /// </summary>
     /// <description>
     /// New-RscQueryCertificate creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 11 operations
+    /// There are 14 operations
     /// in the 'Certificates' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AssignableGlobalCertificates, Certificates, CertificatesWithKey, ClusterCertificates, ClusterCsr, ClusterWebSigned, GlobalCertificate, GlobalCertificates, Info, SigningRequest, or SigningRequests.
+    /// one of: AssignableGlobalCertificates, AuthoritySettings, Certificates, CertificatesWithKey, ClusterCertificates, ClusterCsr, ClusterWebSigned, GlobalCertificate, GlobalCertificates, Info, RunRotationPrechecks, SigningRequest, SigningRequests, or Validate.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -154,6 +154,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: GlobalCertificateConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the AuthoritySettings operation
+    /// of the 'Certificates' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Certificate
+    /// # API Operation: AuthoritySettings
+    /// 
+    /// $query = New-RscQueryCertificate -Operation AuthoritySettings
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CertificateAuthoritySettingsReply
     /// 
     /// 
     /// 
@@ -497,6 +524,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the RunRotationPrechecks operation
+    /// of the 'Certificates' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Certificate
+    /// # API Operation: RunRotationPrechecks
+    /// 
+    /// $query = New-RscQueryCertificate -Operation RunRotationPrechecks
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	certificateFids = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: RunCertificateRotationPrechecksReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the SigningRequest operation
     /// of the 'Certificates' API domain.
     /// <code>
@@ -567,6 +627,45 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     ///
     /// </example>
     ///
+    /// <example>
+    /// Runs the Validate operation
+    /// of the 'Certificates' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Certificate
+    /// # API Operation: Validate
+    /// 
+    /// $query = New-RscQueryCertificate -Operation Validate
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	certificatePem = $someString
+    /// 	# OPTIONAL
+    /// 	csrId = $someInt64
+    /// 	# OPTIONAL
+    /// 	name = $someString
+    /// 	# OPTIONAL
+    /// 	csrFid = $someString
+    /// 	# OPTIONAL
+    /// 	privateKey = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ValidateCertificateReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
     [CmdletBinding()]
     [Cmdlet(
         "New",
@@ -584,6 +683,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             ValueFromPipeline = true)]
             [ValidateSet(
                 "AssignableGlobalCertificates",
+                "AuthoritySettings",
                 "Certificates",
                 "CertificatesWithKey",
                 "ClusterCertificates",
@@ -592,8 +692,10 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "GlobalCertificate",
                 "GlobalCertificates",
                 "Info",
+                "RunRotationPrechecks",
                 "SigningRequest",
                 "SigningRequests",
+                "Validate",
                 IgnoreCase = true)]
         public string Operation { get; set; } = "";
 
@@ -611,6 +713,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 {
                     case "AssignableGlobalCertificates":
                         this.ProcessRecord_AssignableGlobalCertificates();
+                        break;
+                    case "AuthoritySettings":
+                        this.ProcessRecord_AuthoritySettings();
                         break;
                     case "Certificates":
                         this.ProcessRecord_Certificates();
@@ -636,11 +741,17 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "Info":
                         this.ProcessRecord_Info();
                         break;
+                    case "RunRotationPrechecks":
+                        this.ProcessRecord_RunRotationPrechecks();
+                        break;
                     case "SigningRequest":
                         this.ProcessRecord_SigningRequest();
                         break;
                     case "SigningRequests":
                         this.ProcessRecord_SigningRequests();
+                        break;
+                    case "Validate":
+                        this.ProcessRecord_Validate();
                         break;
                     default:
                         throw new Exception("Unknown Operation " + this.GetOp().OpName());
@@ -659,6 +770,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -AssignableGlobalCertificates";
             // Create new graphql operation assignableGlobalCertificates
             InitQueryAssignableGlobalCertificates();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // certificateAuthoritySettings.
+        internal void ProcessRecord_AuthoritySettings()
+        {
+            this._logger.name += " -AuthoritySettings";
+            // Create new graphql operation certificateAuthoritySettings
+            InitQueryCertificateAuthoritySettings();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -734,6 +854,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // runCertificateRotationPrechecks.
+        internal void ProcessRecord_RunRotationPrechecks()
+        {
+            this._logger.name += " -RunRotationPrechecks";
+            // Create new graphql operation runCertificateRotationPrechecks
+            InitQueryRunCertificateRotationPrechecks();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // certificateSigningRequest.
         internal void ProcessRecord_SigningRequest()
         {
@@ -749,6 +878,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -SigningRequests";
             // Create new graphql operation certificateSigningRequests
             InitQueryCertificateSigningRequests();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // validateCertificate.
+        internal void ProcessRecord_Validate()
+        {
+            this._logger.name += " -Validate";
+            // Create new graphql operation validateCertificate
+            InitQueryValidateCertificate();
         }
 
 
@@ -840,6 +978,24 @@ $query.Var.input = @{
 		$someKeyType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KeyType]) for enum values.
 	)
 }"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // certificateAuthoritySettings: CertificateAuthoritySettingsReply!
+        internal void InitQueryCertificateAuthoritySettings()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryCertificateAuthoritySettings",
+                "",
+                "CertificateAuthoritySettingsReply",
+                Query.CertificateAuthoritySettings,
+                Query.CertificateAuthoritySettingsFieldSpec,
+                @""
             );
         }
 
@@ -1151,6 +1307,31 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Query:
+        // runCertificateRotationPrechecks(input: RunCertificateRotationPrechecksInput!): RunCertificateRotationPrechecksReply!
+        internal void InitQueryRunCertificateRotationPrechecks()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "RunCertificateRotationPrechecksInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryRunCertificateRotationPrechecks",
+                "($input: RunCertificateRotationPrechecksInput!)",
+                "RunCertificateRotationPrechecksReply",
+                Query.RunCertificateRotationPrechecks,
+                Query.RunCertificateRotationPrechecksFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	certificateFids = @(
+		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
         // certificateSigningRequest(input: GetCsrInput!): Csr!
         internal void InitQueryCertificateSigningRequest()
         {
@@ -1216,6 +1397,37 @@ $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCl
 $query.Var.sortBy = $someCertMgmtSortBy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CertMgmtSortBy]) for enum values.
 # OPTIONAL
 $query.Var.searchTerm = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // validateCertificate(input: ValidateCertificateInput!): ValidateCertificateReply!
+        internal void InitQueryValidateCertificate()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "ValidateCertificateInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryValidateCertificate",
+                "($input: ValidateCertificateInput!)",
+                "ValidateCertificateReply",
+                Query.ValidateCertificate,
+                Query.ValidateCertificateFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	certificatePem = $someString
+	# OPTIONAL
+	csrId = $someInt64
+	# OPTIONAL
+	name = $someString
+	# OPTIONAL
+	csrFid = $someString
+	# OPTIONAL
+	privateKey = $someString
+}"
             );
         }
 

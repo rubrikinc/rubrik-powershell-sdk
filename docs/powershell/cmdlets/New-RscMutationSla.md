@@ -51,10 +51,7 @@ Endpoint to delete an SLA Domain.
     - userNote - System.String: Optional user note.
 - Returns SlaResult.
 ### exportmanagedvolumesnapshot
-Create a request to export a snapshot and mount it on a host
-
-Supported in v5.3+
-Export a managed volume snapshot as a share and mount it on a given host.
+Starts a job that exports an SLA Managed Volume snapshot as an NFS or SMB share and mounts it at the given paths on a host, and returns the job's request status. Requires Rubrik CDM 5.3 or later.
 
 - There is a single argument of type ExportSlaManagedVolumeSnapshotInput.
 - Returns AsyncRequestStatus.
@@ -77,10 +74,12 @@ Update SLA Domain.
 - There is a single argument of type UpdateGlobalSlaInput.
 - Returns GlobalSlaReply.
 ### updatesformigrationtorcvtarget
-UpdateSLAsForMigrationToRCVTarget updates the GSLAs associated with a
-location undergoing RCV migration.
-For S3 compatible migration target to RCV Archive tier: Enables
-instant tiering & sets ColdStorageClass to Glacier Deep Archive.
+Completes the SLA Domain step of a migration to the Rubrik Cloud Vault
+Archive tier. It turns on instant tiering to Amazon S3 Glacier Deep
+Archive in each Rubrik Security Cloud SLA Domain that archives to the
+location, then marks the migration successful. It returns the IDs of the
+updated SLA Domains and fails if the location has no migration waiting
+for this step.
 
 - There is a single argument of type UpdateSlasForMigrationToRcvTargetInput.
 - Returns UpdateSlasForMigrationToRcvTargetReply.

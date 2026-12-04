@@ -25,10 +25,20 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("source")]
         public ActivityClassificationSourceType? Source { get; set; }
 
+        //      C# -> System.String? EvidenceId
+        // GraphQL -> evidenceId: String (scalar)
+        [JsonProperty("evidenceId")]
+        public System.String? EvidenceId { get; set; }
+
         //      C# -> System.String? EvidenceUrl
         // GraphQL -> evidenceUrl: String (scalar)
         [JsonProperty("evidenceUrl")]
         public System.String? EvidenceUrl { get; set; }
+
+        //      C# -> System.String? FileName
+        // GraphQL -> fileName: String (scalar)
+        [JsonProperty("fileName")]
+        public System.String? FileName { get; set; }
 
 
         #endregion
@@ -41,14 +51,22 @@ namespace RubrikSecurityCloud.Types
 
     public ActivityClassificationSource Set(
         ActivityClassificationSourceType? Source = null,
-        System.String? EvidenceUrl = null
+        System.String? EvidenceId = null,
+        System.String? EvidenceUrl = null,
+        System.String? FileName = null
     ) 
     {
         if ( Source != null ) {
             this.Source = Source;
         }
+        if ( EvidenceId != null ) {
+            this.EvidenceId = EvidenceId;
+        }
         if ( EvidenceUrl != null ) {
             this.EvidenceUrl = EvidenceUrl;
+        }
+        if ( FileName != null ) {
+            this.FileName = FileName;
         }
         return this;
     }
@@ -73,6 +91,15 @@ namespace RubrikSecurityCloud.Types
                 s += ind + "source\n" ;
             }
         }
+        //      C# -> System.String? EvidenceId
+        // GraphQL -> evidenceId: String (scalar)
+        if (this.EvidenceId != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "evidenceId\n" ;
+            } else {
+                s += ind + "evidenceId\n" ;
+            }
+        }
         //      C# -> System.String? EvidenceUrl
         // GraphQL -> evidenceUrl: String (scalar)
         if (this.EvidenceUrl != null) {
@@ -80,6 +107,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "evidenceUrl\n" ;
             } else {
                 s += ind + "evidenceUrl\n" ;
+            }
+        }
+        //      C# -> System.String? FileName
+        // GraphQL -> fileName: String (scalar)
+        if (this.FileName != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "fileName\n" ;
+            } else {
+                s += ind + "fileName\n" ;
             }
         }
         return s;
@@ -106,6 +142,23 @@ namespace RubrikSecurityCloud.Types
         {
             this.Source = null;
         }
+        //      C# -> System.String? EvidenceId
+        // GraphQL -> evidenceId: String (scalar)
+        if (ec.Includes("evidenceId",true))
+        {
+            if(this.EvidenceId == null) {
+
+                this.EvidenceId = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.EvidenceId != null && ec.Excludes("evidenceId",true))
+        {
+            this.EvidenceId = null;
+        }
         //      C# -> System.String? EvidenceUrl
         // GraphQL -> evidenceUrl: String (scalar)
         if (ec.Includes("evidenceUrl",true))
@@ -122,6 +175,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.EvidenceUrl != null && ec.Excludes("evidenceUrl",true))
         {
             this.EvidenceUrl = null;
+        }
+        //      C# -> System.String? FileName
+        // GraphQL -> fileName: String (scalar)
+        if (ec.Includes("fileName",true))
+        {
+            if(this.FileName == null) {
+
+                this.FileName = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.FileName != null && ec.Excludes("fileName",true))
+        {
+            this.FileName = null;
         }
     }
 

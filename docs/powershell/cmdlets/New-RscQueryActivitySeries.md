@@ -1,7 +1,7 @@
 # New-RscQueryActivitySeries
 ## Subcommands
 ### activityseries
-Retrieve an activity series.
+Returns one activity series, a job's run history such as a backup or recovery with its latest status and progress, by ID. Returns an error if the series does not exist or the caller cannot view it.
 
 - There is a single argument of type ActivitySeriesInput.
 - Returns ActivitySeries.
@@ -16,6 +16,18 @@ CrowdStrike incident.
 
 - There is a single argument of type list of System.Strings.
 - Returns CrowdstrikeCaseActivitySummary.
+### groupbylist
+Groups the activity series the caller can view by one field (activity type, status, object type, Rubrik cluster, cluster type, or a time bucket from hour to year), ordered by group key. Each group carries its own activitySeriesConnection and a nested activitySeriesGroupBy, and paging applies to the groups.
+
+- There are 7 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - groupBy - ActivitySeriesGroupByEnum: Field to group by; time values bucket each series by its time in timezoneOffset.
+    - filters - ActivitySeriesFilterInput: Filters applied to the activity series before grouping.
+    - timezoneOffset - System.Single: Offset from UTC in hours used for time buckets, for example -7 or 5.5. Defaults to 0 (UTC).
+- Returns ActivitySeriesGroupByConnection.
 ### list
 Paginated list of event series objects. Each page of the results will include at most 50 entries unless otherwise specified using the first parameter. Query the pageInfo.hasNextPage field to know whether all objects were returned.
 

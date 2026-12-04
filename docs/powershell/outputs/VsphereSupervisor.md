@@ -27,22 +27,14 @@ cluster. Null when the source cluster is unknown.
   - Consistency level mandated for snapshots under this Supervisor.
 - status: VsphereSupervisorStatus
   - Status of the Supervisor.
-- snapshotDistribution: SnapshotDistribution
-  - Distribution of the snapshots of the hierarchy object.
-- numWorkloadDescendants: System.Int32
-  - Number of descendant workloads of this object.
-- allTags: list of AssignedRscTags
-  - RSC tags to which this hierarchy object is assigned.
-- objectPauseStatus: ObjectPauseStatus
-  - Pause status of the hierarchy object.
-- objectBackupWindow: ObjectBackupWindowStatus
-  - Object-level backup window status of the hierarchy object.
-- legallyHeldSnapshotCount: System.Int32
-  - Number of snapshots on legal hold for this object.
-- futureLegalHoldInfo: FutureLegalHoldInfo
-  - Future legal hold rule configured for this object, if any.
-- allOrgs: list of Orgs
-  - Organizations to which this hierarchy object belongs.
+- supervisorChildConnection: VsphereSupervisorChildTypeConnection
+  - List of vSphere Supervisor children.
+- descendantConnection: VsphereSupervisorDescendantTypeConnection
+  - List of descendants.
+- recoveryTargetChildConnection: VsphereSupervisorChildTypeConnection
+  - List of vSphere Supervisor children that are recovery targets.
+- snapshotConsistencySource: System.String
+  - ID of the object from which the snapshot consistency mandate is inherited.
 - slaPauseStatus: System.Boolean
   - Pause status of the effective SLA Domain of the hierarchy object.
 - effectiveSlaDomain: SlaDomain
@@ -71,3 +63,19 @@ cluster. Null when the source cluster is unknown.
   - The authorized operations on the object.
 - primaryClusterLocation: DataLocation
   - The source cluster of this object. Returned as a data location because there is no guarantee that Rubrik has knowledge about the source cluster.
+- snapshotDistribution: SnapshotDistribution
+  - Distribution of the snapshots of the hierarchy object.
+- numWorkloadDescendants: System.Int32
+  - Number of descendant workloads of this object.
+- allTags: list of AssignedRscTags
+  - RSC tags to which this hierarchy object is assigned.
+- objectPauseStatus: ObjectPauseStatus
+  - Pause status of the hierarchy object.
+- objectBackupWindow: ObjectBackupWindowStatus
+  - Object-level backup window status of the hierarchy object.
+- legallyHeldSnapshotCount: System.Int32
+  - Number of snapshots on legal hold for this object.
+- futureLegalHoldInfo: FutureLegalHoldInfo
+  - Future legal hold rule configured for this object, if any.
+- allOrgs: list of Orgs
+  - Organizations to which this hierarchy object belongs.

@@ -24,6 +24,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("databasePrefixName")]
         public System.String? DatabasePrefixName { get; set; }
 
+        //      C# -> System.Boolean? ShouldAllowInPlaceOverwrite
+        // GraphQL -> shouldAllowInPlaceOverwrite: Boolean (scalar)
+        [JsonProperty("shouldAllowInPlaceOverwrite")]
+        public System.Boolean? ShouldAllowInPlaceOverwrite { get; set; }
+
 
         #endregion
 

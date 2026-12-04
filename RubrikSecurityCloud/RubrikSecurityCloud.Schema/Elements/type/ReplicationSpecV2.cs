@@ -20,6 +20,11 @@ namespace RubrikSecurityCloud.Types
     {
         #region members
 
+        //      C# -> ReplicationCatchupBehavior? CatchupBehavior
+        // GraphQL -> catchupBehavior: ReplicationCatchupBehavior (enum)
+        [JsonProperty("catchupBehavior")]
+        public ReplicationCatchupBehavior? CatchupBehavior { get; set; }
+
         //      C# -> System.String? AwsRegion
         // GraphQL -> awsRegion: String! (scalar)
         [JsonProperty("awsRegion")]
@@ -29,6 +34,11 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> azureRegion: String! (scalar)
         [JsonProperty("azureRegion")]
         public System.String? AzureRegion { get; set; }
+
+        //      C# -> System.Int32? CatchupWindowInDays
+        // GraphQL -> catchupWindowInDays: Int (scalar)
+        [JsonProperty("catchupWindowInDays")]
+        public System.Int32? CatchupWindowInDays { get; set; }
 
         //      C# -> AwsReplicationTarget? AwsTarget
         // GraphQL -> awsTarget: AwsReplicationTarget! (type)
@@ -85,8 +95,10 @@ namespace RubrikSecurityCloud.Types
     }
 
     public ReplicationSpecV2 Set(
+        ReplicationCatchupBehavior? CatchupBehavior = null,
         System.String? AwsRegion = null,
         System.String? AzureRegion = null,
+        System.Int32? CatchupWindowInDays = null,
         AwsReplicationTarget? AwsTarget = null,
         AzureReplicationTarget? AzureTarget = null,
         List<CascadingArchivalSpec>? CascadingArchivalSpecs = null,
@@ -98,11 +110,17 @@ namespace RubrikSecurityCloud.Types
         TargetMapping? TargetMapping = null
     ) 
     {
+        if ( CatchupBehavior != null ) {
+            this.CatchupBehavior = CatchupBehavior;
+        }
         if ( AwsRegion != null ) {
             this.AwsRegion = AwsRegion;
         }
         if ( AzureRegion != null ) {
             this.AzureRegion = AzureRegion;
+        }
+        if ( CatchupWindowInDays != null ) {
+            this.CatchupWindowInDays = CatchupWindowInDays;
         }
         if ( AwsTarget != null ) {
             this.AwsTarget = AwsTarget;
@@ -145,6 +163,15 @@ namespace RubrikSecurityCloud.Types
         }
         string ind = conf.IndentStr();
         string s = "";
+        //      C# -> ReplicationCatchupBehavior? CatchupBehavior
+        // GraphQL -> catchupBehavior: ReplicationCatchupBehavior (enum)
+        if (this.CatchupBehavior != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "catchupBehavior\n" ;
+            } else {
+                s += ind + "catchupBehavior\n" ;
+            }
+        }
         //      C# -> System.String? AwsRegion
         // GraphQL -> awsRegion: String! (scalar)
         if (this.AwsRegion != null) {
@@ -161,6 +188,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "azureRegion\n" ;
             } else {
                 s += ind + "azureRegion\n" ;
+            }
+        }
+        //      C# -> System.Int32? CatchupWindowInDays
+        // GraphQL -> catchupWindowInDays: Int (scalar)
+        if (this.CatchupWindowInDays != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "catchupWindowInDays\n" ;
+            } else {
+                s += ind + "catchupWindowInDays\n" ;
             }
         }
         //      C# -> AwsReplicationTarget? AwsTarget
@@ -278,6 +314,23 @@ namespace RubrikSecurityCloud.Types
     
     public override void ApplyExploratoryFieldSpec(AutofieldContext ec)
     {
+        //      C# -> ReplicationCatchupBehavior? CatchupBehavior
+        // GraphQL -> catchupBehavior: ReplicationCatchupBehavior (enum)
+        if (ec.Includes("catchupBehavior",true))
+        {
+            if(this.CatchupBehavior == null) {
+
+                this.CatchupBehavior = new ReplicationCatchupBehavior();
+
+            } else {
+
+
+            }
+        }
+        else if (this.CatchupBehavior != null && ec.Excludes("catchupBehavior",true))
+        {
+            this.CatchupBehavior = null;
+        }
         //      C# -> System.String? AwsRegion
         // GraphQL -> awsRegion: String! (scalar)
         if (ec.Includes("awsRegion",true))
@@ -311,6 +364,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.AzureRegion != null && ec.Excludes("azureRegion",true))
         {
             this.AzureRegion = null;
+        }
+        //      C# -> System.Int32? CatchupWindowInDays
+        // GraphQL -> catchupWindowInDays: Int (scalar)
+        if (ec.Includes("catchupWindowInDays",true))
+        {
+            if(this.CatchupWindowInDays == null) {
+
+                this.CatchupWindowInDays = Int32.MinValue;
+
+            } else {
+
+
+            }
+        }
+        else if (this.CatchupWindowInDays != null && ec.Excludes("catchupWindowInDays",true))
+        {
+            this.CatchupWindowInDays = null;
         }
         //      C# -> AwsReplicationTarget? AwsTarget
         // GraphQL -> awsTarget: AwsReplicationTarget! (type)

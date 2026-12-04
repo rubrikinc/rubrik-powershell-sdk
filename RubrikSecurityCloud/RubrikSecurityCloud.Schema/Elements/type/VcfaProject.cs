@@ -161,6 +161,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("latestUserNote")]
         public LatestUserNote? LatestUserNote { get; set; }
 
+        //      C# -> VcfaProjectChildTypeConnection? LogicalChildConnection
+        // GraphQL -> logicalChildConnection: VcfaProjectChildTypeConnection! (type)
+        [JsonProperty("logicalChildConnection")]
+        public VcfaProjectChildTypeConnection? LogicalChildConnection { get; set; }
+
         //      C# -> List<PathNode>? LogicalPath
         // GraphQL -> logicalPath: [PathNode!]! (type)
         [JsonProperty("logicalPath")]
@@ -210,6 +215,8 @@ namespace RubrikSecurityCloud.Types
     public class InlineVars {
         public RscGqlVars NumWorkloadDescendants { get; set; }
 
+        public RscGqlVars LogicalChildConnection { get; set; }
+
 
         public InlineVars() {
             Tuple<string, string>[] numWorkloadDescendantsArgs = {
@@ -221,6 +228,19 @@ namespace RubrikSecurityCloud.Types
                 };
             this.NumWorkloadDescendants =
                 new RscGqlVars(null, numWorkloadDescendantsArgs, null, true);
+            Tuple<string, string>[] logicalChildConnectionArgs = {
+                    Tuple.Create("first", "Int"),
+                    Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
+                    Tuple.Create("sortBy", "HierarchySortByField"),
+                    Tuple.Create("sortOrder", "SortOrder"),
+                    Tuple.Create("typeFilter", "[HierarchyObjectTypeEnum!]"),
+                    Tuple.Create("filter", "[Filter!]"),
+                    Tuple.Create("workloadHierarchy", "WorkloadLevelHierarchy"),
+                };
+            this.LogicalChildConnection =
+                new RscGqlVars(null, logicalChildConnectionArgs, null, true);
         }
     }
 
@@ -262,6 +282,7 @@ namespace RubrikSecurityCloud.Types
         PathNode? EffectiveSlaSourceObject = null,
         FutureLegalHoldInfo? FutureLegalHoldInfo = null,
         LatestUserNote? LatestUserNote = null,
+        VcfaProjectChildTypeConnection? LogicalChildConnection = null,
         List<PathNode>? LogicalPath = null,
         ObjectBackupWindowStatus? ObjectBackupWindow = null,
         ObjectPauseStatus? ObjectPauseStatus = null,
@@ -355,6 +376,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( LatestUserNote != null ) {
             this.LatestUserNote = LatestUserNote;
+        }
+        if ( LogicalChildConnection != null ) {
+            this.LogicalChildConnection = LogicalChildConnection;
         }
         if ( LogicalPath != null ) {
             this.LogicalPath = LogicalPath;
@@ -684,6 +708,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "latestUserNote" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> VcfaProjectChildTypeConnection? LogicalChildConnection
+        // GraphQL -> logicalChildConnection: VcfaProjectChildTypeConnection! (type)
+        if (this.LogicalChildConnection != null) {
+            var fspec = this.LogicalChildConnection.AsFieldSpec(conf.Child("logicalChildConnection"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "logicalChildConnection" + "\n(" + this.Vars.LogicalChildConnection.ToInlineArguments() + ")\n" + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -1309,6 +1345,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.LatestUserNote != null && ec.Excludes("latestUserNote",false))
         {
             this.LatestUserNote = null;
+        }
+        //      C# -> VcfaProjectChildTypeConnection? LogicalChildConnection
+        // GraphQL -> logicalChildConnection: VcfaProjectChildTypeConnection! (type)
+        if (ec.Includes("logicalChildConnection",false))
+        {
+            if(this.LogicalChildConnection == null) {
+
+                this.LogicalChildConnection = new VcfaProjectChildTypeConnection();
+                this.LogicalChildConnection.ApplyExploratoryFieldSpec(ec.NewChild("logicalChildConnection"));
+
+            } else {
+
+                this.LogicalChildConnection.ApplyExploratoryFieldSpec(ec.NewChild("logicalChildConnection"));
+
+            }
+        }
+        else if (this.LogicalChildConnection != null && ec.Excludes("logicalChildConnection",false))
+        {
+            this.LogicalChildConnection = null;
         }
         //      C# -> List<PathNode>? LogicalPath
         // GraphQL -> logicalPath: [PathNode!]! (type)

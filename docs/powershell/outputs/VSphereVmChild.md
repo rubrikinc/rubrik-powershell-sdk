@@ -1,9 +1,16 @@
 ### VSphereVmChild
-
++
++
 
 - fid: System.String
+  - +
++
 - bootPriority: System.Int32
+  - +
++
 - snappableType: ObjectTypeEnum
+  - +
++
 - lastRecoveryPoint: System.Int64
   - Last recovery point.
 - snappable: VsphereVm

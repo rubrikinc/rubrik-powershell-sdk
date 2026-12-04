@@ -1,96 +1,62 @@
 # New-RscMutationManagedVolume
 ## Subcommands
 ### add
-Create a Managed Volume
-
-Supported in v7.0+
-v7.0: Initiates an asynchronous job to create a Managed Volume stack.
-v8.0+: Start an asynchronous job to create a Managed Volume stack.
+Starts an asynchronous job that creates a Managed Volume on the given Rubrik cluster, and returns the job's request status with a summary of the new Managed Volume. Requires Rubrik CDM 7.0 or later.
 
 - There is a single argument of type AddManagedVolumeInput.
 - Returns AddManagedVolumeReply.
 ### beginsnapshot
-Begin Managed Volume snapshot
-
-Supported in v7.0+
-Opens the Managed Volume for writes. All data written to the Managed Volume until the next end-snapshot call will be part of this snapshot.
+Opens a Managed Volume for writes and starts a snapshot; everything written until endManagedVolumeSnapshot is called becomes part of it. Requires Rubrik CDM 7.0 or later.
 
 - There is a single argument of type BeginManagedVolumeSnapshotInput.
 - Returns BeginManagedVolumeSnapshotReply.
 ### delete
-Delete a Managed Volume
-
-Supported in v7.0+
-Delete a Managed Volume.
+Deletes a Managed Volume and starts a job to unexport its shares, returning that job's status. Its snapshots are kept as relics unless preserveSnapshots is false. Requires Rubrik CDM 7.0 or later.
 
 - There is a single argument of type DeleteManagedVolumeInput.
 - Returns DeleteManagedVolumeReply.
 ### deletesnapshotexport
-Delete an exported Managed Volume snapshot
-
-Supported in v7.0+
-Deletes an exported Managed Volume snapshot, identified by the snapshot ID.
+Starts an asynchronous job that deletes an exported Managed Volume snapshot, identified by the export's ID, and returns the job's request status. Requires Rubrik CDM 7.0 or later.
 
 - There is a single argument of type DeleteManagedVolumeSnapshotExportInput.
 - Returns AsyncRequestStatus.
 ### downloadfiles
-Download files from a managed volume backup
-
-Supported in v5.0+
-Start an asynchronous job to download multiple files and folders from a specified managed volume backup. The response returns an asynchronous request ID. Get the URL for downloading the ZIP file including the specific files/folders by sending a GET request to 'managed-volume/request/{id}'.
+Starts a job to download files and folders from a Managed Volume snapshot as a ZIP file, and returns the job's request status. Requires Rubrik CDM 5.0 or later.
 
 - There is a single argument of type DownloadManagedVolumeFilesInput.
 - Returns AsyncRequestStatus.
 ### downloadfilessnapshotfromarchivallocation
-Initiate a job to download multiple files or folders
-
-Supported in v8.0+
-Initiates a job to download one or more files or folders from an archived Managed Volume snapshot. Returns the job instance ID.
+Starts a job to download one or more files or folders from a Managed Volume snapshot stored at an archival location, and returns the job's request status. Requires Rubrik CDM 8.0 or later.
 
 - There is a single argument of type CreateMVDownloadFilesFromArchivalLocationJobInput.
 - Returns AsyncRequestStatus.
 ### downloadfromlocation
-Download a snapshot from a remote target.
-Supported in v7.0+
-Initiates a job to download a snapshot from the specified location when the snapshot does not exist locally.
-The specified location has to be a remote target connected to this Rubrik cluster.
+Starts a job to download a Managed Volume snapshot from a replication target or archival location when it is not stored on this Rubrik cluster, and returns the job's request status. Set an SLA Domain in downloadConfig to control how long the downloaded snapshot is kept. Requires Rubrik CDM 7.0 or later. CDM 7.0 to 8.1 supports replication targets only; CDM 9.0 or later also supports remote targets.
 
 - There is a single argument of type DownloadManagedVolumeFromLocationInput.
 - Returns AsyncRequestStatus.
 ### endsnapshot
-End Managed Volume snapshot
-
-Supported in v7.0+
-Close a Managed Volume for writes. A snapshot will be created containing all writes since the last begin-snapshot call.
+Closes a Managed Volume for writes and creates a snapshot of everything written since beginManagedVolumeSnapshot. Optionally delay the close, pass the owner ID used at the start, or set an SLA Domain, which makes it an on-demand snapshot. Requires Rubrik CDM 7.0 or later.
 
 - There is a single argument of type EndManagedVolumeSnapshotInput.
 - Returns EndManagedVolumeSnapshotReply.
 ### exportsnapshot
-Create a request to export a snapshot
-
-Supported in v5.0+
-Export a managed volume snapshot as a share.
+Starts a job that exports a Managed Volume snapshot as an NFS or SMB share and returns the job's request status. To also mount the export on a host, use exportSlaManagedVolumeSnapshot. Requires Rubrik CDM 5.0 or later.
 
 - There is a single argument of type ExportManagedVolumeSnapshotInput.
 - Returns AsyncRequestStatus.
 ### resize
-Resize managed volume
-
-Supported in v5.3+
-Resize the managed volume to a larger size. Once a volume size has been increased, it can not be decreased.
+Starts a job that increases a Managed Volume's size and returns the job's request status. A Managed Volume cannot be made smaller. Requires Rubrik CDM 5.3 or later.
 
 - There is a single argument of type ResizeManagedVolumeInput.
 - Returns AsyncRequestStatus.
 ### takeondemandsnapshot
-Take an on-demand snapshot of an SLA Managed Volume
-
-Supported in v5.3+
-Create a job for an on-demand snapshot of an SLA Managed Volume. The response returns a request ID. To see the status of the request, poll 'managed-volume/request/{id}' with the request ID obtained in the response.
+Starts an on-demand snapshot of an SLA Managed Volume and returns the job's request status. Optionally set an SLA Domain to control how long the snapshot is kept. Requires Rubrik CDM 5.3 or later.
 
 - There is a single argument of type TakeManagedVolumeOnDemandSnapshotInput.
 - Returns AsyncRequestStatus.
 ### update
-Mutation to update an existing Managed Volume.
+Changes a Managed Volume's name, SLA Domain, size (increase only), share access settings, or backup script settings, and returns the updated Managed Volume summary.
 
 - There is a single argument of type UpdateManagedVolumeInput.
 - Returns UpdateManagedVolumeReply.

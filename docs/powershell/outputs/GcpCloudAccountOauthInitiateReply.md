@@ -6,8 +6,8 @@ GCP Cloud Account OAuth Initiate Response.
 - sessionId: System.String
   - OAuth session ID.
 - state: System.String
-  - Base64 url encoded json string.
+  - OAuth session state.
 - redirectUrl: System.String
   - Redirect URL.
 - scope: list of System.Strings
-  - OAuth scope.
+  - OAuth scopes.

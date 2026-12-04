@@ -371,6 +371,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 		)
     /// }
     /// )
+    /// # OPTIONAL
+    /// $query.Var.vcfInstanceFid = $someString
     /// 
     /// # Execute the query
     /// 
@@ -890,6 +892,7 @@ $query.Var.clusterUuids = @(
         //     sortBy: HierarchySortByField
         //     sortOrder: SortOrder
         //     filter: [Filter!]
+        //     vcfInstanceFid: UUID
         //   ): VsphereVcenterConnection!
         internal void InitQueryVsphereVcenterConnection()
         {
@@ -901,12 +904,13 @@ $query.Var.clusterUuids = @(
                 Tuple.Create("sortBy", "HierarchySortByField"),
                 Tuple.Create("sortOrder", "SortOrder"),
                 Tuple.Create("filter", "[Filter!]"),
+                Tuple.Create("vcfInstanceFid", "UUID"),
             };
             Initialize(
                 argDefs,
                 "query",
                 "QueryVsphereVcenterConnection",
-                "($first: Int,$after: String,$last: Int,$before: String,$sortBy: HierarchySortByField,$sortOrder: SortOrder,$filter: [Filter!])",
+                "($first: Int,$after: String,$last: Int,$before: String,$sortBy: HierarchySortByField,$sortOrder: SortOrder,$filter: [Filter!],$vcfInstanceFid: UUID)",
                 "VsphereVcenterConnection",
                 Query.VsphereVcenterConnection,
                 Query.VsphereVcenterConnectionFieldSpec,
@@ -980,7 +984,9 @@ $query.Var.filter = @(
 			}
 		)
 }
-)"
+)
+# OPTIONAL
+$query.Var.vcfInstanceFid = $someString"
             );
         }
 

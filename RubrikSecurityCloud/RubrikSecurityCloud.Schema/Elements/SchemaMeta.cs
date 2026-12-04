@@ -15,7 +15,7 @@ namespace RubrikSecurityCloud.Types
         /// <summary>
         /// The version of the schema used to generate the SDK.
         /// </summary>
-        public static string GraphqlSchemaVersion = "v20261102-69" ;
+        public static string GraphqlSchemaVersion = "v20261130-22" ;
 
         /// <summary>
         /// All GraphQL interface names.
@@ -28,6 +28,7 @@ namespace RubrikSecurityCloud.Types
             ActiveDirectoryForestDescendantType,
             ActiveDirectoryForestPhysicalChildType,
             ArchivalEntity,
+            ArchivalLocationKeyVaultAssignmentInfo,
             AwsExocomputeGetConfigurationResponse,
             AwsNativeAccountDescendantType,
             AwsNativeAccountLogicalChildType,
@@ -85,6 +86,7 @@ namespace RubrikSecurityCloud.Types
             HypervServerLogicalChildType,
             HypervTopLevelDescendantType,
             K8sClusterDescendant,
+            KeyVaultInfo,
             KosmosDiscoverableEntityType,
             KosmosHierarchyObjectType,
             KosmosLeafHierarchyObjectType,
@@ -211,6 +213,7 @@ namespace RubrikSecurityCloud.Types
             VcdTopLevelDescendantType,
             VcdVappDescendantType,
             VcdVappLogicalChildType,
+            VcfaProjectChildType,
             VsphereComputeClusterDescendantType,
             VsphereComputeClusterPhysicalChildType,
             VsphereContentLibraryDescendantType,
@@ -227,8 +230,11 @@ namespace RubrikSecurityCloud.Types
             VsphereFolderLogicalChildType,
             VsphereHostDescendantType,
             VsphereHostPhysicalChildType,
+            VsphereNamespaceChildType,
+            VsphereNamespaceDescendantType,
             VsphereResourcePoolDescendantType,
             VsphereResourcePoolPhysicalChildType,
+            VsphereSupervisorChildType,
             VsphereSupervisorDescendantType,
             VsphereTagCategoryDescendantType,
             VsphereTagCategoryTagChildType,
@@ -238,6 +244,7 @@ namespace RubrikSecurityCloud.Types
             VsphereVcenterLibraryChildType,
             VsphereVcenterLogicalChildType,
             VsphereVcenterPhysicalChildType,
+            VsphereVcenterSupervisorChildType,
             VsphereVcenterTagChildType,
             WindowsClusterDescendantType,
             WindowsClusterLogicalChildType,
@@ -265,6 +272,7 @@ namespace RubrikSecurityCloud.Types
             AccountResourceGraphNode,
             AccountResourceGroup,
             AccountSetting,
+            AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksReply,
             AcknowledgeClusterNotificationReply,
             Action,
             ActivateDataCategoryReply,
@@ -272,7 +280,11 @@ namespace RubrikSecurityCloud.Types
             ActivateDocumentAttributeReply,
             ActiveDirectoryAdditionalInfo,
             ActiveDirectoryAppMetadata,
+            ActiveDirectoryCleanRecoveryConfig,
+            ActiveDirectoryCleanRecoverySnapshots,
+            ActiveDirectoryComparisonSnapshotInfo,
             ActiveDirectoryDomain,
+            ActiveDirectoryDomainCleanRecoverySnapshots,
             ActiveDirectoryDomainConnection,
             ActiveDirectoryDomainController,
             ActiveDirectoryDomainControllerConnection,
@@ -283,18 +295,38 @@ namespace RubrikSecurityCloud.Types
             ActiveDirectoryDomainPhysicalChildTypeConnection,
             ActiveDirectoryDomainPhysicalChildTypeEdge,
             ActiveDirectoryForest,
+            ActiveDirectoryForestCleanRecoverySnapshots,
+            ActiveDirectoryForestConnection,
             ActiveDirectoryForestDescendantTypeConnection,
             ActiveDirectoryForestDescendantTypeEdge,
+            ActiveDirectoryForestEdge,
             ActiveDirectoryForestPhysicalChildTypeConnection,
             ActiveDirectoryForestPhysicalChildTypeEdge,
+            ActiveDirectoryForestRestoreInfo,
+            ActiveDirectoryForestRestoreStatus,
+            ActiveDirectoryForestRestoreStepProgress,
             ActiveDirectoryGpoSettingsData,
+            ActiveDirectoryObjectAttributeDiffValue,
+            ActiveDirectoryObjectAttributesDiffResponse,
+            ActiveDirectoryObjectAttributesDiffResponseListResponse,
             ActiveDirectoryObjectsCount,
             ActiveDirectorySearchVersions,
             ActiveDirectoryServiceStatus,
             ActiveDirectorySnappableSearchResponse,
             ActiveDirectorySnappableSearchResponseConnection,
             ActiveDirectorySnappableSearchResponseEdge,
+            ActiveDirectorySnapshotBrowse,
+            ActiveDirectorySnapshotBrowseConnection,
+            ActiveDirectorySnapshotBrowseEdge,
+            ActiveDirectorySnapshotComparisonJob,
+            ActiveDirectorySnapshotComparisonJobConnection,
+            ActiveDirectorySnapshotComparisonJobEdge,
+            ActiveDirectorySnapshotComparisonJobSummary,
             ActiveDirectorySnapshotDebugInfo,
+            ActiveDirectorySnapshotDiffObject,
+            ActiveDirectorySnapshotDiffObjectConnection,
+            ActiveDirectorySnapshotDiffObjectEdge,
+            ActiveDirectorySnapshotInfo,
             ActiveDirectorySnapshotStats,
             ActiveUpload,
             Activity,
@@ -311,26 +343,37 @@ namespace RubrikSecurityCloud.Types
             ActivityEntry,
             ActivityEntryConnection,
             ActivityEntryEdge,
+            ActivityObjectType,
             ActivityRemediationStatus,
             ActivityResult,
             ActivitySeries,
             ActivitySeriesConnection,
             ActivitySeriesEdge,
+            ActivitySeriesGroupBy,
+            ActivitySeriesGroupByConnection,
+            ActivitySeriesGroupByEdge,
             ActivitySeverityLevel,
+            ActivityStatus,
             ActivityTimelineResult,
             ActivityTimelineResultConnection,
             ActivityTimelineResultEdge,
+            ActivityType,
             AdAttributeClassSchemaMetadata,
             AdAttributeSchemaMetadata,
+            AdClusterInfo,
             AdComputerMetadata,
             AdContactMetadata,
+            AddAgentCloudPolicyPacksReply,
             AddAndJoinSmbDomainReply,
             AddAwsAuthenticationServerBasedCloudAccountReply,
             AddAwsIamUserBasedCloudAccountReply,
+            AddAwsKmsReply,
+            AddAwsKmsWithCloudAccountReply,
             AddAzureCloudAccountExocomputeConfigurationsReply,
             AddAzureCloudAccountReply,
             AddAzureCloudAccountStatus,
             AddAzureCloudAccountWithoutOauthReply,
+            AddAzureKeyVaultKmsReply,
             AddCloudDirectKerberosCredentialReply,
             AddCloudDirectSharesToSystemReply,
             AddCloudDirectSystemReply,
@@ -353,19 +396,24 @@ namespace RubrikSecurityCloud.Types
             AdDnsNodeMetadata,
             AdDnsZoneMetadata,
             AddO365OrgResponse,
+            AdDomainInfo,
             AddOpsManagerMongoSourceResponse,
             AddPostgreSqlDbClusterReply,
             AddSapHanaSystemReply,
+            AddSecureAuthAzureKeyVaultReply,
             AddStorageArrayReply,
             AddStorageArraysReply,
             AddSupportCaseCommentReply,
             AddSyslogExportRuleReply,
             AddVmAppConsistentSpecsReply,
+            AdForestRestorePromoteHostChildJobStatus,
+            AdForestRestorePromoteHostJobStatus,
             AdfrHostSpec,
             AdfrRecoverySpec,
             AdfrRecoverySpecType,
             AdGpoMetadata,
             AdGroup,
+            AdHostInfo,
             AdIrInfo,
             AdOuMetadata,
             AdPrinterMetadata,
@@ -374,13 +422,59 @@ namespace RubrikSecurityCloud.Types
             AdVolumeExport,
             AdVolumeExportConnection,
             AdVolumeExportEdge,
+            AgentCloudAgent,
+            AgentCloudAgentConnection,
+            AgentCloudAgentEdge,
+            AgentCloudAgentScopeTarget,
+            AgentCloudApplicationRef,
+            AgentCloudEnforcementTypeAvailability,
+            AgentCloudFrameworkControl,
+            AgentCloudMcpServerRef,
+            AgentCloudNaturalLanguageExample,
+            AgentCloudNaturalLanguageRule,
+            AgentCloudPolicy,
+            AgentCloudPolicyCategory,
+            AgentCloudPolicyConnection,
+            AgentCloudPolicyDraft,
+            AgentCloudPolicyEdge,
+            AgentCloudPolicyFramework,
+            AgentCloudPolicyPack,
+            AgentCloudPolicyPackCategory,
+            AgentCloudPolicyPackConnection,
+            AgentCloudPolicyPackEdge,
+            AgentCloudPolicyPackRef,
+            AgentCloudPolicyResult,
+            AgentCloudPolicyScope,
+            AgentCloudTool,
+            AgentCloudToolConnection,
+            AgentCloudToolEdge,
+            AgentCloudToolScopeTarget,
             AgentDeploymentSettings,
             AgentDeploymentSettingsInfo,
             AgentStatus,
             AggregatedValues,
             AggregateSnapshotLocationDetail,
+            AirAgentPolicyRule,
+            AirAgentPolicyRuleAttribute,
+            AirBlockMessageConfig,
+            AirConnectionInfo,
+            AirEvaluationCodePolicyRule,
             AirGappedTprReqChangesTemplate,
             AirMcpGatewayConnectionData,
+            AirMcpServerPolicyRule,
+            AirMcpServerPolicyRuleAttribute,
+            AirModelPolicyRule,
+            AirModelPolicyRuleAttribute,
+            AirNlPolicyExample,
+            AirNlPolicyRule,
+            AirPolicyActionTypes,
+            AirPolicyRule,
+            AirPolicyRules,
+            AirPolicyRuleType,
+            AirPolicyStringList,
+            AirStructuredNlPolicy,
+            AirToolPolicyRule,
+            AirToolPolicyRuleAttribute,
             AirUpdateMcpGatewayReply,
             AlertInfo,
             AllEnabledFeaturesForAccountReply,
@@ -460,17 +554,28 @@ namespace RubrikSecurityCloud.Types
             AppMetadata,
             AppNode,
             ApproveRcvPrivateEndpointReply,
+            ArchivalBandwidthStatsReply,
             ArchivalEntityConnection,
             ArchivalEntityEdge,
             ArchivalEntityTarget,
             ArchivalEntityTargetMapping,
             ArchivalForecastDataPoint,
             ArchivalGroupConnectionStatus,
+            ArchivalLag,
+            ArchivalLocationAwsKmsAssignmentInfo,
+            ArchivalLocationAzureKeyVaultAssignmentInfo,
+            ArchivalLocationEncryptionDetails,
+            ArchivalLocationEncryptionDetailsConnection,
+            ArchivalLocationEncryptionDetailsEdge,
+            ArchivalLocationEncryptionHealth,
+            ArchivalLocationEncryptionJobInfo,
+            ArchivalLocationEncryptionJobsSummary,
             ArchivalLocationForecast,
             ArchivalLocationForecastRefreshStatus,
             ArchivalLocationForFailoverGroup,
             ArchivalLocationForFailoverGroupConnection,
             ArchivalLocationForFailoverGroupEdge,
+            ArchivalLocationKeyAssignmentInfo,
             ArchivalLocationToClusterMapping,
             ArchivalLocationUpgradeInfo,
             ArchivalMigrationInfo,
@@ -536,7 +641,9 @@ namespace RubrikSecurityCloud.Types
             AwsCloudAccountConnection,
             AwsCloudAccountCreateResponse,
             AwsCloudAccountEdge,
+            AwsCloudAccountFeaturesWithExoConfigs,
             AwsCloudAccountFeatureVersion,
+            AwsCloudAccountListKmsKeysResponse,
             AwsCloudAccountListSecurityGroupsResponse,
             AwsCloudAccountListSubnetsResponse,
             AwsCloudAccountListVpcResponse,
@@ -545,6 +652,8 @@ namespace RubrikSecurityCloud.Types
             AwsCloudAccountWithFeatures,
             AwsComputeSettings,
             AwsCustomerManagedExocomputeConfig,
+            AwsCustomerOrgReply,
+            AwsCustomerOrgsReply,
             AwsEbsMetadata,
             AwsEc2Instance,
             AwsEc2InstanceRecoverySpec,
@@ -554,6 +663,8 @@ namespace RubrikSecurityCloud.Types
             AwsExocomputeConfigsDeletionStatusType,
             AwsExocomputeGetClusterConnectionInfoReply,
             AwsExocomputeGetConfigResponse,
+            AwsExocomputeKmsMappingStatus,
+            AwsExocomputeKmsMappingStatusReply,
             AwsExocomputeOptionalConfigInRegion,
             AwsExocomputeSubnetType,
             AwsExoTaskImageBundle,
@@ -562,12 +673,15 @@ namespace RubrikSecurityCloud.Types
             AwsIamPair,
             AwsIamPairsWithMissingPermission,
             AwsImmutabilitySettingsType,
+            AwsKmsInfo,
+            AwsKmsKeyDetails,
             AwsMappedAccount,
             AwsNativeAccount,
             AwsNativeAccountConnection,
             AwsNativeAccountDetails,
             AwsNativeAccountEdge,
             AwsNativeAccountEnabledFeature,
+            AwsNativeCidrMappingWithSubnets,
             AwsNativeConfig,
             AwsNativeConfigSpecificSnapshot,
             AwsNativeDynamoDbSlaConfig,
@@ -576,16 +690,20 @@ namespace RubrikSecurityCloud.Types
             AwsNativeEbsVolume,
             AwsNativeEbsVolumeConnection,
             AwsNativeEbsVolumeEdge,
+            AwsNativeEc2DedicatedHost,
             AwsNativeEc2Instance,
             AwsNativeEc2InstanceConnection,
             AwsNativeEc2InstanceEdge,
             AwsNativeEc2InstanceRecoverySpec,
             AwsNativeEc2InstanceResourceSpec,
+            AwsNativeEc2InstanceSnapshotRecoverableVolume,
             AwsNativeEc2InstanceSpecificSnapshot,
             AwsNativeEc2InstanceTypeOffering,
             AwsNativeHierarchyObjectCommon,
             AwsNativeHierarchyObjectConnection,
             AwsNativeHierarchyObjectEdge,
+            AwsNativeLambdaFunctionInfo,
+            AwsNativeOutpost,
             AwsNativeRdsInstance,
             AwsNativeRdsInstanceConnection,
             AwsNativeRdsInstanceEdge,
@@ -601,6 +719,13 @@ namespace RubrikSecurityCloud.Types
             AwsNativeS3SlaConfig,
             AwsNativeS3SpecificSnapshot,
             AwsNativeSubnet,
+            AwsNativeSubnetCidrMapping,
+            AwsNativeSubnetInfo,
+            AwsNativeSubnetMapping,
+            AwsNativeVpcInfo,
+            AwsNativeVpcValidationStatus,
+            AwsOrgEnabledFeaturesReply,
+            AwsOrgType,
             AwsOutpostAccountInitiateResponse,
             AwsOutpostAccountValidateResponse,
             AwsPermissionDiff,
@@ -706,6 +831,7 @@ namespace RubrikSecurityCloud.Types
             AzureCosmosNosqlContainer,
             AzureCosmosNosqlContainerSpecificSnapshot,
             AzureCosmosNosqlDatabase,
+            AzureDevOpsCheckIfAuthenticationMechanismValidForOrgReply,
             AzureDevOpsConnectionStatusSummaryReply,
             AzureDevOpsOrganization,
             AzureDevOpsOrganizationConnection,
@@ -731,6 +857,8 @@ namespace RubrikSecurityCloud.Types
             AzureExoTaskImageBundle,
             AzureImmutabilitySettingsType,
             AzureKeyVault,
+            AzureKeyVaultInfo,
+            AzureKeyVaultKeyDetails,
             AzureListManagementGroupHierarchyReply,
             AzureListManagementGroupsReply,
             AzureLiveMountDetails,
@@ -748,6 +876,7 @@ namespace RubrikSecurityCloud.Types
             AzureManagementGroup,
             AzureManagementGroupEntity,
             AzureMappedExocomputeSubscription,
+            AzureMissingPermissions,
             AzureNativeAttachedDiskSpecificSnapshot,
             AzureNativeAvailabilitySet,
             AzureNativeDiskEncryptionSet,
@@ -897,6 +1026,7 @@ namespace RubrikSecurityCloud.Types
             BrowseMssqlDatabaseSnapshotReply,
             BrowseResponse,
             BrowseResponseListResponse,
+            BulkAddKmipServerReply,
             BulkAddNasSharesReply,
             BulkCreateFilesetsReply,
             BulkCreateFilesetTemplatesReply,
@@ -909,6 +1039,7 @@ namespace RubrikSecurityCloud.Types
             BulkRegisterHostAsyncReply,
             BulkRegisterHostReply,
             BulkRegisterSecondaryHostsReply,
+            BulkRotateClusterEncryptionKeyReply,
             BulkUpdateFilesetTemplateReply,
             BulkUpdateHostReply,
             BulkUpdateMssqlAvailabilityGroupReply,
@@ -964,6 +1095,9 @@ namespace RubrikSecurityCloud.Types
             CdmLocalConfigParam,
             CdmLocalConfigParamConnection,
             CdmLocalConfigParamEdge,
+            CdmLocationBasicInfo,
+            CdmLocationBasicInfoConnection,
+            CdmLocationBasicInfoEdge,
             CdmManagedAwsTarget,
             CdmManagedAzureTarget,
             CdmManagedDcaTarget,
@@ -973,6 +1107,7 @@ namespace RubrikSecurityCloud.Types
             CdmManagedNfsTarget,
             CdmManagedS3CompatibleTarget,
             CdmManagedTapeTarget,
+            CdmMigrationStatus,
             CdmMongoNode,
             CdmMongoSslParams,
             CdmMonthlyDaySpecification,
@@ -982,6 +1117,10 @@ namespace RubrikSecurityCloud.Types
             CdmOracleRacNode,
             CdmOracleRacNodeOrder,
             CdmOvaDetail,
+            CdmRbacConfigSummaryStats,
+            CdmRole,
+            CdmRoleConnection,
+            CdmRoleEdge,
             CdmSnappableLocation,
             CdmSnapshot,
             CdmSnapshotConnection,
@@ -994,6 +1133,9 @@ namespace RubrikSecurityCloud.Types
             CdmSnapshotGroupBySummaryEdge,
             CdmSnapshotLocationRetentionInfo,
             CdmSnapshotRetentionInfo,
+            CdmSsoGroup,
+            CdmSsoGroupConnection,
+            CdmSsoGroupEdge,
             CdmTarget,
             CdmTotpStatusInternal,
             CdmUpgradeAvailabilityReply,
@@ -1001,8 +1143,11 @@ namespace RubrikSecurityCloud.Types
             CdmUpgradeRecommendationReply,
             CdmUpgradeReleaseDetail,
             CdmUpgradeReleaseDetailsFromSupportPortalReply,
+            CdmUser,
             CdmUserAccountStatus,
+            CdmUserConnection,
             CdmUserDetail,
+            CdmUserEdge,
             CdmUserMetadata,
             CdmUserWrapper,
             CdmWorkload,
@@ -1014,6 +1159,7 @@ namespace RubrikSecurityCloud.Types
             CdpVmInfoEdge,
             CellData,
             Certificate,
+            CertificateAuthoritySettingsReply,
             CertificateClusterInfo,
             CertificateClusterOperationError,
             CertificateConnection,
@@ -1024,7 +1170,12 @@ namespace RubrikSecurityCloud.Types
             CertificateUsageInfo,
             CertificateUsageParameter,
             ChangeVfdOnHostReply,
+            ChartConfig,
+            ChartDataResult,
+            ChartPrimaryGroupBy,
             ChartSchema,
+            ChartSecondaryGroupBy,
+            ChartViewWithName,
             CheckArchivedSnapshotsLockedReply,
             CheckAwsMarketplaceSubscriptionReply,
             CheckAzureMarketplaceTermsReply,
@@ -1071,6 +1222,7 @@ namespace RubrikSecurityCloud.Types
             CloudDirectCluster,
             CloudDirectClusterRansomwareInvestigationEnablement,
             CloudDirectClusterThreatAnalyticsEnablement,
+            CloudDirectContainerImage,
             CloudDirectCopyScheduleAssignmentItem,
             CloudDirectCopyScheduleAssignmentList,
             CloudDirectCopyScheduleDetail,
@@ -1127,6 +1279,7 @@ namespace RubrikSecurityCloud.Types
             CloudDirectValidateSharePathResp,
             CloudDirectValidateSubdirReply,
             CloudInstantiationSpec,
+            CloudNativeAccount,
             CloudNativeAccountIdWithName,
             CloudNativeApplication,
             CloudNativeApplicationConnection,
@@ -1227,6 +1380,12 @@ namespace RubrikSecurityCloud.Types
             ClusterWebCertAndIpmi,
             ClusterWebSignedCertificateReply,
             ClusterWithCapacityQuota,
+            CnpArchivalGroupEncryptionDetails,
+            CnpArchivalGroupEncryptionDetailsConnection,
+            CnpArchivalGroupEncryptionDetailsEdge,
+            CnpArchivalLocationEncryptionDetails,
+            CnpArchivalLocationEncryptionJobInfo,
+            CnpArchivalLocationEncryptionJobsSummary,
             Column,
             CommonAssetMetadata,
             CompactSlaDomain,
@@ -1238,6 +1397,7 @@ namespace RubrikSecurityCloud.Types
             CompleteUploadSessionReply,
             ComplexRecoveryStep,
             ComplexRecoverySteps,
+            ComplianceFrequency,
             ComplianceState,
             ComplianceStatus,
             ComputeClusterDetail,
@@ -1294,6 +1454,7 @@ namespace RubrikSecurityCloud.Types
             CrawlObj,
             CrawlObjConnection,
             CrawlObjEdge,
+            CreateAgentCloudPoliciesReply,
             CreateAutomatedRestoreMysqldbInstanceReply,
             CreateAwsExocomputeConfigsReply,
             CreateAzureSaasAppAadReply,
@@ -1301,8 +1462,11 @@ namespace RubrikSecurityCloud.Types
             CreateCloudNativeApplicationReply,
             CreateCloudNativeAwsStorageSettingReply,
             CreateCloudNativeAzureStorageSettingReply,
+            CreateCloudNativeGcpStorageSettingReply,
             CreateCloudNativeLabelRuleReply,
+            CreateCloudNativeRcvAwsStorageSettingReply,
             CreateCloudNativeRcvAzureStorageSettingReply,
+            CreateCloudNativeRcvGcpStorageSettingReply,
             CreateCloudNativeTagRuleReply,
             CreateCrossAccountRegOauthPayloadReply,
             CreateCustomDataTypeReply,
@@ -1318,12 +1482,17 @@ namespace RubrikSecurityCloud.Types
             CreateOnDemandGlueIcebergTableBackupReply,
             CreateOnDemandJobReply,
             CreateOnDemandS3TablesIcebergTableBackupReply,
+            CreateOrGetKmsAzureAppIdReply,
             CreateOrgReply,
             CreateOrgSwitchSessionReply,
+            CreatePasskeyReply,
+            CreatePolarisReportReply,
             CreateRcvPrivateEndpointApprovalRequestReply,
             CreateRecoveryPlanV2Reply,
             CreateRecoverySpecsReply,
             CreateRemediationMetadata,
+            CreateRscTagReply,
+            CreateS3BucketReply,
             CreateScheduledReportReply,
             CreateSecurityPolicyReply,
             CreateServiceAccountReply,
@@ -1336,7 +1505,6 @@ namespace RubrikSecurityCloud.Types
             CreateVrmReply,
             CreateVsphereAdvancedTagReply,
             CreateVsphereVcenterReply,
-            CreateWebhookReply,
             CreateWebhookV2Reply,
             CrossAccountCluster,
             CrossAccountClusterConnection,
@@ -1358,10 +1526,12 @@ namespace RubrikSecurityCloud.Types
             Csr,
             CsrConnection,
             CsrEdge,
+            CsrKeyConfig,
             CurrentStateInfo,
             CustomAnalyzerMatch,
             CustomerFacingFile,
             CustomerManagedPolicy,
+            CustomerRcvZonesDetails,
             CustomReportInfo,
             CustomReportInfoConnection,
             CustomReportInfoEdge,
@@ -1372,6 +1542,7 @@ namespace RubrikSecurityCloud.Types
             CyberEventLockdownSupportCaseDetails,
             D365DataverseTable,
             DailyAnalysisDetails,
+            DailyComplianceStats,
             DailyRecurrencePattern,
             DailySnapshotSchedule,
             DailyViolationsSummary,
@@ -1391,6 +1562,13 @@ namespace RubrikSecurityCloud.Types
             DataGuardGroupMember,
             DataHosts,
             DataLocation,
+            DataLocationInfo,
+            DataLocationsPerKmipServer,
+            DataLocationsPerKmipServerConnection,
+            DataLocationsPerKmipServerEdge,
+            DataLocationsPerKmsKeyVault,
+            DataLocationsPerKmsKeyVaultConnection,
+            DataLocationsPerKmsKeyVaultEdge,
             DataLocationSupportedCluster,
             DataMigratorSpecificInfoOneof,
             DataProtectionCoverageSummary,
@@ -1439,6 +1617,7 @@ namespace RubrikSecurityCloud.Types
             DbLogReportSummary,
             DbLogReportSummaryListReply,
             DbParameterGroup,
+            DbParameterValueDiff,
             DcMetadata,
             DeactivateDataTypeReply,
             DeactivateDocumentAttributeReply,
@@ -1446,6 +1625,7 @@ namespace RubrikSecurityCloud.Types
             DefenderAlertMetadata,
             DefenderAlertViolationDetails,
             DefenderIngestionStatus,
+            DeleteAgentCloudPoliciesReply,
             DeleteAwsCloudAccountWithoutCftResp,
             DeleteAwsExocomputeConfigsReply,
             DeleteAzureCloudAccountExocomputeConfigurationsReply,
@@ -1454,7 +1634,9 @@ namespace RubrikSecurityCloud.Types
             DeleteAzureCloudAccountWithoutOauthReply,
             DeleteCloudDirectCopyScheduleReply,
             DeleteGlobalCertificateReply,
+            DeleteKmipServerReply,
             DeleteManagedVolumeReply,
+            DeletePasskeyReply,
             DeleteRecoveryPlanResp,
             DeleteRecoveryPlansV2Reply,
             DeleteReplicationPairTprReqChangesTemplate,
@@ -1473,11 +1655,18 @@ namespace RubrikSecurityCloud.Types
             DevOpsCloudAccountListLatestPermissionsReply,
             DevOpsCloudNativeExocompute,
             DevOpsGroupPermissions,
+            DevOpsObject,
             DevOpsObjectStatEntry,
             DevOpsObjectStats,
+            DevOpsObjectWithClosestSnapshot,
+            DevOpsObjectWithClosestSnapshotConnection,
+            DevOpsObjectWithClosestSnapshotEdge,
             DevOpsOrgRefreshStatus,
             DevOpsProtectedObjectCountSummary,
             DevOpsRubrikHostedExocompute,
+            DevOpsSnapshot,
+            DevOpsSnapshotConnection,
+            DevOpsSnapshotEdge,
             DhrcActiveRecommendation,
             DhrcCollectedMetric,
             DhrcKeyValue,
@@ -1485,6 +1674,7 @@ namespace RubrikSecurityCloud.Types
             DhrcScoreContext,
             DhrcScoreMetric,
             DiffData,
+            DiffPath,
             DiffResult,
             DirectoryObjectAttribute,
             DisabledInfo,
@@ -1511,6 +1701,8 @@ namespace RubrikSecurityCloud.Types
             DocumentTypeDetails,
             DocumentTypeStats,
             DocumentTypeSummary,
+            DoesEmailDomainAllowlistEntryExistReply,
+            DomainControllerForestRestoreJobStatus,
             DownloadAnchorResourcesResponse,
             DownloadAnomalyDetailsCsvReply,
             DownloadApplicationResourcesResponse,
@@ -1538,11 +1730,16 @@ namespace RubrikSecurityCloud.Types
             Dynamics365Organization,
             EdgeWindowsToolLink,
             EditFilesetTemplateTprReqChangesTemplate,
+            EditPasskeyReply,
             EditReplicationPairTprReqChangesTemplate,
             EditSlaTprReqChangesTemplate,
+            EffectiveGpoReport,
             EffectiveSlaAssignment,
             EffectiveSlaHolder,
             ElasticStorageConfig,
+            EmailDomainAllowlistEntry,
+            EmailDomainAllowlistEntryConnection,
+            EmailDomainAllowlistEntryEdge,
             EnableAutomaticFmdUploadReply,
             EnableDisableAppConsistencyReply,
             EnableTargetReply,
@@ -1603,6 +1800,7 @@ namespace RubrikSecurityCloud.Types
             ExcludedContainer,
             ExcludedContainerConnection,
             ExcludedContainerEdge,
+            ExistingOrgRule,
             ExistingUser,
             ExocomputeClusterConnectReply,
             ExocomputeClusterDetails,
@@ -1654,10 +1852,13 @@ namespace RubrikSecurityCloud.Types
             FailoverGroupWorkloadEdge,
             FailoverReport,
             Failure,
+            FailureAcknowledgedStep,
             FeatureCdmVersionReply,
             FeatureDetail,
             FeatureListMinimumCdmVersionReply,
+            FeatureMissingPermissions,
             FeaturePermission,
+            FeaturePermissionGroupDescriptions,
             FeatureRegionStatus,
             FeatureWithPermissionsGroupsOutputType,
             FederatedLoginStatus,
@@ -1712,6 +1913,9 @@ namespace RubrikSecurityCloud.Types
             FinalizeAwsCloudAccountDeletionReply,
             FinalizeAwsCloudAccountProtectionReply,
             FinishArchivalMigrationReply,
+            ForceDeleteCloudAccountEligibilityReply,
+            ForceDeleteEligibilityReasonList,
+            ForestRestoreJobStatus,
             FullSpObjectExclusion,
             FullSpSiteExclusions,
             FusionComputeCluster,
@@ -1769,6 +1973,9 @@ namespace RubrikSecurityCloud.Types
             GatewayInfo,
             GcpAlloyDbCluster,
             GcpBigQueryDataset,
+            GcpBigQueryDatasetConnection,
+            GcpBigQueryDatasetEdge,
+            GcpBigQueryDatasetPointInTimeRecoveryWindow,
             GcpBigQueryDatasetSpecificSnapshot,
             GcpBigQueryModel,
             GcpBigQueryRoutine,
@@ -1794,15 +2001,22 @@ namespace RubrikSecurityCloud.Types
             GcpCloudSqlInstanceConnection,
             GcpCloudSqlInstanceEdge,
             GcpCmk,
+            GcpCustomPlacement,
             GcpExocomputeConfig,
             GcpExoTaskImageBundle,
             GcpFeatureDetail,
             GcpFeatureWithPermissionGroups,
+            GcpGcsBucket,
             GcpGetExocomputeConfigsReply,
             GcpGetResourceSetupTemplateReply,
             GcpImmutabilitySettings,
             GcpKmsCryptoKey,
+            GcpKmsInfo,
+            GcpKmsKeyDetails,
+            GcpListAllProjectsForOauthReply,
+            GcpMissingPermissions,
             GcpNativeAttachmentDetails,
+            GcpNativeBucket,
             GcpNativeCloudSqlSpecificSnapshot,
             GcpNativeDisk,
             GcpNativeDiskAttachmentSpec,
@@ -1825,16 +2039,26 @@ namespace RubrikSecurityCloud.Types
             GcpNativeRegion,
             GcpNativeRoot,
             GcpNativeSubnetwork,
+            GcpNetwork,
             GcpOauthUserInfo,
             GcpPermission,
+            GcpPermissionDetails,
             GcpPermissionGroup,
+            GcpPrivateContainerRegistryDetail,
             GcpProject,
+            GcpProjectMissingPermissions,
             GcpProjectRansomwareInvestigationEnablement,
             GcpProjectThreatAnalyticsEnablement,
             GcpRoleBasedAccount,
+            GcpSpannerDatabase,
+            GcpSpannerDatabaseSpecificSnapshot,
+            GcpSpannerInstance,
+            GcpSubnetwork,
             GcpTargetTemplate,
             GeneralAction,
+            GenerateAzureDevOpsOnboardingScriptReply,
             GenerateCdmTotpSecretReply,
+            GenerateCidrMappingsReply,
             GenerateCloudDirectTaskReportReply,
             GenerateConfigProtectionRestoreFormReply,
             GeneratePresignedUrlForDownloadReply,
@@ -1846,12 +2070,15 @@ namespace RubrikSecurityCloud.Types
             GenericSnapshotEdge,
             GeoLocation,
             GetAccountResourceDependencyGraphResponse,
+            GetAdForestRestoreChildJobStatusesReply,
             GetAnomalyDetailsReply,
             GetApplicationResourceCountResponse,
             GetArchivalReaderInfoResp,
+            GetAwsSecretRegionEnabledStateReply,
             GetAzureExocomputeNetworkSetupTemplateReply,
             GetAzureHostTypeResp,
             GetAzureO365ExocomputeResp,
+            GetBrandLogoReply,
             GetCdmUserResponse,
             GetCertificateInfoReply,
             GetCloudNativeApplicationSnapshotsReply,
@@ -1865,7 +2092,11 @@ namespace RubrikSecurityCloud.Types
             GetCustomerFacingDownloadsReply,
             GetDashboardSummaryReply,
             GetDataPreviewReply,
+            GetEc2InstanceTypesByAzReply,
+            GetEffectiveSessionTimeoutsReply,
+            GetEventSeriesPermissionInfoReply,
             GetExotaskImageBundleReply,
+            GetGcpExocomputePrivateContainerRegistryReply,
             GetHealthCheckErrorReportReply,
             GetHealthMonitorPolicyStatusReply,
             GetHitsExposureStatsReply,
@@ -1879,6 +2110,7 @@ namespace RubrikSecurityCloud.Types
             GetLatestGpoSettingsRes,
             GetLicensedProductsInfoReply,
             GetMfaSettingReply,
+            GetMissingPermissionsReply,
             GetMountDetailsReply,
             GetNutanixMountsReply,
             GetO365ServiceStatusResp,
@@ -1892,6 +2124,7 @@ namespace RubrikSecurityCloud.Types
             GetPausedObjectResConnection,
             GetPausedObjectResEdge,
             GetPendingSlaAssignmentsReply,
+            GetPersonalAccessTokenReply,
             GetPipelineHealthReply,
             GetPoliciesMaxLastEvaluatedAtType,
             GetPoliciesTimelineReply,
@@ -1905,14 +2138,17 @@ namespace RubrikSecurityCloud.Types
             GetPrincipalSummaryReply,
             GetPrincipalTagStatsReply,
             GetPrivilegedPrincipalsSummaryResp,
+            GetRcvRegionsReply,
             GetRecoveryAnalysisResultResp,
             GetRemediationTypesType,
+            GetRscTagByIdReply,
             GetS3BucketStateForRecoveryReply,
             GetScriptsForManualPermissionValidationReply,
             GetSelfServeRollingUpgradeReply,
             GetSelfServiceInfoForUserResp,
             GetSkippedTeamsSiteReportResp,
             GetSmbConfigurationReply,
+            GetSpExplicitReply,
             GetSqlServerSetupScriptsReplyBulk,
             GetSupportCaseCommentsReply,
             GetSupportCaseReply,
@@ -1944,6 +2180,9 @@ namespace RubrikSecurityCloud.Types
             GlobalFileSearchReply,
             GlobalManagerConnectivity,
             GlobalManagerUrl,
+            GlobalObjectLocation,
+            GlobalObjectLocationConnection,
+            GlobalObjectLocationEdge,
             GlobalSearchFile,
             GlobalSlaForFilter,
             GlobalSlaForFilterConnection,
@@ -1967,6 +2206,10 @@ namespace RubrikSecurityCloud.Types
             GoogleWorkspaceUser,
             GoogleWorkspaceUserDrive,
             GoogleWorkspaceUserMailbox,
+            GpoAlertDetailsReply,
+            GpoLabelPaths,
+            GpoLinkedOus,
+            GpoSettingsChangeDataRes,
             GranularApplicationResourceType,
             GranularResourceProtection,
             Group,
@@ -2167,6 +2410,7 @@ namespace RubrikSecurityCloud.Types
             InstalledVersionGroupCount,
             InstanceProperties,
             InstancePropertiesReply,
+            InstanceTypesPerAz,
             Integration,
             IntegrationConfig,
             IntegrationCreation,
@@ -2191,6 +2435,7 @@ namespace RubrikSecurityCloud.Types
             IntuneDeviceManagementSecretSetting,
             IntuneEndpointSecurityReusableSetting,
             IntuneNotificationTemplate,
+            IntuneObjectDetails,
             IntunePolicyAssignment,
             IntuneRoleAssignment,
             IntuneRoleAssignmentObjectIdentifier,
@@ -2225,6 +2470,7 @@ namespace RubrikSecurityCloud.Types
             IrisdbVolume,
             IsCloudClusterDiskUpgradeAvailableReply,
             IsCloudNativeTagRuleNameUniqueReply,
+            IsEmailAllowedByDomainAllowlistReply,
             Issue,
             IssueConnection,
             IssueEdge,
@@ -2235,6 +2481,7 @@ namespace RubrikSecurityCloud.Types
             JobInfo,
             JobMetadata,
             JobReply,
+            JobRetryStatus,
             JobsReply,
             K8sAgentManifestInfo,
             K8sApiProxyResponse,
@@ -2255,6 +2502,11 @@ namespace RubrikSecurityCloud.Types
             K8sNamespaceEdge,
             K8sNamespaceResourceSummary,
             K8sObjects,
+            K8sPostgresDatabase,
+            K8sPostgresDatabaseStatus,
+            K8sPostgresDbCluster,
+            K8sPostgresDbClusterAppMetadata,
+            K8sPostgresDbClusterStatus,
             K8sProtectionSetSummary,
             K8sRbsInfo,
             K8sResourceSnapshotMetadata,
@@ -2267,8 +2519,19 @@ namespace RubrikSecurityCloud.Types
             K8sWorkloadComponentSummary,
             KdcConfig,
             KdcCredential,
+            KeyStrengthConfig,
+            KeyTypeConfig,
             KeyValuePair,
+            KeyVaultKeyDetails,
+            KeyVaultKeyIdentifierWithKmsName,
+            KeyVersionInAzureKeyVault,
+            KmipServerInfo,
             KmsEncryptionKey,
+            KmsInstance,
+            KmsInstanceConnection,
+            KmsInstanceEdge,
+            KmsKey,
+            KmsNameVerification,
             KmsSpec,
             KnowledgeBaseArticle,
             KosmosDataSnapshotStats,
@@ -2345,9 +2608,9 @@ namespace RubrikSecurityCloud.Types
             LinuxRbsBulkInstallReply,
             ListAllUploadRecordsReply,
             ListApplicationRecoveriesReply,
+            ListAwsKmsRegionsReply,
             ListCaseAttachmentsReply,
             ListCertificateUsagesForCloudAccountResp,
-            ListCidrsForComputeSettingReply,
             ListCloudDirectSiteSettingsResp,
             ListDocumentTypesDetailsReply,
             ListIntegrationsReply,
@@ -2378,6 +2641,8 @@ namespace RubrikSecurityCloud.Types
             M365BackupStorageRestorePointEdge,
             M365BackupStorageSite,
             M365ConfigsOrg,
+            M365ConfigsWorkload,
+            M365ConfigsWorkloadStats,
             M365Domain,
             M365DomainConnection,
             M365DomainEdge,
@@ -2453,12 +2718,15 @@ namespace RubrikSecurityCloud.Types
             ManagedVolumeSnapshotSummary,
             ManagedVolumeStats,
             ManageUserTprReqChangesTemplate,
+            MandatoryTotpGracePeriod,
             MapAzureCloudAccountExocomputeSubscriptionReply,
             MapAzureCloudAccountToPersistentStorageLocationReply,
             MapCloudAccountExocomputeAccountReply,
             MapCloudAccountExocomputeAccountResult,
+            MariadbBackupNodePreference,
             MariadbDatabase,
             MariadbDatabaseMetadata,
+            MariadbHaClusterInfo,
             MariadbInstance,
             MariadbInstanceAdvancedConfig,
             MariadbInstanceAppMetadata,
@@ -2467,6 +2735,7 @@ namespace RubrikSecurityCloud.Types
             MariadbInstanceSslConfig,
             MariadbInstanceStatus,
             MariadbSlaConfig,
+            MariadbTopologyReplicaInfo,
             MarkAgentSecondaryCertificateReply,
             MatchedSnapshot,
             MatchedSnapshotInfo,
@@ -2504,6 +2773,7 @@ namespace RubrikSecurityCloud.Types
             MissingCluster,
             MissingClusterConnection,
             MissingClusterEdge,
+            MissingPermissions,
             ModifyIpmiReply,
             MongoCollection,
             MongoCollectionConnection,
@@ -2514,7 +2784,9 @@ namespace RubrikSecurityCloud.Types
             MongoCollectionSetPhysicalChildTypeConnection,
             MongoCollectionSetPhysicalChildTypeEdge,
             MongoConfig,
+            MongoConfigDbSummary,
             MongoDatabase,
+            MongoDatabaseAppMetadata,
             MongoDatabaseConnection,
             MongoDatabaseDescendantTypeConnection,
             MongoDatabaseDescendantTypeEdge,
@@ -2527,6 +2799,7 @@ namespace RubrikSecurityCloud.Types
             MongoOpsManagerRestoreTargetsForSnapshotListResponse,
             MongoRecoverableRange,
             MongoRecoverableRanges,
+            MongoShardZones,
             MongoSnapshotGroupBy,
             MongoSnapshotGroupByConnection,
             MongoSnapshotGroupByEdge,
@@ -2552,6 +2825,7 @@ namespace RubrikSecurityCloud.Types
             MssqlAvailabilityGroupDescendantTypeConnection,
             MssqlAvailabilityGroupDescendantTypeEdge,
             MssqlAvailabilityGroupDetail,
+            MssqlAvailabilityGroupListener,
             MssqlAvailabilityGroupLogicalChildTypeConnection,
             MssqlAvailabilityGroupLogicalChildTypeEdge,
             MssqlAvailabilityGroupSummary,
@@ -2640,8 +2914,14 @@ namespace RubrikSecurityCloud.Types
             MysqlHaClusterInfo,
             MysqlTopologyReplicaInfo,
             NamespaceOverrides,
+            NasAutomigrationTaskList,
             NasBaseConfig,
             NasFileset,
+            NasMigrationFilesetDetail,
+            NasMigrationHostDetail,
+            NasMigrationHostDetailConnection,
+            NasMigrationHostDetailEdge,
+            NasMigrationShareDetail,
             NasNamespace,
             NasNamespaceConnection,
             NasNamespaceDescendantTypeConnection,
@@ -2702,6 +2982,9 @@ namespace RubrikSecurityCloud.Types
             NfAnomalyResultGroupedDataEdge,
             NicIpConfig,
             NodeIp,
+            NodeKeyRotation,
+            NodeKeyRotationConnection,
+            NodeKeyRotationEdge,
             NodePolicyCheckResult,
             NodeRemovalCancelPermissionReply,
             NodeStatus,
@@ -2853,8 +3136,8 @@ namespace RubrikSecurityCloud.Types
             O365SaasSetupKickoffReply,
             O365ServiceAccountStatusResp,
             O365SetupKickoffResp,
-            O365SharepointDrive,
             O365SharePointDrive,
+            O365SharepointDrive,
             O365SharepointDriveConnection,
             O365SharepointDriveEdge,
             O365SharepointList,
@@ -2916,9 +3199,52 @@ namespace RubrikSecurityCloud.Types
             ObjectTypeAccessSummaryEdge,
             ObjectTypeUsage,
             ObjectVersion,
+            ObjectWithSnapType,
+            OktaApplicationSchema,
+            OktaApplicationSchemaConnection,
+            OktaApplicationSchemaEdge,
+            OktaAuthenticator,
+            OktaAuthenticatorConnection,
+            OktaAuthenticatorEdge,
+            OktaBehaviorDetection,
+            OktaBehaviorDetectionAnomalousEventSettings,
+            OktaBehaviorDetectionConnection,
+            OktaBehaviorDetectionEdge,
+            OktaBehaviorDetectionLocationSettings,
+            OktaBehaviorDetectionVelocitySettings,
+            OktaConfigurationRef,
+            OktaConfigurationRule,
+            OktaConfigurationRules,
+            OktaConfigurationSettings,
+            OktaDeviceAssurancePolicy,
+            OktaDeviceAssurancePolicyCondition,
+            OktaDeviceAssurancePolicyConditionConnection,
+            OktaDeviceAssurancePolicyConditionEdge,
+            OktaDeviceAssurancePolicyConnection,
+            OktaDeviceAssurancePolicyEdge,
+            OktaGeneralSecuritySetting,
+            OktaGeneralSecuritySettingsResp,
+            OktaGroupSchema,
+            OktaGroupSchemaConnection,
+            OktaGroupSchemaEdge,
+            OktaIdentityProvider,
+            OktaIdentityProviderConnection,
+            OktaIdentityProviderEdge,
+            OktaIdpRoutingRule,
+            OktaIdpRoutingRuleConnection,
+            OktaIdpRoutingRuleEdge,
             OktaIntegrationConfig,
+            OktaPrincipalMetadata,
+            OktaSchemaAttribute,
+            OktaSchemaAttributeConnection,
+            OktaSchemaAttributeEdge,
+            OktaSchemaAttributeProfileSource,
             OktaTenant,
             OktaTenantSpecificSnapshot,
+            OktaThreatInsightDetail,
+            OktaUserSchema,
+            OktaUserSchemaConnection,
+            OktaUserSchemaEdge,
             OlvmBackupScript,
             OlvmComputeClusterDescendantConnection,
             OlvmComputeClusterDescendantEdge,
@@ -2940,6 +3266,7 @@ namespace RubrikSecurityCloud.Types
             OlvmTagLogicalChildConnection,
             OlvmTagLogicalChildEdge,
             OlvmTagV1,
+            OlvmVirtualMachineCurrentHost,
             OlvmVirtualMachineV1,
             OlvmVmSubObject,
             OnboardingModeBackupStats,
@@ -2955,6 +3282,7 @@ namespace RubrikSecurityCloud.Types
             OpenstackAvailabilityZonePhysicalChildTypeConnection,
             OpenstackAvailabilityZonePhysicalChildTypeEdge,
             OpenstackCephSetting,
+            OpenstackDeploymentProjectStandbyTotal,
             OpenstackDomain,
             OpenstackDomainDescendantTypeConnection,
             OpenstackDomainDescendantTypeEdge,
@@ -2981,6 +3309,9 @@ namespace RubrikSecurityCloud.Types
             OpenstackProjectDescendantTypeEdge,
             OpenstackProjectLogicalChildTypeConnection,
             OpenstackProjectLogicalChildTypeEdge,
+            OpenstackProxyVmPolicy,
+            OpenstackProxyVmPolicyValidationFinding,
+            OpenstackProxyVmPolicyValidationReport,
             OpenstackRegion,
             OpenstackRegionDescendantTypeConnection,
             OpenstackRegionDescendantTypeEdge,
@@ -3061,6 +3392,10 @@ namespace RubrikSecurityCloud.Types
             Org,
             OrgConnection,
             OrgEdge,
+            OrgEntity,
+            OrgEntityConnection,
+            OrgEntityEdge,
+            OrgRuleOverlap,
             OrgSecurityPolicy,
             OrgSegregatedConsumption,
             OrgsForPrincipalReply,
@@ -3087,6 +3422,8 @@ namespace RubrikSecurityCloud.Types
             PatchNutanixMountV1Reply,
             PatchPostgresDbClusterResponse,
             PatchSapHanaSystemReply,
+            PatConfigurationsReply,
+            Path,
             PathBlocker,
             PathInfo,
             PathNode,
@@ -3099,6 +3436,7 @@ namespace RubrikSecurityCloud.Types
             PauseTargetReply,
             PcrAwsImagePullDetails,
             PcrAzureImagePullDetails,
+            PcrConfig,
             PcrGcpImagePullDetails,
             PendingAction,
             PendingActionType,
@@ -3110,12 +3448,21 @@ namespace RubrikSecurityCloud.Types
             PerLocationMigrationInfo,
             Permission,
             PermissionDetails,
+            PermissionInfoMetadata,
+            PermissionInfoRequirement,
             PermissionPolicy,
             Permissions,
+            PermissionsGroupMissingPermissions,
             PermissionsGroupWithVersion,
             PermissionsPrincipal,
             PermissionsViaSummary,
+            PermissionVersionDescription,
+            PermissionVersionDescriptions,
+            PerOrgSessionTimeoutConfig,
             PersistentStorage,
+            PersonalAccessToken,
+            PersonalAccessTokenConnection,
+            PersonalAccessTokenEdge,
             PerWorkloadConsumptionType,
             PhoenixRolloutProgress,
             PhysicalHost,
@@ -3135,6 +3482,13 @@ namespace RubrikSecurityCloud.Types
             PolarisHierarchyObjectConnection,
             PolarisHierarchyObjectEdge,
             PolarisInventorySubHierarchyRoot,
+            PolarisReportColumn,
+            PolarisReportConfig,
+            PolarisReportFilter,
+            PolarisReportFilterConfigs,
+            PolarisReportSchema,
+            PolarisReportSchemaConfig,
+            PolarisReportTableIntrospection,
             PolarisSnapshot,
             PolarisSnapshotConnection,
             PolarisSnapshotEdge,
@@ -3150,6 +3504,7 @@ namespace RubrikSecurityCloud.Types
             PolicyDetailEdge,
             PolicyFilter,
             PolicyHitsSummary,
+            PolicyInsightDetails,
             PolicyObj,
             PolicyObjConnection,
             PolicyObjectUsage,
@@ -3185,8 +3540,12 @@ namespace RubrikSecurityCloud.Types
             PostgreSqlDbClusterUserDetails,
             PostgresTopologyReplicaInfo,
             PowerPlatformApp,
+            PowerPlatformAppConnection,
+            PowerPlatformAppEdge,
             PowerPlatformEnvironment,
             PowerPlatformFlow,
+            PowerPlatformFlowConnection,
+            PowerPlatformFlowEdge,
             PrecheckFailure,
             PrechecksJobReply,
             PrechecksStatusReply,
@@ -3231,6 +3590,8 @@ namespace RubrikSecurityCloud.Types
             ProcessedRansomwareInvestigationWorkloadCountReply,
             ProductDocumentation,
             ProductTypeInfo,
+            PromoteHostForestRestoreJobStatus,
+            PromoteHostPostForestRestoreReply,
             PropertiesOneof,
             PropertyExtension,
             ProtectedAction,
@@ -3245,6 +3606,7 @@ namespace RubrikSecurityCloud.Types
             ProtectionTaskDetailsTableFilter,
             ProviderInfo,
             ProvisionCloudDirectCloudVmReply,
+            ProvisionCloudDirectContainerReply,
             ProxmoxClusterDescendantConnection,
             ProxmoxClusterDescendantEdge,
             ProxmoxClusterPhysicalChildTypeConnection,
@@ -3263,6 +3625,8 @@ namespace RubrikSecurityCloud.Types
             ProxmoxNodePhysicalChildTypeConnection,
             ProxmoxNodePhysicalChildTypeEdge,
             ProxmoxNodeV1,
+            ProxmoxSnapshotNetworkAdapter,
+            ProxmoxSnapshotNetworkAdapters,
             ProxmoxStorageDomain,
             ProxmoxTagDescendantConnection,
             ProxmoxTagDescendantEdge,
@@ -3302,6 +3666,7 @@ namespace RubrikSecurityCloud.Types
             QuarterlyDaySpec,
             QuarterlySnapshotSchedule,
             QueryDatastoreFreespaceThresholdsReply,
+            QueryRcvReadersOwnerEncryptionKeyReply,
             QuerySddlReply,
             QuiesceCandidate,
             QuiesceCandidateListResponse,
@@ -3343,7 +3708,14 @@ namespace RubrikSecurityCloud.Types
             RcvEntitlementWithExpirationDate,
             RcvEntitlementWithOrderNumber,
             RcvGcpTargetTemplate,
+            RcvLocationBasicInfo,
+            RcvLocationBasicInfoConnection,
+            RcvLocationBasicInfoEdge,
+            RcvLocationDetail,
+            RcvOwnerArchivalLocationEncryptionKey,
             RcvRegion,
+            RcvRegionList,
+            RcvZoneDetails,
             RdsInstanceClassBatchResult,
             RdsInstanceDetailsFromAws,
             RdsInstanceExportDefaults,
@@ -3400,6 +3772,7 @@ namespace RubrikSecurityCloud.Types
             RefreshableObjectConnectionStatus,
             RefreshCloudNativeApplicationReply,
             RefreshDevOpsOrganizationsReply,
+            RefreshHarmfulLifecyclePoliciesReply,
             RefreshHostReply,
             RefreshNasSystemsReply,
             RefreshStorageArraysReply,
@@ -3409,11 +3782,13 @@ namespace RubrikSecurityCloud.Types
             RegionEdge,
             RegionImageIdEntry,
             RegionOneof,
+            RegionPair,
             RegisterArchivalMigrationReply,
             RegisterAwsFeatureArtifactsReply,
             RegisterCloudClusterReply,
             RegisterNasSystemReply,
             RegistryPatternSpec,
+            RekeyArchivalLocationReply,
             RelatedContent,
             RelatedObjectsType,
             RelativeMonthlyRecurrencePattern,
@@ -3426,6 +3801,7 @@ namespace RubrikSecurityCloud.Types
             RemediationMetadata,
             RemediationTargets,
             RemediationTicketInfo,
+            RemoveAgentCloudPolicyPacksReply,
             RemoveClusterTprReqChangesTemplate,
             RemovedNodeDetail,
             RemoveNodeDetailsReply,
@@ -3452,6 +3828,11 @@ namespace RubrikSecurityCloud.Types
             ReplicationToCloudLocationSpec,
             ReplicationToCloudRegionSpec,
             ReportAttributeSet,
+            ReportChartConfigV2,
+            ReportFilter,
+            ReportFilterDetail,
+            ReportFormat,
+            ReportGridPosition,
             ReportMeasureSet,
             ReportMigrationStatus,
             ReportMigrationStatusConnection,
@@ -3462,6 +3843,7 @@ namespace RubrikSecurityCloud.Types
             ReportObjectConnection,
             ReportObjectEdge,
             ReportObjectPathNode,
+            ReportSchema,
             ReportsMigrationCount,
             ReportTemplatesByCategory,
             RequestedMatchDetails,
@@ -3470,6 +3852,7 @@ namespace RubrikSecurityCloud.Types
             RequestPureStorageProtectionGroupForceFullSnapshotReply,
             RequestStatus,
             RequestSuccess,
+            ResetPasskeysReply,
             ResetTypeOfRemovalJob,
             Resource,
             ResourceGroup,
@@ -3537,6 +3920,10 @@ namespace RubrikSecurityCloud.Types
             RscReportTemplate,
             RscSnapshotLocationRetentionInfo,
             RscSnapshotRetentionInfo,
+            RscTag,
+            RscTagConnection,
+            RscTagEdge,
+            RscTagUniquenessReply,
             RubrikCloudVaultLocation,
             RubrikCloudVaultRansomwareInvestigationEnablement,
             RubrikClusterRef,
@@ -3554,6 +3941,8 @@ namespace RubrikSecurityCloud.Types
             RubrikManagedTapeTargetType,
             RubrikSlaInfo,
             RubrikSyncStatus,
+            RunActiveDirectoryForestRestoreFailedHealthChecksReply,
+            RunCertificateRotationPrechecksReply,
             RunCustomAnalyzerReply,
             RvcDeploymentToolLink,
             S3BucketDetails,
@@ -3586,6 +3975,14 @@ namespace RubrikSecurityCloud.Types
             SalesforceOrganizationApiLimits,
             SampledColumn,
             SampleOutput,
+            SangforEnvironmentDetails,
+            SangforHierarchyAvailabilityZone,
+            SangforHierarchyCluster,
+            SangforHierarchyDatastore,
+            SangforHierarchyHost,
+            SangforHierarchyNetwork,
+            SangforVirtualMachineDetails,
+            SangforVmSubObject,
             SapHanaAppMetadata,
             SapHanaConfig,
             SapHanaDataBackupFile,
@@ -3642,9 +4039,9 @@ namespace RubrikSecurityCloud.Types
             SearchM365BackupStorageObjectRestorePointsResp,
             SearchResponse,
             SearchResponseListResponse,
+            SecondaryTableConfig,
             SecretMetaData,
             SecurityFeaturesStatus,
-            SecurityFeaturesStatusEntry,
             SecurityGroup,
             SecurityMetadata,
             SeedEnabledPoliciesReply,
@@ -3670,6 +4067,7 @@ namespace RubrikSecurityCloud.Types
             ServiceAccountInfo,
             ServiceNowItsmIntegrationConfig,
             SetAnalyzerRisksReply,
+            SetBrandLogoReply,
             SetCephSettingsReply,
             SetCloudDirectGlobalSmbSettingsReply,
             SetClusterKmsKeyIdReply,
@@ -3678,6 +4076,7 @@ namespace RubrikSecurityCloud.Types
             SetHostRbsNetworkLimitReply,
             SetMissingClusterStatusReply,
             SetObjectBackupWindowsTprReqChangesTemplate,
+            SetPasskeyConfigReply,
             SetSelfServeRollingUpgradeReply,
             SetupAzureO365ExocomputeResp,
             SetUpgradeTypeReply,
@@ -3700,6 +4099,7 @@ namespace RubrikSecurityCloud.Types
             SigninLogSummary,
             SigninLogSummaryConnection,
             SigninLogSummaryEdge,
+            SimpleOrg,
             SimulationResult,
             SiteSettings,
             SlaArchivalCluster,
@@ -3720,6 +4120,7 @@ namespace RubrikSecurityCloud.Types
             SlaManagedVolumeHostSummary,
             SlaManagedVolumeLogExportSummary,
             SlaManagedVolumeScriptSummary,
+            SlaProtection,
             SlaReplicationCluster,
             SlaReplicationPair,
             SlaResult,
@@ -3744,6 +4145,7 @@ namespace RubrikSecurityCloud.Types
             SnapshotDelta,
             SnapshotDetails,
             SnapshotDistribution,
+            SnapshotDownloadStatus,
             SnapshotFile,
             SnapshotFileConnection,
             SnapshotFileDelta,
@@ -3798,6 +4200,7 @@ namespace RubrikSecurityCloud.Types
             SsoGroup,
             SsoGroupAlreadyExistsReply,
             StandardTprReqChangesTemplate,
+            StartActiveDirectorySnapshotComparisonReply,
             StartAzureAdAppSetupReply,
             StartAzureAdAppUpdateReply,
             StartAzureCloudAccountOauthReply,
@@ -3833,6 +4236,7 @@ namespace RubrikSecurityCloud.Types
             SubnetEdge,
             SubnetGroup,
             SubscriptionDetails,
+            SubscriptionMissingPermissions,
             SubscriptionSeverity,
             SubscriptionType,
             SubscriptionTypeV2,
@@ -3864,7 +4268,12 @@ namespace RubrikSecurityCloud.Types
             SyslogServerTestResult,
             SystemOverrides,
             TableFilters,
+            TableViewRelation,
+            TableViewWithName,
             Tag,
+            TaggedObject,
+            TaggedObjectConnection,
+            TaggedObjectEdge,
             TagObject,
             TagPermission,
             TagRuleEffectiveSla,
@@ -3879,6 +4288,7 @@ namespace RubrikSecurityCloud.Types
             TargetMapping,
             TargetMappingBasic,
             Taskchain,
+            TaskchainInfoReply,
             TaskDetail,
             TaskDetailClusterType,
             TaskDetailConnection,
@@ -3897,7 +4307,6 @@ namespace RubrikSecurityCloud.Types
             TerminateArchivalMigrationReply,
             TestExistingWebhookReply,
             TestSyslogExportRuleReply,
-            TestWebhookReply,
             TextAction,
             TextWithActions,
             ThreatAnalyticsEnablement,
@@ -3987,6 +4396,12 @@ namespace RubrikSecurityCloud.Types
             UnaccessedSummaryPerSnappableType,
             UnassignCloudDirectCopyScheduleReply,
             UnidirectionalReplicationSpec,
+            UnifiedActiveDirectoryDomain,
+            UnifiedActiveDirectoryDomainConnection,
+            UnifiedActiveDirectoryDomainEdge,
+            UnifiedActiveDirectoryForest,
+            UnifiedActiveDirectoryForestConnection,
+            UnifiedActiveDirectoryForestEdge,
             UnlockMethodType,
             UnmanagedObjectDetail,
             UnmanagedObjectDetailConnection,
@@ -3999,6 +4414,7 @@ namespace RubrikSecurityCloud.Types
             UnregisteredDomainControllerWithDomainConnection,
             UnregisteredDomainControllerWithDomainEdge,
             UnsupportedWorkloadTypeInfo,
+            UpdateAgentCloudPoliciesReply,
             UpdateAgentDeploymentSettingInBatchNewReply,
             UpdateAgentDeploymentSettingInBatchReply,
             UpdateAutoEnablePolicyClusterConfigReply,
@@ -4017,8 +4433,11 @@ namespace RubrikSecurityCloud.Types
             UpdateCloudNativeAwsStorageSettingReply,
             UpdateCloudNativeAzureStorageSettingReply,
             UpdateCloudNativeCustomerSettingsReply,
+            UpdateCloudNativeGcpStorageSettingReply,
             UpdateCloudNativeIndexingStatusReply,
+            UpdateCloudNativeRcvAwsStorageSettingReply,
             UpdateCloudNativeRcvAzureStorageSettingReply,
+            UpdateCloudNativeRcvGcpStorageSettingReply,
             UpdateClusterDefaultAddressReply,
             UpdateClusterPauseStatusReply,
             UpdateClusterSettingsReply,
@@ -4042,9 +4461,11 @@ namespace RubrikSecurityCloud.Types
             UpdateImageClassificationConfigReply,
             UpdateIndexingStatusError,
             UpdateInsightStateReply,
+            UpdateKmipServerReply,
             UpdateLockoutConfigReply,
-            UpdateManagedIdentitiesReply,
             UpdateManagedVolumeReply,
+            UpdateManualKmsMappingReply,
+            UpdateManualKmsMappingResult,
             UpdateMssqlDefaultPropertiesReply,
             UpdateMssqlLogShippingConfigurationReply,
             UpdateNasSystemReply,
@@ -4088,6 +4509,7 @@ namespace RubrikSecurityCloud.Types
             UpgradeAzureCloudAccountReply,
             UpgradeAzureCloudAccountStatus,
             UpgradeAzureDevOpsCloudAccountReply,
+            UpgradeAzureDevOpsCloudAccountWithoutOauthReply,
             UpgradeDurationReply,
             UpgradeGcpCloudAccountPermissionsWithoutOauthReply,
             UpgradeJobReply,
@@ -4111,6 +4533,7 @@ namespace RubrikSecurityCloud.Types
             UserAuditConnection,
             UserAuditEdge,
             UserConnection,
+            UserDevice,
             UserDownload,
             UserDownloadUrl,
             UserEdge,
@@ -4129,17 +4552,24 @@ namespace RubrikSecurityCloud.Types
             V1MssqlGetRestoreFilesV1Response,
             ValidateAdForestTransition,
             ValidateAndCreateAwsCloudAccountReply,
+            ValidateAndCreateAwsOrganizationReply,
             ValidateAndInitiateAwsOutpostAccountReply,
             ValidateAndSaveCustomerKmsInfoReply,
             ValidateAwsNativeDynamoDbTableNameForRecoveryReply,
             ValidateAwsNativeRdsClusterNameForExportReply,
             ValidateAwsNativeRdsInstanceNameForExportReply,
+            ValidateAzureDevOpsProjectNameReply,
+            ValidateAzureDevOpsRepositoryNameReply,
             ValidateAzureNativeSqlDatabaseDbNameForExportReply,
             ValidateAzureNativeSqlManagedInstanceDbNameForExportReply,
             ValidateAzureSubnetsForCloudAccountExocomputeReply,
             ValidateBulkThreatHuntResponse,
+            ValidateCertificateReply,
             ValidateCloudNativeFileRecoveryFeasibilityReply,
             ValidateEntryReply,
+            ValidateGcpPcrServiceAccountReply,
+            ValidateGitHubRepositoryNameReply,
+            ValidateKmsConnectionReply,
             ValidateOracleAcoFileReply,
             ValidateOrgNameReply,
             ValidateOutpostAccountNetworkReply,
@@ -4149,6 +4579,7 @@ namespace RubrikSecurityCloud.Types
             ValidateRdsExportExocomputePortReply,
             ValidateRoleNameReply,
             ValidateScriptOutputForManualPermissionValidationReply,
+            ValidateVpcForRecoveryReply,
             ValidationRecoveryReply,
             ValidationReply,
             ValidReplicationSource,
@@ -4212,7 +4643,11 @@ namespace RubrikSecurityCloud.Types
             VcfaAppliance,
             VcfaOrg,
             VcfaProject,
+            VcfaProjectChildTypeConnection,
+            VcfaProjectChildTypeEdge,
             VcfaRegion,
+            VcfFleet,
+            VcfInstance,
             VerifySlaWithReplicationToClusterResponse,
             VerifyTotpReply,
             VersionedFile,
@@ -4272,6 +4707,7 @@ namespace RubrikSecurityCloud.Types
             VolumeGroupLiveMount,
             VolumeGroupLiveMountConnection,
             VolumeGroupLiveMountEdge,
+            VolumeGroupLiveMountSelectedVolumesQuarantineStatus,
             VolumeGroupSnapshotVolumeSummary,
             VolumeGroupSubObject,
             VolumeGroupSummary,
@@ -4334,6 +4770,10 @@ namespace RubrikSecurityCloud.Types
             VsphereMountConnection,
             VsphereMountEdge,
             VsphereNamespace,
+            VsphereNamespaceChildTypeConnection,
+            VsphereNamespaceChildTypeEdge,
+            VsphereNamespaceDescendantTypeConnection,
+            VsphereNamespaceDescendantTypeEdge,
             VsphereNetwork,
             VsphereProxyVmInfo,
             VsphereProxyVmInfoConnection,
@@ -4348,6 +4788,10 @@ namespace RubrikSecurityCloud.Types
             VsphereResourcePoolPhysicalChildTypeConnection,
             VsphereResourcePoolPhysicalChildTypeEdge,
             VsphereSupervisor,
+            VsphereSupervisorChildTypeConnection,
+            VsphereSupervisorChildTypeEdge,
+            VsphereSupervisorDescendantTypeConnection,
+            VsphereSupervisorDescendantTypeEdge,
             VsphereTag,
             VsphereTagCategory,
             VsphereTagCategoryTagChildTypeConnection,
@@ -4365,6 +4809,8 @@ namespace RubrikSecurityCloud.Types
             VsphereVcenterLogicalChildTypeEdge,
             VsphereVcenterPhysicalChildTypeConnection,
             VsphereVcenterPhysicalChildTypeEdge,
+            VsphereVcenterSupervisorChildTypeConnection,
+            VsphereVcenterSupervisorChildTypeEdge,
             VsphereVcenterTagChildTypeConnection,
             VsphereVcenterTagChildTypeEdge,
             VsphereVirtualDisk,
@@ -4414,6 +4860,11 @@ namespace RubrikSecurityCloud.Types
             WorkloadAnomalyConnection,
             WorkloadAnomalyEdge,
             WorkloadFields,
+            WorkloadGroupByAggregationData,
+            WorkloadGroupByInfo,
+            WorkloadGroupByPrimaryGroupByItem,
+            WorkloadGroupByReply,
+            WorkloadGroupBySecondaryGroupByItem,
             WorkloadIdToSnapshotIds,
             WorkloadInfo,
             WorkloadLastRecovery,
@@ -4447,13 +4898,20 @@ namespace RubrikSecurityCloud.Types
         {
             Unknown,
             AccessFilter,
+            AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksInput,
+            AcknowledgeAdForestRestoreHealthCheckStepInput,
+            AcknowledgeAdPromoteHostHealthCheckStepInput,
             AcknowledgeClusterNotificationInput,
             ActionInput,
             ActivateDataCategoryInput,
             ActivateDataTypeInput,
             ActivateDocumentAttributeInput,
+            ActiveDirectoryAsyncRequestStatusInput,
+            ActiveDirectoryComparisonSnapshotInput,
             ActiveDirectoryContainerRestoreOptionsInput,
             ActiveDirectoryDownloadFilesJobConfigInput,
+            ActiveDirectoryForestRecoveryJobConfigInput,
+            ActiveDirectoryForestRestoreConfigInput,
             ActiveDirectoryLiveMountConfigInput,
             ActiveDirectoryModifyLiveMountConfigInput,
             ActiveDirectoryObjectRecoveryConfigInput,
@@ -4465,11 +4923,15 @@ namespace RubrikSecurityCloud.Types
             ActivityAuditorAttributeChangeFilter,
             ActivityScopedTargetEntity,
             ActivitySeriesFilter,
+            ActivitySeriesFilterInput,
             ActivitySeriesInput,
             AddAdGroupsToHierarchyInput,
+            AddAgentCloudPolicyPacksInput,
             AddAndJoinSmbDomainInput,
             AddAwsAuthenticationServerBasedCloudAccountInput,
             AddAwsIamUserBasedCloudAccountInput,
+            AddAwsKmsInput,
+            AddAwsKmsWithCloudAccountInput,
             AddAzureCloudAccountExocomputeConfigurationsInput,
             AddAzureCloudAccountFeatureInput,
             AddAzureCloudAccountFeatureInputWithoutOauth,
@@ -4481,6 +4943,8 @@ namespace RubrikSecurityCloud.Types
             AddAzureCloudAccountUserAssignedManagedIdentityInput,
             AddAzureCloudAccountWithoutOauthInput,
             AddAzureDevOpsCloudAccountInput,
+            AddAzureDevOpsCloudAccountWithoutOauthInput,
+            AddAzureKeyVaultKmsInput,
             AddCloudDirectGenericS3TenantCredentialsInput,
             AddCloudDirectKerberosCredentialInput,
             AddCloudDirectSharesToSystemInput,
@@ -4494,6 +4958,7 @@ namespace RubrikSecurityCloud.Types
             AddCrossAccountServiceConsumerInput,
             AddCustomIntelFeedInput,
             AddDb2InstanceInput,
+            AddEmailDomainAllowlistEntriesInput,
             AddGcpCloudAccountManualAuthProjectInput,
             AddGitHubCloudAccountInput,
             AddGlobalCertificateInput,
@@ -4512,6 +4977,7 @@ namespace RubrikSecurityCloud.Types
             AddOpsManagerManagedMongoSourceInput,
             AddPostgreSqlDbClusterInput,
             AddSapHanaSystemInput,
+            AddSecureAuthAzureKeyVaultInput,
             AddStorageArrayInput,
             AddStorageArraysInput,
             AddStorageArrayV1Input,
@@ -4527,6 +4993,23 @@ namespace RubrikSecurityCloud.Types
             AdvancedRecoveryConfigMap,
             AdVolumeExportFilter,
             AdVolumeExportSortByInput,
+            AgentCloudAgentFilter,
+            AgentCloudAgentScopeEditInput,
+            AgentCloudAgentScopeTargetInput,
+            AgentCloudCategoryListInput,
+            AgentCloudDocumentInput,
+            AgentCloudNaturalLanguageExampleInput,
+            AgentCloudNaturalLanguageRuleInput,
+            AgentCloudPolicyCreateInput,
+            AgentCloudPolicyFilter,
+            AgentCloudPolicyPackFilter,
+            AgentCloudPolicyScopeEditInput,
+            AgentCloudPolicyScopeInput,
+            AgentCloudPolicyUpdateInput,
+            AgentCloudSurfaceListInput,
+            AgentCloudToolFilter,
+            AgentCloudToolScopeEditInput,
+            AgentCloudToolScopeTargetInput,
             AgentDeploymentSettingsInput,
             AgentDeploymentSettingsNewInput,
             AirGapStatusInput,
@@ -4560,6 +5043,7 @@ namespace RubrikSecurityCloud.Types
             ApproveRcvPrivateEndpointInput,
             ApproveTprRequestInput,
             AppSortByParam,
+            ArchivalBandwidthStatsInput,
             ArchivalEntityFilterInput,
             ArchivalHealthCheckParamsInput,
             ArchivalLocationInfo,
@@ -4571,10 +5055,13 @@ namespace RubrikSecurityCloud.Types
             ArchivalTieringSpecInput,
             ArchivedRecordCriteria,
             ArchiveK8sClusterInput,
+            AreClusterAlertsPausedInput,
             AssignCloudAccountToClusterInput,
             AssignCloudDirectCopyScheduleInput,
             AssignMssqlSlaDomainPropertiesAsyncInput,
             AssignMssqlSlaDomainPropertiesInput,
+            AssignObjectsToTagInput,
+            AssignObjectsToTagsInput,
             AssignSlaInput,
             AssignSlaToMongoDbCollectionInput,
             AssignVmNameInput,
@@ -4618,8 +5105,10 @@ namespace RubrikSecurityCloud.Types
             AwsImmutabilitySettings,
             AwsInstanceCcOrCnpRbsConnectionStatusFilter,
             AwsInstancePlacementInput,
+            AwsKmsDetails,
             AwsKmsKeyIdentifierInput,
             AwsKmsSettingsInput,
+            AwsKmsWithCloudAccountDetails,
             AwsLambdaHookInfoInput,
             AwsNativeAccountFilter,
             AwsNativeAccountFilters,
@@ -4668,6 +5157,7 @@ namespace RubrikSecurityCloud.Types
             AwsS3RecoverySettingsInput,
             AwsServiceTypeFilter,
             AwsSsmSecretRef,
+            AwsTriggerCftStatusPollingInput,
             AwsTrustPolicyInput,
             AwsUseExistingVpcInput,
             AwsUserKeysInput,
@@ -4698,6 +5188,7 @@ namespace RubrikSecurityCloud.Types
             AzureExocomputeOptionalConfigInRegionInput,
             AzureGetResourceGroupsInfoIfExistInput,
             AzureImmutabilitySettings,
+            AzureKeyVaultInfoInput,
             AzureKeyVaultKeyIdentifierInput,
             AzureKeyVaultKeyIdentifierWithoutKeyVersionInput,
             AzureKeyVaultSecretRef,
@@ -4746,6 +5237,7 @@ namespace RubrikSecurityCloud.Types
             AzurePostgresFlexibleServerResourceGroupFilter,
             AzurePostgresFlexibleServerSubscriptionFilter,
             AzureRoleArmTemplateFeature,
+            AzureSetRubrikCustomerAppForAzureDevopsInput,
             AzureSqlDatabaseDbConfigInput,
             AzureSqlDatabaseDbLtrExport,
             AzureSqlDatabaseDbPitExport,
@@ -4820,6 +5312,7 @@ namespace RubrikSecurityCloud.Types
             BrowseDirectoryFiltersInput,
             BrowseMssqlDatabaseSnapshotInput,
             BrowseNutanixSnapshotInput,
+            BulkAddKmipServerInput,
             BulkAddNasSharesInput,
             BulkAddNasSharesRequestInput,
             BulkClusterWebCertAndIpmiInput,
@@ -4850,6 +5343,7 @@ namespace RubrikSecurityCloud.Types
             BulkRegisterHostAsyncInput,
             BulkRegisterHostInput,
             BulkRegisterSecondaryHostsInput,
+            BulkRotateClusterEncryptionKeyInput,
             BulkTierExistingSnapshotsInput,
             BulkTierSnapshotsConfigInput,
             BulkUpdateExchangeDagInput,
@@ -4912,7 +5406,9 @@ namespace RubrikSecurityCloud.Types
             ClearCloudNativeSqlServerBackupCredentialsInput,
             ClearHostRbsNetworkLimitInput,
             CloseSupportCaseInput,
+            CloudAccountAzureKeyVaultDetails,
             CloudAccountFilterInput,
+            CloudAccountGcpKmsDetails,
             CloudAccountsGetListFiltersReq,
             CloudDirectAddSubdirBackupInput,
             CloudDirectCheckSharePathReq,
@@ -4986,10 +5482,12 @@ namespace RubrikSecurityCloud.Types
             ConditionalAccessPolicyRecoveryOption,
             ConditionValue,
             ConfidenceScoreInput,
+            ConfigGroupByInput,
             ConfigmapNameMappingEntry,
             ConfigmapNameMappingInput,
             ConfigSortByParam,
             ConfigureDb2RestoreInput,
+            ConfigureLogExportInput,
             ConfigureManagedVolumeLogExportInfo,
             ConfigureSapHanaRestoreInput,
             ConfirmPartUploadInput,
@@ -5007,6 +5505,7 @@ namespace RubrikSecurityCloud.Types
             CreateActiveDirectoryDownloadFilesJobInput,
             CreateActiveDirectoryLiveMountInput,
             CreateActiveDirectoryUnmountInput,
+            CreateAgentCloudPoliciesInput,
             CreateApplicationMatchingTagInput,
             CreateApplicationMatchingTagInputEntry,
             CreateAutomatedRestoreMysqldbInstanceInput,
@@ -5026,8 +5525,11 @@ namespace RubrikSecurityCloud.Types
             CreateCloudNativeApplicationInput,
             CreateCloudNativeAwsStorageSettingInput,
             CreateCloudNativeAzureStorageSettingInput,
+            CreateCloudNativeGcpStorageSettingInput,
             CreateCloudNativeLabelRuleInput,
+            CreateCloudNativeRcvAwsStorageSettingInput,
             CreateCloudNativeRcvAzureStorageSettingInput,
+            CreateCloudNativeRcvGcpStorageSettingInput,
             CreateCloudNativeTagRuleInput,
             CreateCrossAccountPairInput,
             CreateCrossAccountRegOauthPayloadInput,
@@ -5091,16 +5593,23 @@ namespace RubrikSecurityCloud.Types
             CreateOraclePdbRestoreInput,
             CreateOrgInput,
             CreateOrgSwitchSessionInput,
+            CreatePasskeyInput,
+            CreatePolarisReportInput,
             CreatePolicyInput,
             CreatePureStorageProtectionGroupSnapshotInput,
             CreateRcsReaderTargetInput,
             CreateRcsTargetInput,
+            CreateRcvAwsLocationsFromTemplateInput,
+            CreateRcvAwsReaderTargetInput,
+            CreateRcvGcpReaderTargetInput,
             CreateRcvLocationsFromTemplateInput,
             CreateRcvPrivateEndpointApprovalRequestInput,
             CreateRecoveryPlanV2Input,
             CreateRecoveryScheduleV2Input,
             CreateRecoverySpecsInput,
             CreateReplicationPairInput,
+            CreateRscTagInput,
+            CreateS3BucketInput,
             CreateS3CompatibleReaderTargetInput,
             CreateS3CompatibleTargetInput,
             CreateSapHanaSystemRefreshInput,
@@ -5121,13 +5630,13 @@ namespace RubrikSecurityCloud.Types
             CreateVrmInput,
             CreateVsphereAdvancedTagInput,
             CreateVsphereVcenterInput,
-            CreateWebhookInput,
             CreateWebhookV2Input,
             CrossAccountSaInput,
             CrowdStrikeIntegrationConfigInput,
             CrowdStrikeIntegrationSettingsInput,
             CustomEntries,
             CustomHeader,
+            CustomReportConfigInput,
             CustomReportCreate,
             CustomReportFiltersConfig,
             CustomReportsFilter,
@@ -5159,14 +5668,20 @@ namespace RubrikSecurityCloud.Types
             DbLogReportPropertiesUpdateInput,
             DeactivateDataTypeInput,
             DeactivateDocumentAttributeInput,
+            DeactivateOthersPatInput,
+            DeactivateOwnPatInput,
             DeleteAdGroupsFromHierarchyInput,
+            DeleteAgentCloudPoliciesInput,
             DeleteAllOracleDatabaseSnapshotsInput,
+            DeleteAwsDataCenterKeyBasedCloudAccountInput,
             DeleteAwsExocomputeConfigsInput,
             DeleteAzureAdDirectoryInput,
             DeleteAzureCloudAccountExocomputeConfigurationsInput,
             DeleteAzureCloudAccountInput,
             DeleteAzureCloudAccountWithoutOauthInput,
+            DeleteAzureDataCenterAccountInput,
             DeleteAzureDevOpsCloudAccountInput,
+            DeleteAzureDevOpsCloudAccountWithoutOauthInput,
             DeleteCephSettingInput,
             DeleteCloudDirectCopyScheduleInput,
             DeleteCloudDirectGenericS3TenantCredentialInput,
@@ -5202,6 +5717,8 @@ namespace RubrikSecurityCloud.Types
             DeleteK8sClusterInput,
             DeleteK8sProtectionSetInput,
             DeleteK8sVmMountInput,
+            DeleteKmipServerInput,
+            DeleteKmsInstanceInput,
             DeleteLogShippingInput,
             DeleteManagedVolumeInput,
             DeleteManagedVolumeSnapshotExportInput,
@@ -5219,11 +5736,13 @@ namespace RubrikSecurityCloud.Types
             DeleteNutanixSnapshotsInput,
             DeleteOracleMountInput,
             DeleteOrgInput,
+            DeletePasskeyInput,
             DeletePostgresDbClusterInput,
             DeletePostgresDbClusterLiveMountInput,
             DeleteRecoveryPlansV2Input,
             DeleteRecoveryScheduleV2Input,
             DeleteReplicationPairInput,
+            DeleteRscTagInput,
             DeleteSapHanaDbSnapshotInput,
             DeleteSapHanaSystemInput,
             DeleteScheduledReportInput,
@@ -5231,6 +5750,7 @@ namespace RubrikSecurityCloud.Types
             DeleteSmbDomainInput,
             DeleteSnapshotsOfObjectsInput,
             DeleteSnapshotsOfUnmanagedObjectsInput,
+            DeleteSsoGroupsFromAccountInput,
             DeleteStorageArraysInput,
             DeleteSyslogExportRuleInput,
             DeleteTargetInput,
@@ -5239,10 +5759,10 @@ namespace RubrikSecurityCloud.Types
             DeleteTotpConfigsInput,
             DeleteTprPolicyInput,
             DeleteUnmanagedSnapshotsInput,
+            DeleteUserDeviceInput,
             DeleteVolumeGroupMountInput,
             DeleteVsphereAdvancedTagInput,
             DeleteVsphereLiveMountInput,
-            DeleteWebhookInput,
             DeleteWebhookV2Input,
             DeltaRecoveryInput,
             DenyTprRequestsInput,
@@ -5251,7 +5771,11 @@ namespace RubrikSecurityCloud.Types
             DeviceConfigPolicyRecoveryOption,
             DevOpsCloudAccountListCurrentPermissionsReq,
             DevOpsCloudAccountListLatestPermissionsReq,
+            DevOpsObjectSelection,
+            DevOpsQueryFilter,
+            DevOpsTimeRangeFilter,
             DevOpsTypeRepositoryRecoveryConfig,
+            DirectAzureKeyVaultDetails,
             DisablePerLocationPauseInput,
             DisableReplicationPauseInput,
             DisableSupportUserAccessInput,
@@ -5272,16 +5796,18 @@ namespace RubrikSecurityCloud.Types
             DlpConfigInput,
             DlpConfigVmwareVmInput,
             DlpStatusInput,
+            DnsDelegationConfigInput,
+            DoesEmailDomainAllowlistEntryExistReq,
             DomainControllerRecoveryInput,
             DomainControllerRestoreConfigInput,
             DomainMapping,
             DomainMappingEntry,
+            DomainPromotionInput,
             DomainRecoveryInput,
             DownloadActiveDirectorySnapshotFromLocationInput,
             DownloadAnchorResourcesRequest,
             DownloadAnomalyDetailsCsvInput,
             DownloadApplicationResourcesRequest,
-            DownloadAuditLogCsvAsyncInput,
             DownloadCdmUpgradesPdfFiltersInput,
             DownloadConfigRecoveryReportRequest,
             DownloadDb2SnapshotInput,
@@ -5321,6 +5847,7 @@ namespace RubrikSecurityCloud.Types
             DownloadOracleSnapshotFromLocationV2Input,
             DownloadPureStorageProtectionGroupSnapshotFromLocationInput,
             DownloadReportCsvAsyncInput,
+            DownloadReportFileInput,
             DownloadReportPdfAsyncInput,
             DownloadResultsCsvFiltersInput,
             DownloadSalesforceArchivedRecordsInput,
@@ -5345,9 +5872,13 @@ namespace RubrikSecurityCloud.Types
             DynamoDbRestoreSearchInput,
             DynamoDbRestoreTtlInput,
             DynamoDbS3ExportTargetInput,
+            EditPasskeyInput,
+            EditUserDeviceInput,
             EffectiveSlaFilter,
             EksConfigInput,
             EmailAddressFilter,
+            EmailDomainAllowlistEntriesFilter,
+            EmailDomainAllowlistEntriesSortByParam,
             EnableAutomaticFmdUploadInput,
             EnableDisableAppConsistencyInput,
             EnableIntegrationInput,
@@ -5439,10 +5970,11 @@ namespace RubrikSecurityCloud.Types
             FailoverGroupWorkloadFilter,
             FailoverHaPolicyInput,
             FeatureCdmVersionInput,
-            FeatureFlagAttributeInput,
             FeatureListMinimumCdmVersionInputType,
+            FeaturePermissionGroupVersionRangeInput,
             FeatureSpecificDetailsInput,
             FeatureWithPermissionsGroups,
+            FederatedLoginStatusInput,
             FeedEntrySort,
             FeedEntryStatusFilter,
             FieldOverrideInput,
@@ -5486,7 +6018,10 @@ namespace RubrikSecurityCloud.Types
             FinishArchivalMigrationInput,
             FlashBladeSystemParametersInput,
             FolderInfo,
+            ForceDeleteCloudAccountEligibilityInput,
+            ForceDeleteCloudAccountInput,
             ForestRecoveryGlobalConfig,
+            FormatInput,
             FullTeamRestoreConfig,
             FullyQualifiedDomainNameInfoInput,
             FusionComputeDatastoreMigrationConfigInput,
@@ -5509,6 +6044,8 @@ namespace RubrikSecurityCloud.Types
             FusionComputeVrmUpdateConfigInput,
             GatewayKmsKeyMapEntry,
             GatewayKmsKeyMapInput,
+            GcpBigQueryDatasetFilters,
+            GcpBigQueryDatasetNameOrIdSubstringFilter,
             GcpBulkSetCloudAccountPropertiesInput,
             GcpCloudAccountAddManualAuthProjectInput,
             GcpCloudAccountAddProjectsInput,
@@ -5522,9 +6059,14 @@ namespace RubrikSecurityCloud.Types
             GcpCloudSqlEngineTypeFilter,
             GcpCloudSqlInstanceFilters,
             GcpCloudSqlInstanceNameOrIdSubstringFilter,
+            GcpCmkInput,
+            GcpCustomPlacementInput,
             GcpEsConfigInput,
             GcpGetExocomputeConfigsReq,
             GcpGetResourceSetupTemplateReq,
+            GcpKmsCryptoKeyInput,
+            GcpKmsKeyIdentifierInput,
+            GcpListAllProjectsForOauthReq,
             GcpNativeDiskFileIndexingFilter,
             GcpNativeDiskFilters,
             GcpNativeDiskLocationFilter,
@@ -5532,6 +6074,8 @@ namespace RubrikSecurityCloud.Types
             GcpNativeDiskProjectFilter,
             GcpNativeDiskTypeFilter,
             GcpNativeExcludeDisksFromInstanceSnapshotInput,
+            GcpNativeExportBigQueryDatasetInput,
+            GcpNativeExportCloudSqlInstanceInput,
             GcpNativeExportDiskInput,
             GcpNativeExportGceInstanceInput,
             GcpNativeGceInstanceFilters,
@@ -5545,15 +6089,19 @@ namespace RubrikSecurityCloud.Types
             GcpNativeProjectNameOrNumberSubstringFilter,
             GcpNativeRefreshProjectsInput,
             GcpNativeRegionFilter,
+            GcpNativeRestoreBigQueryDatasetInput,
+            GcpNativeRestoreCloudSqlInstanceInput,
             GcpNativeRestoreGceInstanceInput,
             GcpNativeVmFileIndexingFilter,
             GcpPcrConfig,
+            GcpRecoveryEncryptionKeyConfig,
             GcpSecretManagerRef,
             GcpServiceAccountInput,
             GcpSetDefaultServiceAccountJwtConfigInput,
             GcpSubnetInput,
             GcpTestImage,
             GcpVmConfigInput,
+            GenerateAzureDevOpsOnboardingScriptReq,
             GenerateCdmTotpSecretInput,
             GenerateCloudDirectTaskReportReq,
             GenerateClusterRegistrationTokenInput,
@@ -5572,6 +6120,8 @@ namespace RubrikSecurityCloud.Types
             GetAccountResourceDependencyGraphRequest,
             GetApplicationResourceCountRequest,
             GetArchivalReaderInfoReq,
+            GetAwsOrgFeaturesInput,
+            GetAwsSecretRegionEnabledStateInput,
             GetAzureExocomputeNetworkSetupTemplateReq,
             GetCdmUserRequest,
             GetCertificateInfoInput,
@@ -5592,6 +6142,7 @@ namespace RubrikSecurityCloud.Types
             GetDb2DatabaseAsyncRequestStatusInput,
             GetDefaultDbPropertiesV1Input,
             GetDefaultGatewayInput,
+            GetEc2InstanceTypesByAzReq,
             GetExotaskImageBundleInput,
             GetFilesetAsyncRequestStatusInput,
             GetHealthCheckErrorReportReq,
@@ -5605,11 +6156,15 @@ namespace RubrikSecurityCloud.Types
             GetHypervVirtualMachineAsyncRequestStatusInput,
             GetHypervVirtualMachineInput,
             GetIpmiInput,
+            GetKeyVersionsOfAzureKeyInput,
             GetLatestGpoSettingsReq,
+            GetLocationArchivalLagReq,
             GetMissedMongoCollectionSetSnapshotsInput,
             GetMissedMssqlDbSnapshotsInput,
             GetMissedOpsManagerManagedMongoSourceSnapshotsInput,
             GetMissedOracleDbSnapshotsInput,
+            GetMissingPermissionsInput,
+            GetMissingPermissionsParams,
             GetMongoSnapshotRbacSummaryInput,
             GetMountDetailsInput,
             GetMssqlAsyncRequestStatusInput,
@@ -5637,8 +6192,11 @@ namespace RubrikSecurityCloud.Types
             GetPrincipalSummaryReqInput,
             GetPrincipalTagStatsFilter,
             GetPrincipalTagStatsInput,
+            GetRcvRegionsFilter,
             GetRecoveryAnalysisResultReq,
+            GetReplicatedObjectsRequest,
             GetRoutesInput,
+            GetRscTagByIdReq,
             GetScriptsForManualPermissionValidationReq,
             GetSkippedTeamsSiteReportReq,
             GetSmbConfigurationInput,
@@ -5657,6 +6215,7 @@ namespace RubrikSecurityCloud.Types
             GlobalCertificatesQueryInput,
             GlobalFileSearchInput,
             GlobalFileSearchQueryInput,
+            GlobalObjectLocationsFilterInput,
             GlobalSlaFilterInput,
             GlobalSnapshotScheduleInput,
             GlueIcebergExportToExistingTableRecoveryTarget,
@@ -5664,7 +6223,9 @@ namespace RubrikSecurityCloud.Types
             GlueIcebergInPlaceRecoveryTarget,
             GoogleSecOpsIntegrationConfigInput,
             GovernanceRecoveryOptionType,
+            GpoAlertDetailsReq,
             GpoSettingFilterInput,
+            GpoSettingsChangeDataReq,
             GroupConfig,
             GroupFilterAttribute,
             GroupFilterInput,
@@ -5787,6 +6348,7 @@ namespace RubrikSecurityCloud.Types
             IpmiUpdateInput,
             IpWhitelistEntryFilterInput,
             IrisdbSlaConfigInput,
+            IsAuthorizedOnDescendantsRequest,
             IsCloudClusterDiskUpgradeAvailableInput,
             IsIpmiEnabledInput,
             IsValidCloudNativeApplicationNameRequest,
@@ -5810,8 +6372,12 @@ namespace RubrikSecurityCloud.Types
             K8sVirtualMachineDiskFilter,
             K8sVmExportParametersInput,
             K8sVmMountParametersInput,
+            K8sVmStorageMigrationConfigInput,
+            K8sVmVolumeToStorageClassInput,
             KdcConfigInput,
             KeyGenerationParamsInput,
+            KmipProtectedEntity,
+            KmsConnectionValidationInput,
             KmsCryptoKey,
             KmsSpecInput,
             KosmosRecoveryInfo,
@@ -5843,9 +6409,9 @@ namespace RubrikSecurityCloud.Types
             ListAllUploadRecordsInput,
             ListApiPermissionsSort,
             ListApplicationsFilter,
+            ListAwsOrgChildrenInput,
             ListCaseAttachmentsReq,
             ListCertificateUsagesForCloudAccountInput,
-            ListCidrsForComputeSettingInput,
             ListCloudDirectSiteSettingsReq,
             ListCloudNativeApplicationsSortParam,
             ListEntityInsightsFilterInput,
@@ -5905,6 +6471,7 @@ namespace RubrikSecurityCloud.Types
             ManagedVolumeSnapshotReferenceWrapperInput,
             ManagedVolumeUpdateInput,
             ManageProtectionForLinkedObjectsInput,
+            ManualValidation,
             MapAzureCloudAccountExocomputeSubscriptionInput,
             MapAzureCloudAccountToPersistentStorageLocationInput,
             MapCloudAccountExocomputeAccountInput,
@@ -5946,6 +6513,10 @@ namespace RubrikSecurityCloud.Types
             MongoSourceAddRequestConfigInput,
             MongoSourceInfo,
             MongoSourcePatchRequestConfigInput,
+            MongoSourceShardToTargetShardEntry,
+            MongoSourceShardToTargetShardMapInput,
+            MongoTargetShardToSourceShardEntry,
+            MongoTargetShardToSourceShardMapInput,
             MonthlyDaySpecInput,
             MonthlySnapshotScheduleInput,
             MosaicSourceInfo,
@@ -6050,6 +6621,8 @@ namespace RubrikSecurityCloud.Types
             NewSsoGroupInput,
             NewStorageAccountConfig,
             NfAnomalyResultFilterInput,
+            NgAlphaReportConfigInput,
+            NgReportConfigInput,
             NicIpConfigInput,
             NodeConfigInput,
             NodeIpInput,
@@ -6118,7 +6691,31 @@ namespace RubrikSecurityCloud.Types
             ObjectTagsFilterInput,
             ObjectTypeSummariesFilter,
             OciEsConfigInput,
+            OktaApplicationSchemaFilter,
+            OktaApplicationSchemaFilterType,
+            OktaApplicationSchemaParentTypeFilter,
+            OktaAuthenticatorFilter,
+            OktaAuthenticatorFilterType,
+            OktaAuthenticatorIdFilter,
+            OktaBehaviorDetectionFilter,
+            OktaBehaviorDetectionFilterType,
+            OktaBehaviorDetectionIdFilter,
+            OktaConfigurationRulesInput,
+            OktaConfigurationSettingsInput,
+            OktaDeviceAssurancePolicyFilter,
+            OktaDeviceAssurancePolicyFilterType,
+            OktaDeviceAssurancePolicyIdFilter,
+            OktaIdentityProviderAuthenticatorIdFilter,
+            OktaIdentityProviderFilter,
+            OktaIdentityProviderFilterType,
+            OktaIdentityProviderPolicyRuleIdFilter,
+            OktaIdpRoutingRuleFilter,
+            OktaIdpRoutingRuleFilterType,
+            OktaIdpRoutingRuleIdentityProviderIdFilter,
             OktaIntegrationConfigInput,
+            OktaSearchFilter,
+            OktaUserSchemaFilter,
+            OktaUserSchemaFilterType,
             OldRestorePathPairInput,
             OnedriveSearchFilter,
             OnedriveSearchKeywordFilter,
@@ -6175,6 +6772,7 @@ namespace RubrikSecurityCloud.Types
             PatchOpsManagerManagedMongoSourceInput,
             PatchPostgresDbClusterInput,
             PatchSapHanaSystemInput,
+            PauseClusterAlertsInput,
             PauseResumeArchivalUploadJobInput,
             PauseSlaInput,
             PauseTargetInput,
@@ -6185,10 +6783,14 @@ namespace RubrikSecurityCloud.Types
             PendingSlaOperationsRequestInput,
             PermissionInput,
             PermissionsGroupWithVersionInput,
+            PermissionVersionDescriptionsInput,
             PerObjectPostgresRestoreSettingsInput,
+            PersonalAccessTokenFilter,
+            PersonalAccessTokenSortByParam,
             PitRestoreEntityInputInput,
             PitRestoreMysqldbInstanceInput,
             PitRestorePostgresDbClusterInput,
+            PolarisReportsFilterInput,
             PolarisSnapshotFilterInput,
             PolarisSnapshotFilterNewInput,
             PolicyDateTimeRange,
@@ -6210,8 +6812,10 @@ namespace RubrikSecurityCloud.Types
             PostgresLoginInfoInput,
             PostgresRestoreSettingsInput,
             PreAddVcenterInput,
+            Predicate,
             PrepareAwsCloudAccountDeletionInput,
             PrepareFeatureUpdateForAwsCloudAccountInput,
+            PreprocessArchivalEnablementInput,
             PreviewerClusterConfigInput,
             PreviewFilterInput,
             PreviewRequestoneof,
@@ -6231,13 +6835,18 @@ namespace RubrikSecurityCloud.Types
             ProjectIdToServiceAccount,
             ProjectIdToServiceAccountEntry,
             ProjectWithFeatures,
+            PromoteHostConfigInput,
+            PromoteHostJobConfigInput,
+            PromoteHostPostForestRestoreInput,
             PromoteReaderTargetInput,
             PropertyFilterInput,
             ProtectionStatusFilter,
             ProviderDescription,
             ProviderName,
             ProvisionCloudDirectCloudVmInput,
+            ProvisionCloudDirectContainerInput,
             ProxmoxEnvironmentUpdateConfigInput,
+            ProxmoxNicNetworkMappingInput,
             ProxmoxVmExportSnapshotJobConfigInput,
             ProxyConfigInput,
             ProxySettingsInput,
@@ -6271,6 +6880,7 @@ namespace RubrikSecurityCloud.Types
             QueryMountInfo,
             QueryNetworkThrottleInput,
             QueryPureStorageProtectionGroupSnapshotInput,
+            QueryRcvReadersOwnerEncryptionKeyInput,
             QueryReplicationTargetInfoInput,
             QueryReportPropertiesInput,
             QuerySupportBundleInput,
@@ -6279,6 +6889,7 @@ namespace RubrikSecurityCloud.Types
             RansomwareResultFilterInput,
             RcsConsumptionStatsInput,
             RcvAwsArchivalMigrationTargetInput,
+            RcvAwsPrivateConnectivityEndpointsInput,
             RcvAzureArchivalMigrationTargetInput,
             RcvBliMigrationFilter,
             RcvEntitlementGroupQueryInput,
@@ -6296,6 +6907,7 @@ namespace RubrikSecurityCloud.Types
             RecoverDb2DatabaseToEndOfBackupInput,
             RecoverDb2DatabaseToPointInTimeInput,
             RecoverDevOpsRepositoryInput,
+            RecoveredDcInfoInput,
             RecoverGlueIcebergTableSnapshotInput,
             RecoverMongoClusterInput,
             RecoverMongoSourceInput,
@@ -6325,6 +6937,7 @@ namespace RubrikSecurityCloud.Types
             RecoverySpecsInput,
             RecoveryTagClause,
             RecoveryTargetFilter,
+            RefOneof,
             RefreshCloudNativeApplicationInput,
             RefreshDb2DatabaseInput,
             RefreshDevOpsOrganizationsInput,
@@ -6359,6 +6972,8 @@ namespace RubrikSecurityCloud.Types
             RegisterOracleHostsInfo,
             RegisterProductInterestInput,
             RegistryPatternSpecInputType,
+            RekeyArchivalLocationMasterKeyWithAwsKmsKeyInput,
+            RekeyArchivalLocationMasterKeyWithAzureKeyVaultKeyInput,
             RelativeTimeRangeInput,
             ReleasePersistentExoclustersInput,
             RelicFilter,
@@ -6368,9 +6983,11 @@ namespace RubrikSecurityCloud.Types
             RemediationDetailsInput,
             RemediationTargetsInput,
             RemediationTicketInfoInput,
+            RemoveAgentCloudPolicyPacksInput,
             RemoveClusterNodesInput,
             RemoveDiskInput,
             RemovedNodeDetailsInput,
+            RemoveEmailDomainAllowlistEntriesInput,
             RemoveInventoryWorkloadsInput,
             RemoveNodeForReplacementInput,
             RemovePrivateEndpointConnectionInput,
@@ -6389,8 +7006,10 @@ namespace RubrikSecurityCloud.Types
             ReplicationTargetThrottleUpdateInput,
             ReplicationToCloudLocationSpecInput,
             ReplicationToCloudRegionSpecInput,
+            ReportChartConfigInput,
             ReportChartCreate,
             ReportFilterInput,
+            ReportGridPositionInput,
             ReportObjectFilterInput,
             ReportTableCreate,
             RequestedMatchDetailsInput,
@@ -6398,6 +7017,7 @@ namespace RubrikSecurityCloud.Types
             RequestPureStorageProtectionGroupForceFullSnapshotInput,
             RequiredRecoveryParametersInput,
             ReseedLogShippingSecondaryInput,
+            ResetPasskeysInput,
             ResetTypeOfRemovalJobInput,
             ResetUsersPasswordsWithUserIdsInput,
             ResizeDiskInput,
@@ -6409,6 +7029,7 @@ namespace RubrikSecurityCloud.Types
             ResourceInput,
             ResourceMetadataFiltersInput,
             ResourceUriList,
+            RestoreActiveDirectoryForestInput,
             RestoreActiveDirectoryForestV2Input,
             RestoreActiveDirectoryObjectsInput,
             RestoreAzureAdObjectsWithPasswordsInput,
@@ -6451,12 +7072,17 @@ namespace RubrikSecurityCloud.Types
             RotateServiceAccountSecretInput,
             RouteConfigInput,
             RouteDeletionConfigInput,
+            RscTagSortByParam,
+            RscTagUniquenessInput,
+            RunActiveDirectoryForestRestoreFailedHealthChecksInput,
+            RunCertificateRotationPrechecksInput,
             RunCustomAnalyzerInput,
             RunPolicyArgInput,
             S3CompatibleArchivalMigrationTargetInput,
             S3TablesIcebergExportToExistingTableRecoveryTarget,
             S3TablesIcebergExportToNewTableRecoveryTarget,
             S3TablesIcebergInPlaceRecoveryTarget,
+            S3Tag,
             SaasAppSpecificRestoreConfig,
             SaasRtpPointInTimeInfo,
             SaasSortByParam,
@@ -6483,6 +7109,7 @@ namespace RubrikSecurityCloud.Types
             SapHanaSystemRestoreConfigInput,
             ScanLimitInputType,
             ScanObjectsConfig,
+            ScheduleBulkCertRotationInput,
             ScheduledReportCreate,
             ScheduledReportFilterInput,
             ScheduleInfoV2,
@@ -6497,6 +7124,7 @@ namespace RubrikSecurityCloud.Types
             SecretConfig,
             SecretNameMappingEntry,
             SecretNameMappingInput,
+            SecureAuthAzureKeyVaultDetails,
             SecurityTokenAuth,
             SelfServicePermissionInput,
             SendPdfReportInput,
@@ -6510,8 +7138,10 @@ namespace RubrikSecurityCloud.Types
             ServiceAccountInputInput,
             ServiceNowItsmIntegrationConfigInput,
             ServicePrincipalRecoveryOptionType,
+            SessionBasedAuth,
             SetAnalyzerRisksInput,
             SetAzureCloudAccountCustomerAppCredentialsInput,
+            SetBrandLogoInput,
             SetBundleApprovalStatusInput,
             SetCephSettingsInput,
             SetCloudDirectGlobalSmbSettingsInput,
@@ -6531,10 +7161,13 @@ namespace RubrikSecurityCloud.Types
             SetMfaSettingInput,
             SetMissingClusterStatusInput,
             SetObjectBackupWindowsInput,
+            SetObjectsTagsAssignmentInput,
+            SetPasskeyConfigInput,
             SetPasswordComplexityPolicyInput,
             SetPrivateContainerRegistryInput,
             SetSelfServeRollingUpgradeInput,
             SetSsoCertificateInput,
+            SetTempServiceProviderInput,
             SetTotpConfigInput,
             SetupCdmTotpInput,
             SetupCloudNativeSqlServerBackupInput,
@@ -6580,6 +7213,7 @@ namespace RubrikSecurityCloud.Types
             SnappableSlaDomainFilterInput,
             SnappablesWithLegalHoldSnapshotsInput,
             SnapshotDeltaFilterInput,
+            SnapshotDownloadInput,
             SnapshotFileDownloadInfo,
             SnapshotPreferredLocationInput,
             SnapshotQualityFilter,
@@ -6596,6 +7230,7 @@ namespace RubrikSecurityCloud.Types
             SplunkIntegrationConfigInput,
             SsoRecoveryOptionInput,
             SsoSigningCertConfigInput,
+            StartActiveDirectorySnapshotComparisonInput,
             StartAwsExocomputeDisableJobInput,
             StartAwsNativeAccountDisableJobInput,
             StartAwsNativeEc2InstanceSnapshotsJobInput,
@@ -6618,10 +7253,12 @@ namespace RubrikSecurityCloud.Types
             StartExportAzureSqlDatabaseDbJobInput,
             StartExportAzureSqlManagedInstanceDbJobInput,
             StartExportRdsInstanceJobInput,
+            StartFetchCdmRbacConfigJobInput,
             StartGitHubAppSetupInput,
             StartInPlaceDataMaskingInput,
             StartK8sDiagnosticsJobInput,
             StartK8sVmMountJobInput,
+            StartMigrateCdmRbacConfigJobInput,
             StartMssqlLogShippingApplyLogsJobInput,
             StartRecoverAzureNativeStorageAccountJobInput,
             StartRecoverDynamoDbSnapshotJobInput,
@@ -6666,16 +7303,21 @@ namespace RubrikSecurityCloud.Types
             SupportUserAccessFilterInput,
             SurgicalRecoveryConfigInput,
             SwitchProductToOnboardingModeInput,
+            SyncRotateClusterEncryptionKeyInput,
             SyslogCertificateInfoInput,
             SyslogExportRuleFullInput,
             SyslogExportRuleInput,
             SyslogExportRulePartialInput,
             SyslogExportRuleUpdateInput,
             TagCondition,
+            TagFilter,
             TagFilterInput,
             TagFilterParams,
+            TaggedObjectFilter,
+            TaggedObjectSortByParam,
             TagInput,
             TagPermissionInput,
+            TagRule,
             TagsInput,
             TagType,
             TakeCloudDirectSnapshotInput,
@@ -6708,7 +7350,6 @@ namespace RubrikSecurityCloud.Types
             TerminateArchivalMigrationInput,
             TestExistingWebhookInput,
             TestSyslogExportRuleInput,
-            TestWebhookInput,
             ThreatHuntBaseConfigInputType,
             ThreatHuntMatchedFilesSort,
             ThreatHuntSummaryFiltersInput,
@@ -6736,12 +7377,14 @@ namespace RubrikSecurityCloud.Types
             TriggerCloudComputeConnectivityCheckInput,
             TriggerExocomputeHealthCheckInput,
             TriggerRansomwareDetectionInput,
+            TriggerRcvGrsCustomFailoverInput,
             TurboThreatHuntConfig,
             UemKmsSpecInput,
             UnaccessedFilter,
             UnarchiveObjectInfo,
             UnarchiveRecordsInfo,
             UnassignCloudDirectCopyScheduleInput,
+            UnassignObjectsFromTagInput,
             UnconfigureSapHanaRestoreInput,
             UnidirectionalReplicationSpecInput,
             UninstallGitHubAppInput,
@@ -6754,8 +7397,11 @@ namespace RubrikSecurityCloud.Types
             UnmapCloudAccountExocomputeAccountInput,
             UnmountDiskInput,
             UnmountInfo,
+            UnpauseClusterAlertsInput,
+            UnRecoveredDcInfoInput,
             UnregisteredDcFilter,
             UpdateAdGroupInput,
+            UpdateAgentCloudPoliciesInput,
             UpdateAgentDeploymentSettingInBatchInput,
             UpdateAgentDeploymentSettingInBatchNewInput,
             UpdateApplicationMatchingTagInput,
@@ -6769,11 +7415,13 @@ namespace RubrikSecurityCloud.Types
             UpdateAwsCloudAccountInput,
             UpdateAwsExocomputeConfigsInput,
             UpdateAwsIamPairInput,
+            UpdateAwsKmsInput,
             UpdateAwsTargetInput,
             UpdateAzureAccountInput,
             UpdateAzureCloudAccountInput,
             UpdateAzureClusterStorageAccountRedundancyInput,
             UpdateAzureDevOpsCloudAccountInput,
+            UpdateAzureKeyVaultKmsInput,
             UpdateAzureTargetInput,
             UpdateBackupThrottleSettingInput,
             UpdateBackupTriggerForWorkloadsInput,
@@ -6781,6 +7429,7 @@ namespace RubrikSecurityCloud.Types
             UpdateBadDiskLedStatusInput,
             UpdateCdmUserInfoInput,
             UpdateCdmUserInput,
+            UpdateCertificateAuthoritySettingsInput,
             UpdateCertificateHostInput,
             UpdateCertificateUsagesForCloudAccountInput,
             UpdateCloudDirectCopyScheduleInput,
@@ -6789,9 +7438,12 @@ namespace RubrikSecurityCloud.Types
             UpdateCloudNativeAwsStorageSettingInput,
             UpdateCloudNativeAzureStorageSettingInput,
             UpdateCloudNativeCustomerSettingsInput,
+            UpdateCloudNativeGcpStorageSettingInput,
             UpdateCloudNativeIndexingStatusInput,
             UpdateCloudNativeLabelRuleInput,
+            UpdateCloudNativeRcvAwsStorageSettingInput,
             UpdateCloudNativeRcvAzureStorageSettingInput,
+            UpdateCloudNativeRcvGcpStorageSettingInput,
             UpdateCloudNativeRootThreatMonitoringEnablementInput,
             UpdateCloudNativeTagRuleInput,
             UpdateClusterDefaultAddressInput,
@@ -6809,6 +7461,7 @@ namespace RubrikSecurityCloud.Types
             UpdateDocumentTypeInput,
             UpdateDspmPolicyInput,
             UpdatedUnmountTimeInput,
+            UpdateEmailDomainAllowlistEntryInput,
             UpdateEncryptionKeyForRcvMigrationInput,
             UpdateEventDigestInput,
             UpdateFailoverClusterAppInput,
@@ -6837,10 +7490,12 @@ namespace RubrikSecurityCloud.Types
             UpdateIpWhitelistEntryInput,
             UpdateK8sClusterInput,
             UpdateK8sProtectionSetInput,
+            UpdateKmipServerInput,
             UpdateLockoutConfigInput,
             UpdateManagedIdentitiesAsyncInput,
-            UpdateManagedIdentitiesInput,
             UpdateManagedVolumeInput,
+            UpdateManualKmsMappingAccountInput,
+            UpdateManualKmsMappingInput,
             UpdateManualTargetMappingInput,
             UpdateMountConfigInput,
             UpdateMssqlDefaultPropertiesInput,
@@ -6862,6 +7517,8 @@ namespace RubrikSecurityCloud.Types
             UpdateOracleDataGuardGroupInput,
             UpdateOrgInput,
             UpdateOrgSecurityPolicyInput,
+            UpdatePatConfigurationsInput,
+            UpdatePolarisReportInput,
             UpdatePolicyInput,
             UpdatePredefinedDataTypeInput,
             UpdateProxmoxEnvironmentInput,
@@ -6871,12 +7528,16 @@ namespace RubrikSecurityCloud.Types
             UpdatePureStorageProtectionGroupVolumeExclusionsInput,
             UpdateQuiesceTargetsRequestInput,
             UpdateRcsAutomaticTargetMappingInput,
+            UpdateRcvAzureChildCnpLocationInput,
             UpdateRcvPrivateEndpointInput,
             UpdateRcvTargetInput,
+            UpdateReaderLocationMasterKeyWithAzureKeyVaultKeyInput,
+            UpdateReaderLocationMasterKeyWithOwnerLocationKeyInput,
             UpdateRecoveryPlanV2Input,
             UpdateRecoveryScheduleV2Input,
             UpdateReplicationNetworkThrottleBypassInput,
             UpdateReplicationTargetInput,
+            UpdateRscTagInput,
             UpdateS3CompatibleTargetInput,
             UpdateScheduledReportInput,
             UpdateServiceAccountInput,
@@ -6914,6 +7575,7 @@ namespace RubrikSecurityCloud.Types
             UpgradeAzureCloudAccountInput,
             UpgradeAzureCloudAccountPermissionsWithoutOauthInput,
             UpgradeAzureDevOpsCloudAccountInput,
+            UpgradeAzureDevOpsCloudAccountWithoutOauthInput,
             UpgradeCdmManagedTargetInput,
             UpgradeGcpCloudAccountPermissionsWithoutOauthInput,
             UpgradeIoFilterInput,
@@ -6926,17 +7588,22 @@ namespace RubrikSecurityCloud.Types
             UserGroupToRolesInput,
             UserInviteInput,
             UserRecoveryOptionType,
+            UserSettingInputType,
             UserSortByParam,
             UsersSummaryFilterInput,
             UserTimeRangeInput,
             ValidateAndCreateAwsCloudAccountInput,
+            ValidateAndCreateAwsOrganizationInput,
             ValidateAndInitiateAwsOutpostAccountInput,
             ValidateAndSaveCustomerKmsInfoInput,
             ValidateAzureCloudAccountExocomputeConfigurationsInput,
             ValidateBackupLocationUsableForAzureDevOpsReq,
             ValidateBulkThreatHuntInput,
+            ValidateCertificateInput,
             ValidateClusterLicenseCapacityInput,
+            ValidateGcpPcrServiceAccountInput,
             ValidateIocEntryInput,
+            ValidateKmsConnectionReq,
             ValidateOracleAcoFileInput,
             ValidateOracleDatabaseBackupsInput,
             ValidateOrgNameInput,
@@ -7066,6 +7733,7 @@ namespace RubrikSecurityCloud.Types
             WorkdayIntegrationConfigInput,
             WorkdayStatusInput,
             WorkloadFieldsInput,
+            WorkloadFilter,
             WorkloadRecoveryPoint,
             WorkloadRecoverySpecInput,
             WorkloadRegionInput,
@@ -7085,20 +7753,40 @@ namespace RubrikSecurityCloud.Types
             accountResourceDependencyGraph,
             accountSettings,
             activeCustomAnalyzers,
+            activeDirectoryAsyncRequestStatus,
             activeDirectoryDomain,
             activeDirectoryDomainController,
             activeDirectoryDomainControllers,
             activeDirectoryDomains,
+            activeDirectoryForestCleanRecoverySnapshots,
+            activeDirectoryForestRestoreStatus,
+            activeDirectoryForests,
+            activeDirectoryObjectDiff,
             activeDirectorySearchSnapshots,
+            activeDirectorySnapshotComparisonJobs,
+            activeDirectorySnapshotComparisonJobSummary,
+            activeDirectorySnapshotDiffJobObjects,
+            activeDirectorySnapshotSearch,
             activities,
             activitySeries,
             activitySeriesConnection,
+            activitySeriesGroupByConnection,
+            adForestRestoreChildJobStatuses,
             adGroupMembers,
             adVolumeExports,
+            agentCloudAgents,
+            agentCloudPolicies,
+            agentCloudPolicy,
+            agentCloudPolicyPacks,
+            agentCloudTools,
             agentDeploymentSetting,
             allAccountOwners,
             allAccountProducts,
             allAccountsWithExocomputeMappings,
+            allActiveDirectoryDcObjectTypes,
+            allActiveDirectorySnapshotDiffObjectAttributes,
+            allAgentCloudPolicyCategories,
+            allAgentCloudPolicyDrafts,
             allAgentDeploymentSettings,
             allAllowedOrgAdminOperations,
             allArchivalLocationForecasts,
@@ -7109,11 +7797,16 @@ namespace RubrikSecurityCloud.Types
             allAvailabilityZonesByRegionFromAws,
             allAwsCdmVersions,
             allAwsCloudAccountConfigs,
+            allAwsCloudAccountsFeaturesWithExoConfigs,
             allAwsCloudAccountsWithFeatures,
             allAwsExocomputeConfigs,
             allAwsInstanceProfileNames,
             allAWSLatestPermissionsByPermissionsGroup,
+            allAwsNativeLambdaFunctionsByRegionFromAws,
+            allAwsNativeOutposts,
             allAwsNativeRdsExportS3Buckets,
+            allAwsNativeVpcInfoFromSnapshot,
+            allAWSOrgsForCloudType,
             allAwsPermissionPolicies,
             allAwsRegions,
             allAzureArmTemplatesByFeature,
@@ -7159,6 +7852,7 @@ namespace RubrikSecurityCloud.Types
             allCloudAccounts,
             allCloudDirectShares,
             allCloudDirectSites,
+            allCloudNativeAccountsForCloudType,
             allCloudNativeFileRecoveryEligibleSnapshots,
             allCloudNativeLabelKeys,
             allCloudNativeLabelValues,
@@ -7169,6 +7863,7 @@ namespace RubrikSecurityCloud.Types
             allClusterReplicationTargets,
             allClustersTotpAckStatus,
             allClusterWebCertsAndIpmis,
+            allComplianceTimeSeries,
             allConnectedClusters,
             allCrossAccountClusters,
             allCurrentFeaturePermissionsForCloudAccounts,
@@ -7183,6 +7878,7 @@ namespace RubrikSecurityCloud.Types
             allDhrcScores,
             allDistributionListDigests,
             allDocumentTypes,
+            allEc2DedicatedHostsByRegionFromAws,
             allEc2InstanceTypesByRegionFromAws,
             allEc2KeyPairsByRegionFromAws,
             allEffectiveRbacPermissions,
@@ -7193,8 +7889,11 @@ namespace RubrikSecurityCloud.Types
             allGcpCloudAccountMissingPermissionsForAddition,
             allGcpCloudAccountProjectsByFeature,
             allGcpCloudAccountProjectsForOauth,
+            allGcpNativeBuckets,
+            allGcpNativeCloudSqlInstanceTiers,
             allGcpNativeCompatibleMachineTypes,
             allGcpNativeNetworks,
+            allGcpNativeNetworksByCloudAccountId,
             allGcpNativeProjectsWithAccessibleNetworks,
             allGcpNativeRegions,
             allGcpNativeStoredMachineTypes,
@@ -7213,6 +7912,7 @@ namespace RubrikSecurityCloud.Types
             allLatestFeaturePermissionsForCloudAccounts,
             allLatestPermissionsByPermissionsGroupGcp,
             allLicensedProducts,
+            allLocationArchivalLag,
             allM365OrgOutboundIps,
             allMipLabels,
             allMissingClusters,
@@ -7227,6 +7927,7 @@ namespace RubrikSecurityCloud.Types
             allObjectsAlreadyAssignedToOrgs,
             allOptionGroupsByRegionFromAws,
             allOrgsByIds,
+            allOverlapsForOrgAdminPermissions,
             allPendingActions,
             allPolicyCategories,
             allPolicyFilterTypes,
@@ -7242,15 +7943,16 @@ namespace RubrikSecurityCloud.Types
             allRcvMigrationInfo,
             allRcvPrivateEndpointConnections,
             allReclaimableClusterStats,
+            allRehydratedLocationsOnCdm,
             allRemediationTypes,
             allReportTemplatesByCategories,
             allResourceGroupsFromAzure,
             allResourceSpecs,
+            allRscReportConfigs,
             allRvcLsOvaDetails,
             allRvcSsOvaDetails,
             allS3BucketsDetailsFromAws,
             allS3BucketsFromAws,
-            allSecurityFeaturesStatuses,
             allSecurityFeatureSupportedObjectTypes,
             allSecurityPolicies,
             allSharepointSiteExclusions,
@@ -7266,6 +7968,7 @@ namespace RubrikSecurityCloud.Types
             allTargetMappings,
             allTopRiskPolicySummaries,
             allUnmanagedObjectsSupportedTypes,
+            allUserDevices,
             allUserFiles,
             allUsersOnAccount,
             allUsersOnAccountConnection,
@@ -7297,24 +8000,31 @@ namespace RubrikSecurityCloud.Types
             applicationRecoveries,
             applicationResourceCount,
             applicationResources,
+            archivalBandwidthStats,
             archivalEntities,
+            archivalLocationEncryptionDetails,
             archivalLocationForecastRefreshStatus,
             archivalLocationsForFailoverGroup,
             archivalMigration,
             archivalPerObjectInfo,
             archivalReaderInfo,
             archivalStorageUsage,
+            areClusterAlertsPaused,
             areMultiGeoBackupsEnabled,
             assignableGlobalCertificates,
             awsArtifactsToDelete,
+            AwsCloudAccountListKMSKeys,
             awsCloudAccountListSecurityGroups,
             awsCloudAccountListSubnets,
             awsCloudAccountListVpcs,
             awsCloudAccountWithFeatures,
             awsExocomputeGetClusterConnectionInfo,
+            awsExocomputeKmsMappingStatus,
+            awsKmsRegions,
             awsMarketplaceSubscriptionInfo,
             awsNativeAccount,
             awsNativeAccounts,
+            awsNativeCidrMappings,
             awsNativeDynamoDbTable,
             awsNativeDynamoDbTablePointInTimeRestoreWindow,
             awsNativeEbsVolume,
@@ -7327,8 +8037,11 @@ namespace RubrikSecurityCloud.Types
             awsNativeRdsInstance,
             awsNativeRdsInstances,
             awsNativeRdsPointInTimeRestoreWindow,
+            awsNativeRegions,
             awsNativeRoot,
             awsNativeS3Bucket,
+            awsNativeValidateVpcForRecovery,
+            awsOrgEnabledFeatures,
             awsPermissionDiff,
             awsRegionDetails,
             awsTrustPolicy,
@@ -7342,7 +8055,9 @@ namespace RubrikSecurityCloud.Types
             azureCloudAccountTenant,
             azureCloudAccountTenantWithExoConfigs,
             azureClusterStorageAccountRedundancy,
+            azureDevOpsCheckIfAuthenticationMechanismValidForOrg,
             azureDevOpsConnectionStatusSummary,
+            azureDevOpsDevCollabSnapshotsByRepository,
             azureDevOpsOrganization,
             azureDevOpsOrganizations,
             azureDevOpsProject,
@@ -7400,6 +8115,7 @@ namespace RubrikSecurityCloud.Types
             azureVNets,
             backupWindowsForObjects,
             batchSupportedAwsRdsDatabaseInstanceClasses,
+            brandLogo,
             browseCalendar,
             browseContacts,
             browseFolder,
@@ -7423,7 +8139,12 @@ namespace RubrikSecurityCloud.Types
             cdmInventorySubHierarchyRoot,
             cdmMssqlLogShippingTarget,
             cdmMssqlLogShippingTargets,
+            cdmRbacMigrationStatuses,
+            cdmRolesForMigration,
+            cdmSSOGroupsForMigration,
+            cdmUsersForMigration,
             cdmVersionCheck,
+            certificateAuthoritySettings,
             certificateInfo,
             certificates,
             certificateSigningRequest,
@@ -7500,6 +8221,7 @@ namespace RubrikSecurityCloud.Types
             clusterNtpServers,
             clusterOperationJobProgress,
             clusterProxy,
+            clusterRcvLocations,
             clusterRefs,
             clusterRegistrationProductInfo,
             clusterReportMigrationCount,
@@ -7511,6 +8233,7 @@ namespace RubrikSecurityCloud.Types
             clusterVlans,
             clusterWebSignedCertificate,
             clusterWithUpgradesInfo,
+            cnpArchivalGroupsEncryptionDetails,
             compareAzureAdObjectAttributes,
             computeClusterStatus,
             configResourceCount,
@@ -7527,12 +8250,14 @@ namespace RubrikSecurityCloud.Types
             crowdstrikeAlertActivitySummary,
             crowdstrikeCaseActivitySummary,
             crowdStrikeIngestionStatus,
+            csrKeyConfig,
             currentIpAddress,
             currentOrg,
             currentOrgAuthDomainConfig,
             currentUser,
             currentUserLoginContext,
             customAnalyzer,
+            customerRcvZonesDetailsList,
             customReports,
             customTprPolicies,
             dailyViolationsSummary,
@@ -7542,6 +8267,8 @@ namespace RubrikSecurityCloud.Types
             databaseLogReportingPropertiesForCluster,
             dataDiscoveryObjectsCount,
             datagovSecDesc,
+            dataLocationsPerKmipServer,
+            dataLocationsPerKmsKeyVault,
             dataPreview,
             dataProtectionCoverageSummary,
             db2Database,
@@ -7559,6 +8286,7 @@ namespace RubrikSecurityCloud.Types
             devOpsCloudAccountListCurrentPermissions,
             devOpsCloudAccountListLatestPermissions,
             devOpsObjectStatsSummary,
+            devOpsObjectsWithClosestSnapshot,
             devOpsProtectedObjectCountSummary,
             diffFmd,
             discoverNodes,
@@ -7566,6 +8294,7 @@ namespace RubrikSecurityCloud.Types
             distributionListDigest,
             documentTypesDetails,
             doesAzureNativeResourceGroupExist,
+            doesEmailDomainAllowlistEntryExist,
             downloadAnchorResources,
             downloadApplicationResources,
             downloadCdmUpgradesPdf,
@@ -7574,10 +8303,15 @@ namespace RubrikSecurityCloud.Types
             downloadPackageStatus,
             downloadSlaWithReplicationCsv,
             downloadTurboThreatHuntCsv,
+            ec2InstanceTypesFromAwsByAz,
             edgeWindowsToolLink,
+            effectiveGpo,
+            effectiveSessionTimeouts,
             eligibleAccountsForMigrationToAwsOrg,
+            emailDomainAllowlistConfig,
             entityInsights,
             eventSeriesOfWorkloadGroup,
+            eventSeriesPermissionInfo,
             exchangeDag,
             exchangeDags,
             exchangeDatabase,
@@ -7599,13 +8333,16 @@ namespace RubrikSecurityCloud.Types
             failoverGroupWorkloads,
             featurePermissionForDataCenterRoleBasedArchival,
             federatedLoginStatus,
+            fetchedCdmRbacConfigSummaryStats,
             fileSchemaResults,
             filesetRequestStatus,
             filesetSnapshot,
             filesetSnapshotFiles,
             filesetTemplate,
             filesetTemplates,
+            filesetTemplatesByFids,
             fileSummariesCount,
+            forceDeleteCloudAccountEligibility,
             fusionComputeCluster,
             fusionComputeClusters,
             fusionComputeClustersAndHosts,
@@ -7630,12 +8367,18 @@ namespace RubrikSecurityCloud.Types
             fusionComputeVmRequestStatus,
             fusionComputeVrm,
             fusionComputeVrms,
+            gcpBigQueryDataset,
+            gcpBigQueryDatasetPointInTimeRecoveryWindow,
+            gcpBigQueryDatasets,
             gcpCloudAccountGetProject,
+            gcpCloudAccountGrantedPermissionsGroups,
             gcpCloudSqlInstance,
             gcpCloudSqlInstances,
             gcpExocomputeConfigs,
+            gcpExocomputePrivateContainerRegistry,
             gcpGetDefaultCredentialsServiceAccount,
             gcpGetResourceSetupTemplate,
+            gcpListAllProjectsForOauth,
             gcpNativeDisk,
             gcpNativeDisks,
             gcpNativeGceInstance,
@@ -7644,12 +8387,18 @@ namespace RubrikSecurityCloud.Types
             gcpNativeProjects,
             gcpNativeRoot,
             gcpNativeStoredDiskLocations,
+            generateAzureDevOpsOnboardingScript,
             generateCloudDirectTaskReport,
+            generateNasMigrationReport,
             geoLocationList,
+            getAdForestTransitionAccountSetting,
             getAllRolesInOrgConnection,
+            getAwsCustomerOrg,
+            getAwsSecretRegionEnabledState,
             getCdmReleaseDetailsForClusterFromSupportPortal,
             getCdmReleaseDetailsForVersionFromSupportPortal,
             getCdmReleaseDetailsFromSupportPortal,
+            getCloudAccountsMissingPermissions,
             getCloudObjectsCountByRegion,
             getGroupCountByCdmClusterStatus,
             getGroupCountByPrechecksStatus,
@@ -7674,17 +8423,21 @@ namespace RubrikSecurityCloud.Types
             globalFileSearch,
             globalLockoutConfig,
             globalMfaSetting,
+            globalObjectLocations,
             globalSearchResults,
             globalSlaFilterConnection,
             globalSlaStatuses,
             glueIcebergInventoryStats,
             glueIcebergTable,
+            gpoAlertDetails,
+            gpoSettingsChangeData,
             groupsInCurrentAndDescendantOrganization,
             guestCredentials,
             guestCredentialsV2,
             haPolicies,
             harmfulLifecyclePolicies,
             hasAccessToO365Objects,
+            hasAnyInventoryItems,
             hasIdpConfigured,
             hasRelicAzureAdSnapshot,
             healthCheckErrorReport,
@@ -7739,6 +8492,7 @@ namespace RubrikSecurityCloud.Types
             isCloudClusterDiskUpgradeAvailable,
             isCloudDirectSharePathValid,
             isCloudNativeFileRecoveryFeasible,
+            isEmailAllowedByDomainAllowlist,
             isIdentitySecurityRoleAssignmentComplete,
             isIdPSetupComplete,
             isIpmiEnabled,
@@ -7767,6 +8521,10 @@ namespace RubrikSecurityCloud.Types
             k8sNamespaces,
             k8sProtectionSetSnapshots,
             k8sSnapshotInfo,
+            keyIdsInAwsKms,
+            keyNamesInAzureKeyVault,
+            keyVersionsForKeyNameInAzureKeyVault,
+            kmsInstances,
             knowledgeBaseArticle,
             kubernetesCluster,
             kubernetesClusters,
@@ -7786,10 +8544,12 @@ namespace RubrikSecurityCloud.Types
             linuxFileset,
             listAccessGrantingIdentities,
             listAllUploadRecords,
+            listAwsOrgChildren,
             listCertificateUsagesForCloudAccount,
             listDataAccessIdentities,
             listDiffFilesForSnapshot,
             listLinkedEntitiesForGpo,
+            listNasAutomigrationTasks,
             listO365Apps,
             lockoutConfig,
             lookupAccount,
@@ -7809,6 +8569,7 @@ namespace RubrikSecurityCloud.Types
             managedVolumeInventoryStats,
             managedVolumeLiveMounts,
             managedVolumes,
+            mandatoryTotpGracePeriod,
             mfaSetting,
             microsoftGroups,
             microsoftSites,
@@ -7864,6 +8625,7 @@ namespace RubrikSecurityCloud.Types
             newestSnapshotForCloudDirectObject,
             nfAnomalyResults,
             nfAnomalyResultsGrouped,
+            nodeKeyRotation,
             nodeRemovalCancelPermission,
             nodesToRemoveByCount,
             nodeToReplace,
@@ -7927,6 +8689,19 @@ namespace RubrikSecurityCloud.Types
             objectTagKeys,
             objectTagValues,
             objectTypeAccessSummary,
+            oktaApplicationSchemas,
+            oktaAuthenticators,
+            oktaBehaviorDetections,
+            oktaConfigurationRules,
+            oktaConfigurationSettings,
+            oktaDeviceAssurancePolicies,
+            oktaDeviceAssurancePolicyConditions,
+            oktaGeneralSecuritySettings,
+            oktaGroupSchemas,
+            oktaIdentityProviders,
+            oktaIdpRoutingRules,
+            oktaSchemaAttributes,
+            oktaUserSchemas,
             oldestSnapshotForCloudDirectObject,
             oracleAcoExampleDownloadLink,
             oracleAcoParameters,
@@ -7955,13 +8730,20 @@ namespace RubrikSecurityCloud.Types
             passkeyConfig,
             passkeyInfo,
             passwordComplexityPolicy,
+            patConfigurations,
             pausedObjects,
             pendingAction,
+            permissionVersionDescriptions,
+            personalAccessToken,
+            personalAccessTokens,
             phoenixRolloutProgress,
             physicalHost,
             physicalHosts,
             pipelineHealthForTimeRange,
             polarisInventorySubHierarchyRoot,
+            polarisReportConfig,
+            polarisReportSchema,
+            polarisReportTableIntrospection,
             polarisSnapshot,
             policies,
             policiesMaxLastEvaluatedAt,
@@ -7983,6 +8765,8 @@ namespace RubrikSecurityCloud.Types
             postgreSQLDatabases,
             postgreSQLDbCluster,
             postgreSQLDbClusters,
+            powerPlatformApps,
+            powerPlatformFlows,
             prechecksStatus,
             prechecksStatusWithNextJobInfo,
             principalApiPermissions,
@@ -8026,7 +8810,10 @@ namespace RubrikSecurityCloud.Types
             rcsArchivalLocationsConsumptionStats,
             rcvAccountEntitlement,
             rcvAzureBliMigrationDetails,
+            rcvCustomerSpecificString,
+            rcvRegions,
             rdsInstanceDetailsFromAws,
+            readerRcvOwnerEncryptionKey,
             recoverDb2DatabaseToEndOfBackup,
             recoverDb2DatabaseToPointInTime,
             recoveries,
@@ -8035,21 +8822,30 @@ namespace RubrikSecurityCloud.Types
             recoverySpecs,
             regions,
             removedNodeDetails,
+            replicatedObjects,
             replicationIncomingStats,
             replicationNetworkThrottleBypass,
             replicationNetworkThrottleBypassById,
             replicationOutgoingStats,
             replicationPairs,
+            reportChartData,
             reportData,
             reportObjects,
+            reportSchema,
+            reportTableData,
             resetTypeOfRemovalJob,
             resourceGroups,
             roleTemplates,
             rscPermsToCdmInfo,
             rscpUpgradeStatus,
+            rscTagById,
+            rscTags,
+            rscTagUniqueness,
+            runCertificateRotationPrechecks,
             rvcDeploymentToolLink,
             s3BucketStateForRecovery,
             s3TablesIcebergInventoryStats,
+            s3TablesIcebergTable,
             saasAppCascadingImpact,
             saasAppOrganizations,
             saasWorkloadMetadataTypes,
@@ -8078,6 +8874,7 @@ namespace RubrikSecurityCloud.Types
             sensitiveDataSummary,
             sensitiveFileDetails,
             serviceAccounts,
+            serviceProviderMetadataFields,
             sessionInactivityTimeoutInSeconds,
             shareFileset,
             sharepointSiteDescendants,
@@ -8143,6 +8940,7 @@ namespace RubrikSecurityCloud.Types
             supportUserAccesses,
             syslogExportRules,
             tableFilters,
+            taggedObjectsByTagId,
             target,
             targetMapping,
             targets,
@@ -8179,6 +8977,10 @@ namespace RubrikSecurityCloud.Types
             tprRulesMap,
             tprStatusForNodeRemoval,
             tunnelStatus,
+            unifiedActiveDirectoryDomain,
+            unifiedActiveDirectoryDomainControllers,
+            unifiedActiveDirectoryDomains,
+            unifiedActiveDirectoryForests,
             unifiedUnregisteredDomainControllers,
             uniqueHypervServersCount,
             uniqueVcdCount,
@@ -8205,14 +9007,20 @@ namespace RubrikSecurityCloud.Types
             validateAwsNativeRdsClusterNameForExport,
             validateAwsNativeRdsInstanceNameForExport,
             validateAzureCloudAccountExocomputeConfigurations,
+            validateAzureDevOpsProjectName,
+            validateAzureDevOpsRepositoryName,
             validateAzureNativeSqlDatabaseDbNameForExport,
             validateAzureNativeSqlManagedInstanceDbNameForExport,
             validateBackupLocationUsableForAzureDevOps,
             validateBulkThreatHunt,
+            validateCertificate,
             validateClusterLicenseCapacity,
             validateCreateAwsClusterInput,
             validateCreateAzureClusterInput,
+            validateGcpPcrServiceAccount,
+            validateGitHubRepositoryName,
             validateIocEntry,
+            validateKmsConnection,
             validateOrgName,
             validateOutpostAccountNetwork,
             validateRdsExportExocomputePort,
@@ -8233,6 +9041,7 @@ namespace RubrikSecurityCloud.Types
             vCenterNumProxiesNeeded,
             vCenterPreAddInfo,
             vDiskMountableNutanixVms,
+            verifyKmsName,
             verifySlaWithReplicationToCluster,
             verifyTotp,
             violationsCategorySummary,
@@ -8281,6 +9090,7 @@ namespace RubrikSecurityCloud.Types
             workloadAlertSetting,
             workloadAnomalies,
             workloadForeverId,
+            workloadGroupByAtSpecifiedTime,
             workloadsProtectionDetails,
         }
 
@@ -8290,18 +9100,25 @@ namespace RubrikSecurityCloud.Types
         public enum GqlMutationName
         {
             Unknown,
+            acknowledgeActiveDirectoryForestRestoreFailedHealthChecks,
             acknowledgeClusterNotification,
             activateDataCategory,
             activateDataType,
             activateDocumentAttribute,
             addAdGroupsToHierarchy,
+            addAgentCloudPolicyPacks,
             addAndJoinSmbDomain,
             addAwsAuthenticationServerBasedCloudAccount,
             addAwsIamUserBasedCloudAccount,
+            addAwsKms,
+            addAwsKmsWithCloudAccount,
             addAzureCloudAccount,
             addAzureCloudAccountExocomputeConfigurations,
             addAzureCloudAccountWithoutOauth,
             addAzureDevOpsCloudAccount,
+            addAzureDevOpsCloudAccountWithoutOauth,
+            addAzureKeyVaultKms,
+            addCertificate,
             addCloudDirectGenericS3TenantCredentials,
             addCloudDirectKerberosCredential,
             addCloudDirectSharesToSystem,
@@ -8314,6 +9131,7 @@ namespace RubrikSecurityCloud.Types
             addCrossAccountServiceConsumer,
             addCustomIntelFeed,
             addDb2Instance,
+            addEmailDomainAllowlistEntries,
             addGcpCloudAccountManualAuthProject,
             addGitHubCloudAccount,
             addGlobalCertificate,
@@ -8333,6 +9151,7 @@ namespace RubrikSecurityCloud.Types
             addPostgreSQLDbCluster,
             addRoleAssignments,
             addSapHanaSystem,
+            addSecureAuthAzureKeyVault,
             addStorageArrays,
             addStorageArrayV1,
             addSupportCaseComment,
@@ -8350,6 +9169,8 @@ namespace RubrikSecurityCloud.Types
             assignCloudDirectCopySchedule,
             assignMssqlSlaDomainProperties,
             assignMssqlSlaDomainPropertiesAsync,
+            assignObjectsToTag,
+            assignObjectsToTags,
             assignRetentionSLAToSnappables,
             assignRetentionSLAToSnapshots,
             assignSla,
@@ -8358,9 +9179,11 @@ namespace RubrikSecurityCloud.Types
             assignVmName,
             awsCloudAccountsMigrateInitiate,
             awsExocomputeClusterConnect,
+            awsTriggerCftStatusPolling,
             azureCloudAccountAddWithCustomerAppInitiate,
             azureOauthConsentComplete,
             azureOauthConsentKickoff,
+            azureSetRubrikCustomerAppForAzureDevops,
             azureUpdateTenantForSubscription,
             backupAzureAdDirectory,
             backupDevOpsRepository,
@@ -8383,10 +9206,12 @@ namespace RubrikSecurityCloud.Types
             batchOnDemandBackupHypervVm,
             batchQuarantineOperations,
             batchQuarantineSnapshot,
+            batchRefreshDomains,
             batchReleaseFromQuarantineSnapshot,
             batchTriggerExocomputeHealthCheck,
             beginManagedVolumeSnapshot,
             browseMssqlDatabaseSnapshot,
+            bulkAddKmipServer,
             bulkAddNasShares,
             bulkCreateFilesets,
             bulkCreateFilesetTemplates,
@@ -8410,6 +9235,7 @@ namespace RubrikSecurityCloud.Types
             bulkRegisterHost,
             bulkRegisterHostAsync,
             bulkRegisterSecondaryHosts,
+            bulkRotateClusterEncryptionKey,
             bulkTierExistingSnapshots,
             bulkUpdateExchangeDag,
             bulkUpdateFilesetTemplate,
@@ -8428,6 +9254,7 @@ namespace RubrikSecurityCloud.Types
             bulkUpdateRansomwareInvestigationStatus,
             bulkUpdateSupportTunnel,
             bulkUpdateSystemConfig,
+            cancelActiveDirectoryForestRestore,
             cancelActivitySeries,
             cancelDownloadPackage,
             cancelScheduledUpgrade,
@@ -8459,11 +9286,13 @@ namespace RubrikSecurityCloud.Types
             completeGitHubAppRegistration,
             completeUploadSession,
             configureDb2Restore,
+            configureLogExport,
             configureSapHanaRestore,
             confirmPartUpload,
             createActiveDirectoryDownloadFilesJob,
             createActiveDirectoryLiveMount,
             createActiveDirectoryUnmount,
+            createAgentCloudPolicies,
             createAutomatedRestoreMysqldbInstance,
             createAutomaticAwsTargetMapping,
             createAutomaticAzureTargetMapping,
@@ -8482,8 +9311,11 @@ namespace RubrikSecurityCloud.Types
             createCloudNativeApplication,
             createCloudNativeAwsStorageSetting,
             createCloudNativeAzureStorageSetting,
+            createCloudNativeGcpStorageSetting,
             createCloudNativeLabelRule,
+            createCloudNativeRcvAwsStorageSetting,
             createCloudNativeRcvAzureStorageSetting,
+            createCloudNativeRcvGcpStorageSetting,
             createCloudNativeTagRule,
             createCrossAccountPair,
             createCrossAccountRegOauthPayload,
@@ -8525,7 +9357,6 @@ namespace RubrikSecurityCloud.Types
             createOnDemandDb2Backup,
             createOnDemandExchangeBackup,
             createOnDemandGlueIcebergTableBackup,
-            createOnDemandMongoDatabaseBackup,
             createOnDemandMongoDatabaseBackupV2,
             createOnDemandMssqlBackup,
             createOnDemandMysqldbInstanceSnapshot,
@@ -8538,11 +9369,17 @@ namespace RubrikSecurityCloud.Types
             createOpsManagerManagedMongoSourceOnDemandSnapshot,
             createOraclePdbRestore,
             createOrg,
+            createOrGetKmsAzureAppId,
             createOrgSwitchSession,
+            createPasskey,
+            createPolarisReport,
             createPolicy,
             createPureStorageProtectionGroupSnapshot,
             createRcsReaderTarget,
             createRcsTarget,
+            createRcvAwsLocationsFromTemplate,
+            createRcvAwsReaderTarget,
+            createRcvGcpReaderTarget,
             createRcvLocationsFromTemplate,
             createRcvPrivateEndpointApprovalRequest,
             createRecoveryPlanV2,
@@ -8550,6 +9387,8 @@ namespace RubrikSecurityCloud.Types
             createRecoverySpecs,
             createReplicationPair,
             createRole,
+            createRscTag,
+            createS3Bucket,
             createS3CompatibleReaderTarget,
             createS3CompatibleTarget,
             createSapHanaSystemRefresh,
@@ -8569,20 +9408,26 @@ namespace RubrikSecurityCloud.Types
             createVrm,
             createVsphereAdvancedTag,
             createVsphereVcenter,
-            createWebhook,
             createWebhookV2,
             deactivateCustomAnalyzer,
             deactivateDataType,
             deactivateDocumentAttribute,
+            deactivateOthersPat,
+            deactivateOwnPat,
             deactivatePolicy,
             deleteAdGroupsFromHierarchy,
+            deleteAgentCloudPolicies,
             deleteAllOracleDatabaseSnapshots,
+            deleteAwsDataCenterKeyBasedCloudAccount,
             deleteAwsExocomputeConfigs,
             deleteAzureAdDirectory,
             deleteAzureCloudAccount,
             deleteAzureCloudAccountExocomputeConfigurations,
             deleteAzureCloudAccountWithoutOauth,
+            deleteAzureDataCenterCloudAccount,
             deleteAzureDevOpsCloudAccount,
+            deleteAzureDevOpsCloudAccountWithoutOauth,
+            deleteBrandLogo,
             deleteCephSetting,
             deleteCertificate,
             deleteCloudDirectCopySchedule,
@@ -8620,6 +9465,8 @@ namespace RubrikSecurityCloud.Types
             deleteK8sCluster,
             deleteK8sProtectionSet,
             deleteK8sVmMount,
+            deleteKmipServer,
+            deleteKmsInstance,
             deleteLdapPrincipals,
             deleteLogShipping,
             deleteManagedVolume,
@@ -8641,12 +9488,14 @@ namespace RubrikSecurityCloud.Types
             deleteO365ServiceAccount,
             deleteOracleMount,
             deleteOrg,
+            deletePasskey,
             deletePostgreSQLDbCluster,
             deletePostgreSQLDbClusterLiveMount,
             deleteRecoveryPlansV2,
             deleteRecoveryScheduleV2,
             deleteReplicationPair,
             deleteRole,
+            deleteRscTag,
             deleteSapHanaDbSnapshot,
             deleteSapHanaSystem,
             deleteScheduledReport,
@@ -8655,6 +9504,7 @@ namespace RubrikSecurityCloud.Types
             deleteSmbDomain,
             deleteSnapshotsOfObjects,
             deleteSnapshotsOfUnmanagedObjects,
+            deleteSsoGroupsFromAccount,
             deleteStorageArrays,
             deleteSyslogExportRule,
             deleteTarget,
@@ -8664,14 +9514,15 @@ namespace RubrikSecurityCloud.Types
             deleteTotpConfigs,
             deleteTprPolicy,
             deleteUnmanagedSnapshots,
+            deleteUserDevice,
             deleteUsersFromAccount,
             deleteVolumeGroupMount,
             deleteVsphereAdvancedTag,
             deleteVsphereLiveMount,
-            deleteWebhook,
             deleteWebhookV2,
             denyTprRequests,
             deregisterPrivateContainerRegistry,
+            disableEmailDomainAllowlist,
             disableReplicationPause,
             disableSupportUserAccess,
             disableTarget,
@@ -8683,13 +9534,13 @@ namespace RubrikSecurityCloud.Types
             dissolveLegalHold,
             downloadActiveDirectorySnapshotFromLocation,
             downloadAnomalyDetailsCsv,
-            downloadAuditLogCsvAsync,
             downloadCdmTprConfigurationAsync,
             downloadDb2Snapshot,
             downloadDb2SnapshotsForPointInTimeRecovery,
             downloadDb2SnapshotV2,
             downloadExchangeSnapshot,
             downloadExchangeSnapshotV2,
+            downloadFile,
             downloadFilesetSnapshot,
             downloadFilesetSnapshotFromLocation,
             downloadFilesFromFusionComputeSnapshot,
@@ -8736,8 +9587,11 @@ namespace RubrikSecurityCloud.Types
             downloadVolumeGroupSnapshotFiles,
             downloadVolumeGroupSnapshotFromLocation,
             downloadVsphereVirtualMachineFiles,
+            editPasskey,
+            editUserDevice,
             enableAutomaticFmdUpload,
             enableDisableAppConsistency,
+            enableEmailDomainAllowlist,
             enableIntegration,
             enableO365SharePoint,
             enableO365Teams,
@@ -8789,6 +9643,7 @@ namespace RubrikSecurityCloud.Types
             finalizeAwsCloudAccountDeletion,
             finalizeAwsCloudAccountProtection,
             finishArchivalMigration,
+            forceDeleteCloudAccount,
             gcpBulkSetCloudAccountProperties,
             gcpCloudAccountAddManualAuthProject,
             gcpCloudAccountAddProjects,
@@ -8797,9 +9652,13 @@ namespace RubrikSecurityCloud.Types
             gcpCloudAccountOauthInitiate,
             gcpCloudAccountUpgradeProjects,
             gcpNativeExcludeDisksFromInstanceSnapshot,
+            gcpNativeExportBigQueryDataset,
+            gcpNativeExportCloudSqlInstance,
             gcpNativeExportDisk,
             gcpNativeExportGceInstance,
             gcpNativeRefreshProjects,
+            gcpNativeRestoreBigQueryDataset,
+            gcpNativeRestoreCloudSqlInstance,
             gcpNativeRestoreGceInstance,
             gcpSetDefaultServiceAccountJwtConfig,
             generateCdmTotpSecret,
@@ -8834,7 +9693,6 @@ namespace RubrikSecurityCloud.Types
             inviteSsoGroup,
             joinSmbDomain,
             linuxRbsBulkInstall,
-            listCidrsForComputeSetting,
             lockCyberRecovery,
             lockUsersByAdmin,
             logoutFromRubrikSupportPortal,
@@ -8876,6 +9734,7 @@ namespace RubrikSecurityCloud.Types
             patchOpsManagerManagedMongoSource,
             patchPostgreSQLDbCluster,
             patchSapHanaSystem,
+            pauseClusterAlerts,
             pauseResumeArchivalUploadJob,
             pauseSla,
             pauseTarget,
@@ -8883,8 +9742,11 @@ namespace RubrikSecurityCloud.Types
             pitRestorePostgreSQLDbCluster,
             prepareAwsCloudAccountDeletion,
             prepareFeatureUpdateForAwsCloudAccount,
+            preprocessArchivalEnablement,
+            promoteHostPostForestRestore,
             promoteReaderTarget,
             provisionCloudDirectCloudVm,
+            provisionCloudDirectContainer,
             putSmbConfiguration,
             quarantineThreatHuntMatches,
             recoverCloudCluster,
@@ -8906,6 +9768,7 @@ namespace RubrikSecurityCloud.Types
             refreshDomain,
             refreshFusionComputeVrm,
             refreshGlobalManagerConnectivityStatus,
+            refreshHarmfulLifecyclePolicies,
             refreshHost,
             refreshHypervScvmm,
             refreshHypervServer,
@@ -8930,10 +9793,14 @@ namespace RubrikSecurityCloud.Types
             registerHypervScvmm,
             registerNasSystem,
             registerProductInterest,
+            rekeyArchivalLocationMasterKeyWithAwsKmsKey,
+            rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey,
             releasePersistentExoclusters,
+            removeAgentCloudPolicyPacks,
             removeCdmCluster,
             removeClusterNodes,
             removeDisk,
+            removeEmailDomainAllowlistEntries,
             removeInventoryWorkloads,
             removeLdapIntegration,
             removeNodeForReplacement,
@@ -8948,11 +9815,13 @@ namespace RubrikSecurityCloud.Types
             requestPureStorageProtectionGroupForceFullSnapshot,
             reseedLogShippingSecondary,
             resetAllOrgUsersPasswords,
+            resetPasskeys,
             resetUsersPasswordsWithUserIds,
             resizeDisk,
             resizeManagedVolume,
             resolveAnomaly,
             resolveVolumeGroupsConflict,
+            restoreActiveDirectoryForest,
             restoreActiveDirectoryForestV2,
             restoreActiveDirectoryObjects,
             restoreAzureAdObjectsWithPasswords,
@@ -8984,7 +9853,9 @@ namespace RubrikSecurityCloud.Types
             retryDownloadPackageJob,
             revokeAllOrgRoles,
             rotateServiceAccountSecret,
+            runActiveDirectoryForestRestoreFailedHealthChecks,
             runCustomAnalyzer,
+            scheduleBulkCertRotation,
             scheduleUpgradeBatchJob,
             seedEnabledPolicies,
             seedInitialPolicies,
@@ -8992,8 +9863,10 @@ namespace RubrikSecurityCloud.Types
             sendScheduledReportAsync,
             sendTestMessageToExistingWebhook,
             sendTestMessageToWebhook,
+            setAdForestTransitionAccountSetting,
             setAnalyzerRisks,
             setAzureCloudAccountCustomerAppCredentials,
+            setBrandLogo,
             setBundleApprovalStatus,
             setCephSettings,
             setCloudDirectGlobalSmbSettings,
@@ -9005,6 +9878,7 @@ namespace RubrikSecurityCloud.Types
             setCoordinatorLabels,
             setCustomerTags,
             setDatastoreFreespaceThresholds,
+            setFederatedLoginStatus,
             setGcpExocomputeConfigs,
             setHostRbsNetworkLimit,
             setIpWhitelistEnabled,
@@ -9015,10 +9889,13 @@ namespace RubrikSecurityCloud.Types
             setMissingClusterStatus,
             setO365ServiceAccount,
             setObjectBackupWindows,
+            setObjectsTagsAssignment,
+            setPasskeyConfig,
             setPasswordComplexityPolicy,
             setPrivateContainerRegistry,
             setSelfServeRollingUpgrade,
             setSsoCertificate,
+            setTempServiceProvider,
             setTotpConfig,
             setupAzureO365Exocompute,
             setupCdmTotp,
@@ -9027,8 +9904,10 @@ namespace RubrikSecurityCloud.Types
             setUpgradeType,
             setUserLevelTotpEnforcement,
             setUserSessionManagementConfig,
+            setUserSetting,
             setWebSignedCertificate,
             setWorkloadAlertSetting,
+            startActiveDirectorySnapshotComparison,
             startAwsExocomputeDisableJob,
             startAwsNativeAccountDisableJob,
             startAwsNativeEc2InstanceSnapshotsJob,
@@ -9054,10 +9933,12 @@ namespace RubrikSecurityCloud.Types
             startExportAzureSqlDatabaseDbJob,
             startExportAzureSqlManagedInstanceDbJob,
             startExportRdsInstanceJob,
+            startFetchCdmRbacConfigJob,
             startGitHubAppSetup,
             startInPlaceDataMasking,
             startK8sDiagnosticsJob,
             startK8sVmMountJob,
+            startMigrateCdmRbacConfigJob,
             startMssqlLogShippingApplyLogsJob,
             startPeriodicUpgradePrechecksOnDemandJob,
             startRecoverAzureNativeStorageAccountJob,
@@ -9079,11 +9960,11 @@ namespace RubrikSecurityCloud.Types
             startTurboThreatHunt,
             startUpgradeBatchJob,
             startVolumeGroupMount,
-            stopJobInstance,
             stopJobInstanceFromEventSeries,
             submitTprRequest,
             supportPortalLogin,
             switchProductToOnboardingMode,
+            syncRotateClusterEncryptionKey,
             takeCloudDirectSnapshot,
             takeManagedVolumeOnDemandSnapshot,
             takeMssqlLogBackup,
@@ -9096,12 +9977,13 @@ namespace RubrikSecurityCloud.Types
             terminateArchivalMigration,
             testExistingWebhook,
             testSyslogExportRule,
-            testWebhook,
             triggerBliMigration,
             triggerCloudComputeConnectivityCheck,
             triggerExocomputeHealthCheck,
             triggerRansomwareDetection,
+            triggerRcvGrsCustomFailover,
             unassignCloudDirectCopySchedule,
+            unassignObjectsFromTag,
             unconfigureSapHanaRestore,
             uninstallGitHubApp,
             uninstallIoFilter,
@@ -9110,8 +9992,10 @@ namespace RubrikSecurityCloud.Types
             unmapAzurePersistentStorageSubscription,
             unmapCloudAccountExocomputeAccount,
             unmountDisk,
+            unpauseClusterAlerts,
             updateAccountOwner,
             updateAdGroup,
+            updateAgentCloudPolicies,
             updateAgentDeploymentSetting,
             updateAgentDeploymentSettingInBatch,
             updateAgentDeploymentSettingInBatchNew,
@@ -9124,17 +10008,20 @@ namespace RubrikSecurityCloud.Types
             updateAwsCloudAccountFeature,
             updateAwsExocomputeConfigs,
             updateAwsIamPair,
+            updateAwsKms,
             updateAwsTarget,
             updateAzureAccount,
             updateAzureCloudAccount,
             updateAzureClusterStorageAccountRedundancy,
             updateAzureDevOpsCloudAccount,
+            updateAzureKeyVaultKms,
             updateAzureTarget,
             updateBackupThrottleSetting,
             updateBackupTriggerForWorkloads,
             updateBadDiskLedStatus,
             updateCdmUser,
             updateCertificate,
+            updateCertificateAuthoritySettings,
             updateCertificateHost,
             updateCertificateUsagesForCloudAccount,
             updateCloudDirectCopySchedule,
@@ -9143,9 +10030,12 @@ namespace RubrikSecurityCloud.Types
             updateCloudNativeAwsStorageSetting,
             updateCloudNativeAzureStorageSetting,
             updateCloudNativeCustomerSettings,
+            updateCloudNativeGcpStorageSetting,
             updateCloudNativeIndexingStatus,
             updateCloudNativeLabelRule,
+            updateCloudNativeRcvAwsStorageSetting,
             updateCloudNativeRcvAzureStorageSetting,
+            updateCloudNativeRcvGcpStorageSetting,
             updateCloudNativeRootThreatMonitoringEnablement,
             updateCloudNativeTagRule,
             updateClusterDefaultAddress,
@@ -9163,6 +10053,7 @@ namespace RubrikSecurityCloud.Types
             updateDistributionListDigest,
             updateDnsServersAndSearchDomains,
             updateDocumentType,
+            updateEmailDomainAllowlistEntry,
             updateEncryptionKeyForRcvMigration,
             updateEventDigest,
             updateFailoverCluster,
@@ -9191,12 +10082,13 @@ namespace RubrikSecurityCloud.Types
             updateIpWhitelistEntry,
             updateK8sCluster,
             updateK8sProtectionSet,
+            updateKmipServer,
             updateLambdaSettings,
             updateLdapIntegration,
             updateLockoutConfig,
-            updateManagedIdentities,
             updateManagedIdentitiesAsync,
             updateManagedVolume,
+            updateManualKmsMapping,
             updateManualTargetMapping,
             updateMssqlDefaultProperties,
             updateMssqlLogShippingConfiguration,
@@ -9214,6 +10106,8 @@ namespace RubrikSecurityCloud.Types
             updateOracleDataGuardGroup,
             updateOrg,
             updateOrgSecurityPolicy,
+            updatePatConfigurations,
+            updatePolarisReport,
             updatePolicy,
             updatePredefinedDataType,
             updatePreviewerClusterConfig,
@@ -9223,14 +10117,18 @@ namespace RubrikSecurityCloud.Types
             updatePureStorageProtectionGroupQuiesceTargets,
             updatePureStorageProtectionGroupVolumeExclusions,
             updateRcsAutomaticTargetMapping,
+            updateRcvAzureChildCnpLocation,
             updateRcvPrivateEndpoint,
             updateRcvTarget,
+            updateReaderLocationMasterKeyWithAzureKeyVaultKey,
+            updateReaderLocationMasterKeyWithOwnerLocationKey,
             updateRecoveryPlanV2,
             updateRecoveryScheduleV2,
             updateReplicationNetworkThrottleBypass,
             updateReplicationTarget,
             updateRole,
             updateRoleAssignments,
+            updateRscTag,
             updateS3CompatibleTarget,
             updateScheduledReport,
             updateSecurityPolicy,
@@ -9265,6 +10163,7 @@ namespace RubrikSecurityCloud.Types
             upgradeAzureCloudAccount,
             upgradeAzureCloudAccountPermissionsWithoutOauth,
             upgradeAzureDevOpsCloudAccount,
+            upgradeAzureDevOpsCloudAccountWithoutOauth,
             upgradeCdmManagedTarget,
             upgradeGcpCloudAccountPermissionsWithoutOauth,
             upgradeIoFilter,
@@ -9273,6 +10172,7 @@ namespace RubrikSecurityCloud.Types
             uploadDatabaseSnapshotToBlobstore,
             uploadSnapshotOnDemand,
             validateAndCreateAwsCloudAccount,
+            validateAndCreateAwsOrganization,
             validateAndInitiateAwsOutpostAccount,
             validateAndSaveCustomerKmsInfo,
             validateOracleAcoFile,
@@ -9330,9 +10230,12 @@ namespace RubrikSecurityCloud.Types
             AceFlags,
             AceQualifier,
             ActionType,
+            ActiveDirectoryDiffObjectSearchField,
+            ActiveDirectoryDriftChangeType,
             ActiveDirectoryObjectMovedOption,
             ActiveDirectoryObjectNameConflictOption,
             ActiveDirectoryObjectType,
+            ActiveDirectorySnapshotComparisonPhase,
             ActiveDirectoryUserPasswordRecoveryOption,
             ActivityAccessType,
             ActivityAuditorServiceSortField,
@@ -9342,20 +10245,43 @@ namespace RubrikSecurityCloud.Types
             ActivityEntityType,
             ActivityObjectTypeEnum,
             ActivityOperation,
+            ActivitySeriesGroupByEnum,
             ActivitySeriesSortField,
             ActivitySeverityEnum,
             ActivityStatusEnum,
             ActivityTypeEnum,
             ActorIdentificationState,
             ActorType,
+            AdForestRecoveryTargetType,
             AdForestTransitionStatus,
             AdoptionStatus,
             AdVolumeExportFilterField,
             AdVolumeExportSortByField,
             AffectedFilesDeltaType,
+            AgentCloudAuthorizationStatus,
+            AgentCloudDocumentContentType,
+            AgentCloudEnforcementTypeAvailabilityStatus,
+            AgentCloudExampleClassification,
+            AgentCloudPolicyEnforcementType,
+            AgentCloudPolicyErrorType,
+            AgentCloudPolicyPackSubscription,
+            AgentCloudPolicySeverity,
+            AgentCloudPolicySource,
+            AgentCloudPolicyStatus,
+            AgentCloudPolicySurface,
+            AgentCloudScopeMode,
             AgentConnectionStatus,
             AgentConnectStatus,
+            AirActionType,
+            AirAgentStatus,
+            AirBlockMessageDisclosure,
+            AirConnectionType,
             AirGatewayProvisioningState,
+            AirMcpServerStatus,
+            AirModelStatus,
+            AirNlPolicyExampleClassification,
+            AirPolicySurface,
+            AirToolStatus,
             AksClusterAccessType,
             AksNodeCountBucket,
             AksOutboundType,
@@ -9390,13 +10316,20 @@ namespace RubrikSecurityCloud.Types
             ApplicationWarningFlag,
             AppLogoId,
             AppSortByParamField,
+            ArchivalBandwidthStatsRequestType,
             ArchivalEntityQueryFilterField,
             ArchivalEntityQuerySortByField,
             ArchivalEntityUseCaseType,
             ArchivalForecastConfidenceType,
             ArchivalGroupQuerySortByField,
+            ArchivalGroupRekeyStatus,
             ArchivalGroupTieringStatus,
             ArchivalGroupType,
+            ArchivalLocationEncryptionCipher,
+            ArchivalLocationEncryptionHealthStatus,
+            ArchivalLocationEncryptionJobStatus,
+            ArchivalLocationEncryptionKeyType,
+            ArchivalLocationEncryptionStatusFilter,
             ArchivalLocationImmutabilityMode,
             ArchivalLocationIneligibilityReason,
             ArchivalLocationOperationType,
@@ -9444,6 +10377,7 @@ namespace RubrikSecurityCloud.Types
             AwsNativeAccountSortFields,
             AwsNativeEbsVolumeSortFields,
             AwsNativeEbsVolumeType,
+            AwsNativeEc2DedicatedHostState,
             AwsNativeEc2InstanceSortFields,
             AwsNativeEc2InstanceType,
             AwsNativeFileRecoveryStatus,
@@ -9455,10 +10389,13 @@ namespace RubrikSecurityCloud.Types
             AwsNativeRdsType,
             AwsNativeRegion,
             AwsNativeRegionForReplication,
+            AwsNativeRegionSortFields,
+            AwsOrgChildrenSortFields,
             AwsParameterGroupType,
             AwsPermissionDiffStatus,
             AwsRegion,
             AwsRetrievalTier,
+            AwsSecretRegionEnabledState,
             AwsServiceType,
             AwsStorageClass,
             AwsTargetGroupTargetType,
@@ -9503,9 +10440,11 @@ namespace RubrikSecurityCloud.Types
             AzureCosmosNosqlNetworkAccessMode,
             AzureCosmosNosqlThroughputMode,
             AzureCosmosNosqlThroughputScope,
+            AzureDevOpsProjectNameValidationErrorReason,
             AzureFeatureForPermissionCheck,
             AzureHostType,
             AzureInstanceType,
+            AzureKeyVaultKeyState,
             AzureLocalIpAllocationMethod,
             AzureLocalIpv4Type,
             AzureNativeCommonResourceGroupSortFields,
@@ -9555,6 +10494,7 @@ namespace RubrikSecurityCloud.Types
             BackupWindowScope,
             BackupWindowsForObjectsSortByField,
             BackupWindowType,
+            BigQueryRecoveryMode,
             BliMigrationStatus,
             BlueprintFailoverStatus,
             BlueprintLocationType,
@@ -9563,11 +10503,13 @@ namespace RubrikSecurityCloud.Types
             BlueprintStatus,
             BrowseAggregationScope,
             BrowseObjectStoreSnapshotFileMode,
+            BucketOwnershipControls,
             BulkThreatHuntValidationStatus,
             CalendarEmailAddressFilterType,
             CalendarEventType,
             CalendarRecurrenceType,
             CalendarSearchKeywordType,
+            CannotMigrateReasonEnum,
             CascadingImpactActionType,
             CascadingImpactResolutionMode,
             Category,
@@ -9582,6 +10524,7 @@ namespace RubrikSecurityCloud.Types
             CdmFeatureFlagType,
             CdmFindBadDiskResultType,
             CdmJobStatus,
+            CdmKeyRotationState,
             CdmManagedVolumeType,
             CdmNutanixSnapshotConsistencyMandate,
             CdmReportMigrationStatus,
@@ -9599,6 +10542,7 @@ namespace RubrikSecurityCloud.Types
             CertMgmtSortBy,
             ChannelMembershipType,
             ChartType,
+            ChartViewType,
             ClassificationPolicyColor,
             ClassificationPolicyMode,
             CloudAccountAction,
@@ -9660,6 +10604,7 @@ namespace RubrikSecurityCloud.Types
             ClusterKeyRotationState,
             ClusterLicenseInfoType,
             ClusterManagementType,
+            ClusterNodeHardwareKind,
             ClusterNodePlatformType,
             ClusterNodePosition,
             ClusterNodeRole,
@@ -9682,6 +10627,7 @@ namespace RubrikSecurityCloud.Types
             ClusterTimezoneType,
             ClusterTypeEnum,
             ClusterUnsupportedWorkloadState,
+            CnpArchivalLocationEncryptionJobStatus,
             ColdStorageClass,
             ColossusStorageContainerImmutabilityStatus,
             ComplianceDuration,
@@ -9710,6 +10656,7 @@ namespace RubrikSecurityCloud.Types
             CrossAccountRoleModel,
             CrossAccountStatus,
             CrowdStrikeAlertSeverity,
+            CrpMonitoringStatus,
             CustomReportSortByField,
             DatabaseEntityType,
             DatabaseType,
@@ -9721,6 +10668,8 @@ namespace RubrikSecurityCloud.Types
             DataGovShareType,
             DataGuardType,
             DataLocationName,
+            DataLocationType,
+            DataSizeFormatType,
             DataThreatAnalyticsEnablementEntity,
             DataTransferType,
             DataTypeEnum,
@@ -9740,15 +10689,18 @@ namespace RubrikSecurityCloud.Types
             Db2RecoverableRangeSortBy,
             Db2SnapshotType,
             Db2Status,
+            DbParameterGroupDiffStatus,
             DcRecoveryMethod,
             DefaultActionType,
             DefenderAlertSeverity,
             DeleteVmwareSnapshotRequestLocation,
             DeltaType,
             DeviceState,
+            DeviceType,
             DevopsAuthMechanism,
             DevopsConnectionStatus,
             DevopsHostType,
+            DevOpsObjectQuerySelectionMode,
             DevOpsObjectStatKey,
             DevopsOrgType,
             DevOpsStorageType,
@@ -9773,6 +10725,7 @@ namespace RubrikSecurityCloud.Types
             DnsRecoveryType,
             DocumentAttributeType,
             DocumentTypeStatusFilter,
+            DomainControllerOperationMasterRoles,
             DownloadIdentifierEnum,
             DownloadSnapshotFromLocationSnappableType,
             DownloadStatusEnum,
@@ -9782,6 +10735,8 @@ namespace RubrikSecurityCloud.Types
             DynamoDbTtlHandling,
             EksClusterAccessType,
             EmailAddressFilterType,
+            EmailDomainAllowlistEntriesSortByField,
+            EmailDomainAllowlistEntryType,
             EmAllowedTargetScope,
             EmCatalogRole,
             EmExpirationType,
@@ -9858,22 +10813,31 @@ namespace RubrikSecurityCloud.Types
             FileStateEnumType,
             FileStructureSortBy,
             FileSystemType,
+            FileTypeEnum,
             FileTypeEnumType,
             FileVersionSourceEnum,
             FilterOperator,
             FilterType,
-            FlagAttribute,
+            FilterTypeEnum,
             FlexmotionFailoverType,
             FlexmotionWorkloadType,
             FlowErrorCode,
+            ForceDeleteEligibilityReason,
+            ForestRecoveryDcStatus,
+            ForestRecoveryJobPhase,
+            ForestRecoveryStep,
+            ForestRecoveryStepStatus,
+            ForestRestoreJobPhase,
             FsmoRoles,
             FusionComputeMountsSortByField,
             FusionComputeSnapshotConsistencyMandate,
             FusionComputeVirtualDisksSortByField,
             FusionComputeVmStatus,
             FusionComputeVrmUserType,
+            GcpBigQueryDatasetSortFields,
             GcpBigQueryLocation,
             GcpBigQueryTableType,
+            GcpBucketLocationType,
             GcpBucketNetworkAccess,
             GcpCloudAccountRegion,
             GcpCloudSqlAvailabilityType,
@@ -9882,6 +10846,7 @@ namespace RubrikSecurityCloud.Types
             GcpCloudSqlInstanceSortFields,
             GcpInstanceType,
             GcpKmsLocation,
+            GcpLocationType,
             GcpNativeDiskSortFields,
             GcpNativeFileIndexingStatus,
             GcpNativeGceInstanceSortFields,
@@ -9889,8 +10854,13 @@ namespace RubrikSecurityCloud.Types
             GcpNativeProjectSortFields,
             GcpNativeProjectStatus,
             GcpNativeProtectionFeature,
+            GcpPcrServiceAccountValidationFailure,
+            GcpRecoveryEncryptionKeyType,
             GcpRegion,
             GcpSnapshotType,
+            GcpSpannerDatabaseDialect,
+            GcpSpannerEdition,
+            GcpSpannerLocation,
             GcpStorageClass,
             GeneralActionName,
             GetCrossAccountClustersFilterField,
@@ -9899,13 +10869,19 @@ namespace RubrikSecurityCloud.Types
             GetCrossAccountPairsSortByField,
             GetLicenseNotificationRequest,
             GetObjectPauseListSortByField,
+            GetRcvRegionsFilterField,
             GitHubAppStatus,
+            GitHubPersonalAccessTokenStatus,
             GlobalCertificateSortBy,
             GlobalCertificateStatus,
             GlobalExistingSnapshotRetention,
+            GlobalObjectLocationsFilterField,
             GlobalSlaQueryFilterInputField,
             GoogleSecOpsIntegrationConfigType,
+            GpoChangeLabel,
+            GpoDataAvailability,
             GpoLinkingStatusEnum,
+            GpoLinkType,
             GpoSetting,
             GpoSettingName,
             GpoStatus,
@@ -9926,6 +10902,7 @@ namespace RubrikSecurityCloud.Types
             HierarchyFilterField,
             HierarchyObjectTypeEnum,
             HierarchySortByField,
+            HierarchySortOrder,
             HookFailureHandling,
             HostConfigurationPropertyEnabled,
             HostConnectivityStatus,
@@ -9934,6 +10911,7 @@ namespace RubrikSecurityCloud.Types
             HostFilterStatus,
             HostIneligibilityReason,
             HostMakePrimaryRequestShouldSkipCertificateUpdateOnSecondaryClusters,
+            HostOsType,
             HostRbsConnectionStatus,
             HostRbsStatus,
             HostRegisterOsType,
@@ -9991,6 +10969,7 @@ namespace RubrikSecurityCloud.Types
             IntuneDeviceManagementPolicyType,
             IntuneDeviceManagementSecretSettingType,
             IntuneDevicePlatformType,
+            IntuneObjectType,
             IntunePolicyAssignmentType,
             IntuneSettingItemKeyType,
             InventoryCard,
@@ -10002,6 +10981,7 @@ namespace RubrikSecurityCloud.Types
             IpEntrySource,
             IrisdbAuthenticationType,
             IrisdbSnapshotType,
+            IrPrerequisiteCheckStatus,
             IssueEventType,
             IssuerType,
             IssueStatus,
@@ -10014,10 +10994,22 @@ namespace RubrikSecurityCloud.Types
             K8sClusterStatus,
             K8sClusterType,
             K8sContentType,
+            K8sPostgresDeploymentModel,
+            K8sPostgresSnapshotType,
+            K8sVmStorageMigrationAccessMode,
+            K8sVmStorageMigrationVolumeMode,
+            K8sVmVolumeToStorageClassAccessMode,
+            K8sVmVolumeToStorageClassVolumeMode,
             KerberosEnforceType,
             KerberosProtocolType,
             KeyType,
             KeyTypeEnumType,
+            KmipProtectedEntityType,
+            KmipServerKeyAssignmentInfoSortBy,
+            KmsInstancesSortBy,
+            KmsMappingProvisioningStatus,
+            KmsSharingMode,
+            KmsType,
             KosmosClusterMode,
             KosmosTopologyReplicaRole,
             KosmosTopologyReplicaStatus,
@@ -10052,11 +11044,14 @@ namespace RubrikSecurityCloud.Types
             LogArchivalMethod,
             Logging,
             LogicalOperator,
+            LogicalOperatorType,
             LogLevel,
+            LookbackPeriod,
             LookBackWindow,
             M365AccessMode,
             M365AccessRecoveryState,
             M365Cloud,
+            M365ConfigWorkload,
             M365DashboardOperationMode,
             M365DashboardWorkloadType,
             M365ObjectType,
@@ -10154,6 +11149,7 @@ namespace RubrikSecurityCloud.Types
             NfAnomalyResultGroupBy,
             NfAnomalyResultSortBy,
             NfsSubType,
+            NodeKeyRotationSortBy,
             NodeTunnelFilter,
             NotificationApplication,
             NotificationLevel,
@@ -10189,7 +11185,34 @@ namespace RubrikSecurityCloud.Types
             ObjectTypeAccessSummaryGroupBy,
             ObjectTypeAccessSummarySortBy,
             ObjectTypeEnum,
+            OktaApplicationSchemaSortByField,
+            OktaAuthenticatorIdFilterType,
+            OktaAuthenticatorMethodType,
+            OktaAuthenticatorSortByField,
+            OktaAuthenticatorStatus,
+            OktaAuthenticatorType,
+            OktaBehaviorDetectionIdFilterType,
+            OktaBehaviorDetectionLocationGranularity,
+            OktaBehaviorDetectionSortByField,
+            OktaBehaviorDetectionStatus,
+            OktaBehaviorDetectionType,
+            OktaDeviceAssurancePolicyConditionListSortByField,
+            OktaDeviceAssurancePolicyPolicyRuleIdFilterType,
+            OktaDeviceAssurancePolicySortByField,
             OktaGeneralSecuritySettingType,
+            OktaIdentityProviderSortByField,
+            OktaIdpProvisioningAction,
+            OktaIdpRoutingRuleSortByField,
+            OktaIdpRoutingRuleStatus,
+            OktaIdpStatus,
+            OktaIdpType,
+            OktaObjectType,
+            OktaProfileMappingStatus,
+            OktaSchemaAttributeProfileSourceConfiguration,
+            OktaSchemaAttributeSortByField,
+            OktaSchemaAttributeType,
+            OktaThreatInsightAction,
+            OktaUserSchemaSortByField,
             OlvmBackupScriptFailureHandling,
             OlvmSnapshotConsistencyMandate,
             OlvmVirtualMachinePowerStatus,
@@ -10199,6 +11222,12 @@ namespace RubrikSecurityCloud.Types
             OpenAccessType,
             OpenstackImageMemberStatus,
             OpenstackImageVisibilityType,
+            OpenstackProxyVmPolicyBootMethod,
+            OpenstackProxyVmPolicyDeploymentProjectMode,
+            OpenstackProxyVmPolicyPostOperationAction,
+            OpenstackProxyVmPolicyValidationFindingAttribute,
+            OpenstackProxyVmPolicyValidationFindingStatus,
+            OpenstackProxyVmPolicyValidationReportOverallStatus,
             OperatingSystemType,
             Operation,
             Operator,
@@ -10222,16 +11251,20 @@ namespace RubrikSecurityCloud.Types
             PermissionReportType,
             PermissionsGroup,
             PermissionType,
+            PersonalAccessTokenSortByField,
             Platform,
             PlatformCategory,
             PolarisObjectAuthorizedOperationsEnum,
+            PolarisReportsFilterType,
             PolarisReportViewType,
             PolarisSnappableAuthorizedOperationsEnum,
             PoliciesDetailSortByField,
             PolicyAssignmentType,
             PolicyDetailsSortBy,
+            PolicyEffect,
             PolicyInsight,
             PolicyObjectFilter,
+            PolicyOperator,
             PolicyResourceType,
             PolicyType,
             PolicyViolationCsvColumn,
@@ -10246,6 +11279,7 @@ namespace RubrikSecurityCloud.Types
             PowerPlatformFlowType,
             PrecheckIdentifier,
             PrechecksStatusTypeEnum,
+            PredicateType,
             PrePostScriptFailureHandlingEnum,
             PreSeedState,
             PrincipalFeature,
@@ -10269,6 +11303,7 @@ namespace RubrikSecurityCloud.Types
             ProtectionType,
             ProviderType,
             ProviderTypeV2,
+            ProvisioningMethod,
             ProvisionStatus,
             ProxyProtocol,
             PureStorageProtectionGroupSummarySnapshotConsistencyMandate,
@@ -10276,6 +11311,7 @@ namespace RubrikSecurityCloud.Types
             QmcInitiatorPage,
             QuarantineFilter,
             QuarantineOperationType,
+            QueryArchivalLocationsEncryptionDetailsSortByField,
             QueryFusionComputeMountsFilterField,
             QueryFusionComputeVirtualDisksFilterField,
             QueryType,
@@ -10283,6 +11319,7 @@ namespace RubrikSecurityCloud.Types
             QuiesceTargetTargetType,
             RansomwareResultGroupBy,
             RansomwareResultSortBy,
+            RbacSpecialCase,
             RbsClusterRelation,
             RbsUpgradeStatus,
             RcsConsumptionMetricNameType,
@@ -10324,6 +11361,7 @@ namespace RubrikSecurityCloud.Types
             RecoveryTriggeredFrom,
             RecoveryType,
             RefreshableObjectConnectionStatusType,
+            RefreshHarmfulLifecyclePoliciesStatus,
             RegisteredMode,
             RegistryHiveRoot,
             RegistryValueType,
@@ -10337,6 +11375,7 @@ namespace RubrikSecurityCloud.Types
             RemediationTicketAttachmentType,
             RemediationType,
             ReplicationBidirectionalConnectionStatus,
+            ReplicationCatchupBehavior,
             ReplicationPairConnectionStatus,
             ReplicationPairPauseStatus,
             ReplicationPairsQuerySortByField,
@@ -10353,6 +11392,7 @@ namespace RubrikSecurityCloud.Types
             ReportRoomType,
             ReportTableColumnEnum,
             ReportTemplate,
+            ReportVersionType,
             ResetAfterRemoveType,
             ResolutionStatus,
             ResolutionType,
@@ -10368,12 +11408,15 @@ namespace RubrikSecurityCloud.Types
             RoleType,
             RpoLagLevel,
             RscpUpgradeMode,
+            RscTagFilterField,
+            RscTagSortByFieldEnum,
             RscUpgradeStatusType,
             RubrikCloudVaultType,
             RubrikProduct,
             S3CompatibleSubType,
             SaasAppApiType,
             SaasAppType,
+            SaasAuthenticationMethod,
             SaasConnectionStatus,
             SaasEnvironmentType,
             SaasFeature,
@@ -10401,10 +11444,12 @@ namespace RubrikSecurityCloud.Types
             ScanStatus,
             ScheduleFrequency,
             SchemaFieldType,
+            Scope,
             ScriptErrorAction,
             SddScheduleFrequencyType,
             SearchKeywordType,
             SearchObjectType,
+            SelectedVolumesQuarantineStatus,
             SensitiveDataDiscoveryScope,
             SensitivityLevel,
             SensitivityStatus,
@@ -10437,6 +11482,7 @@ namespace RubrikSecurityCloud.Types
             SlaMigrationStatus,
             SlaMonth,
             SlaObjectType,
+            SlaProtectionStatus,
             SlaPurpose,
             SlaQuerySortByField,
             SlaStatusFilterField,
@@ -10455,6 +11501,7 @@ namespace RubrikSecurityCloud.Types
             SnappableType,
             SnapshotCloudState,
             SnapshotCloudStorageTier,
+            SnapshotComparisonJobStatusFilter,
             SnapshotConsistencyLevel,
             SnapshotCustomization,
             SnapshotFileDownloadSnappableType,
@@ -10487,6 +11534,7 @@ namespace RubrikSecurityCloud.Types
             StorageAccountContainersSortByField,
             StorageAccountSku,
             StorageAccountTier,
+            StorageArrayCertificateSource,
             StorageArrayType,
             StorageLocationPurpose,
             SuccessStatus,
@@ -10498,10 +11546,13 @@ namespace RubrikSecurityCloud.Types
             SupportUserAccessStatus,
             SyslogFacility,
             SyslogSeverity,
+            SystemTagObjectType,
             TableViewType,
             TagConditionKeyPrefix,
             TagConditionOperator,
             TagFilterType,
+            TaggedObjectFilterField,
+            TaggedObjectSortByField,
             TagRuleSlaAssignType,
             TargetEncryptionTypeEnum,
             TargetMappingQueryFilterField,
@@ -10593,6 +11644,7 @@ namespace RubrikSecurityCloud.Types
             VcenterSummaryConflictResolutionAuthz,
             VcenterSummaryV2ConflictResolutionAuthz,
             VcenterUpdateConfigV2ConflictResolutionAuthz,
+            VcfConnectionStatus,
             VendorType,
             VersionStatus,
             ViolationHistoryEventType,
@@ -10631,6 +11683,7 @@ namespace RubrikSecurityCloud.Types
             WorkflowProtectionStatus,
             WorkloadAnomaliesSortBy,
             WorkloadAnomalyCategory,
+            WorkloadGroupByEnum,
             WorkloadLevelHierarchy,
             WorkloadRecoveryStatusV2,
             YaraVersion,
@@ -10664,11 +11717,13 @@ namespace RubrikSecurityCloud.Types
             Unknown,
             AccessMethodDetailsType,
             ActionTypes,
+            ActivitySeriesGroupByInfo,
             AnomalyResultGroupByInfo,
             ApplicationSpecificMetadata,
             AzureSpecificFeatureDetails,
             CdmSnapshotGroupByInfo,
             CloudDirectNasObject,
+            CloudSpecificMissingPermissionUnion,
             ClusterGroupByInfo,
             ClusterMetricGroupByInfo,
             DataLocationClusterInfo,
@@ -10682,6 +11737,8 @@ namespace RubrikSecurityCloud.Types
             MonthlyDaySpecification,
             NestedFilterConfig,
             NfAnomalyResultGroupByInfo,
+            OktaBehaviorDetectionSettingsUnion,
+            OktaGeneralSecuritySettingDetailUnion,
             OnPremAdPrincipalTypeSpecificMetadata,
             PcrImagePullDetails,
             PolarisSnapshotGroupByInfo,
@@ -10710,14 +11767,12 @@ namespace RubrikSecurityCloud.Types
                     "ActiveDirectoryDomainDescendantType",
                     new HashSet<string> {
                     "ActiveDirectoryDomainController",
-                    "ActiveDirectoryDomainDescendantType",
                     }
                 },
                 {
                     "ActiveDirectoryDomainPhysicalChildType",
                     new HashSet<string> {
                     "ActiveDirectoryDomainController",
-                    "ActiveDirectoryDomainPhysicalChildType",
                     }
                 },
                 {
@@ -10738,6 +11793,13 @@ namespace RubrikSecurityCloud.Types
                     "ArchivalEntity",
                     "ArchivalEntityTarget",
                     "ArchivalEntityTargetMapping",
+                    }
+                },
+                {
+                    "ArchivalLocationKeyVaultAssignmentInfo",
+                    new HashSet<string> {
+                    "ArchivalLocationAwsKmsAssignmentInfo",
+                    "ArchivalLocationAzureKeyVaultAssignmentInfo",
                     }
                 },
                 {
@@ -10864,6 +11926,8 @@ namespace RubrikSecurityCloud.Types
                     "InformixInstance",
                     "IrisdbDatabase",
                     "IrisdbInstance",
+                    "K8sPostgresDatabase",
+                    "K8sPostgresDbCluster",
                     "KubernetesCluster",
                     "KubernetesLabel",
                     "KubernetesNamespaceType",
@@ -10926,6 +11990,11 @@ namespace RubrikSecurityCloud.Types
                     "PureStorageArrayV1",
                     "PureStorageProtectionGroupV1",
                     "PureStorageVolumeV1",
+                    "SangforHierarchyAvailabilityZone",
+                    "SangforHierarchyCluster",
+                    "SangforHierarchyDatastore",
+                    "SangforHierarchyHost",
+                    "SangforHierarchyNetwork",
                     "SapHanaDatabase",
                     "SapHanaSystem",
                     "ShareFileset",
@@ -10940,6 +12009,8 @@ namespace RubrikSecurityCloud.Types
                     "VcfaOrg",
                     "VcfaProject",
                     "VcfaRegion",
+                    "VcfFleet",
+                    "VcfInstance",
                     "VolumeGroup",
                     "VsphereBlueprint",
                     "VsphereComputeCluster",
@@ -10974,6 +12045,7 @@ namespace RubrikSecurityCloud.Types
                     "HyperVvirtualMachine",
                     "InformixInstance",
                     "IrisdbInstance",
+                    "K8sPostgresDbCluster",
                     "KubernetesProtectionSet",
                     "KubernetesVirtualMachine",
                     "LinuxFileset",
@@ -11245,9 +12317,12 @@ namespace RubrikSecurityCloud.Types
                     "GcpAlloyDbCluster",
                     "GcpBigQueryDataset",
                     "GcpCloudSqlInstance",
+                    "GcpGcsBucket",
                     "GcpNativeDisk",
                     "GcpNativeGceInstance",
                     "GcpNativeProject",
+                    "GcpSpannerDatabase",
+                    "GcpSpannerInstance",
                     }
                 },
                 {
@@ -11256,8 +12331,11 @@ namespace RubrikSecurityCloud.Types
                     "GcpAlloyDbCluster",
                     "GcpBigQueryDataset",
                     "GcpCloudSqlInstance",
+                    "GcpGcsBucket",
                     "GcpNativeDisk",
                     "GcpNativeGceInstance",
+                    "GcpSpannerDatabase",
+                    "GcpSpannerInstance",
                     }
                 },
                 {
@@ -11266,8 +12344,10 @@ namespace RubrikSecurityCloud.Types
                     "GcpAlloyDbCluster",
                     "GcpBigQueryDataset",
                     "GcpCloudSqlInstance",
+                    "GcpGcsBucket",
                     "GcpNativeDisk",
                     "GcpNativeGceInstance",
+                    "GcpSpannerInstance",
                     }
                 },
                 {
@@ -11346,9 +12426,12 @@ namespace RubrikSecurityCloud.Types
                     "GcpAlloyDbCluster",
                     "GcpBigQueryDataset",
                     "GcpCloudSqlInstance",
+                    "GcpGcsBucket",
                     "GcpNativeDisk",
                     "GcpNativeGceInstance",
                     "GcpNativeProject",
+                    "GcpSpannerDatabase",
+                    "GcpSpannerInstance",
                     "GithubOrganization",
                     "GithubRepository",
                     "GlueIcebergCatalog",
@@ -11381,6 +12464,8 @@ namespace RubrikSecurityCloud.Types
                     "JiraProject",
                     "K8sCluster",
                     "K8sNamespace",
+                    "K8sPostgresDatabase",
+                    "K8sPostgresDbCluster",
                     "KubernetesCluster",
                     "KubernetesLabel",
                     "KubernetesNamespaceType",
@@ -11393,6 +12478,7 @@ namespace RubrikSecurityCloud.Types
                     "M365BackupStorageOrg",
                     "M365BackupStorageSite",
                     "M365ConfigsOrg",
+                    "M365ConfigsWorkload",
                     "ManagedVolume",
                     "ManagedVolumeMount",
                     "MariadbDatabase",
@@ -11469,6 +12555,11 @@ namespace RubrikSecurityCloud.Types
                     "S3TablesIcebergTable",
                     "SalesforceObject",
                     "SalesforceOrganization",
+                    "SangforHierarchyAvailabilityZone",
+                    "SangforHierarchyCluster",
+                    "SangforHierarchyDatastore",
+                    "SangforHierarchyHost",
+                    "SangforHierarchyNetwork",
                     "SapHanaDatabase",
                     "SapHanaSystem",
                     "ShareFileset",
@@ -11483,6 +12574,8 @@ namespace RubrikSecurityCloud.Types
                     "VcfaOrg",
                     "VcfaProject",
                     "VcfaRegion",
+                    "VcfFleet",
+                    "VcfInstance",
                     "VolumeGroup",
                     "VsphereBlueprint",
                     "VsphereBlueprintNew",
@@ -11538,8 +12631,10 @@ namespace RubrikSecurityCloud.Types
                     "GcpAlloyDbCluster",
                     "GcpBigQueryDataset",
                     "GcpCloudSqlInstance",
+                    "GcpGcsBucket",
                     "GcpNativeDisk",
                     "GcpNativeGceInstance",
+                    "GcpSpannerDatabase",
                     "GithubRepository",
                     "GlueIcebergTable",
                     "GoogleWorkspaceSharedDrive",
@@ -11551,6 +12646,7 @@ namespace RubrikSecurityCloud.Types
                     "IrisdbInstance",
                     "JiraProject",
                     "K8sNamespace",
+                    "K8sPostgresDbCluster",
                     "KubernetesProtectionSet",
                     "KubernetesVirtualMachine",
                     "LinuxFileset",
@@ -11559,6 +12655,7 @@ namespace RubrikSecurityCloud.Types
                     "M365BackupStorageOnedrive",
                     "M365BackupStorageOrg",
                     "M365BackupStorageSite",
+                    "M365ConfigsWorkload",
                     "ManagedVolume",
                     "MariadbInstance",
                     "MongoCollectionSet",
@@ -11691,10 +12788,21 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {
+                    "KeyVaultInfo",
+                    new HashSet<string> {
+                    "AwsKmsInfo",
+                    "AzureKeyVaultInfo",
+                    "GcpKmsInfo",
+                    "KeyVaultInfo",
+                    "KmipServerInfo",
+                    }
+                },
+                {
                     "KosmosDiscoverableEntityType",
                     new HashSet<string> {
                     "InformixInstance",
                     "IrisdbInstance",
+                    "K8sPostgresDbCluster",
                     "MariadbInstance",
                     "MysqldbInstance",
                     "PostgreSqlDbCluster",
@@ -11706,6 +12814,8 @@ namespace RubrikSecurityCloud.Types
                     "InformixInstance",
                     "IrisdbDatabase",
                     "IrisdbInstance",
+                    "K8sPostgresDatabase",
+                    "K8sPostgresDbCluster",
                     "MariadbDatabase",
                     "MariadbInstance",
                     "MysqldbDatabase",
@@ -11718,6 +12828,7 @@ namespace RubrikSecurityCloud.Types
                     "KosmosLeafHierarchyObjectType",
                     new HashSet<string> {
                     "IrisdbDatabase",
+                    "K8sPostgresDatabase",
                     "MariadbDatabase",
                     "MysqldbDatabase",
                     "PostgreSqlDatabase",
@@ -11727,6 +12838,7 @@ namespace RubrikSecurityCloud.Types
                     "KosmosParentHierarchyObjectDescendantType",
                     new HashSet<string> {
                     "IrisdbDatabase",
+                    "K8sPostgresDatabase",
                     "KosmosParentHierarchyObjectDescendantType",
                     "MariadbDatabase",
                     "MysqldbDatabase",
@@ -11737,6 +12849,7 @@ namespace RubrikSecurityCloud.Types
                     "KosmosParentHierarchyObjectPhysicalChildType",
                     new HashSet<string> {
                     "IrisdbDatabase",
+                    "K8sPostgresDatabase",
                     "KosmosParentHierarchyObjectPhysicalChildType",
                     "MariadbDatabase",
                     "MysqldbDatabase",
@@ -11748,6 +12861,7 @@ namespace RubrikSecurityCloud.Types
                     new HashSet<string> {
                     "InformixInstance",
                     "IrisdbInstance",
+                    "K8sPostgresDbCluster",
                     "KosmosParentHierarchyObjectType",
                     "MariadbInstance",
                     "MysqldbInstance",
@@ -11759,6 +12873,7 @@ namespace RubrikSecurityCloud.Types
                     new HashSet<string> {
                     "InformixInstance",
                     "IrisdbInstance",
+                    "K8sPostgresDbCluster",
                     "MariadbInstance",
                     "MysqldbInstance",
                     "PostgreSqlDbCluster",
@@ -12481,9 +13596,12 @@ namespace RubrikSecurityCloud.Types
                     "GcpAlloyDbCluster",
                     "GcpBigQueryDataset",
                     "GcpCloudSqlInstance",
+                    "GcpGcsBucket",
                     "GcpNativeDisk",
                     "GcpNativeGceInstance",
                     "GcpNativeProject",
+                    "GcpSpannerDatabase",
+                    "GcpSpannerInstance",
                     "GithubOrganization",
                     "GithubRepository",
                     "GlueIcebergCatalog",
@@ -12505,6 +13623,7 @@ namespace RubrikSecurityCloud.Types
                     "M365BackupStorageOrg",
                     "M365BackupStorageSite",
                     "M365ConfigsOrg",
+                    "M365ConfigsWorkload",
                     "O365Calendar",
                     "O365Group",
                     "O365Mailbox",
@@ -12551,8 +13670,10 @@ namespace RubrikSecurityCloud.Types
                     "GcpAlloyDbCluster",
                     "GcpBigQueryDataset",
                     "GcpCloudSqlInstance",
+                    "GcpGcsBucket",
                     "GcpNativeDisk",
                     "GcpNativeGceInstance",
+                    "GcpSpannerDatabase",
                     "GithubRepository",
                     "GlueIcebergTable",
                     "GoogleWorkspaceSharedDrive",
@@ -12565,6 +13686,7 @@ namespace RubrikSecurityCloud.Types
                     "M365BackupStorageOnedrive",
                     "M365BackupStorageOrg",
                     "M365BackupStorageSite",
+                    "M365ConfigsWorkload",
                     "O365Calendar",
                     "O365Group",
                     "O365Mailbox",
@@ -12596,6 +13718,7 @@ namespace RubrikSecurityCloud.Types
                     "GcpBigQueryDatasetSpecificSnapshot",
                     "GcpNativeCloudSqlSpecificSnapshot",
                     "GcpNativeGceInstanceSpecificSnapshot",
+                    "GcpSpannerDatabaseSpecificSnapshot",
                     "IcebergTableSpecificSnapshot",
                     "O365SiteSpecificSnapshot",
                     "OktaTenantSpecificSnapshot",
@@ -12914,6 +14037,13 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {
+                    "VcfaProjectChildType",
+                    new HashSet<string> {
+                    "VcfaProjectChildType",
+                    "VsphereNamespace",
+                    }
+                },
+                {
                     "VsphereComputeClusterDescendantType",
                     new HashSet<string> {
                     "VsphereDatastore",
@@ -13040,6 +14170,18 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {
+                    "VsphereNamespaceChildType",
+                    new HashSet<string> {
+                    "VsphereVm",
+                    }
+                },
+                {
+                    "VsphereNamespaceDescendantType",
+                    new HashSet<string> {
+                    "VsphereVm",
+                    }
+                },
+                {
                     "VsphereResourcePoolDescendantType",
                     new HashSet<string> {
                     "VsphereDatastore",
@@ -13056,9 +14198,17 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {
+                    "VsphereSupervisorChildType",
+                    new HashSet<string> {
+                    "VsphereNamespace",
+                    "VsphereSupervisorChildType",
+                    }
+                },
+                {
                     "VsphereSupervisorDescendantType",
                     new HashSet<string> {
                     "VsphereNamespace",
+                    "VsphereVm",
                     }
                 },
                 {
@@ -13134,6 +14284,14 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {
+                    "VsphereVcenterSupervisorChildType",
+                    new HashSet<string> {
+                    "VsphereNamespace",
+                    "VsphereSupervisor",
+                    "VsphereVcenterSupervisorChildType",
+                    }
+                },
+                {
                     "VsphereVcenterTagChildType",
                     new HashSet<string> {
                     "VsphereTagCategory",
@@ -13180,9 +14338,27 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {
+                    "ActivityObjectType",
+                    new HashSet<string> {
+                    "ActivitySeriesGroupByInfo",
+                    }
+                },
+                {
                     "ActivitySeverityLevel",
                     new HashSet<string> {
                     "AnomalyResultGroupByInfo",
+                    }
+                },
+                {
+                    "ActivityStatus",
+                    new HashSet<string> {
+                    "ActivitySeriesGroupByInfo",
+                    }
+                },
+                {
+                    "ActivityType",
+                    new HashSet<string> {
+                    "ActivitySeriesGroupByInfo",
                     }
                 },
                 {
@@ -13295,6 +14471,12 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {
+                    "AzureMissingPermissions",
+                    new HashSet<string> {
+                    "CloudSpecificMissingPermissionUnion",
+                    }
+                },
+                {
                     "AzureNativeVirtualMachine",
                     new HashSet<string> {
                     "RecoveryPlanChildWorkload",
@@ -13339,6 +14521,7 @@ namespace RubrikSecurityCloud.Types
                 {
                     "Cluster",
                     new HashSet<string> {
+                    "ActivitySeriesGroupByInfo",
                     "AnomalyResultGroupByInfo",
                     "NfAnomalyResultGroupByInfo",
                     "RansomwareResultGroupByInfo",
@@ -13355,6 +14538,7 @@ namespace RubrikSecurityCloud.Types
                 {
                     "ClusterType",
                     new HashSet<string> {
+                    "ActivitySeriesGroupByInfo",
                     "ClusterGroupByInfo",
                     "SnappableGroupByInfo",
                     }
@@ -13480,6 +14664,12 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {
+                    "GcpMissingPermissions",
+                    new HashSet<string> {
+                    "CloudSpecificMissingPermissionUnion",
+                    }
+                },
+                {
                     "GeneralAction",
                     new HashSet<string> {
                     "ActionTypes",
@@ -13600,6 +14790,36 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {
+                    "OktaBehaviorDetectionAnomalousEventSettings",
+                    new HashSet<string> {
+                    "OktaBehaviorDetectionSettingsUnion",
+                    }
+                },
+                {
+                    "OktaBehaviorDetectionLocationSettings",
+                    new HashSet<string> {
+                    "OktaBehaviorDetectionSettingsUnion",
+                    }
+                },
+                {
+                    "OktaBehaviorDetectionVelocitySettings",
+                    new HashSet<string> {
+                    "OktaBehaviorDetectionSettingsUnion",
+                    }
+                },
+                {
+                    "OktaPrincipalMetadata",
+                    new HashSet<string> {
+                    "IdpSpecificMetadata",
+                    }
+                },
+                {
+                    "OktaThreatInsightDetail",
+                    new HashSet<string> {
+                    "OktaGeneralSecuritySettingDetailUnion",
+                    }
+                },
+                {
                     "OnPremAdPrincipalMetadata",
                     new HashSet<string> {
                     "IdpSpecificMetadata",
@@ -13706,6 +14926,7 @@ namespace RubrikSecurityCloud.Types
                 {
                     "TimeRangeWithUnit",
                     new HashSet<string> {
+                    "ActivitySeriesGroupByInfo",
                     "AnomalyResultGroupByInfo",
                     "CdmSnapshotGroupByInfo",
                     "ClusterGroupByInfo",
@@ -13765,33 +14986,52 @@ namespace RubrikSecurityCloud.Types
         public enum GqlRootFieldName
         {
             Unknown,
+            AwsCloudAccountListKMSKeys,
             GetMountDetails,
             accountId,
             accountResourceDependencyGraph,
             accountSettings,
+            acknowledgeActiveDirectoryForestRestoreFailedHealthChecks,
             acknowledgeClusterNotification,
             activateDataCategory,
             activateDataType,
             activateDocumentAttribute,
             activeCustomAnalyzers,
+            activeDirectoryAsyncRequestStatus,
             activeDirectoryDomain,
             activeDirectoryDomainController,
             activeDirectoryDomainControllers,
             activeDirectoryDomains,
+            activeDirectoryForestCleanRecoverySnapshots,
+            activeDirectoryForestRestoreStatus,
+            activeDirectoryForests,
+            activeDirectoryObjectDiff,
             activeDirectorySearchSnapshots,
+            activeDirectorySnapshotComparisonJobSummary,
+            activeDirectorySnapshotComparisonJobs,
+            activeDirectorySnapshotDiffJobObjects,
+            activeDirectorySnapshotSearch,
             activities,
             activitySeries,
             activitySeriesConnection,
+            activitySeriesGroupByConnection,
+            adForestRestoreChildJobStatuses,
             adGroupMembers,
             adVolumeExports,
             addAdGroupsToHierarchy,
+            addAgentCloudPolicyPacks,
             addAndJoinSmbDomain,
             addAwsAuthenticationServerBasedCloudAccount,
             addAwsIamUserBasedCloudAccount,
+            addAwsKms,
+            addAwsKmsWithCloudAccount,
             addAzureCloudAccount,
             addAzureCloudAccountExocomputeConfigurations,
             addAzureCloudAccountWithoutOauth,
             addAzureDevOpsCloudAccount,
+            addAzureDevOpsCloudAccountWithoutOauth,
+            addAzureKeyVaultKms,
+            addCertificate,
             addCloudDirectGenericS3TenantCredentials,
             addCloudDirectKerberosCredential,
             addCloudDirectSharesToSystem,
@@ -13804,6 +15044,7 @@ namespace RubrikSecurityCloud.Types
             addCrossAccountServiceConsumer,
             addCustomIntelFeed,
             addDb2Instance,
+            addEmailDomainAllowlistEntries,
             addGcpCloudAccountManualAuthProject,
             addGitHubCloudAccount,
             addGlobalCertificate,
@@ -13823,19 +15064,30 @@ namespace RubrikSecurityCloud.Types
             addPostgreSQLDbCluster,
             addRoleAssignments,
             addSapHanaSystem,
+            addSecureAuthAzureKeyVault,
             addStorageArrayV1,
             addStorageArrays,
             addSupportCaseComment,
             addSyslogExportRule,
             addVlan,
             addVmAppConsistentSpecs,
+            agentCloudAgents,
+            agentCloudPolicies,
+            agentCloudPolicy,
+            agentCloudPolicyPacks,
+            agentCloudTools,
             agentDeploymentSetting,
             airGapStatus,
             airUpdateMcpGateway,
             allAWSLatestPermissionsByPermissionsGroup,
+            allAWSOrgsForCloudType,
             allAccountOwners,
             allAccountProducts,
             allAccountsWithExocomputeMappings,
+            allActiveDirectoryDcObjectTypes,
+            allActiveDirectorySnapshotDiffObjectAttributes,
+            allAgentCloudPolicyCategories,
+            allAgentCloudPolicyDrafts,
             allAgentDeploymentSettings,
             allAllowedOrgAdminOperations,
             allArchivalLocationForecasts,
@@ -13846,10 +15098,14 @@ namespace RubrikSecurityCloud.Types
             allAvailabilityZonesByRegionFromAws,
             allAwsCdmVersions,
             allAwsCloudAccountConfigs,
+            allAwsCloudAccountsFeaturesWithExoConfigs,
             allAwsCloudAccountsWithFeatures,
             allAwsExocomputeConfigs,
             allAwsInstanceProfileNames,
+            allAwsNativeLambdaFunctionsByRegionFromAws,
+            allAwsNativeOutposts,
             allAwsNativeRdsExportS3Buckets,
+            allAwsNativeVpcInfoFromSnapshot,
             allAwsPermissionPolicies,
             allAwsRegions,
             allAzureArmTemplatesByFeature,
@@ -13895,6 +15151,7 @@ namespace RubrikSecurityCloud.Types
             allCloudAccounts,
             allCloudDirectShares,
             allCloudDirectSites,
+            allCloudNativeAccountsForCloudType,
             allCloudNativeFileRecoveryEligibleSnapshots,
             allCloudNativeLabelKeys,
             allCloudNativeLabelValues,
@@ -13905,6 +15162,7 @@ namespace RubrikSecurityCloud.Types
             allClusterReplicationTargets,
             allClusterWebCertsAndIpmis,
             allClustersTotpAckStatus,
+            allComplianceTimeSeries,
             allConnectedClusters,
             allCrossAccountClusters,
             allCurrentFeaturePermissionsForCloudAccounts,
@@ -13919,6 +15177,7 @@ namespace RubrikSecurityCloud.Types
             allDhrcScores,
             allDistributionListDigests,
             allDocumentTypes,
+            allEc2DedicatedHostsByRegionFromAws,
             allEc2InstanceTypesByRegionFromAws,
             allEc2KeyPairsByRegionFromAws,
             allEffectiveRbacPermissions,
@@ -13929,8 +15188,11 @@ namespace RubrikSecurityCloud.Types
             allGcpCloudAccountMissingPermissionsForAddition,
             allGcpCloudAccountProjectsByFeature,
             allGcpCloudAccountProjectsForOauth,
+            allGcpNativeBuckets,
+            allGcpNativeCloudSqlInstanceTiers,
             allGcpNativeCompatibleMachineTypes,
             allGcpNativeNetworks,
+            allGcpNativeNetworksByCloudAccountId,
             allGcpNativeProjectsWithAccessibleNetworks,
             allGcpNativeRegions,
             allGcpNativeStoredMachineTypes,
@@ -13949,6 +15211,7 @@ namespace RubrikSecurityCloud.Types
             allLatestFeaturePermissionsForCloudAccounts,
             allLatestPermissionsByPermissionsGroupGcp,
             allLicensedProducts,
+            allLocationArchivalLag,
             allM365OrgOutboundIps,
             allMipLabels,
             allMissingClusters,
@@ -13963,6 +15226,7 @@ namespace RubrikSecurityCloud.Types
             allObjectsAlreadyAssignedToOrgs,
             allOptionGroupsByRegionFromAws,
             allOrgsByIds,
+            allOverlapsForOrgAdminPermissions,
             allPendingActions,
             allPolicyCategories,
             allPolicyFilterTypes,
@@ -13978,16 +15242,17 @@ namespace RubrikSecurityCloud.Types
             allRcvMigrationInfo,
             allRcvPrivateEndpointConnections,
             allReclaimableClusterStats,
+            allRehydratedLocationsOnCdm,
             allRemediationTypes,
             allReportTemplatesByCategories,
             allResourceGroupsFromAzure,
             allResourceSpecs,
+            allRscReportConfigs,
             allRvcLsOvaDetails,
             allRvcSsOvaDetails,
             allS3BucketsDetailsFromAws,
             allS3BucketsFromAws,
             allSecurityFeatureSupportedObjectTypes,
-            allSecurityFeaturesStatuses,
             allSecurityPolicies,
             allSharepointSiteExclusions,
             allSlaSummariesByIds,
@@ -14002,6 +15267,7 @@ namespace RubrikSecurityCloud.Types
             allTargetMappings,
             allTopRiskPolicySummaries,
             allUnmanagedObjectsSupportedTypes,
+            allUserDevices,
             allUserFiles,
             allUsersOnAccount,
             allUsersOnAccountConnection,
@@ -14036,7 +15302,9 @@ namespace RubrikSecurityCloud.Types
             applicationResources,
             approveRcvPrivateEndpoint,
             approveTprRequest,
+            archivalBandwidthStats,
             archivalEntities,
+            archivalLocationEncryptionDetails,
             archivalLocationForecastRefreshStatus,
             archivalLocationsForFailoverGroup,
             archivalMigration,
@@ -14045,11 +15313,14 @@ namespace RubrikSecurityCloud.Types
             archivalStorageUsage,
             archiveCrawl,
             archiveK8sCluster,
+            areClusterAlertsPaused,
             areMultiGeoBackupsEnabled,
             assignCloudAccountToCluster,
             assignCloudDirectCopySchedule,
             assignMssqlSlaDomainProperties,
             assignMssqlSlaDomainPropertiesAsync,
+            assignObjectsToTag,
+            assignObjectsToTags,
             assignRetentionSLAToSnappables,
             assignRetentionSLAToSnapshots,
             assignSla,
@@ -14065,9 +15336,12 @@ namespace RubrikSecurityCloud.Types
             awsCloudAccountsMigrateInitiate,
             awsExocomputeClusterConnect,
             awsExocomputeGetClusterConnectionInfo,
+            awsExocomputeKmsMappingStatus,
+            awsKmsRegions,
             awsMarketplaceSubscriptionInfo,
             awsNativeAccount,
             awsNativeAccounts,
+            awsNativeCidrMappings,
             awsNativeDynamoDbTable,
             awsNativeDynamoDbTablePointInTimeRestoreWindow,
             awsNativeEbsVolume,
@@ -14080,10 +15354,14 @@ namespace RubrikSecurityCloud.Types
             awsNativeRdsInstance,
             awsNativeRdsInstances,
             awsNativeRdsPointInTimeRestoreWindow,
+            awsNativeRegions,
             awsNativeRoot,
             awsNativeS3Bucket,
+            awsNativeValidateVpcForRecovery,
+            awsOrgEnabledFeatures,
             awsPermissionDiff,
             awsRegionDetails,
+            awsTriggerCftStatusPolling,
             awsTrustPolicy,
             awsValidatePermissions,
             azureAdDirectories,
@@ -14096,7 +15374,9 @@ namespace RubrikSecurityCloud.Types
             azureCloudAccountTenant,
             azureCloudAccountTenantWithExoConfigs,
             azureClusterStorageAccountRedundancy,
+            azureDevOpsCheckIfAuthenticationMechanismValidForOrg,
             azureDevOpsConnectionStatusSummary,
+            azureDevOpsDevCollabSnapshotsByRepository,
             azureDevOpsOrganization,
             azureDevOpsOrganizations,
             azureDevOpsProject,
@@ -14138,6 +15418,7 @@ namespace RubrikSecurityCloud.Types
             azurePostgresFlexibleServers,
             azureRegions,
             azureResourceGroups,
+            azureSetRubrikCustomerAppForAzureDevops,
             azureSqlDatabase,
             azureSqlDatabaseDbPointInTimeRestoreWindowFromAzure,
             azureSqlDatabaseServer,
@@ -14177,10 +15458,12 @@ namespace RubrikSecurityCloud.Types
             batchOnDemandBackupHypervVm,
             batchQuarantineOperations,
             batchQuarantineSnapshot,
+            batchRefreshDomains,
             batchReleaseFromQuarantineSnapshot,
             batchSupportedAwsRdsDatabaseInstanceClasses,
             batchTriggerExocomputeHealthCheck,
             beginManagedVolumeSnapshot,
+            brandLogo,
             browseCalendar,
             browseContacts,
             browseFolder,
@@ -14193,6 +15476,7 @@ namespace RubrikSecurityCloud.Types
             browseTasks,
             browseTeamsChannels,
             browseTeamsDrive,
+            bulkAddKmipServer,
             bulkAddNasShares,
             bulkCreateFilesetTemplates,
             bulkCreateFilesets,
@@ -14216,6 +15500,7 @@ namespace RubrikSecurityCloud.Types
             bulkRegisterHost,
             bulkRegisterHostAsync,
             bulkRegisterSecondaryHosts,
+            bulkRotateClusterEncryptionKey,
             bulkTierExistingSnapshots,
             bulkUpdateExchangeDag,
             bulkUpdateFilesetTemplate,
@@ -14235,6 +15520,7 @@ namespace RubrikSecurityCloud.Types
             bulkUpdateSupportTunnel,
             bulkUpdateSystemConfig,
             canIgnoreClusterRemovalPrechecks,
+            cancelActiveDirectoryForestRestore,
             cancelActivitySeries,
             cancelDownloadPackage,
             cancelScheduledUpgrade,
@@ -14252,7 +15538,12 @@ namespace RubrikSecurityCloud.Types
             cdmInventorySubHierarchyRoot,
             cdmMssqlLogShippingTarget,
             cdmMssqlLogShippingTargets,
+            cdmRbacMigrationStatuses,
+            cdmRolesForMigration,
+            cdmSSOGroupsForMigration,
+            cdmUsersForMigration,
             cdmVersionCheck,
+            certificateAuthoritySettings,
             certificateInfo,
             certificateSigningRequest,
             certificateSigningRequests,
@@ -14346,6 +15637,7 @@ namespace RubrikSecurityCloud.Types
             clusterNtpServers,
             clusterOperationJobProgress,
             clusterProxy,
+            clusterRcvLocations,
             clusterRefs,
             clusterRegistrationProductInfo,
             clusterReportMigrationCount,
@@ -14357,6 +15649,7 @@ namespace RubrikSecurityCloud.Types
             clusterVlans,
             clusterWebSignedCertificate,
             clusterWithUpgradesInfo,
+            cnpArchivalGroupsEncryptionDetails,
             compareAzureAdObjectAttributes,
             completeAzureAdAppSetup,
             completeAzureAdAppUpdate,
@@ -14370,6 +15663,7 @@ namespace RubrikSecurityCloud.Types
             configResourcePropertyValues,
             configResources,
             configureDb2Restore,
+            configureLogExport,
             configureSapHanaRestore,
             configuredGroupMembers,
             confirmPartUpload,
@@ -14382,6 +15676,7 @@ namespace RubrikSecurityCloud.Types
             createActiveDirectoryDownloadFilesJob,
             createActiveDirectoryLiveMount,
             createActiveDirectoryUnmount,
+            createAgentCloudPolicies,
             createAutomatedRestoreMysqldbInstance,
             createAutomaticAwsTargetMapping,
             createAutomaticAzureTargetMapping,
@@ -14400,8 +15695,11 @@ namespace RubrikSecurityCloud.Types
             createCloudNativeApplication,
             createCloudNativeAwsStorageSetting,
             createCloudNativeAzureStorageSetting,
+            createCloudNativeGcpStorageSetting,
             createCloudNativeLabelRule,
+            createCloudNativeRcvAwsStorageSetting,
             createCloudNativeRcvAzureStorageSetting,
+            createCloudNativeRcvGcpStorageSetting,
             createCloudNativeTagRule,
             createCrossAccountPair,
             createCrossAccountRegOauthPayload,
@@ -14443,7 +15741,6 @@ namespace RubrikSecurityCloud.Types
             createOnDemandDb2Backup,
             createOnDemandExchangeBackup,
             createOnDemandGlueIcebergTableBackup,
-            createOnDemandMongoDatabaseBackup,
             createOnDemandMongoDatabaseBackupV2,
             createOnDemandMssqlBackup,
             createOnDemandMysqldbInstanceSnapshot,
@@ -14454,13 +15751,19 @@ namespace RubrikSecurityCloud.Types
             createOnDemandSapHanaStorageSnapshot,
             createOnDemandVolumeGroupBackup,
             createOpsManagerManagedMongoSourceOnDemandSnapshot,
+            createOrGetKmsAzureAppId,
             createOraclePdbRestore,
             createOrg,
             createOrgSwitchSession,
+            createPasskey,
+            createPolarisReport,
             createPolicy,
             createPureStorageProtectionGroupSnapshot,
             createRcsReaderTarget,
             createRcsTarget,
+            createRcvAwsLocationsFromTemplate,
+            createRcvAwsReaderTarget,
+            createRcvGcpReaderTarget,
             createRcvLocationsFromTemplate,
             createRcvPrivateEndpointApprovalRequest,
             createRecoveryPlanV2,
@@ -14468,6 +15771,8 @@ namespace RubrikSecurityCloud.Types
             createRecoverySpecs,
             createReplicationPair,
             createRole,
+            createRscTag,
+            createS3Bucket,
             createS3CompatibleReaderTarget,
             createS3CompatibleTarget,
             createSapHanaSystemRefresh,
@@ -14487,12 +15792,12 @@ namespace RubrikSecurityCloud.Types
             createVrm,
             createVsphereAdvancedTag,
             createVsphereVcenter,
-            createWebhook,
             createWebhookV2,
             crossAccountPairs,
             crowdStrikeIngestionStatus,
             crowdstrikeAlertActivitySummary,
             crowdstrikeCaseActivitySummary,
+            csrKeyConfig,
             currentIpAddress,
             currentOrg,
             currentOrgAuthDomainConfig,
@@ -14501,10 +15806,13 @@ namespace RubrikSecurityCloud.Types
             customAnalyzer,
             customReports,
             customTprPolicies,
+            customerRcvZonesDetailsList,
             dailyViolationsSummary,
             dashboardSummary,
             dataAccessStats,
             dataDiscoveryObjectsCount,
+            dataLocationsPerKmipServer,
+            dataLocationsPerKmsKeyVault,
             dataPreview,
             dataProtectionCoverageSummary,
             databaseLogReportForCluster,
@@ -14522,16 +15830,23 @@ namespace RubrikSecurityCloud.Types
             deactivateCustomAnalyzer,
             deactivateDataType,
             deactivateDocumentAttribute,
+            deactivateOthersPat,
+            deactivateOwnPat,
             deactivatePolicy,
             decryptExportUrl,
             deleteAdGroupsFromHierarchy,
+            deleteAgentCloudPolicies,
             deleteAllOracleDatabaseSnapshots,
+            deleteAwsDataCenterKeyBasedCloudAccount,
             deleteAwsExocomputeConfigs,
             deleteAzureAdDirectory,
             deleteAzureCloudAccount,
             deleteAzureCloudAccountExocomputeConfigurations,
             deleteAzureCloudAccountWithoutOauth,
+            deleteAzureDataCenterCloudAccount,
             deleteAzureDevOpsCloudAccount,
+            deleteAzureDevOpsCloudAccountWithoutOauth,
+            deleteBrandLogo,
             deleteCephSetting,
             deleteCertificate,
             deleteCloudDirectCopySchedule,
@@ -14569,6 +15884,8 @@ namespace RubrikSecurityCloud.Types
             deleteK8sCluster,
             deleteK8sProtectionSet,
             deleteK8sVmMount,
+            deleteKmipServer,
+            deleteKmsInstance,
             deleteLdapPrincipals,
             deleteLogShipping,
             deleteManagedVolume,
@@ -14590,12 +15907,14 @@ namespace RubrikSecurityCloud.Types
             deleteO365ServiceAccount,
             deleteOracleMount,
             deleteOrg,
+            deletePasskey,
             deletePostgreSQLDbCluster,
             deletePostgreSQLDbClusterLiveMount,
             deleteRecoveryPlansV2,
             deleteRecoveryScheduleV2,
             deleteReplicationPair,
             deleteRole,
+            deleteRscTag,
             deleteSapHanaDbSnapshot,
             deleteSapHanaSystem,
             deleteScheduledReport,
@@ -14604,6 +15923,7 @@ namespace RubrikSecurityCloud.Types
             deleteSmbDomain,
             deleteSnapshotsOfObjects,
             deleteSnapshotsOfUnmanagedObjects,
+            deleteSsoGroupsFromAccount,
             deleteStorageArrays,
             deleteSyslogExportRule,
             deleteTarget,
@@ -14613,11 +15933,11 @@ namespace RubrikSecurityCloud.Types
             deleteTotpConfigs,
             deleteTprPolicy,
             deleteUnmanagedSnapshots,
+            deleteUserDevice,
             deleteUsersFromAccount,
             deleteVolumeGroupMount,
             deleteVsphereAdvancedTag,
             deleteVsphereLiveMount,
-            deleteWebhook,
             deleteWebhookV2,
             denyTprRequests,
             deploymentVersion,
@@ -14626,8 +15946,10 @@ namespace RubrikSecurityCloud.Types
             devOpsCloudAccountListCurrentPermissions,
             devOpsCloudAccountListLatestPermissions,
             devOpsObjectStatsSummary,
+            devOpsObjectsWithClosestSnapshot,
             devOpsProtectedObjectCountSummary,
             diffFmd,
+            disableEmailDomainAllowlist,
             disableReplicationPause,
             disableSupportUserAccess,
             disableTarget,
@@ -14642,11 +15964,11 @@ namespace RubrikSecurityCloud.Types
             distributionListDigest,
             documentTypesDetails,
             doesAzureNativeResourceGroupExist,
+            doesEmailDomainAllowlistEntryExist,
             downloadActiveDirectorySnapshotFromLocation,
             downloadAnchorResources,
             downloadAnomalyDetailsCsv,
             downloadApplicationResources,
-            downloadAuditLogCsvAsync,
             downloadCdmTprConfigurationAsync,
             downloadCdmUpgradesPdf,
             downloadConfigRecoveryReport,
@@ -14655,6 +15977,7 @@ namespace RubrikSecurityCloud.Types
             downloadDb2SnapshotsForPointInTimeRecovery,
             downloadExchangeSnapshot,
             downloadExchangeSnapshotV2,
+            downloadFile,
             downloadFilesFromFusionComputeSnapshot,
             downloadFilesManagedVolumeSnapshotFromArchivalLocation,
             downloadFilesNutanixSnapshot,
@@ -14705,10 +16028,17 @@ namespace RubrikSecurityCloud.Types
             downloadVolumeGroupSnapshotFromLocation,
             downloadVsphereVirtualMachineFiles,
             downloadedVersionList,
+            ec2InstanceTypesFromAwsByAz,
             edgeWindowsToolLink,
+            editPasskey,
+            editUserDevice,
+            effectiveGpo,
+            effectiveSessionTimeouts,
             eligibleAccountsForMigrationToAwsOrg,
+            emailDomainAllowlistConfig,
             enableAutomaticFmdUpload,
             enableDisableAppConsistency,
+            enableEmailDomainAllowlist,
             enableIntegration,
             enableO365SharePoint,
             enableO365Teams,
@@ -14721,6 +16051,7 @@ namespace RubrikSecurityCloud.Types
             entityInsights,
             escalateSupportCaseWithComment,
             eventSeriesOfWorkloadGroup,
+            eventSeriesPermissionInfo,
             exchangeDag,
             exchangeDags,
             exchangeDatabase,
@@ -14774,6 +16105,7 @@ namespace RubrikSecurityCloud.Types
             failoverHaPolicy,
             featurePermissionForDataCenterRoleBasedArchival,
             federatedLoginStatus,
+            fetchedCdmRbacConfigSummaryStats,
             fileSchemaResults,
             fileSummariesCount,
             filesetDownloadSnapshotFiles,
@@ -14787,9 +16119,12 @@ namespace RubrikSecurityCloud.Types
             filesetSnapshotFiles,
             filesetTemplate,
             filesetTemplates,
+            filesetTemplatesByFids,
             finalizeAwsCloudAccountDeletion,
             finalizeAwsCloudAccountProtection,
             finishArchivalMigration,
+            forceDeleteCloudAccount,
+            forceDeleteCloudAccountEligibility,
             fusionComputeCluster,
             fusionComputeClusters,
             fusionComputeClustersAndHosts,
@@ -14814,22 +16149,30 @@ namespace RubrikSecurityCloud.Types
             fusionComputeVmRequestStatus,
             fusionComputeVrm,
             fusionComputeVrms,
+            gcpBigQueryDataset,
+            gcpBigQueryDatasetPointInTimeRecoveryWindow,
+            gcpBigQueryDatasets,
             gcpBulkSetCloudAccountProperties,
             gcpCloudAccountAddManualAuthProject,
             gcpCloudAccountAddProjects,
             gcpCloudAccountDeleteProjectsV2,
             gcpCloudAccountGetProject,
+            gcpCloudAccountGrantedPermissionsGroups,
             gcpCloudAccountOauthComplete,
             gcpCloudAccountOauthInitiate,
             gcpCloudAccountUpgradeProjects,
             gcpCloudSqlInstance,
             gcpCloudSqlInstances,
             gcpExocomputeConfigs,
+            gcpExocomputePrivateContainerRegistry,
             gcpGetDefaultCredentialsServiceAccount,
             gcpGetResourceSetupTemplate,
+            gcpListAllProjectsForOauth,
             gcpNativeDisk,
             gcpNativeDisks,
             gcpNativeExcludeDisksFromInstanceSnapshot,
+            gcpNativeExportBigQueryDataset,
+            gcpNativeExportCloudSqlInstance,
             gcpNativeExportDisk,
             gcpNativeExportGceInstance,
             gcpNativeGceInstance,
@@ -14837,10 +16180,13 @@ namespace RubrikSecurityCloud.Types
             gcpNativeProject,
             gcpNativeProjects,
             gcpNativeRefreshProjects,
+            gcpNativeRestoreBigQueryDataset,
+            gcpNativeRestoreCloudSqlInstance,
             gcpNativeRestoreGceInstance,
             gcpNativeRoot,
             gcpNativeStoredDiskLocations,
             gcpSetDefaultServiceAccountJwtConfig,
+            generateAzureDevOpsOnboardingScript,
             generateCdmTotpSecret,
             generateCloudDirectTaskReport,
             generateClusterRegistrationToken,
@@ -14848,6 +16194,7 @@ namespace RubrikSecurityCloud.Types
             generateCsr,
             generateFilesetBackupReport,
             generateK8sManifest,
+            generateNasMigrationReport,
             generatePresignedUrlForDownload,
             generatePresignedUrlForPartUpload,
             generatePreviewMessageForWebhookTemplate,
@@ -14855,10 +16202,14 @@ namespace RubrikSecurityCloud.Types
             generateSupportBundle,
             generateTotpSecret,
             geoLocationList,
+            getAdForestTransitionAccountSetting,
             getAllRolesInOrgConnection,
+            getAwsCustomerOrg,
+            getAwsSecretRegionEnabledState,
             getCdmReleaseDetailsForClusterFromSupportPortal,
             getCdmReleaseDetailsForVersionFromSupportPortal,
             getCdmReleaseDetailsFromSupportPortal,
+            getCloudAccountsMissingPermissions,
             getCloudObjectsCountByRegion,
             getDownloadUrl,
             getGroupCountByCdmClusterStatus,
@@ -14886,17 +16237,21 @@ namespace RubrikSecurityCloud.Types
             globalFileSearch,
             globalLockoutConfig,
             globalMfaSetting,
+            globalObjectLocations,
             globalSearchResults,
             globalSlaFilterConnection,
             globalSlaStatuses,
             glueIcebergInventoryStats,
             glueIcebergTable,
+            gpoAlertDetails,
+            gpoSettingsChangeData,
             groupsInCurrentAndDescendantOrganization,
             guestCredentials,
             guestCredentialsV2,
             haPolicies,
             harmfulLifecyclePolicies,
             hasAccessToO365Objects,
+            hasAnyInventoryItems,
             hasIdpConfigured,
             hasRelicAzureAdSnapshot,
             healthCheckErrorReport,
@@ -14965,6 +16320,7 @@ namespace RubrikSecurityCloud.Types
             isCloudClusterDiskUpgradeAvailable,
             isCloudDirectSharePathValid,
             isCloudNativeFileRecoveryFeasible,
+            isEmailAllowedByDomainAllowlist,
             isIdPSetupComplete,
             isIdentitySecurityRoleAssignmentComplete,
             isIpmiEnabled,
@@ -14994,6 +16350,10 @@ namespace RubrikSecurityCloud.Types
             k8sNamespaces,
             k8sProtectionSetSnapshots,
             k8sSnapshotInfo,
+            keyIdsInAwsKms,
+            keyNamesInAzureKeyVault,
+            keyVersionsForKeyNameInAzureKeyVault,
+            kmsInstances,
             knowledgeBaseArticle,
             kubernetesCluster,
             kubernetesClusters,
@@ -15014,11 +16374,12 @@ namespace RubrikSecurityCloud.Types
             linuxRbsBulkInstall,
             listAccessGrantingIdentities,
             listAllUploadRecords,
+            listAwsOrgChildren,
             listCertificateUsagesForCloudAccount,
-            listCidrsForComputeSetting,
             listDataAccessIdentities,
             listDiffFilesForSnapshot,
             listLinkedEntitiesForGpo,
+            listNasAutomigrationTasks,
             listO365Apps,
             lockCyberRecovery,
             lockUsersByAdmin,
@@ -15043,6 +16404,7 @@ namespace RubrikSecurityCloud.Types
             managedVolumeInventoryStats,
             managedVolumeLiveMounts,
             managedVolumes,
+            mandatoryTotpGracePeriod,
             mapAzureCloudAccountExocomputeSubscription,
             mapAzureCloudAccountToPersistentStorageLocation,
             mapCloudAccountExocomputeAccount,
@@ -15116,6 +16478,7 @@ namespace RubrikSecurityCloud.Types
             newestSnapshotForCloudDirectObject,
             nfAnomalyResults,
             nfAnomalyResultsGrouped,
+            nodeKeyRotation,
             nodeRemovalCancelPermission,
             nodeToReplace,
             nodeTunnelStatuses,
@@ -15186,6 +16549,19 @@ namespace RubrikSecurityCloud.Types
             objectTagKeys,
             objectTagValues,
             objectTypeAccessSummary,
+            oktaApplicationSchemas,
+            oktaAuthenticators,
+            oktaBehaviorDetections,
+            oktaConfigurationRules,
+            oktaConfigurationSettings,
+            oktaDeviceAssurancePolicies,
+            oktaDeviceAssurancePolicyConditions,
+            oktaGeneralSecuritySettings,
+            oktaGroupSchemas,
+            oktaIdentityProviders,
+            oktaIdpRoutingRules,
+            oktaSchemaAttributes,
+            oktaUserSchemas,
             oldestSnapshotForCloudDirectObject,
             oracleAcoExampleDownloadLink,
             oracleAcoParameters,
@@ -15214,6 +16590,7 @@ namespace RubrikSecurityCloud.Types
             passkeyConfig,
             passkeyInfo,
             passwordComplexityPolicy,
+            patConfigurations,
             patchAwsAuthenticationServerBasedCloudAccount,
             patchAwsIamUserBasedCloudAccount,
             patchDb2Database,
@@ -15225,11 +16602,15 @@ namespace RubrikSecurityCloud.Types
             patchOpsManagerManagedMongoSource,
             patchPostgreSQLDbCluster,
             patchSapHanaSystem,
+            pauseClusterAlerts,
             pauseResumeArchivalUploadJob,
             pauseSla,
             pauseTarget,
             pausedObjects,
             pendingAction,
+            permissionVersionDescriptions,
+            personalAccessToken,
+            personalAccessTokens,
             phoenixRolloutProgress,
             physicalHost,
             physicalHosts,
@@ -15237,6 +16618,9 @@ namespace RubrikSecurityCloud.Types
             pitRestoreMysqlInstance,
             pitRestorePostgreSQLDbCluster,
             polarisInventorySubHierarchyRoot,
+            polarisReportConfig,
+            polarisReportSchema,
+            polarisReportTableIntrospection,
             polarisSnapshot,
             policies,
             policiesMaxLastEvaluatedAt,
@@ -15258,10 +16642,13 @@ namespace RubrikSecurityCloud.Types
             postgreSQLDbClusters,
             postgresDbClusterAsyncRequestStatus,
             postgresDbClusterLiveMounts,
+            powerPlatformApps,
+            powerPlatformFlows,
             prechecksStatus,
             prechecksStatusWithNextJobInfo,
             prepareAwsCloudAccountDeletion,
             prepareFeatureUpdateForAwsCloudAccount,
+            preprocessArchivalEnablement,
             principalApiPermissions,
             principalAttributes,
             principalCountsSummaries,
@@ -15279,11 +16666,13 @@ namespace RubrikSecurityCloud.Types
             privilegedPrincipalSummaries,
             processedRansomwareInvestigationWorkloadCount,
             productDocumentation,
+            promoteHostPostForestRestore,
             promoteReaderTarget,
             protectedObjectsConnection,
             protectedVolumesCount,
             protectionSummaryV2,
             provisionCloudDirectCloudVm,
+            provisionCloudDirectContainer,
             pureStorageArrayV1,
             pureStorageArraysV1,
             pureStorageProtectionGroupQuiesceCandidates,
@@ -15307,7 +16696,10 @@ namespace RubrikSecurityCloud.Types
             rcsArchivalLocationsConsumptionStats,
             rcvAccountEntitlement,
             rcvAzureBliMigrationDetails,
+            rcvCustomerSpecificString,
+            rcvRegions,
             rdsInstanceDetailsFromAws,
+            readerRcvOwnerEncryptionKey,
             recoverCloudCluster,
             recoverCloudDirectMultiPaths,
             recoverCloudDirectNasShare,
@@ -15333,6 +16725,7 @@ namespace RubrikSecurityCloud.Types
             refreshDomain,
             refreshFusionComputeVrm,
             refreshGlobalManagerConnectivityStatus,
+            refreshHarmfulLifecyclePolicies,
             refreshHost,
             refreshHypervScvmm,
             refreshHypervServer,
@@ -15358,10 +16751,14 @@ namespace RubrikSecurityCloud.Types
             registerHypervScvmm,
             registerNasSystem,
             registerProductInterest,
+            rekeyArchivalLocationMasterKeyWithAwsKmsKey,
+            rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey,
             releasePersistentExoclusters,
+            removeAgentCloudPolicyPacks,
             removeCdmCluster,
             removeClusterNodes,
             removeDisk,
+            removeEmailDomainAllowlistEntries,
             removeInventoryWorkloads,
             removeLdapIntegration,
             removeNodeForReplacement,
@@ -15373,17 +16770,22 @@ namespace RubrikSecurityCloud.Types
             removedNodeDetails,
             reopenSupportCase,
             replaceClusterNode,
+            replicatedObjects,
             replicationIncomingStats,
             replicationNetworkThrottleBypass,
             replicationNetworkThrottleBypassById,
             replicationOutgoingStats,
             replicationPairs,
+            reportChartData,
             reportData,
             reportObjects,
+            reportSchema,
+            reportTableData,
             requestPersistentExocluster,
             requestPureStorageProtectionGroupForceFullSnapshot,
             reseedLogShippingSecondary,
             resetAllOrgUsersPasswords,
+            resetPasskeys,
             resetTypeOfRemovalJob,
             resetUsersPasswordsWithUserIds,
             resizeDisk,
@@ -15391,6 +16793,7 @@ namespace RubrikSecurityCloud.Types
             resolveAnomaly,
             resolveVolumeGroupsConflict,
             resourceGroups,
+            restoreActiveDirectoryForest,
             restoreActiveDirectoryForestV2,
             restoreActiveDirectoryObjects,
             restoreAzureAdObjectsWithPasswords,
@@ -15424,11 +16827,17 @@ namespace RubrikSecurityCloud.Types
             roleTemplates,
             rotateServiceAccountSecret,
             rscPermsToCdmInfo,
+            rscTagById,
+            rscTagUniqueness,
+            rscTags,
             rscpUpgradeStatus,
+            runActiveDirectoryForestRestoreFailedHealthChecks,
+            runCertificateRotationPrechecks,
             runCustomAnalyzer,
             rvcDeploymentToolLink,
             s3BucketStateForRecovery,
             s3TablesIcebergInventoryStats,
+            s3TablesIcebergTable,
             saasAppCascadingImpact,
             saasAppOrganizations,
             saasWorkloadMetadataTypes,
@@ -15441,6 +16850,7 @@ namespace RubrikSecurityCloud.Types
             sapHanaRecoverableRanges,
             sapHanaSystem,
             sapHanaSystems,
+            scheduleBulkCertRotation,
             scheduleUpgradeBatchJob,
             scheduledReport,
             scheduledReports,
@@ -15464,9 +16874,12 @@ namespace RubrikSecurityCloud.Types
             sensitiveDataSummary,
             sensitiveFileDetails,
             serviceAccounts,
+            serviceProviderMetadataFields,
             sessionInactivityTimeoutInSeconds,
+            setAdForestTransitionAccountSetting,
             setAnalyzerRisks,
             setAzureCloudAccountCustomerAppCredentials,
+            setBrandLogo,
             setBundleApprovalStatus,
             setCephSettings,
             setCloudDirectGlobalSmbSettings,
@@ -15478,6 +16891,7 @@ namespace RubrikSecurityCloud.Types
             setCoordinatorLabels,
             setCustomerTags,
             setDatastoreFreespaceThresholds,
+            setFederatedLoginStatus,
             setGcpExocomputeConfigs,
             setHostRbsNetworkLimit,
             setIpWhitelistEnabled,
@@ -15488,14 +16902,18 @@ namespace RubrikSecurityCloud.Types
             setMissingClusterStatus,
             setO365ServiceAccount,
             setObjectBackupWindows,
+            setObjectsTagsAssignment,
+            setPasskeyConfig,
             setPasswordComplexityPolicy,
             setPrivateContainerRegistry,
             setSelfServeRollingUpgrade,
             setSsoCertificate,
+            setTempServiceProvider,
             setTotpConfig,
             setUpgradeType,
             setUserLevelTotpEnforcement,
             setUserSessionManagementConfig,
+            setUserSetting,
             setWebSignedCertificate,
             setWorkloadAlertSetting,
             setupAzureO365Exocompute,
@@ -15555,6 +16973,7 @@ namespace RubrikSecurityCloud.Types
             sqlServerSetupScriptsBulk,
             ssmDocumentForEc2,
             ssoGroupAlreadyExists,
+            startActiveDirectorySnapshotComparison,
             startAwsExocomputeDisableJob,
             startAwsNativeAccountDisableJob,
             startAwsNativeEc2InstanceSnapshotsJob,
@@ -15580,10 +16999,12 @@ namespace RubrikSecurityCloud.Types
             startExportAzureSqlDatabaseDbJob,
             startExportAzureSqlManagedInstanceDbJob,
             startExportRdsInstanceJob,
+            startFetchCdmRbacConfigJob,
             startGitHubAppSetup,
             startInPlaceDataMasking,
             startK8sDiagnosticsJob,
             startK8sVmMountJob,
+            startMigrateCdmRbacConfigJob,
             startMssqlLogShippingApplyLogsJob,
             startPeriodicUpgradePrechecksOnDemandJob,
             startRecoverAzureNativeStorageAccountJob,
@@ -15606,7 +17027,6 @@ namespace RubrikSecurityCloud.Types
             startUpgradeBatchJob,
             startVolumeGroupMount,
             staticRoutes,
-            stopJobInstance,
             stopJobInstanceFromEventSeries,
             submitTprRequest,
             supportBundle,
@@ -15619,8 +17039,10 @@ namespace RubrikSecurityCloud.Types
             supportUserAccesses,
             supportedAzureAdRegions,
             switchProductToOnboardingMode,
+            syncRotateClusterEncryptionKey,
             syslogExportRules,
             tableFilters,
+            taggedObjectsByTagId,
             takeCloudDirectSnapshot,
             takeManagedVolumeOnDemandSnapshot,
             takeMssqlLogBackup,
@@ -15640,7 +17062,6 @@ namespace RubrikSecurityCloud.Types
             terminateArchivalMigration,
             testExistingWebhook,
             testSyslogExportRule,
-            testWebhook,
             threatAnalyticsEnablement,
             threatFeeds,
             threatHuntDetail,
@@ -15673,9 +17094,15 @@ namespace RubrikSecurityCloud.Types
             triggerCloudComputeConnectivityCheck,
             triggerExocomputeHealthCheck,
             triggerRansomwareDetection,
+            triggerRcvGrsCustomFailover,
             tunnelStatus,
             unassignCloudDirectCopySchedule,
+            unassignObjectsFromTag,
             unconfigureSapHanaRestore,
+            unifiedActiveDirectoryDomain,
+            unifiedActiveDirectoryDomainControllers,
+            unifiedActiveDirectoryDomains,
+            unifiedActiveDirectoryForests,
             unifiedUnregisteredDomainControllers,
             uninstallGitHubApp,
             uninstallIoFilter,
@@ -15687,8 +17114,10 @@ namespace RubrikSecurityCloud.Types
             unmapAzurePersistentStorageSubscription,
             unmapCloudAccountExocomputeAccount,
             unmountDisk,
+            unpauseClusterAlerts,
             updateAccountOwner,
             updateAdGroup,
+            updateAgentCloudPolicies,
             updateAgentDeploymentSetting,
             updateAgentDeploymentSettingInBatch,
             updateAgentDeploymentSettingInBatchNew,
@@ -15701,17 +17130,20 @@ namespace RubrikSecurityCloud.Types
             updateAwsCloudAccountFeature,
             updateAwsExocomputeConfigs,
             updateAwsIamPair,
+            updateAwsKms,
             updateAwsTarget,
             updateAzureAccount,
             updateAzureCloudAccount,
             updateAzureClusterStorageAccountRedundancy,
             updateAzureDevOpsCloudAccount,
+            updateAzureKeyVaultKms,
             updateAzureTarget,
             updateBackupThrottleSetting,
             updateBackupTriggerForWorkloads,
             updateBadDiskLedStatus,
             updateCdmUser,
             updateCertificate,
+            updateCertificateAuthoritySettings,
             updateCertificateHost,
             updateCertificateUsagesForCloudAccount,
             updateCloudDirectCopySchedule,
@@ -15720,9 +17152,12 @@ namespace RubrikSecurityCloud.Types
             updateCloudNativeAwsStorageSetting,
             updateCloudNativeAzureStorageSetting,
             updateCloudNativeCustomerSettings,
+            updateCloudNativeGcpStorageSetting,
             updateCloudNativeIndexingStatus,
             updateCloudNativeLabelRule,
+            updateCloudNativeRcvAwsStorageSetting,
             updateCloudNativeRcvAzureStorageSetting,
+            updateCloudNativeRcvGcpStorageSetting,
             updateCloudNativeRootThreatMonitoringEnablement,
             updateCloudNativeTagRule,
             updateClusterDefaultAddress,
@@ -15740,6 +17175,7 @@ namespace RubrikSecurityCloud.Types
             updateDistributionListDigest,
             updateDnsServersAndSearchDomains,
             updateDocumentType,
+            updateEmailDomainAllowlistEntry,
             updateEncryptionKeyForRcvMigration,
             updateEventDigest,
             updateFailoverCluster,
@@ -15768,12 +17204,13 @@ namespace RubrikSecurityCloud.Types
             updateIpWhitelistEntry,
             updateK8sCluster,
             updateK8sProtectionSet,
+            updateKmipServer,
             updateLambdaSettings,
             updateLdapIntegration,
             updateLockoutConfig,
-            updateManagedIdentities,
             updateManagedIdentitiesAsync,
             updateManagedVolume,
+            updateManualKmsMapping,
             updateManualTargetMapping,
             updateMssqlDefaultProperties,
             updateMssqlLogShippingConfiguration,
@@ -15791,6 +17228,8 @@ namespace RubrikSecurityCloud.Types
             updateOracleDataGuardGroup,
             updateOrg,
             updateOrgSecurityPolicy,
+            updatePatConfigurations,
+            updatePolarisReport,
             updatePolicy,
             updatePredefinedDataType,
             updatePreviewerClusterConfig,
@@ -15800,14 +17239,18 @@ namespace RubrikSecurityCloud.Types
             updatePureStorageProtectionGroupQuiesceTargets,
             updatePureStorageProtectionGroupVolumeExclusions,
             updateRcsAutomaticTargetMapping,
+            updateRcvAzureChildCnpLocation,
             updateRcvPrivateEndpoint,
             updateRcvTarget,
+            updateReaderLocationMasterKeyWithAzureKeyVaultKey,
+            updateReaderLocationMasterKeyWithOwnerLocationKey,
             updateRecoveryPlanV2,
             updateRecoveryScheduleV2,
             updateReplicationNetworkThrottleBypass,
             updateReplicationTarget,
             updateRole,
             updateRoleAssignments,
+            updateRscTag,
             updateS3CompatibleTarget,
             updateScheduledReport,
             updateSecurityPolicy,
@@ -15842,6 +17285,7 @@ namespace RubrikSecurityCloud.Types
             upgradeAzureCloudAccount,
             upgradeAzureCloudAccountPermissionsWithoutOauth,
             upgradeAzureDevOpsCloudAccount,
+            upgradeAzureDevOpsCloudAccountWithoutOauth,
             upgradeCdmManagedTarget,
             upgradeGcpCloudAccountPermissionsWithoutOauth,
             upgradeIoFilter,
@@ -15906,20 +17350,27 @@ namespace RubrikSecurityCloud.Types
             vSphereVmWithProvisionOnInfrastructure,
             validateAdForestTransition,
             validateAndCreateAwsCloudAccount,
+            validateAndCreateAwsOrganization,
             validateAndInitiateAwsOutpostAccount,
             validateAndSaveCustomerKmsInfo,
             validateAwsNativeDynamoDbTableNameForRecovery,
             validateAwsNativeRdsClusterNameForExport,
             validateAwsNativeRdsInstanceNameForExport,
             validateAzureCloudAccountExocomputeConfigurations,
+            validateAzureDevOpsProjectName,
+            validateAzureDevOpsRepositoryName,
             validateAzureNativeSqlDatabaseDbNameForExport,
             validateAzureNativeSqlManagedInstanceDbNameForExport,
             validateBackupLocationUsableForAzureDevOps,
             validateBulkThreatHunt,
+            validateCertificate,
             validateClusterLicenseCapacity,
             validateCreateAwsClusterInput,
             validateCreateAzureClusterInput,
+            validateGcpPcrServiceAccount,
+            validateGitHubRepositoryName,
             validateIocEntry,
+            validateKmsConnection,
             validateOracleAcoFile,
             validateOracleDatabaseBackups,
             validateOrgName,
@@ -15934,6 +17385,7 @@ namespace RubrikSecurityCloud.Types
             vcdVappVms,
             vcdVapps,
             vcenterAsyncRequestStatus,
+            verifyKmsName,
             verifySlaWithReplicationToCluster,
             verifyTotp,
             violationsCategorySummary,
@@ -15988,6 +17440,7 @@ namespace RubrikSecurityCloud.Types
             workloadAlertSetting,
             workloadAnomalies,
             workloadForeverId,
+            workloadGroupByAtSpecifiedTime,
             workloadsProtectionDetails,
         }
 
@@ -15998,6 +17451,14 @@ namespace RubrikSecurityCloud.Types
             GqlRootFieldName rootField)
         {
             var lookupDict = new Dictionary<GqlRootFieldName, RscOp> {
+                {
+                    GqlRootFieldName.AwsCloudAccountListKMSKeys,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAws",
+                        cmdletSwitchName: "CloudAccountListKMSKeys",
+                        gqlRootFieldName: "AwsCloudAccountListKMSKeys"
+                    )
+                },
                 {
                     GqlRootFieldName.GetMountDetails,
                     new RscOp(
@@ -16028,6 +17489,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryAccount",
                         cmdletSwitchName: "Settings",
                         gqlRootFieldName: "accountSettings"
+                    )
+                },
+                {
+                    GqlRootFieldName.acknowledgeActiveDirectoryForestRestoreFailedHealthChecks,
+                    new RscOp(
+                        cmdletName: "New-RscMutationActiveDirectory",
+                        cmdletSwitchName: "AcknowledgeForestRestoreFailedHealthChecks",
+                        gqlRootFieldName: "acknowledgeActiveDirectoryForestRestoreFailedHealthChecks"
                     )
                 },
                 {
@@ -16071,6 +17540,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.activeDirectoryAsyncRequestStatus,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "AsyncRequestStatus",
+                        gqlRootFieldName: "activeDirectoryAsyncRequestStatus"
+                    )
+                },
+                {
                     GqlRootFieldName.activeDirectoryDomain,
                     new RscOp(
                         cmdletName: "New-RscQueryActiveDirectory",
@@ -16103,11 +17580,75 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.activeDirectoryForestCleanRecoverySnapshots,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "ForestCleanRecoverySnapshots",
+                        gqlRootFieldName: "activeDirectoryForestCleanRecoverySnapshots"
+                    )
+                },
+                {
+                    GqlRootFieldName.activeDirectoryForestRestoreStatus,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "ForestRestoreStatus",
+                        gqlRootFieldName: "activeDirectoryForestRestoreStatus"
+                    )
+                },
+                {
+                    GqlRootFieldName.activeDirectoryForests,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "Forests",
+                        gqlRootFieldName: "activeDirectoryForests"
+                    )
+                },
+                {
+                    GqlRootFieldName.activeDirectoryObjectDiff,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "ObjectDiff",
+                        gqlRootFieldName: "activeDirectoryObjectDiff"
+                    )
+                },
+                {
                     GqlRootFieldName.activeDirectorySearchSnapshots,
                     new RscOp(
                         cmdletName: "New-RscQueryActiveDirectory",
                         cmdletSwitchName: "SearchSnapshots",
                         gqlRootFieldName: "activeDirectorySearchSnapshots"
+                    )
+                },
+                {
+                    GqlRootFieldName.activeDirectorySnapshotComparisonJobSummary,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "SnapshotComparisonJobSummary",
+                        gqlRootFieldName: "activeDirectorySnapshotComparisonJobSummary"
+                    )
+                },
+                {
+                    GqlRootFieldName.activeDirectorySnapshotComparisonJobs,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "SnapshotComparisonJobs",
+                        gqlRootFieldName: "activeDirectorySnapshotComparisonJobs"
+                    )
+                },
+                {
+                    GqlRootFieldName.activeDirectorySnapshotDiffJobObjects,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "SnapshotDiffJobObjects",
+                        gqlRootFieldName: "activeDirectorySnapshotDiffJobObjects"
+                    )
+                },
+                {
+                    GqlRootFieldName.activeDirectorySnapshotSearch,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "SnapshotSearch",
+                        gqlRootFieldName: "activeDirectorySnapshotSearch"
                     )
                 },
                 {
@@ -16135,6 +17676,22 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.activitySeriesGroupByConnection,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActivitySeries",
+                        cmdletSwitchName: "GroupByList",
+                        gqlRootFieldName: "activitySeriesGroupByConnection"
+                    )
+                },
+                {
+                    GqlRootFieldName.adForestRestoreChildJobStatuses,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "AdForestRestoreChildJobStatuses",
+                        gqlRootFieldName: "adForestRestoreChildJobStatuses"
+                    )
+                },
+                {
                     GqlRootFieldName.adGroupMembers,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -16159,6 +17716,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.addAgentCloudPolicyPacks,
+                    new RscOp(
+                        cmdletName: "New-RscMutationPolicy",
+                        cmdletSwitchName: "AddAgentCloudPolicyPacks",
+                        gqlRootFieldName: "addAgentCloudPolicyPacks"
+                    )
+                },
+                {
                     GqlRootFieldName.addAndJoinSmbDomain,
                     new RscOp(
                         cmdletName: "New-RscMutationSmb",
@@ -16180,6 +17745,22 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationAws",
                         cmdletSwitchName: "AddIamUserBasedCloudAccount",
                         gqlRootFieldName: "addAwsIamUserBasedCloudAccount"
+                    )
+                },
+                {
+                    GqlRootFieldName.addAwsKms,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAws",
+                        cmdletSwitchName: "AddKms",
+                        gqlRootFieldName: "addAwsKms"
+                    )
+                },
+                {
+                    GqlRootFieldName.addAwsKmsWithCloudAccount,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAws",
+                        cmdletSwitchName: "AddKmsWithCloudAccount",
+                        gqlRootFieldName: "addAwsKmsWithCloudAccount"
                     )
                 },
                 {
@@ -16212,6 +17793,30 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationAzure",
                         cmdletSwitchName: "AddDevOpsCloudAccount",
                         gqlRootFieldName: "addAzureDevOpsCloudAccount"
+                    )
+                },
+                {
+                    GqlRootFieldName.addAzureDevOpsCloudAccountWithoutOauth,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAzure",
+                        cmdletSwitchName: "AddDevOpsCloudAccountWithoutOauth",
+                        gqlRootFieldName: "addAzureDevOpsCloudAccountWithoutOauth"
+                    )
+                },
+                {
+                    GqlRootFieldName.addAzureKeyVaultKms,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAzure",
+                        cmdletSwitchName: "AddKeyVaultKms",
+                        gqlRootFieldName: "addAzureKeyVaultKms"
+                    )
+                },
+                {
+                    GqlRootFieldName.addCertificate,
+                    new RscOp(
+                        cmdletName: "New-RscMutationCertificate",
+                        cmdletSwitchName: "Add",
+                        gqlRootFieldName: "addCertificate"
                     )
                 },
                 {
@@ -16308,6 +17913,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationDb2",
                         cmdletSwitchName: "AddInstance",
                         gqlRootFieldName: "addDb2Instance"
+                    )
+                },
+                {
+                    GqlRootFieldName.addEmailDomainAllowlistEntries,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "AddEmailDomainAllowlistEntries",
+                        gqlRootFieldName: "addEmailDomainAllowlistEntries"
                     )
                 },
                 {
@@ -16463,6 +18076,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.addSecureAuthAzureKeyVault,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAzure",
+                        cmdletSwitchName: "AddSecureAuthKeyVault",
+                        gqlRootFieldName: "addSecureAuthAzureKeyVault"
+                    )
+                },
+                {
                     GqlRootFieldName.addStorageArrayV1,
                     new RscOp(
                         cmdletName: "New-RscMutationStorageArray",
@@ -16511,6 +18132,46 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.agentCloudAgents,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "AgentCloudAgents",
+                        gqlRootFieldName: "agentCloudAgents"
+                    )
+                },
+                {
+                    GqlRootFieldName.agentCloudPolicies,
+                    new RscOp(
+                        cmdletName: "New-RscQueryPolicy",
+                        cmdletSwitchName: "AgentCloudPolicies",
+                        gqlRootFieldName: "agentCloudPolicies"
+                    )
+                },
+                {
+                    GqlRootFieldName.agentCloudPolicy,
+                    new RscOp(
+                        cmdletName: "New-RscQueryPolicy",
+                        cmdletSwitchName: "AgentCloudPolicy",
+                        gqlRootFieldName: "agentCloudPolicy"
+                    )
+                },
+                {
+                    GqlRootFieldName.agentCloudPolicyPacks,
+                    new RscOp(
+                        cmdletName: "New-RscQueryPolicy",
+                        cmdletSwitchName: "AgentCloudPolicyPacks",
+                        gqlRootFieldName: "agentCloudPolicyPacks"
+                    )
+                },
+                {
+                    GqlRootFieldName.agentCloudTools,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "AgentCloudTools",
+                        gqlRootFieldName: "agentCloudTools"
+                    )
+                },
+                {
                     GqlRootFieldName.agentDeploymentSetting,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -16543,6 +18204,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.allAWSOrgsForCloudType,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAws",
+                        cmdletSwitchName: "OrgsForCloudType",
+                        gqlRootFieldName: "allAWSOrgsForCloudType"
+                    )
+                },
+                {
                     GqlRootFieldName.allAccountOwners,
                     new RscOp(
                         cmdletName: "New-RscQueryAccount",
@@ -16564,6 +18233,38 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryCloudAccount",
                         cmdletSwitchName: "WithExocomputeMappings",
                         gqlRootFieldName: "allAccountsWithExocomputeMappings"
+                    )
+                },
+                {
+                    GqlRootFieldName.allActiveDirectoryDcObjectTypes,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "DcObjectTypes",
+                        gqlRootFieldName: "allActiveDirectoryDcObjectTypes"
+                    )
+                },
+                {
+                    GqlRootFieldName.allActiveDirectorySnapshotDiffObjectAttributes,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "SnapshotDiffObjectAttributes",
+                        gqlRootFieldName: "allActiveDirectorySnapshotDiffObjectAttributes"
+                    )
+                },
+                {
+                    GqlRootFieldName.allAgentCloudPolicyCategories,
+                    new RscOp(
+                        cmdletName: "New-RscQueryPolicy",
+                        cmdletSwitchName: "AgentCloudPolicyCategories",
+                        gqlRootFieldName: "allAgentCloudPolicyCategories"
+                    )
+                },
+                {
+                    GqlRootFieldName.allAgentCloudPolicyDrafts,
+                    new RscOp(
+                        cmdletName: "New-RscQueryPolicy",
+                        cmdletSwitchName: "AgentCloudPolicyDrafts",
+                        gqlRootFieldName: "allAgentCloudPolicyDrafts"
                     )
                 },
                 {
@@ -16647,6 +18348,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.allAwsCloudAccountsFeaturesWithExoConfigs,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAws",
+                        cmdletSwitchName: "CloudAccountsFeaturesWithExoConfigs",
+                        gqlRootFieldName: "allAwsCloudAccountsFeaturesWithExoConfigs"
+                    )
+                },
+                {
                     GqlRootFieldName.allAwsCloudAccountsWithFeatures,
                     new RscOp(
                         cmdletName: "New-RscQueryAws",
@@ -16671,11 +18380,35 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.allAwsNativeLambdaFunctionsByRegionFromAws,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAwsNative",
+                        cmdletSwitchName: "LambdaFunctionsByRegionFromAws",
+                        gqlRootFieldName: "allAwsNativeLambdaFunctionsByRegionFromAws"
+                    )
+                },
+                {
+                    GqlRootFieldName.allAwsNativeOutposts,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAwsNative",
+                        cmdletSwitchName: "Outposts",
+                        gqlRootFieldName: "allAwsNativeOutposts"
+                    )
+                },
+                {
                     GqlRootFieldName.allAwsNativeRdsExportS3Buckets,
                     new RscOp(
                         cmdletName: "New-RscQueryAwsNative",
                         cmdletSwitchName: "RdsExportS3Buckets",
                         gqlRootFieldName: "allAwsNativeRdsExportS3Buckets"
+                    )
+                },
+                {
+                    GqlRootFieldName.allAwsNativeVpcInfoFromSnapshot,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAwsNative",
+                        cmdletSwitchName: "VpcInfoFromSnapshot",
+                        gqlRootFieldName: "allAwsNativeVpcInfoFromSnapshot"
                     )
                 },
                 {
@@ -17039,6 +18772,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.allCloudNativeAccountsForCloudType,
+                    new RscOp(
+                        cmdletName: "New-RscQueryCloudNative",
+                        cmdletSwitchName: "AccountsForCloudType",
+                        gqlRootFieldName: "allCloudNativeAccountsForCloudType"
+                    )
+                },
+                {
                     GqlRootFieldName.allCloudNativeFileRecoveryEligibleSnapshots,
                     new RscOp(
                         cmdletName: "New-RscQueryCloudNative",
@@ -17116,6 +18857,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryCluster",
                         cmdletSwitchName: "TotpAckStatus",
                         gqlRootFieldName: "allClustersTotpAckStatus"
+                    )
+                },
+                {
+                    GqlRootFieldName.allComplianceTimeSeries,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "ComplianceTimeSeries",
+                        gqlRootFieldName: "allComplianceTimeSeries"
                     )
                 },
                 {
@@ -17231,6 +18980,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.allEc2DedicatedHostsByRegionFromAws,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAws",
+                        cmdletSwitchName: "Ec2DedicatedHostsByRegion",
+                        gqlRootFieldName: "allEc2DedicatedHostsByRegionFromAws"
+                    )
+                },
+                {
                     GqlRootFieldName.allEc2InstanceTypesByRegionFromAws,
                     new RscOp(
                         cmdletName: "New-RscQueryAws",
@@ -17311,6 +19068,22 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.allGcpNativeBuckets,
+                    new RscOp(
+                        cmdletName: "New-RscQueryGcp",
+                        cmdletSwitchName: "NativeBuckets",
+                        gqlRootFieldName: "allGcpNativeBuckets"
+                    )
+                },
+                {
+                    GqlRootFieldName.allGcpNativeCloudSqlInstanceTiers,
+                    new RscOp(
+                        cmdletName: "New-RscQueryGcp",
+                        cmdletSwitchName: "NativeCloudSqlInstanceTiers",
+                        gqlRootFieldName: "allGcpNativeCloudSqlInstanceTiers"
+                    )
+                },
+                {
                     GqlRootFieldName.allGcpNativeCompatibleMachineTypes,
                     new RscOp(
                         cmdletName: "New-RscQueryGcp",
@@ -17324,6 +19097,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryGcp",
                         cmdletSwitchName: "NativeNetworks",
                         gqlRootFieldName: "allGcpNativeNetworks"
+                    )
+                },
+                {
+                    GqlRootFieldName.allGcpNativeNetworksByCloudAccountId,
+                    new RscOp(
+                        cmdletName: "New-RscQueryGcp",
+                        cmdletSwitchName: "NativeNetworksByCloudAccountId",
+                        gqlRootFieldName: "allGcpNativeNetworksByCloudAccountId"
                     )
                 },
                 {
@@ -17471,6 +19252,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.allLocationArchivalLag,
+                    new RscOp(
+                        cmdletName: "New-RscQueryArchival",
+                        cmdletSwitchName: "LocationLag",
+                        gqlRootFieldName: "allLocationArchivalLag"
+                    )
+                },
+                {
                     GqlRootFieldName.allM365OrgOutboundIps,
                     new RscOp(
                         cmdletName: "New-RscQueryM365",
@@ -17580,6 +19369,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "OrgsByIds",
                         gqlRootFieldName: "allOrgsByIds"
+                    )
+                },
+                {
+                    GqlRootFieldName.allOverlapsForOrgAdminPermissions,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OverlapsForOrgAdminPermissions",
+                        gqlRootFieldName: "allOverlapsForOrgAdminPermissions"
                     )
                 },
                 {
@@ -17703,6 +19500,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.allRehydratedLocationsOnCdm,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "RehydratedLocationsOnCdm",
+                        gqlRootFieldName: "allRehydratedLocationsOnCdm"
+                    )
+                },
+                {
                     GqlRootFieldName.allRemediationTypes,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -17732,6 +19537,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "ResourceSpecs",
                         gqlRootFieldName: "allResourceSpecs"
+                    )
+                },
+                {
+                    GqlRootFieldName.allRscReportConfigs,
+                    new RscOp(
+                        cmdletName: "New-RscQueryReport",
+                        cmdletSwitchName: "RscConfigs",
+                        gqlRootFieldName: "allRscReportConfigs"
                     )
                 },
                 {
@@ -17772,14 +19585,6 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "SecurityFeatureSupportedObjectTypes",
                         gqlRootFieldName: "allSecurityFeatureSupportedObjectTypes"
-                    )
-                },
-                {
-                    GqlRootFieldName.allSecurityFeaturesStatuses,
-                    new RscOp(
-                        cmdletName: "New-RscQueryMisc",
-                        cmdletSwitchName: "SecurityFeaturesStatuses",
-                        gqlRootFieldName: "allSecurityFeaturesStatuses"
                     )
                 },
                 {
@@ -17892,6 +19697,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "UnmanagedObjectsSupportedTypes",
                         gqlRootFieldName: "allUnmanagedObjectsSupportedTypes"
+                    )
+                },
+                {
+                    GqlRootFieldName.allUserDevices,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "UserDevices",
+                        gqlRootFieldName: "allUserDevices"
                     )
                 },
                 {
@@ -18167,11 +19980,27 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.archivalBandwidthStats,
+                    new RscOp(
+                        cmdletName: "New-RscQueryArchival",
+                        cmdletSwitchName: "BandwidthStats",
+                        gqlRootFieldName: "archivalBandwidthStats"
+                    )
+                },
+                {
                     GqlRootFieldName.archivalEntities,
                     new RscOp(
                         cmdletName: "New-RscQueryArchival",
                         cmdletSwitchName: "Entities",
                         gqlRootFieldName: "archivalEntities"
+                    )
+                },
+                {
+                    GqlRootFieldName.archivalLocationEncryptionDetails,
+                    new RscOp(
+                        cmdletName: "New-RscQueryArchival",
+                        cmdletSwitchName: "LocationEncryptionDetails",
+                        gqlRootFieldName: "archivalLocationEncryptionDetails"
                     )
                 },
                 {
@@ -18239,6 +20068,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.areClusterAlertsPaused,
+                    new RscOp(
+                        cmdletName: "New-RscQueryCluster",
+                        cmdletSwitchName: "AreClusterAlertsPaused",
+                        gqlRootFieldName: "areClusterAlertsPaused"
+                    )
+                },
+                {
                     GqlRootFieldName.areMultiGeoBackupsEnabled,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -18276,6 +20113,22 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationMssql",
                         cmdletSwitchName: "AssignSlaDomainPropertiesAsync",
                         gqlRootFieldName: "assignMssqlSlaDomainPropertiesAsync"
+                    )
+                },
+                {
+                    GqlRootFieldName.assignObjectsToTag,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "AssignObjectsToTag",
+                        gqlRootFieldName: "assignObjectsToTag"
+                    )
+                },
+                {
+                    GqlRootFieldName.assignObjectsToTags,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "AssignObjectsToTags",
+                        gqlRootFieldName: "assignObjectsToTags"
                     )
                 },
                 {
@@ -18399,6 +20252,22 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.awsExocomputeKmsMappingStatus,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAws",
+                        cmdletSwitchName: "ExocomputeKmsMappingStatus",
+                        gqlRootFieldName: "awsExocomputeKmsMappingStatus"
+                    )
+                },
+                {
+                    GqlRootFieldName.awsKmsRegions,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAws",
+                        cmdletSwitchName: "KmsRegions",
+                        gqlRootFieldName: "awsKmsRegions"
+                    )
+                },
+                {
                     GqlRootFieldName.awsMarketplaceSubscriptionInfo,
                     new RscOp(
                         cmdletName: "New-RscQueryAws",
@@ -18420,6 +20289,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryAwsNative",
                         cmdletSwitchName: "Accounts",
                         gqlRootFieldName: "awsNativeAccounts"
+                    )
+                },
+                {
+                    GqlRootFieldName.awsNativeCidrMappings,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAwsNative",
+                        cmdletSwitchName: "CidrMappings",
+                        gqlRootFieldName: "awsNativeCidrMappings"
                     )
                 },
                 {
@@ -18519,6 +20396,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.awsNativeRegions,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAwsNative",
+                        cmdletSwitchName: "Regions",
+                        gqlRootFieldName: "awsNativeRegions"
+                    )
+                },
+                {
                     GqlRootFieldName.awsNativeRoot,
                     new RscOp(
                         cmdletName: "New-RscQueryAwsNative",
@@ -18535,6 +20420,22 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.awsNativeValidateVpcForRecovery,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAwsNative",
+                        cmdletSwitchName: "ValidateVpcForRecovery",
+                        gqlRootFieldName: "awsNativeValidateVpcForRecovery"
+                    )
+                },
+                {
+                    GqlRootFieldName.awsOrgEnabledFeatures,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAws",
+                        cmdletSwitchName: "OrgEnabledFeatures",
+                        gqlRootFieldName: "awsOrgEnabledFeatures"
+                    )
+                },
+                {
                     GqlRootFieldName.awsPermissionDiff,
                     new RscOp(
                         cmdletName: "New-RscQueryAws",
@@ -18548,6 +20449,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryAws",
                         cmdletSwitchName: "RegionDetails",
                         gqlRootFieldName: "awsRegionDetails"
+                    )
+                },
+                {
+                    GqlRootFieldName.awsTriggerCftStatusPolling,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAws",
+                        cmdletSwitchName: "TriggerCftStatusPolling",
+                        gqlRootFieldName: "awsTriggerCftStatusPolling"
                     )
                 },
                 {
@@ -18647,11 +20556,27 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.azureDevOpsCheckIfAuthenticationMechanismValidForOrg,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAzure",
+                        cmdletSwitchName: "DevOpsCheckIfAuthenticationMechanismValidForOrg",
+                        gqlRootFieldName: "azureDevOpsCheckIfAuthenticationMechanismValidForOrg"
+                    )
+                },
+                {
                     GqlRootFieldName.azureDevOpsConnectionStatusSummary,
                     new RscOp(
                         cmdletName: "New-RscQueryAzure",
                         cmdletSwitchName: "DevOpsConnectionStatusSummary",
                         gqlRootFieldName: "azureDevOpsConnectionStatusSummary"
+                    )
+                },
+                {
+                    GqlRootFieldName.azureDevOpsDevCollabSnapshotsByRepository,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAzure",
+                        cmdletSwitchName: "DevOpsDevCollabSnapshotsByRepository",
+                        gqlRootFieldName: "azureDevOpsDevCollabSnapshotsByRepository"
                     )
                 },
                 {
@@ -18983,6 +20908,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.azureSetRubrikCustomerAppForAzureDevops,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAzure",
+                        cmdletSwitchName: "SetRubrikCustomerAppForAzureDevops",
+                        gqlRootFieldName: "azureSetRubrikCustomerAppForAzureDevops"
+                    )
+                },
+                {
                     GqlRootFieldName.azureSqlDatabase,
                     new RscOp(
                         cmdletName: "New-RscQueryAzure",
@@ -19295,6 +21228,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.batchRefreshDomains,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "BatchRefreshDomains",
+                        gqlRootFieldName: "batchRefreshDomains"
+                    )
+                },
+                {
                     GqlRootFieldName.batchReleaseFromQuarantineSnapshot,
                     new RscOp(
                         cmdletName: "New-RscMutationSnapshot",
@@ -19324,6 +21265,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationManagedVolume",
                         cmdletSwitchName: "BeginSnapshot",
                         gqlRootFieldName: "beginManagedVolumeSnapshot"
+                    )
+                },
+                {
+                    GqlRootFieldName.brandLogo,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "BrandLogo",
+                        gqlRootFieldName: "brandLogo"
                     )
                 },
                 {
@@ -19420,6 +21369,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "BrowseTeamsDrive",
                         gqlRootFieldName: "browseTeamsDrive"
+                    )
+                },
+                {
+                    GqlRootFieldName.bulkAddKmipServer,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "BulkAddKmipServer",
+                        gqlRootFieldName: "bulkAddKmipServer"
                     )
                 },
                 {
@@ -19607,6 +21564,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.bulkRotateClusterEncryptionKey,
+                    new RscOp(
+                        cmdletName: "New-RscMutationCluster",
+                        cmdletSwitchName: "BulkRotateClusterEncryptionKey",
+                        gqlRootFieldName: "bulkRotateClusterEncryptionKey"
+                    )
+                },
+                {
                     GqlRootFieldName.bulkTierExistingSnapshots,
                     new RscOp(
                         cmdletName: "New-RscMutationSnapshot",
@@ -19759,6 +21724,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.cancelActiveDirectoryForestRestore,
+                    new RscOp(
+                        cmdletName: "New-RscMutationActiveDirectory",
+                        cmdletSwitchName: "CancelForestRestore",
+                        gqlRootFieldName: "cancelActiveDirectoryForestRestore"
+                    )
+                },
+                {
                     GqlRootFieldName.cancelActivitySeries,
                     new RscOp(
                         cmdletName: "New-RscMutationActivitySeries",
@@ -19895,11 +21868,51 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.cdmRbacMigrationStatuses,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "CdmRbacMigrationStatuses",
+                        gqlRootFieldName: "cdmRbacMigrationStatuses"
+                    )
+                },
+                {
+                    GqlRootFieldName.cdmRolesForMigration,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "CdmRolesForMigration",
+                        gqlRootFieldName: "cdmRolesForMigration"
+                    )
+                },
+                {
+                    GqlRootFieldName.cdmSSOGroupsForMigration,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "CdmSSOGroupsForMigration",
+                        gqlRootFieldName: "cdmSSOGroupsForMigration"
+                    )
+                },
+                {
+                    GqlRootFieldName.cdmUsersForMigration,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "CdmUsersForMigration",
+                        gqlRootFieldName: "cdmUsersForMigration"
+                    )
+                },
+                {
                     GqlRootFieldName.cdmVersionCheck,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "CdmVersionCheck",
                         gqlRootFieldName: "cdmVersionCheck"
+                    )
+                },
+                {
+                    GqlRootFieldName.certificateAuthoritySettings,
+                    new RscOp(
+                        cmdletName: "New-RscQueryCertificate",
+                        cmdletSwitchName: "AuthoritySettings",
+                        gqlRootFieldName: "certificateAuthoritySettings"
                     )
                 },
                 {
@@ -20647,6 +22660,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.clusterRcvLocations,
+                    new RscOp(
+                        cmdletName: "New-RscQueryRcv",
+                        cmdletSwitchName: "ClusterLocations",
+                        gqlRootFieldName: "clusterRcvLocations"
+                    )
+                },
+                {
                     GqlRootFieldName.clusterRefs,
                     new RscOp(
                         cmdletName: "New-RscQueryCluster",
@@ -20732,6 +22753,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryCluster",
                         cmdletSwitchName: "WithUpgradesInfo",
                         gqlRootFieldName: "clusterWithUpgradesInfo"
+                    )
+                },
+                {
+                    GqlRootFieldName.cnpArchivalGroupsEncryptionDetails,
+                    new RscOp(
+                        cmdletName: "New-RscQueryArchival",
+                        cmdletSwitchName: "CnpGroupsEncryptionDetails",
+                        gqlRootFieldName: "cnpArchivalGroupsEncryptionDetails"
                     )
                 },
                 {
@@ -20839,6 +22868,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.configureLogExport,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "ConfigureLogExport",
+                        gqlRootFieldName: "configureLogExport"
+                    )
+                },
+                {
                     GqlRootFieldName.configureSapHanaRestore,
                     new RscOp(
                         cmdletName: "New-RscMutationSapHana",
@@ -20932,6 +22969,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationActiveDirectory",
                         cmdletSwitchName: "CreateUnmount",
                         gqlRootFieldName: "createActiveDirectoryUnmount"
+                    )
+                },
+                {
+                    GqlRootFieldName.createAgentCloudPolicies,
+                    new RscOp(
+                        cmdletName: "New-RscMutationPolicy",
+                        cmdletSwitchName: "CreateAgentCloudPolicies",
+                        gqlRootFieldName: "createAgentCloudPolicies"
                     )
                 },
                 {
@@ -21079,6 +23124,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.createCloudNativeGcpStorageSetting,
+                    new RscOp(
+                        cmdletName: "New-RscMutationCloudNative",
+                        cmdletSwitchName: "CreateGcpStorageSetting",
+                        gqlRootFieldName: "createCloudNativeGcpStorageSetting"
+                    )
+                },
+                {
                     GqlRootFieldName.createCloudNativeLabelRule,
                     new RscOp(
                         cmdletName: "New-RscMutationCloudNative",
@@ -21087,11 +23140,27 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.createCloudNativeRcvAwsStorageSetting,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAws",
+                        cmdletSwitchName: "CreateCloudNativeRcvStorageSetting",
+                        gqlRootFieldName: "createCloudNativeRcvAwsStorageSetting"
+                    )
+                },
+                {
                     GqlRootFieldName.createCloudNativeRcvAzureStorageSetting,
                     new RscOp(
                         cmdletName: "New-RscMutationAzure",
                         cmdletSwitchName: "CreateCloudNativeRcvStorageSetting",
                         gqlRootFieldName: "createCloudNativeRcvAzureStorageSetting"
+                    )
+                },
+                {
+                    GqlRootFieldName.createCloudNativeRcvGcpStorageSetting,
+                    new RscOp(
+                        cmdletName: "New-RscMutationCloudNative",
+                        cmdletSwitchName: "CreateRcvGcpStorageSetting",
+                        gqlRootFieldName: "createCloudNativeRcvGcpStorageSetting"
                     )
                 },
                 {
@@ -21423,14 +23492,6 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
-                    GqlRootFieldName.createOnDemandMongoDatabaseBackup,
-                    new RscOp(
-                        cmdletName: "New-RscMutationMongo",
-                        cmdletSwitchName: "CreateOnDemandDatabaseBackup",
-                        gqlRootFieldName: "createOnDemandMongoDatabaseBackup"
-                    )
-                },
-                {
                     GqlRootFieldName.createOnDemandMongoDatabaseBackupV2,
                     new RscOp(
                         cmdletName: "New-RscMutationMongo",
@@ -21511,6 +23572,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.createOrGetKmsAzureAppId,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAzure",
+                        cmdletSwitchName: "CreateOrGetKmsAppId",
+                        gqlRootFieldName: "createOrGetKmsAzureAppId"
+                    )
+                },
+                {
                     GqlRootFieldName.createOraclePdbRestore,
                     new RscOp(
                         cmdletName: "New-RscMutationOracle",
@@ -21532,6 +23601,22 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationAccount",
                         cmdletSwitchName: "CreateOrgSwitchSession",
                         gqlRootFieldName: "createOrgSwitchSession"
+                    )
+                },
+                {
+                    GqlRootFieldName.createPasskey,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "CreatePasskey",
+                        gqlRootFieldName: "createPasskey"
+                    )
+                },
+                {
+                    GqlRootFieldName.createPolarisReport,
+                    new RscOp(
+                        cmdletName: "New-RscMutationReport",
+                        cmdletSwitchName: "CreatePolaris",
+                        gqlRootFieldName: "createPolarisReport"
                     )
                 },
                 {
@@ -21564,6 +23649,30 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationRcs",
                         cmdletSwitchName: "CreateRcsTarget",
                         gqlRootFieldName: "createRcsTarget"
+                    )
+                },
+                {
+                    GqlRootFieldName.createRcvAwsLocationsFromTemplate,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAws",
+                        cmdletSwitchName: "CreateRcvLocationsFromTemplate",
+                        gqlRootFieldName: "createRcvAwsLocationsFromTemplate"
+                    )
+                },
+                {
+                    GqlRootFieldName.createRcvAwsReaderTarget,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAws",
+                        cmdletSwitchName: "CreateRcvReaderTarget",
+                        gqlRootFieldName: "createRcvAwsReaderTarget"
+                    )
+                },
+                {
+                    GqlRootFieldName.createRcvGcpReaderTarget,
+                    new RscOp(
+                        cmdletName: "New-RscMutationGcp",
+                        cmdletSwitchName: "CreateRcvReaderTarget",
+                        gqlRootFieldName: "createRcvGcpReaderTarget"
                     )
                 },
                 {
@@ -21620,6 +23729,22 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationAccount",
                         cmdletSwitchName: "CreateRole",
                         gqlRootFieldName: "createRole"
+                    )
+                },
+                {
+                    GqlRootFieldName.createRscTag,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "CreateRscTag",
+                        gqlRootFieldName: "createRscTag"
+                    )
+                },
+                {
+                    GqlRootFieldName.createS3Bucket,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "CreateS3Bucket",
+                        gqlRootFieldName: "createS3Bucket"
                     )
                 },
                 {
@@ -21775,14 +23900,6 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
-                    GqlRootFieldName.createWebhook,
-                    new RscOp(
-                        cmdletName: "New-RscMutationWebhook",
-                        cmdletSwitchName: "Create",
-                        gqlRootFieldName: "createWebhook"
-                    )
-                },
-                {
                     GqlRootFieldName.createWebhookV2,
                     new RscOp(
                         cmdletName: "New-RscMutationWebhook",
@@ -21820,6 +23937,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryActivitySeries",
                         cmdletSwitchName: "CrowdstrikeCaseSummary",
                         gqlRootFieldName: "crowdstrikeCaseActivitySummary"
+                    )
+                },
+                {
+                    GqlRootFieldName.csrKeyConfig,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "CsrKeyConfig",
+                        gqlRootFieldName: "csrKeyConfig"
                     )
                 },
                 {
@@ -21887,6 +24012,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.customerRcvZonesDetailsList,
+                    new RscOp(
+                        cmdletName: "New-RscQueryRcv",
+                        cmdletSwitchName: "CustomerZonesDetailsList",
+                        gqlRootFieldName: "customerRcvZonesDetailsList"
+                    )
+                },
+                {
                     GqlRootFieldName.dailyViolationsSummary,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -21916,6 +24049,22 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "DataDiscoveryObjectsCount",
                         gqlRootFieldName: "dataDiscoveryObjectsCount"
+                    )
+                },
+                {
+                    GqlRootFieldName.dataLocationsPerKmipServer,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "DataLocationsPerKmipServer",
+                        gqlRootFieldName: "dataLocationsPerKmipServer"
+                    )
+                },
+                {
+                    GqlRootFieldName.dataLocationsPerKmsKeyVault,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "DataLocationsPerKmsKeyVault",
+                        gqlRootFieldName: "dataLocationsPerKmsKeyVault"
                     )
                 },
                 {
@@ -22055,6 +24204,22 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.deactivateOthersPat,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "DeactivateOthersPat",
+                        gqlRootFieldName: "deactivateOthersPat"
+                    )
+                },
+                {
+                    GqlRootFieldName.deactivateOwnPat,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "DeactivateOwnPat",
+                        gqlRootFieldName: "deactivateOwnPat"
+                    )
+                },
+                {
                     GqlRootFieldName.deactivatePolicy,
                     new RscOp(
                         cmdletName: "New-RscMutationPolicy",
@@ -22079,11 +24244,27 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.deleteAgentCloudPolicies,
+                    new RscOp(
+                        cmdletName: "New-RscMutationPolicy",
+                        cmdletSwitchName: "DeleteAgentCloudPolicies",
+                        gqlRootFieldName: "deleteAgentCloudPolicies"
+                    )
+                },
+                {
                     GqlRootFieldName.deleteAllOracleDatabaseSnapshots,
                     new RscOp(
                         cmdletName: "New-RscMutationOracle",
                         cmdletSwitchName: "DeleteAllDatabaseSnapshots",
                         gqlRootFieldName: "deleteAllOracleDatabaseSnapshots"
+                    )
+                },
+                {
+                    GqlRootFieldName.deleteAwsDataCenterKeyBasedCloudAccount,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAws",
+                        cmdletSwitchName: "DeleteDataCenterKeyBasedCloudAccount",
+                        gqlRootFieldName: "deleteAwsDataCenterKeyBasedCloudAccount"
                     )
                 },
                 {
@@ -22127,11 +24308,35 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.deleteAzureDataCenterCloudAccount,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAzure",
+                        cmdletSwitchName: "DeleteDataCenterCloudAccount",
+                        gqlRootFieldName: "deleteAzureDataCenterCloudAccount"
+                    )
+                },
+                {
                     GqlRootFieldName.deleteAzureDevOpsCloudAccount,
                     new RscOp(
                         cmdletName: "New-RscMutationAzure",
                         cmdletSwitchName: "DeleteDevOpsCloudAccount",
                         gqlRootFieldName: "deleteAzureDevOpsCloudAccount"
+                    )
+                },
+                {
+                    GqlRootFieldName.deleteAzureDevOpsCloudAccountWithoutOauth,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAzure",
+                        cmdletSwitchName: "DeleteDevOpsCloudAccountWithoutOauth",
+                        gqlRootFieldName: "deleteAzureDevOpsCloudAccountWithoutOauth"
+                    )
+                },
+                {
+                    GqlRootFieldName.deleteBrandLogo,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "DeleteBrandLogo",
+                        gqlRootFieldName: "deleteBrandLogo"
                     )
                 },
                 {
@@ -22431,6 +24636,22 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.deleteKmipServer,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "DeleteKmipServer",
+                        gqlRootFieldName: "deleteKmipServer"
+                    )
+                },
+                {
+                    GqlRootFieldName.deleteKmsInstance,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "DeleteKmsInstance",
+                        gqlRootFieldName: "deleteKmsInstance"
+                    )
+                },
+                {
                     GqlRootFieldName.deleteLdapPrincipals,
                     new RscOp(
                         cmdletName: "New-RscMutationLdap",
@@ -22599,6 +24820,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.deletePasskey,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "DeletePasskey",
+                        gqlRootFieldName: "deletePasskey"
+                    )
+                },
+                {
                     GqlRootFieldName.deletePostgreSQLDbCluster,
                     new RscOp(
                         cmdletName: "New-RscMutationCluster",
@@ -22644,6 +24873,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationAccount",
                         cmdletSwitchName: "DeleteRole",
                         gqlRootFieldName: "deleteRole"
+                    )
+                },
+                {
+                    GqlRootFieldName.deleteRscTag,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "DeleteRscTag",
+                        gqlRootFieldName: "deleteRscTag"
                     )
                 },
                 {
@@ -22708,6 +24945,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationSnapshot",
                         cmdletSwitchName: "DeletesOfUnmanagedObjects",
                         gqlRootFieldName: "deleteSnapshotsOfUnmanagedObjects"
+                    )
+                },
+                {
+                    GqlRootFieldName.deleteSsoGroupsFromAccount,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAccount",
+                        cmdletSwitchName: "DeleteSsoGroups",
+                        gqlRootFieldName: "deleteSsoGroupsFromAccount"
                     )
                 },
                 {
@@ -22783,6 +25028,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.deleteUserDevice,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "DeleteUserDevice",
+                        gqlRootFieldName: "deleteUserDevice"
+                    )
+                },
+                {
                     GqlRootFieldName.deleteUsersFromAccount,
                     new RscOp(
                         cmdletName: "New-RscMutationAccount",
@@ -22812,14 +25065,6 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationVsphere",
                         cmdletSwitchName: "DeleteLiveMount",
                         gqlRootFieldName: "deleteVsphereLiveMount"
-                    )
-                },
-                {
-                    GqlRootFieldName.deleteWebhook,
-                    new RscOp(
-                        cmdletName: "New-RscMutationWebhook",
-                        cmdletSwitchName: "Delete",
-                        gqlRootFieldName: "deleteWebhook"
                     )
                 },
                 {
@@ -22887,6 +25132,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.devOpsObjectsWithClosestSnapshot,
+                    new RscOp(
+                        cmdletName: "New-RscQuerySnapshot",
+                        cmdletSwitchName: "DevOpsObjectsWithClosest",
+                        gqlRootFieldName: "devOpsObjectsWithClosestSnapshot"
+                    )
+                },
+                {
                     GqlRootFieldName.devOpsProtectedObjectCountSummary,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -22900,6 +25153,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "DiffFmd",
                         gqlRootFieldName: "diffFmd"
+                    )
+                },
+                {
+                    GqlRootFieldName.disableEmailDomainAllowlist,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "DisableEmailDomainAllowlist",
+                        gqlRootFieldName: "disableEmailDomainAllowlist"
                     )
                 },
                 {
@@ -23015,6 +25276,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.doesEmailDomainAllowlistEntryExist,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "DoesEmailDomainAllowlistEntryExist",
+                        gqlRootFieldName: "doesEmailDomainAllowlistEntryExist"
+                    )
+                },
+                {
                     GqlRootFieldName.downloadActiveDirectorySnapshotFromLocation,
                     new RscOp(
                         cmdletName: "New-RscMutationDownload",
@@ -23044,14 +25313,6 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryDownload",
                         cmdletSwitchName: "ApplicationResources",
                         gqlRootFieldName: "downloadApplicationResources"
-                    )
-                },
-                {
-                    GqlRootFieldName.downloadAuditLogCsvAsync,
-                    new RscOp(
-                        cmdletName: "New-RscMutationDownload",
-                        cmdletSwitchName: "AuditLogCsvAsync",
-                        gqlRootFieldName: "downloadAuditLogCsvAsync"
                     )
                 },
                 {
@@ -23116,6 +25377,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationDownload",
                         cmdletSwitchName: "ExchangeSnapshotV2",
                         gqlRootFieldName: "downloadExchangeSnapshotV2"
+                    )
+                },
+                {
+                    GqlRootFieldName.downloadFile,
+                    new RscOp(
+                        cmdletName: "New-RscMutationDownload",
+                        cmdletSwitchName: "File",
+                        gqlRootFieldName: "downloadFile"
                     )
                 },
                 {
@@ -23519,6 +25788,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.ec2InstanceTypesFromAwsByAz,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAws",
+                        cmdletSwitchName: "Ec2InstanceTypesFromByAz",
+                        gqlRootFieldName: "ec2InstanceTypesFromAwsByAz"
+                    )
+                },
+                {
                     GqlRootFieldName.edgeWindowsToolLink,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -23527,11 +25804,51 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.editPasskey,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "EditPasskey",
+                        gqlRootFieldName: "editPasskey"
+                    )
+                },
+                {
+                    GqlRootFieldName.editUserDevice,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "EditUserDevice",
+                        gqlRootFieldName: "editUserDevice"
+                    )
+                },
+                {
+                    GqlRootFieldName.effectiveGpo,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "EffectiveGpo",
+                        gqlRootFieldName: "effectiveGpo"
+                    )
+                },
+                {
+                    GqlRootFieldName.effectiveSessionTimeouts,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "EffectiveSessionTimeouts",
+                        gqlRootFieldName: "effectiveSessionTimeouts"
+                    )
+                },
+                {
                     GqlRootFieldName.eligibleAccountsForMigrationToAwsOrg,
                     new RscOp(
                         cmdletName: "New-RscQueryAws",
                         cmdletSwitchName: "EligibleAccountsForMigrationToOrg",
                         gqlRootFieldName: "eligibleAccountsForMigrationToAwsOrg"
+                    )
+                },
+                {
+                    GqlRootFieldName.emailDomainAllowlistConfig,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "EmailDomainAllowlistConfig",
+                        gqlRootFieldName: "emailDomainAllowlistConfig"
                     )
                 },
                 {
@@ -23548,6 +25865,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationMisc",
                         cmdletSwitchName: "EnableDisableAppConsistency",
                         gqlRootFieldName: "enableDisableAppConsistency"
+                    )
+                },
+                {
+                    GqlRootFieldName.enableEmailDomainAllowlist,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "EnableEmailDomainAllowlist",
+                        gqlRootFieldName: "enableEmailDomainAllowlist"
                     )
                 },
                 {
@@ -23644,6 +25969,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "EventSeriesOfWorkloadGroup",
                         gqlRootFieldName: "eventSeriesOfWorkloadGroup"
+                    )
+                },
+                {
+                    GqlRootFieldName.eventSeriesPermissionInfo,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "EventSeriesPermissionInfo",
+                        gqlRootFieldName: "eventSeriesPermissionInfo"
                     )
                 },
                 {
@@ -24071,6 +26404,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.fetchedCdmRbacConfigSummaryStats,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "FetchedCdmRbacConfigSummaryStats",
+                        gqlRootFieldName: "fetchedCdmRbacConfigSummaryStats"
+                    )
+                },
+                {
                     GqlRootFieldName.fileSchemaResults,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -24175,6 +26516,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.filesetTemplatesByFids,
+                    new RscOp(
+                        cmdletName: "New-RscQueryFileset",
+                        cmdletSwitchName: "TemplatesByFids",
+                        gqlRootFieldName: "filesetTemplatesByFids"
+                    )
+                },
+                {
                     GqlRootFieldName.finalizeAwsCloudAccountDeletion,
                     new RscOp(
                         cmdletName: "New-RscMutationAws",
@@ -24196,6 +26545,22 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationArchival",
                         cmdletSwitchName: "FinishMigration",
                         gqlRootFieldName: "finishArchivalMigration"
+                    )
+                },
+                {
+                    GqlRootFieldName.forceDeleteCloudAccount,
+                    new RscOp(
+                        cmdletName: "New-RscMutationCloudAccount",
+                        cmdletSwitchName: "ForceDelete",
+                        gqlRootFieldName: "forceDeleteCloudAccount"
+                    )
+                },
+                {
+                    GqlRootFieldName.forceDeleteCloudAccountEligibility,
+                    new RscOp(
+                        cmdletName: "New-RscQueryCloudAccount",
+                        cmdletSwitchName: "ForceDeleteEligibility",
+                        gqlRootFieldName: "forceDeleteCloudAccountEligibility"
                     )
                 },
                 {
@@ -24391,6 +26756,30 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.gcpBigQueryDataset,
+                    new RscOp(
+                        cmdletName: "New-RscQueryGcp",
+                        cmdletSwitchName: "BigQueryDataset",
+                        gqlRootFieldName: "gcpBigQueryDataset"
+                    )
+                },
+                {
+                    GqlRootFieldName.gcpBigQueryDatasetPointInTimeRecoveryWindow,
+                    new RscOp(
+                        cmdletName: "New-RscQueryGcp",
+                        cmdletSwitchName: "BigQueryDatasetPointInTimeRecoveryWindow",
+                        gqlRootFieldName: "gcpBigQueryDatasetPointInTimeRecoveryWindow"
+                    )
+                },
+                {
+                    GqlRootFieldName.gcpBigQueryDatasets,
+                    new RscOp(
+                        cmdletName: "New-RscQueryGcp",
+                        cmdletSwitchName: "BigQueryDatasets",
+                        gqlRootFieldName: "gcpBigQueryDatasets"
+                    )
+                },
+                {
                     GqlRootFieldName.gcpBulkSetCloudAccountProperties,
                     new RscOp(
                         cmdletName: "New-RscMutationGcp",
@@ -24428,6 +26817,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryGcp",
                         cmdletSwitchName: "CloudAccountGetProject",
                         gqlRootFieldName: "gcpCloudAccountGetProject"
+                    )
+                },
+                {
+                    GqlRootFieldName.gcpCloudAccountGrantedPermissionsGroups,
+                    new RscOp(
+                        cmdletName: "New-RscQueryGcp",
+                        cmdletSwitchName: "CloudAccountGrantedPermissionsGroups",
+                        gqlRootFieldName: "gcpCloudAccountGrantedPermissionsGroups"
                     )
                 },
                 {
@@ -24479,6 +26876,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.gcpExocomputePrivateContainerRegistry,
+                    new RscOp(
+                        cmdletName: "New-RscQueryGcp",
+                        cmdletSwitchName: "ExocomputePrivateContainerRegistry",
+                        gqlRootFieldName: "gcpExocomputePrivateContainerRegistry"
+                    )
+                },
+                {
                     GqlRootFieldName.gcpGetDefaultCredentialsServiceAccount,
                     new RscOp(
                         cmdletName: "New-RscQueryGcp",
@@ -24492,6 +26897,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryGcp",
                         cmdletSwitchName: "GetResourceSetupTemplate",
                         gqlRootFieldName: "gcpGetResourceSetupTemplate"
+                    )
+                },
+                {
+                    GqlRootFieldName.gcpListAllProjectsForOauth,
+                    new RscOp(
+                        cmdletName: "New-RscQueryGcp",
+                        cmdletSwitchName: "ListAllProjectsForOauth",
+                        gqlRootFieldName: "gcpListAllProjectsForOauth"
                     )
                 },
                 {
@@ -24516,6 +26929,22 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationGcpNative",
                         cmdletSwitchName: "ExcludeDisksFromInstanceSnapshot",
                         gqlRootFieldName: "gcpNativeExcludeDisksFromInstanceSnapshot"
+                    )
+                },
+                {
+                    GqlRootFieldName.gcpNativeExportBigQueryDataset,
+                    new RscOp(
+                        cmdletName: "New-RscMutationGcpNative",
+                        cmdletSwitchName: "ExportBigQueryDataset",
+                        gqlRootFieldName: "gcpNativeExportBigQueryDataset"
+                    )
+                },
+                {
+                    GqlRootFieldName.gcpNativeExportCloudSqlInstance,
+                    new RscOp(
+                        cmdletName: "New-RscMutationGcpNative",
+                        cmdletSwitchName: "ExportCloudSqlInstance",
+                        gqlRootFieldName: "gcpNativeExportCloudSqlInstance"
                     )
                 },
                 {
@@ -24575,6 +27004,22 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.gcpNativeRestoreBigQueryDataset,
+                    new RscOp(
+                        cmdletName: "New-RscMutationGcpNative",
+                        cmdletSwitchName: "RestoreBigQueryDataset",
+                        gqlRootFieldName: "gcpNativeRestoreBigQueryDataset"
+                    )
+                },
+                {
+                    GqlRootFieldName.gcpNativeRestoreCloudSqlInstance,
+                    new RscOp(
+                        cmdletName: "New-RscMutationGcpNative",
+                        cmdletSwitchName: "RestoreCloudSqlInstance",
+                        gqlRootFieldName: "gcpNativeRestoreCloudSqlInstance"
+                    )
+                },
+                {
                     GqlRootFieldName.gcpNativeRestoreGceInstance,
                     new RscOp(
                         cmdletName: "New-RscMutationGcpNative",
@@ -24604,6 +27049,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationGcp",
                         cmdletSwitchName: "SetDefaultServiceAccountJwtConfig",
                         gqlRootFieldName: "gcpSetDefaultServiceAccountJwtConfig"
+                    )
+                },
+                {
+                    GqlRootFieldName.generateAzureDevOpsOnboardingScript,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAzure",
+                        cmdletSwitchName: "GenerateDevOpsOnboardingScript",
+                        gqlRootFieldName: "generateAzureDevOpsOnboardingScript"
                     )
                 },
                 {
@@ -24663,6 +27116,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.generateNasMigrationReport,
+                    new RscOp(
+                        cmdletName: "New-RscQueryReport",
+                        cmdletSwitchName: "GenerateNasMigration",
+                        gqlRootFieldName: "generateNasMigrationReport"
+                    )
+                },
+                {
                     GqlRootFieldName.generatePresignedUrlForDownload,
                     new RscOp(
                         cmdletName: "New-RscMutationMisc",
@@ -24719,11 +27180,35 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.getAdForestTransitionAccountSetting,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "GetAdForestTransitionAccountSetting",
+                        gqlRootFieldName: "getAdForestTransitionAccountSetting"
+                    )
+                },
+                {
                     GqlRootFieldName.getAllRolesInOrgConnection,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "GetAllRolesInOrgList",
                         gqlRootFieldName: "getAllRolesInOrgConnection"
+                    )
+                },
+                {
+                    GqlRootFieldName.getAwsCustomerOrg,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAws",
+                        cmdletSwitchName: "GetCustomerOrg",
+                        gqlRootFieldName: "getAwsCustomerOrg"
+                    )
+                },
+                {
+                    GqlRootFieldName.getAwsSecretRegionEnabledState,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAws",
+                        cmdletSwitchName: "GetSecretRegionEnabledState",
+                        gqlRootFieldName: "getAwsSecretRegionEnabledState"
                     )
                 },
                 {
@@ -24748,6 +27233,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "GetCdmReleaseDetailsFromSupportPortal",
                         gqlRootFieldName: "getCdmReleaseDetailsFromSupportPortal"
+                    )
+                },
+                {
+                    GqlRootFieldName.getCloudAccountsMissingPermissions,
+                    new RscOp(
+                        cmdletName: "New-RscQueryCloudAccount",
+                        cmdletSwitchName: "GetMissingPermissions",
+                        gqlRootFieldName: "getCloudAccountsMissingPermissions"
                     )
                 },
                 {
@@ -24967,6 +27460,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.globalObjectLocations,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "GlobalObjectLocations",
+                        gqlRootFieldName: "globalObjectLocations"
+                    )
+                },
+                {
                     GqlRootFieldName.globalSearchResults,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -25004,6 +27505,22 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "GlueIcebergTable",
                         gqlRootFieldName: "glueIcebergTable"
+                    )
+                },
+                {
+                    GqlRootFieldName.gpoAlertDetails,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "GpoAlertDetails",
+                        gqlRootFieldName: "gpoAlertDetails"
+                    )
+                },
+                {
+                    GqlRootFieldName.gpoSettingsChangeData,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "GpoSettingsChangeData",
+                        gqlRootFieldName: "gpoSettingsChangeData"
                     )
                 },
                 {
@@ -25052,6 +27569,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryO365",
                         cmdletSwitchName: "HasAccessToObjects",
                         gqlRootFieldName: "hasAccessToO365Objects"
+                    )
+                },
+                {
+                    GqlRootFieldName.hasAnyInventoryItems,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "HasAnyInventoryItems",
+                        gqlRootFieldName: "hasAnyInventoryItems"
                     )
                 },
                 {
@@ -25599,6 +28124,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.isEmailAllowedByDomainAllowlist,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "IsEmailAllowedByDomainAllowlist",
+                        gqlRootFieldName: "isEmailAllowedByDomainAllowlist"
+                    )
+                },
+                {
                     GqlRootFieldName.isIdPSetupComplete,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -25831,6 +28364,38 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.keyIdsInAwsKms,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAws",
+                        cmdletSwitchName: "KeyIdsInKms",
+                        gqlRootFieldName: "keyIdsInAwsKms"
+                    )
+                },
+                {
+                    GqlRootFieldName.keyNamesInAzureKeyVault,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAzure",
+                        cmdletSwitchName: "KeyNamesInKeyVault",
+                        gqlRootFieldName: "keyNamesInAzureKeyVault"
+                    )
+                },
+                {
+                    GqlRootFieldName.keyVersionsForKeyNameInAzureKeyVault,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAzure",
+                        cmdletSwitchName: "KeyVersionsForKeyNameInKeyVault",
+                        gqlRootFieldName: "keyVersionsForKeyNameInAzureKeyVault"
+                    )
+                },
+                {
+                    GqlRootFieldName.kmsInstances,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "KmsInstances",
+                        gqlRootFieldName: "kmsInstances"
+                    )
+                },
+                {
                     GqlRootFieldName.knowledgeBaseArticle,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -25991,19 +28556,19 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.listAwsOrgChildren,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAws",
+                        cmdletSwitchName: "ListOrgChildren",
+                        gqlRootFieldName: "listAwsOrgChildren"
+                    )
+                },
+                {
                     GqlRootFieldName.listCertificateUsagesForCloudAccount,
                     new RscOp(
                         cmdletName: "New-RscQueryCloudAccount",
                         cmdletSwitchName: "ListCertificateUsages",
                         gqlRootFieldName: "listCertificateUsagesForCloudAccount"
-                    )
-                },
-                {
-                    GqlRootFieldName.listCidrsForComputeSetting,
-                    new RscOp(
-                        cmdletName: "New-RscMutationMisc",
-                        cmdletSwitchName: "ListCidrsForComputeSetting",
-                        gqlRootFieldName: "listCidrsForComputeSetting"
                     )
                 },
                 {
@@ -26028,6 +28593,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "ListLinkedEntitiesForGpo",
                         gqlRootFieldName: "listLinkedEntitiesForGpo"
+                    )
+                },
+                {
+                    GqlRootFieldName.listNasAutomigrationTasks,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "ListNasAutomigrationTasks",
+                        gqlRootFieldName: "listNasAutomigrationTasks"
                     )
                 },
                 {
@@ -26220,6 +28793,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryManagedVolume",
                         cmdletSwitchName: "ManagedVolumes",
                         gqlRootFieldName: "managedVolumes"
+                    )
+                },
+                {
+                    GqlRootFieldName.mandatoryTotpGracePeriod,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "MandatoryTotpGracePeriod",
+                        gqlRootFieldName: "mandatoryTotpGracePeriod"
                     )
                 },
                 {
@@ -26807,6 +29388,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.nodeKeyRotation,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "NodeKeyRotation",
+                        gqlRootFieldName: "nodeKeyRotation"
+                    )
+                },
+                {
                     GqlRootFieldName.nodeRemovalCancelPermission,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -27367,6 +29956,110 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.oktaApplicationSchemas,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaApplicationSchemas",
+                        gqlRootFieldName: "oktaApplicationSchemas"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaAuthenticators,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaAuthenticators",
+                        gqlRootFieldName: "oktaAuthenticators"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaBehaviorDetections,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaBehaviorDetections",
+                        gqlRootFieldName: "oktaBehaviorDetections"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaConfigurationRules,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaConfigurationRules",
+                        gqlRootFieldName: "oktaConfigurationRules"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaConfigurationSettings,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaConfigurationSettings",
+                        gqlRootFieldName: "oktaConfigurationSettings"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaDeviceAssurancePolicies,
+                    new RscOp(
+                        cmdletName: "New-RscQueryPolicy",
+                        cmdletSwitchName: "OktaDeviceAssurancePolicies",
+                        gqlRootFieldName: "oktaDeviceAssurancePolicies"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaDeviceAssurancePolicyConditions,
+                    new RscOp(
+                        cmdletName: "New-RscQueryPolicy",
+                        cmdletSwitchName: "OktaDeviceAssurancePolicyConditions",
+                        gqlRootFieldName: "oktaDeviceAssurancePolicyConditions"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaGeneralSecuritySettings,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaGeneralSecuritySettings",
+                        gqlRootFieldName: "oktaGeneralSecuritySettings"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaGroupSchemas,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaGroupSchemas",
+                        gqlRootFieldName: "oktaGroupSchemas"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaIdentityProviders,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaIdentityProviders",
+                        gqlRootFieldName: "oktaIdentityProviders"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaIdpRoutingRules,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaIdpRoutingRules",
+                        gqlRootFieldName: "oktaIdpRoutingRules"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaSchemaAttributes,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaSchemaAttributes",
+                        gqlRootFieldName: "oktaSchemaAttributes"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaUserSchemas,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaUserSchemas",
+                        gqlRootFieldName: "oktaUserSchemas"
+                    )
+                },
+                {
                     GqlRootFieldName.oldestSnapshotForCloudDirectObject,
                     new RscOp(
                         cmdletName: "New-RscQuerySnapshot",
@@ -27591,6 +30284,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.patConfigurations,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "PatConfigurations",
+                        gqlRootFieldName: "patConfigurations"
+                    )
+                },
+                {
                     GqlRootFieldName.patchAwsAuthenticationServerBasedCloudAccount,
                     new RscOp(
                         cmdletName: "New-RscMutationAws",
@@ -27679,6 +30380,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.pauseClusterAlerts,
+                    new RscOp(
+                        cmdletName: "New-RscMutationCluster",
+                        cmdletSwitchName: "PauseClusterAlerts",
+                        gqlRootFieldName: "pauseClusterAlerts"
+                    )
+                },
+                {
                     GqlRootFieldName.pauseResumeArchivalUploadJob,
                     new RscOp(
                         cmdletName: "New-RscMutationArchival",
@@ -27716,6 +30425,30 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "PendingAction",
                         gqlRootFieldName: "pendingAction"
+                    )
+                },
+                {
+                    GqlRootFieldName.permissionVersionDescriptions,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "PermissionVersionDescriptions",
+                        gqlRootFieldName: "permissionVersionDescriptions"
+                    )
+                },
+                {
+                    GqlRootFieldName.personalAccessToken,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "PersonalAccessToken",
+                        gqlRootFieldName: "personalAccessToken"
+                    )
+                },
+                {
+                    GqlRootFieldName.personalAccessTokens,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "PersonalAccessTokens",
+                        gqlRootFieldName: "personalAccessTokens"
                     )
                 },
                 {
@@ -27772,6 +30505,30 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "PolarisInventorySubHierarchyRoot",
                         gqlRootFieldName: "polarisInventorySubHierarchyRoot"
+                    )
+                },
+                {
+                    GqlRootFieldName.polarisReportConfig,
+                    new RscOp(
+                        cmdletName: "New-RscQueryReport",
+                        cmdletSwitchName: "PolarisConfig",
+                        gqlRootFieldName: "polarisReportConfig"
+                    )
+                },
+                {
+                    GqlRootFieldName.polarisReportSchema,
+                    new RscOp(
+                        cmdletName: "New-RscQueryReport",
+                        cmdletSwitchName: "Polarischema",
+                        gqlRootFieldName: "polarisReportSchema"
+                    )
+                },
+                {
+                    GqlRootFieldName.polarisReportTableIntrospection,
+                    new RscOp(
+                        cmdletName: "New-RscQueryReport",
+                        cmdletSwitchName: "PolarisTableIntrospection",
+                        gqlRootFieldName: "polarisReportTableIntrospection"
                     )
                 },
                 {
@@ -27943,6 +30700,22 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.powerPlatformApps,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "PowerPlatformApps",
+                        gqlRootFieldName: "powerPlatformApps"
+                    )
+                },
+                {
+                    GqlRootFieldName.powerPlatformFlows,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "PowerPlatformFlows",
+                        gqlRootFieldName: "powerPlatformFlows"
+                    )
+                },
+                {
                     GqlRootFieldName.prechecksStatus,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -27972,6 +30745,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationAws",
                         cmdletSwitchName: "PrepareFeatureUpdateForCloudAccount",
                         gqlRootFieldName: "prepareFeatureUpdateForAwsCloudAccount"
+                    )
+                },
+                {
+                    GqlRootFieldName.preprocessArchivalEnablement,
+                    new RscOp(
+                        cmdletName: "New-RscMutationArchival",
+                        cmdletSwitchName: "PreprocessEnablement",
+                        gqlRootFieldName: "preprocessArchivalEnablement"
                     )
                 },
                 {
@@ -28111,6 +30892,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.promoteHostPostForestRestore,
+                    new RscOp(
+                        cmdletName: "New-RscMutationHost",
+                        cmdletSwitchName: "PromotePostForestRestore",
+                        gqlRootFieldName: "promoteHostPostForestRestore"
+                    )
+                },
+                {
                     GqlRootFieldName.promoteReaderTarget,
                     new RscOp(
                         cmdletName: "New-RscMutationArchival",
@@ -28148,6 +30937,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationMisc",
                         cmdletSwitchName: "ProvisionCloudDirectCloudVm",
                         gqlRootFieldName: "provisionCloudDirectCloudVm"
+                    )
+                },
+                {
+                    GqlRootFieldName.provisionCloudDirectContainer,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "ProvisionCloudDirectContainer",
+                        gqlRootFieldName: "provisionCloudDirectContainer"
                     )
                 },
                 {
@@ -28335,11 +31132,35 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.rcvCustomerSpecificString,
+                    new RscOp(
+                        cmdletName: "New-RscQueryRcv",
+                        cmdletSwitchName: "CustomerSpecificString",
+                        gqlRootFieldName: "rcvCustomerSpecificString"
+                    )
+                },
+                {
+                    GqlRootFieldName.rcvRegions,
+                    new RscOp(
+                        cmdletName: "New-RscQueryRcv",
+                        cmdletSwitchName: "Regions",
+                        gqlRootFieldName: "rcvRegions"
+                    )
+                },
+                {
                     GqlRootFieldName.rdsInstanceDetailsFromAws,
                     new RscOp(
                         cmdletName: "New-RscQueryAws",
                         cmdletSwitchName: "RdsInstanceDetails",
                         gqlRootFieldName: "rdsInstanceDetailsFromAws"
+                    )
+                },
+                {
+                    GqlRootFieldName.readerRcvOwnerEncryptionKey,
+                    new RscOp(
+                        cmdletName: "New-RscQueryRcv",
+                        cmdletSwitchName: "ReaderOwnerEncryptionKey",
+                        gqlRootFieldName: "readerRcvOwnerEncryptionKey"
                     )
                 },
                 {
@@ -28543,6 +31364,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.refreshHarmfulLifecyclePolicies,
+                    new RscOp(
+                        cmdletName: "New-RscMutationPolicy",
+                        cmdletSwitchName: "RefreshHarmfulLifecyclePolicies",
+                        gqlRootFieldName: "refreshHarmfulLifecyclePolicies"
+                    )
+                },
+                {
                     GqlRootFieldName.refreshHost,
                     new RscOp(
                         cmdletName: "New-RscMutationHost",
@@ -28743,11 +31572,35 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.rekeyArchivalLocationMasterKeyWithAwsKmsKey,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAws",
+                        cmdletSwitchName: "RekeyArchivalLocationMasterKeyWithKmsKey",
+                        gqlRootFieldName: "rekeyArchivalLocationMasterKeyWithAwsKmsKey"
+                    )
+                },
+                {
+                    GqlRootFieldName.rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAzure",
+                        cmdletSwitchName: "RekeyArchivalLocationMasterKeyWithKeyVaultKey",
+                        gqlRootFieldName: "rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey"
+                    )
+                },
+                {
                     GqlRootFieldName.releasePersistentExoclusters,
                     new RscOp(
                         cmdletName: "New-RscMutationCluster",
                         cmdletSwitchName: "ReleasePersistentExo",
                         gqlRootFieldName: "releasePersistentExoclusters"
+                    )
+                },
+                {
+                    GqlRootFieldName.removeAgentCloudPolicyPacks,
+                    new RscOp(
+                        cmdletName: "New-RscMutationPolicy",
+                        cmdletSwitchName: "RemoveAgentCloudPolicyPacks",
+                        gqlRootFieldName: "removeAgentCloudPolicyPacks"
                     )
                 },
                 {
@@ -28772,6 +31625,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationMisc",
                         cmdletSwitchName: "RemoveDisk",
                         gqlRootFieldName: "removeDisk"
+                    )
+                },
+                {
+                    GqlRootFieldName.removeEmailDomainAllowlistEntries,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "RemoveEmailDomainAllowlistEntries",
+                        gqlRootFieldName: "removeEmailDomainAllowlistEntries"
                     )
                 },
                 {
@@ -28863,6 +31724,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.replicatedObjects,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "ReplicatedObjects",
+                        gqlRootFieldName: "replicatedObjects"
+                    )
+                },
+                {
                     GqlRootFieldName.replicationIncomingStats,
                     new RscOp(
                         cmdletName: "New-RscQueryReplication",
@@ -28903,6 +31772,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.reportChartData,
+                    new RscOp(
+                        cmdletName: "New-RscQueryReport",
+                        cmdletSwitchName: "ChartData",
+                        gqlRootFieldName: "reportChartData"
+                    )
+                },
+                {
                     GqlRootFieldName.reportData,
                     new RscOp(
                         cmdletName: "New-RscQueryReport",
@@ -28916,6 +31793,22 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryReport",
                         cmdletSwitchName: "Objects",
                         gqlRootFieldName: "reportObjects"
+                    )
+                },
+                {
+                    GqlRootFieldName.reportSchema,
+                    new RscOp(
+                        cmdletName: "New-RscQueryReport",
+                        cmdletSwitchName: "Chema",
+                        gqlRootFieldName: "reportSchema"
+                    )
+                },
+                {
+                    GqlRootFieldName.reportTableData,
+                    new RscOp(
+                        cmdletName: "New-RscQueryReport",
+                        cmdletSwitchName: "TableData",
+                        gqlRootFieldName: "reportTableData"
                     )
                 },
                 {
@@ -28948,6 +31841,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationMisc",
                         cmdletSwitchName: "ResetAllOrgUsersPasswords",
                         gqlRootFieldName: "resetAllOrgUsersPasswords"
+                    )
+                },
+                {
+                    GqlRootFieldName.resetPasskeys,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "ResetPasskeys",
+                        gqlRootFieldName: "resetPasskeys"
                     )
                 },
                 {
@@ -29004,6 +31905,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "ResourceGroups",
                         gqlRootFieldName: "resourceGroups"
+                    )
+                },
+                {
+                    GqlRootFieldName.restoreActiveDirectoryForest,
+                    new RscOp(
+                        cmdletName: "New-RscMutationActiveDirectory",
+                        cmdletSwitchName: "RestoreForest",
+                        gqlRootFieldName: "restoreActiveDirectoryForest"
                     )
                 },
                 {
@@ -29271,11 +32180,51 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.rscTagById,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "RscTagById",
+                        gqlRootFieldName: "rscTagById"
+                    )
+                },
+                {
+                    GqlRootFieldName.rscTagUniqueness,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "RscTagUniqueness",
+                        gqlRootFieldName: "rscTagUniqueness"
+                    )
+                },
+                {
+                    GqlRootFieldName.rscTags,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "RscTags",
+                        gqlRootFieldName: "rscTags"
+                    )
+                },
+                {
                     GqlRootFieldName.rscpUpgradeStatus,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "RscpUpgradeStatus",
                         gqlRootFieldName: "rscpUpgradeStatus"
+                    )
+                },
+                {
+                    GqlRootFieldName.runActiveDirectoryForestRestoreFailedHealthChecks,
+                    new RscOp(
+                        cmdletName: "New-RscMutationActiveDirectory",
+                        cmdletSwitchName: "RunForestRestoreFailedHealthChecks",
+                        gqlRootFieldName: "runActiveDirectoryForestRestoreFailedHealthChecks"
+                    )
+                },
+                {
+                    GqlRootFieldName.runCertificateRotationPrechecks,
+                    new RscOp(
+                        cmdletName: "New-RscQueryCertificate",
+                        cmdletSwitchName: "RunRotationPrechecks",
+                        gqlRootFieldName: "runCertificateRotationPrechecks"
                     )
                 },
                 {
@@ -29308,6 +32257,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "S3TablesIcebergInventoryStats",
                         gqlRootFieldName: "s3TablesIcebergInventoryStats"
+                    )
+                },
+                {
+                    GqlRootFieldName.s3TablesIcebergTable,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "S3TablesIcebergTable",
+                        gqlRootFieldName: "s3TablesIcebergTable"
                     )
                 },
                 {
@@ -29404,6 +32361,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQuerySapHana",
                         cmdletSwitchName: "Systems",
                         gqlRootFieldName: "sapHanaSystems"
+                    )
+                },
+                {
+                    GqlRootFieldName.scheduleBulkCertRotation,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "ScheduleBulkCertRotation",
+                        gqlRootFieldName: "scheduleBulkCertRotation"
                     )
                 },
                 {
@@ -29591,11 +32556,27 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.serviceProviderMetadataFields,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "ServiceProviderMetadataFields",
+                        gqlRootFieldName: "serviceProviderMetadataFields"
+                    )
+                },
+                {
                     GqlRootFieldName.sessionInactivityTimeoutInSeconds,
                     new RscOp(
                         cmdletName: "New-RscQueryActivitySeries",
                         cmdletSwitchName: "SessionInTimeoutInSeconds",
                         gqlRootFieldName: "sessionInactivityTimeoutInSeconds"
+                    )
+                },
+                {
+                    GqlRootFieldName.setAdForestTransitionAccountSetting,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "SetAdForestTransitionAccountSetting",
+                        gqlRootFieldName: "setAdForestTransitionAccountSetting"
                     )
                 },
                 {
@@ -29612,6 +32593,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationAzure",
                         cmdletSwitchName: "SetCloudAccountCustomerAppCredentials",
                         gqlRootFieldName: "setAzureCloudAccountCustomerAppCredentials"
+                    )
+                },
+                {
+                    GqlRootFieldName.setBrandLogo,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "SetBrandLogo",
+                        gqlRootFieldName: "setBrandLogo"
                     )
                 },
                 {
@@ -29703,6 +32692,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.setFederatedLoginStatus,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "SetFederatedLoginStatus",
+                        gqlRootFieldName: "setFederatedLoginStatus"
+                    )
+                },
+                {
                     GqlRootFieldName.setGcpExocomputeConfigs,
                     new RscOp(
                         cmdletName: "New-RscMutationGcp",
@@ -29783,6 +32780,22 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.setObjectsTagsAssignment,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "SetObjectsTagsAssignment",
+                        gqlRootFieldName: "setObjectsTagsAssignment"
+                    )
+                },
+                {
+                    GqlRootFieldName.setPasskeyConfig,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "SetPasskeyConfig",
+                        gqlRootFieldName: "setPasskeyConfig"
+                    )
+                },
+                {
                     GqlRootFieldName.setPasswordComplexityPolicy,
                     new RscOp(
                         cmdletName: "New-RscMutationPolicy",
@@ -29815,6 +32828,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.setTempServiceProvider,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "SetTempServiceProvider",
+                        gqlRootFieldName: "setTempServiceProvider"
+                    )
+                },
+                {
                     GqlRootFieldName.setTotpConfig,
                     new RscOp(
                         cmdletName: "New-RscMutationMisc",
@@ -29844,6 +32865,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationMisc",
                         cmdletSwitchName: "SetUserSessionManagementConfig",
                         gqlRootFieldName: "setUserSessionManagementConfig"
+                    )
+                },
+                {
+                    GqlRootFieldName.setUserSetting,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "SetUserSetting",
+                        gqlRootFieldName: "setUserSetting"
                     )
                 },
                 {
@@ -30319,6 +33348,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.startActiveDirectorySnapshotComparison,
+                    new RscOp(
+                        cmdletName: "New-RscMutationActiveDirectory",
+                        cmdletSwitchName: "StartSnapshotComparison",
+                        gqlRootFieldName: "startActiveDirectorySnapshotComparison"
+                    )
+                },
+                {
                     GqlRootFieldName.startAwsExocomputeDisableJob,
                     new RscOp(
                         cmdletName: "New-RscMutationAws",
@@ -30519,6 +33556,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.startFetchCdmRbacConfigJob,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "StartFetchCdmRbacConfigJob",
+                        gqlRootFieldName: "startFetchCdmRbacConfigJob"
+                    )
+                },
+                {
                     GqlRootFieldName.startGitHubAppSetup,
                     new RscOp(
                         cmdletName: "New-RscMutationMisc",
@@ -30548,6 +33593,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationK8s",
                         cmdletSwitchName: "StartVmMountJob",
                         gqlRootFieldName: "startK8sVmMountJob"
+                    )
+                },
+                {
+                    GqlRootFieldName.startMigrateCdmRbacConfigJob,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "StartMigrateCdmRbacConfigJob",
+                        gqlRootFieldName: "startMigrateCdmRbacConfigJob"
                     )
                 },
                 {
@@ -30727,14 +33780,6 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
-                    GqlRootFieldName.stopJobInstance,
-                    new RscOp(
-                        cmdletName: "New-RscMutationMisc",
-                        cmdletSwitchName: "StopJobInstance",
-                        gqlRootFieldName: "stopJobInstance"
-                    )
-                },
-                {
                     GqlRootFieldName.stopJobInstanceFromEventSeries,
                     new RscOp(
                         cmdletName: "New-RscMutationMisc",
@@ -30831,6 +33876,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.syncRotateClusterEncryptionKey,
+                    new RscOp(
+                        cmdletName: "New-RscMutationCluster",
+                        cmdletSwitchName: "SyncRotateClusterEncryptionKey",
+                        gqlRootFieldName: "syncRotateClusterEncryptionKey"
+                    )
+                },
+                {
                     GqlRootFieldName.syslogExportRules,
                     new RscOp(
                         cmdletName: "New-RscQuerySyslog",
@@ -30844,6 +33897,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "TableFilters",
                         gqlRootFieldName: "tableFilters"
+                    )
+                },
+                {
+                    GqlRootFieldName.taggedObjectsByTagId,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "TaggedObjectsByTagId",
+                        gqlRootFieldName: "taggedObjectsByTagId"
                     )
                 },
                 {
@@ -30996,14 +34057,6 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationSyslog",
                         cmdletSwitchName: "TestExportRule",
                         gqlRootFieldName: "testSyslogExportRule"
-                    )
-                },
-                {
-                    GqlRootFieldName.testWebhook,
-                    new RscOp(
-                        cmdletName: "New-RscMutationWebhook",
-                        cmdletSwitchName: "Test",
-                        gqlRootFieldName: "testWebhook"
                     )
                 },
                 {
@@ -31263,6 +34316,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.triggerRcvGrsCustomFailover,
+                    new RscOp(
+                        cmdletName: "New-RscMutationRcv",
+                        cmdletSwitchName: "TriggerGrsCustomFailover",
+                        gqlRootFieldName: "triggerRcvGrsCustomFailover"
+                    )
+                },
+                {
                     GqlRootFieldName.tunnelStatus,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -31279,11 +34340,51 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.unassignObjectsFromTag,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "UnassignObjectsFromTag",
+                        gqlRootFieldName: "unassignObjectsFromTag"
+                    )
+                },
+                {
                     GqlRootFieldName.unconfigureSapHanaRestore,
                     new RscOp(
                         cmdletName: "New-RscMutationSapHana",
                         cmdletSwitchName: "UnconfigureRestore",
                         gqlRootFieldName: "unconfigureSapHanaRestore"
+                    )
+                },
+                {
+                    GqlRootFieldName.unifiedActiveDirectoryDomain,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "UnifiedDomain",
+                        gqlRootFieldName: "unifiedActiveDirectoryDomain"
+                    )
+                },
+                {
+                    GqlRootFieldName.unifiedActiveDirectoryDomainControllers,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "UnifiedDomainControllers",
+                        gqlRootFieldName: "unifiedActiveDirectoryDomainControllers"
+                    )
+                },
+                {
+                    GqlRootFieldName.unifiedActiveDirectoryDomains,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "UnifiedDomains",
+                        gqlRootFieldName: "unifiedActiveDirectoryDomains"
+                    )
+                },
+                {
+                    GqlRootFieldName.unifiedActiveDirectoryForests,
+                    new RscOp(
+                        cmdletName: "New-RscQueryActiveDirectory",
+                        cmdletSwitchName: "UnifiedForests",
+                        gqlRootFieldName: "unifiedActiveDirectoryForests"
                     )
                 },
                 {
@@ -31375,6 +34476,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.unpauseClusterAlerts,
+                    new RscOp(
+                        cmdletName: "New-RscMutationCluster",
+                        cmdletSwitchName: "UnpauseClusterAlerts",
+                        gqlRootFieldName: "unpauseClusterAlerts"
+                    )
+                },
+                {
                     GqlRootFieldName.updateAccountOwner,
                     new RscOp(
                         cmdletName: "New-RscMutationMisc",
@@ -31388,6 +34497,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationMisc",
                         cmdletSwitchName: "UpdateAdGroup",
                         gqlRootFieldName: "updateAdGroup"
+                    )
+                },
+                {
+                    GqlRootFieldName.updateAgentCloudPolicies,
+                    new RscOp(
+                        cmdletName: "New-RscMutationPolicy",
+                        cmdletSwitchName: "UpdateAgentCloudPolicies",
+                        gqlRootFieldName: "updateAgentCloudPolicies"
                     )
                 },
                 {
@@ -31487,6 +34604,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.updateAwsKms,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAws",
+                        cmdletSwitchName: "UpdateKms",
+                        gqlRootFieldName: "updateAwsKms"
+                    )
+                },
+                {
                     GqlRootFieldName.updateAwsTarget,
                     new RscOp(
                         cmdletName: "New-RscMutationAws",
@@ -31524,6 +34649,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationAzure",
                         cmdletSwitchName: "UpdateDevOpsCloudAccount",
                         gqlRootFieldName: "updateAzureDevOpsCloudAccount"
+                    )
+                },
+                {
+                    GqlRootFieldName.updateAzureKeyVaultKms,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAzure",
+                        cmdletSwitchName: "UpdateKeyVaultKms",
+                        gqlRootFieldName: "updateAzureKeyVaultKms"
                     )
                 },
                 {
@@ -31572,6 +34705,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationCertificate",
                         cmdletSwitchName: "Update",
                         gqlRootFieldName: "updateCertificate"
+                    )
+                },
+                {
+                    GqlRootFieldName.updateCertificateAuthoritySettings,
+                    new RscOp(
+                        cmdletName: "New-RscMutationCertificate",
+                        cmdletSwitchName: "UpdateAuthoritySettings",
+                        gqlRootFieldName: "updateCertificateAuthoritySettings"
                     )
                 },
                 {
@@ -31639,6 +34780,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.updateCloudNativeGcpStorageSetting,
+                    new RscOp(
+                        cmdletName: "New-RscMutationCloudNative",
+                        cmdletSwitchName: "UpdateGcpStorageSetting",
+                        gqlRootFieldName: "updateCloudNativeGcpStorageSetting"
+                    )
+                },
+                {
                     GqlRootFieldName.updateCloudNativeIndexingStatus,
                     new RscOp(
                         cmdletName: "New-RscMutationCloudNative",
@@ -31655,11 +34804,27 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.updateCloudNativeRcvAwsStorageSetting,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAws",
+                        cmdletSwitchName: "UpdateCloudNativeRcvStorageSetting",
+                        gqlRootFieldName: "updateCloudNativeRcvAwsStorageSetting"
+                    )
+                },
+                {
                     GqlRootFieldName.updateCloudNativeRcvAzureStorageSetting,
                     new RscOp(
                         cmdletName: "New-RscMutationAzure",
                         cmdletSwitchName: "UpdateCloudNativeRcvStorageSetting",
                         gqlRootFieldName: "updateCloudNativeRcvAzureStorageSetting"
+                    )
+                },
+                {
+                    GqlRootFieldName.updateCloudNativeRcvGcpStorageSetting,
+                    new RscOp(
+                        cmdletName: "New-RscMutationCloudNative",
+                        cmdletSwitchName: "UpdateRcvGcpStorageSetting",
+                        gqlRootFieldName: "updateCloudNativeRcvGcpStorageSetting"
                     )
                 },
                 {
@@ -31796,6 +34961,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationMisc",
                         cmdletSwitchName: "UpdateDocumentType",
                         gqlRootFieldName: "updateDocumentType"
+                    )
+                },
+                {
+                    GqlRootFieldName.updateEmailDomainAllowlistEntry,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "UpdateEmailDomainAllowlistEntry",
+                        gqlRootFieldName: "updateEmailDomainAllowlistEntry"
                     )
                 },
                 {
@@ -32023,6 +35196,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.updateKmipServer,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "UpdateKmipServer",
+                        gqlRootFieldName: "updateKmipServer"
+                    )
+                },
+                {
                     GqlRootFieldName.updateLambdaSettings,
                     new RscOp(
                         cmdletName: "New-RscMutationMisc",
@@ -32047,14 +35228,6 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
-                    GqlRootFieldName.updateManagedIdentities,
-                    new RscOp(
-                        cmdletName: "New-RscMutationMisc",
-                        cmdletSwitchName: "UpdateManagedIdentities",
-                        gqlRootFieldName: "updateManagedIdentities"
-                    )
-                },
-                {
                     GqlRootFieldName.updateManagedIdentitiesAsync,
                     new RscOp(
                         cmdletName: "New-RscMutationMisc",
@@ -32068,6 +35241,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationManagedVolume",
                         cmdletSwitchName: "Update",
                         gqlRootFieldName: "updateManagedVolume"
+                    )
+                },
+                {
+                    GqlRootFieldName.updateManualKmsMapping,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "UpdateManualKmsMapping",
+                        gqlRootFieldName: "updateManualKmsMapping"
                     )
                 },
                 {
@@ -32207,6 +35388,22 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.updatePatConfigurations,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "UpdatePatConfigurations",
+                        gqlRootFieldName: "updatePatConfigurations"
+                    )
+                },
+                {
+                    GqlRootFieldName.updatePolarisReport,
+                    new RscOp(
+                        cmdletName: "New-RscMutationReport",
+                        cmdletSwitchName: "UpdatePolaris",
+                        gqlRootFieldName: "updatePolarisReport"
+                    )
+                },
+                {
                     GqlRootFieldName.updatePolicy,
                     new RscOp(
                         cmdletName: "New-RscMutationPolicy",
@@ -32279,6 +35476,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.updateRcvAzureChildCnpLocation,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAzure",
+                        cmdletSwitchName: "UpdateRcvChildCnpLocation",
+                        gqlRootFieldName: "updateRcvAzureChildCnpLocation"
+                    )
+                },
+                {
                     GqlRootFieldName.updateRcvPrivateEndpoint,
                     new RscOp(
                         cmdletName: "New-RscMutationRcv",
@@ -32292,6 +35497,22 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationRcv",
                         cmdletSwitchName: "UpdateTarget",
                         gqlRootFieldName: "updateRcvTarget"
+                    )
+                },
+                {
+                    GqlRootFieldName.updateReaderLocationMasterKeyWithAzureKeyVaultKey,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAzure",
+                        cmdletSwitchName: "UpdateReaderLocationMasterKeyWithKeyVaultKey",
+                        gqlRootFieldName: "updateReaderLocationMasterKeyWithAzureKeyVaultKey"
+                    )
+                },
+                {
+                    GqlRootFieldName.updateReaderLocationMasterKeyWithOwnerLocationKey,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "UpdateReaderLocationMasterKeyWithOwnerLocationKey",
+                        gqlRootFieldName: "updateReaderLocationMasterKeyWithOwnerLocationKey"
                     )
                 },
                 {
@@ -32340,6 +35561,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationMisc",
                         cmdletSwitchName: "UpdateRoleAssignments",
                         gqlRootFieldName: "updateRoleAssignments"
+                    )
+                },
+                {
+                    GqlRootFieldName.updateRscTag,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "UpdateRscTag",
+                        gqlRootFieldName: "updateRscTag"
                     )
                 },
                 {
@@ -32612,6 +35841,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationAzure",
                         cmdletSwitchName: "UpgradeDevOpsCloudAccount",
                         gqlRootFieldName: "upgradeAzureDevOpsCloudAccount"
+                    )
+                },
+                {
+                    GqlRootFieldName.upgradeAzureDevOpsCloudAccountWithoutOauth,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAzure",
+                        cmdletSwitchName: "UpgradeDevOpsCloudAccountWithoutOauth",
+                        gqlRootFieldName: "upgradeAzureDevOpsCloudAccountWithoutOauth"
                     )
                 },
                 {
@@ -33127,6 +36364,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.validateAndCreateAwsOrganization,
+                    new RscOp(
+                        cmdletName: "New-RscMutationAws",
+                        cmdletSwitchName: "ValidateAndCreateOrganization",
+                        gqlRootFieldName: "validateAndCreateAwsOrganization"
+                    )
+                },
+                {
                     GqlRootFieldName.validateAndInitiateAwsOutpostAccount,
                     new RscOp(
                         cmdletName: "New-RscMutationAws",
@@ -33175,6 +36420,22 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.validateAzureDevOpsProjectName,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAzure",
+                        cmdletSwitchName: "ValidateDevOpsProjectName",
+                        gqlRootFieldName: "validateAzureDevOpsProjectName"
+                    )
+                },
+                {
+                    GqlRootFieldName.validateAzureDevOpsRepositoryName,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAzure",
+                        cmdletSwitchName: "ValidateDevOpsRepositoryName",
+                        gqlRootFieldName: "validateAzureDevOpsRepositoryName"
+                    )
+                },
+                {
                     GqlRootFieldName.validateAzureNativeSqlDatabaseDbNameForExport,
                     new RscOp(
                         cmdletName: "New-RscQueryAzureNative",
@@ -33207,6 +36468,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.validateCertificate,
+                    new RscOp(
+                        cmdletName: "New-RscQueryCertificate",
+                        cmdletSwitchName: "Validate",
+                        gqlRootFieldName: "validateCertificate"
+                    )
+                },
+                {
                     GqlRootFieldName.validateClusterLicenseCapacity,
                     new RscOp(
                         cmdletName: "New-RscQueryCluster",
@@ -33231,11 +36500,35 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.validateGcpPcrServiceAccount,
+                    new RscOp(
+                        cmdletName: "New-RscQueryGcp",
+                        cmdletSwitchName: "ValidatePcrServiceAccount",
+                        gqlRootFieldName: "validateGcpPcrServiceAccount"
+                    )
+                },
+                {
+                    GqlRootFieldName.validateGitHubRepositoryName,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "ValidateGitHubRepositoryName",
+                        gqlRootFieldName: "validateGitHubRepositoryName"
+                    )
+                },
+                {
                     GqlRootFieldName.validateIocEntry,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "ValidateIocEntry",
                         gqlRootFieldName: "validateIocEntry"
+                    )
+                },
+                {
+                    GqlRootFieldName.validateKmsConnection,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "ValidateKmsList",
+                        gqlRootFieldName: "validateKmsConnection"
                     )
                 },
                 {
@@ -33348,6 +36641,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryVcenter",
                         cmdletSwitchName: "AsyncRequestStatus",
                         gqlRootFieldName: "vcenterAsyncRequestStatus"
+                    )
+                },
+                {
+                    GqlRootFieldName.verifyKmsName,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "VerifyKmsName",
+                        gqlRootFieldName: "verifyKmsName"
                     )
                 },
                 {
@@ -33783,6 +37084,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.workloadGroupByAtSpecifiedTime,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "WorkloadGroupByAtSpecifiedTime",
+                        gqlRootFieldName: "workloadGroupByAtSpecifiedTime"
+                    )
+                },
+                {
                     GqlRootFieldName.workloadsProtectionDetails,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -33830,6 +37139,10 @@ namespace RubrikSecurityCloud.Types
         {
             var lookupDict = new Dictionary<string, GqlRootFieldName> {
                 {
+                    "New-RscQueryAws -Op CloudAccountListKMSKeys",
+                    GqlRootFieldName.AwsCloudAccountListKMSKeys
+                },
+                {
                     "New-RscQueryMisc -Op GetMountDetails",
                     GqlRootFieldName.GetMountDetails
                 },
@@ -33844,6 +37157,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryAccount -Op Settings",
                     GqlRootFieldName.accountSettings
+                },
+                {
+                    "New-RscMutationActiveDirectory -Op AcknowledgeForestRestoreFailedHealthChecks",
+                    GqlRootFieldName.acknowledgeActiveDirectoryForestRestoreFailedHealthChecks
                 },
                 {
                     "New-RscMutationCluster -Op AcknowledgeClusterNotification",
@@ -33866,6 +37183,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.activeCustomAnalyzers
                 },
                 {
+                    "New-RscQueryActiveDirectory -Op AsyncRequestStatus",
+                    GqlRootFieldName.activeDirectoryAsyncRequestStatus
+                },
+                {
                     "New-RscQueryActiveDirectory -Op Domain",
                     GqlRootFieldName.activeDirectoryDomain
                 },
@@ -33882,8 +37203,40 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.activeDirectoryDomains
                 },
                 {
+                    "New-RscQueryActiveDirectory -Op ForestCleanRecoverySnapshots",
+                    GqlRootFieldName.activeDirectoryForestCleanRecoverySnapshots
+                },
+                {
+                    "New-RscQueryActiveDirectory -Op ForestRestoreStatus",
+                    GqlRootFieldName.activeDirectoryForestRestoreStatus
+                },
+                {
+                    "New-RscQueryActiveDirectory -Op Forests",
+                    GqlRootFieldName.activeDirectoryForests
+                },
+                {
+                    "New-RscQueryActiveDirectory -Op ObjectDiff",
+                    GqlRootFieldName.activeDirectoryObjectDiff
+                },
+                {
                     "New-RscQueryActiveDirectory -Op SearchSnapshots",
                     GqlRootFieldName.activeDirectorySearchSnapshots
+                },
+                {
+                    "New-RscQueryActiveDirectory -Op SnapshotComparisonJobSummary",
+                    GqlRootFieldName.activeDirectorySnapshotComparisonJobSummary
+                },
+                {
+                    "New-RscQueryActiveDirectory -Op SnapshotComparisonJobs",
+                    GqlRootFieldName.activeDirectorySnapshotComparisonJobs
+                },
+                {
+                    "New-RscQueryActiveDirectory -Op SnapshotDiffJobObjects",
+                    GqlRootFieldName.activeDirectorySnapshotDiffJobObjects
+                },
+                {
+                    "New-RscQueryActiveDirectory -Op SnapshotSearch",
+                    GqlRootFieldName.activeDirectorySnapshotSearch
                 },
                 {
                     "New-RscQueryMisc -Op Activities",
@@ -33898,6 +37251,14 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.activitySeriesConnection
                 },
                 {
+                    "New-RscQueryActivitySeries -Op GroupByList",
+                    GqlRootFieldName.activitySeriesGroupByConnection
+                },
+                {
+                    "New-RscQueryMisc -Op AdForestRestoreChildJobStatuses",
+                    GqlRootFieldName.adForestRestoreChildJobStatuses
+                },
+                {
                     "New-RscQueryMisc -Op AdGroupMembers",
                     GqlRootFieldName.adGroupMembers
                 },
@@ -33910,6 +37271,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.addAdGroupsToHierarchy
                 },
                 {
+                    "New-RscMutationPolicy -Op AddAgentCloudPolicyPacks",
+                    GqlRootFieldName.addAgentCloudPolicyPacks
+                },
+                {
                     "New-RscMutationSmb -Op AddAndJoinDomain",
                     GqlRootFieldName.addAndJoinSmbDomain
                 },
@@ -33920,6 +37285,14 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationAws -Op AddIamUserBasedCloudAccount",
                     GqlRootFieldName.addAwsIamUserBasedCloudAccount
+                },
+                {
+                    "New-RscMutationAws -Op AddKms",
+                    GqlRootFieldName.addAwsKms
+                },
+                {
+                    "New-RscMutationAws -Op AddKmsWithCloudAccount",
+                    GqlRootFieldName.addAwsKmsWithCloudAccount
                 },
                 {
                     "New-RscMutationAzure -Op AddCloudAccount",
@@ -33936,6 +37309,18 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationAzure -Op AddDevOpsCloudAccount",
                     GqlRootFieldName.addAzureDevOpsCloudAccount
+                },
+                {
+                    "New-RscMutationAzure -Op AddDevOpsCloudAccountWithoutOauth",
+                    GqlRootFieldName.addAzureDevOpsCloudAccountWithoutOauth
+                },
+                {
+                    "New-RscMutationAzure -Op AddKeyVaultKms",
+                    GqlRootFieldName.addAzureKeyVaultKms
+                },
+                {
+                    "New-RscMutationCertificate -Op Add",
+                    GqlRootFieldName.addCertificate
                 },
                 {
                     "New-RscMutationMisc -Op AddCloudDirectGenericS3TenantCredentials",
@@ -33984,6 +37369,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationDb2 -Op AddInstance",
                     GqlRootFieldName.addDb2Instance
+                },
+                {
+                    "New-RscMutationMisc -Op AddEmailDomainAllowlistEntries",
+                    GqlRootFieldName.addEmailDomainAllowlistEntries
                 },
                 {
                     "New-RscMutationGcp -Op AddCloudAccountManualAuthProject",
@@ -34062,6 +37451,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.addSapHanaSystem
                 },
                 {
+                    "New-RscMutationAzure -Op AddSecureAuthKeyVault",
+                    GqlRootFieldName.addSecureAuthAzureKeyVault
+                },
+                {
                     "New-RscMutationStorageArray -Op AddV1",
                     GqlRootFieldName.addStorageArrayV1
                 },
@@ -34086,6 +37479,26 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.addVmAppConsistentSpecs
                 },
                 {
+                    "New-RscQueryMisc -Op AgentCloudAgents",
+                    GqlRootFieldName.agentCloudAgents
+                },
+                {
+                    "New-RscQueryPolicy -Op AgentCloudPolicies",
+                    GqlRootFieldName.agentCloudPolicies
+                },
+                {
+                    "New-RscQueryPolicy -Op AgentCloudPolicy",
+                    GqlRootFieldName.agentCloudPolicy
+                },
+                {
+                    "New-RscQueryPolicy -Op AgentCloudPolicyPacks",
+                    GqlRootFieldName.agentCloudPolicyPacks
+                },
+                {
+                    "New-RscQueryMisc -Op AgentCloudTools",
+                    GqlRootFieldName.agentCloudTools
+                },
+                {
                     "New-RscQueryMisc -Op AgentDeploymentSetting",
                     GqlRootFieldName.agentDeploymentSetting
                 },
@@ -34102,6 +37515,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.allAWSLatestPermissionsByPermissionsGroup
                 },
                 {
+                    "New-RscQueryAws -Op OrgsForCloudType",
+                    GqlRootFieldName.allAWSOrgsForCloudType
+                },
+                {
                     "New-RscQueryAccount -Op Owners",
                     GqlRootFieldName.allAccountOwners
                 },
@@ -34112,6 +37529,22 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryCloudAccount -Op WithExocomputeMappings",
                     GqlRootFieldName.allAccountsWithExocomputeMappings
+                },
+                {
+                    "New-RscQueryActiveDirectory -Op DcObjectTypes",
+                    GqlRootFieldName.allActiveDirectoryDcObjectTypes
+                },
+                {
+                    "New-RscQueryActiveDirectory -Op SnapshotDiffObjectAttributes",
+                    GqlRootFieldName.allActiveDirectorySnapshotDiffObjectAttributes
+                },
+                {
+                    "New-RscQueryPolicy -Op AgentCloudPolicyCategories",
+                    GqlRootFieldName.allAgentCloudPolicyCategories
+                },
+                {
+                    "New-RscQueryPolicy -Op AgentCloudPolicyDrafts",
+                    GqlRootFieldName.allAgentCloudPolicyDrafts
                 },
                 {
                     "New-RscQueryMisc -Op AgentDeploymentSettings",
@@ -34154,6 +37587,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.allAwsCloudAccountConfigs
                 },
                 {
+                    "New-RscQueryAws -Op CloudAccountsFeaturesWithExoConfigs",
+                    GqlRootFieldName.allAwsCloudAccountsFeaturesWithExoConfigs
+                },
+                {
                     "New-RscQueryAws -Op CloudAccountsWithFeatures",
                     GqlRootFieldName.allAwsCloudAccountsWithFeatures
                 },
@@ -34166,8 +37603,20 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.allAwsInstanceProfileNames
                 },
                 {
+                    "New-RscQueryAwsNative -Op LambdaFunctionsByRegionFromAws",
+                    GqlRootFieldName.allAwsNativeLambdaFunctionsByRegionFromAws
+                },
+                {
+                    "New-RscQueryAwsNative -Op Outposts",
+                    GqlRootFieldName.allAwsNativeOutposts
+                },
+                {
                     "New-RscQueryAwsNative -Op RdsExportS3Buckets",
                     GqlRootFieldName.allAwsNativeRdsExportS3Buckets
+                },
+                {
+                    "New-RscQueryAwsNative -Op VpcInfoFromSnapshot",
+                    GqlRootFieldName.allAwsNativeVpcInfoFromSnapshot
                 },
                 {
                     "New-RscQueryAws -Op PermissionPolicies",
@@ -34350,6 +37799,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.allCloudDirectSites
                 },
                 {
+                    "New-RscQueryCloudNative -Op AccountsForCloudType",
+                    GqlRootFieldName.allCloudNativeAccountsForCloudType
+                },
+                {
                     "New-RscQueryCloudNative -Op FileRecoveryEligibleSnapshots",
                     GqlRootFieldName.allCloudNativeFileRecoveryEligibleSnapshots
                 },
@@ -34388,6 +37841,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryCluster -Op TotpAckStatus",
                     GqlRootFieldName.allClustersTotpAckStatus
+                },
+                {
+                    "New-RscQueryMisc -Op ComplianceTimeSeries",
+                    GqlRootFieldName.allComplianceTimeSeries
                 },
                 {
                     "New-RscQueryCluster -Op Connected",
@@ -34446,6 +37903,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.allDocumentTypes
                 },
                 {
+                    "New-RscQueryAws -Op Ec2DedicatedHostsByRegion",
+                    GqlRootFieldName.allEc2DedicatedHostsByRegionFromAws
+                },
+                {
                     "New-RscQueryAws -Op Ec2InstanceTypesByRegion",
                     GqlRootFieldName.allEc2InstanceTypesByRegionFromAws
                 },
@@ -34486,12 +37947,24 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.allGcpCloudAccountProjectsForOauth
                 },
                 {
+                    "New-RscQueryGcp -Op NativeBuckets",
+                    GqlRootFieldName.allGcpNativeBuckets
+                },
+                {
+                    "New-RscQueryGcp -Op NativeCloudSqlInstanceTiers",
+                    GqlRootFieldName.allGcpNativeCloudSqlInstanceTiers
+                },
+                {
                     "New-RscQueryGcp -Op NativeCompatibleMachineTypes",
                     GqlRootFieldName.allGcpNativeCompatibleMachineTypes
                 },
                 {
                     "New-RscQueryGcp -Op NativeNetworks",
                     GqlRootFieldName.allGcpNativeNetworks
+                },
+                {
+                    "New-RscQueryGcp -Op NativeNetworksByCloudAccountId",
+                    GqlRootFieldName.allGcpNativeNetworksByCloudAccountId
                 },
                 {
                     "New-RscQueryGcp -Op NativeProjectsWithAccessibleNetworks",
@@ -34566,6 +38039,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.allLicensedProducts
                 },
                 {
+                    "New-RscQueryArchival -Op LocationLag",
+                    GqlRootFieldName.allLocationArchivalLag
+                },
+                {
                     "New-RscQueryM365 -Op OrgOutboundIps",
                     GqlRootFieldName.allM365OrgOutboundIps
                 },
@@ -34620,6 +38097,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op OrgsByIds",
                     GqlRootFieldName.allOrgsByIds
+                },
+                {
+                    "New-RscQueryMisc -Op OverlapsForOrgAdminPermissions",
+                    GqlRootFieldName.allOverlapsForOrgAdminPermissions
                 },
                 {
                     "New-RscQueryMisc -Op PendingActions",
@@ -34682,6 +38163,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.allReclaimableClusterStats
                 },
                 {
+                    "New-RscQueryMisc -Op RehydratedLocationsOnCdm",
+                    GqlRootFieldName.allRehydratedLocationsOnCdm
+                },
+                {
                     "New-RscQueryMisc -Op RemediationTypes",
                     GqlRootFieldName.allRemediationTypes
                 },
@@ -34696,6 +38181,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op ResourceSpecs",
                     GqlRootFieldName.allResourceSpecs
+                },
+                {
+                    "New-RscQueryReport -Op RscConfigs",
+                    GqlRootFieldName.allRscReportConfigs
                 },
                 {
                     "New-RscQueryMisc -Op RvcLsOvaDetails",
@@ -34716,10 +38205,6 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op SecurityFeatureSupportedObjectTypes",
                     GqlRootFieldName.allSecurityFeatureSupportedObjectTypes
-                },
-                {
-                    "New-RscQueryMisc -Op SecurityFeaturesStatuses",
-                    GqlRootFieldName.allSecurityFeaturesStatuses
                 },
                 {
                     "New-RscQueryPolicy -Op SecurityPolicies",
@@ -34776,6 +38261,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op UnmanagedObjectsSupportedTypes",
                     GqlRootFieldName.allUnmanagedObjectsSupportedTypes
+                },
+                {
+                    "New-RscQueryMisc -Op UserDevices",
+                    GqlRootFieldName.allUserDevices
                 },
                 {
                     "New-RscQueryMisc -Op UserFiles",
@@ -34914,8 +38403,16 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.approveTprRequest
                 },
                 {
+                    "New-RscQueryArchival -Op BandwidthStats",
+                    GqlRootFieldName.archivalBandwidthStats
+                },
+                {
                     "New-RscQueryArchival -Op Entities",
                     GqlRootFieldName.archivalEntities
+                },
+                {
+                    "New-RscQueryArchival -Op LocationEncryptionDetails",
+                    GqlRootFieldName.archivalLocationEncryptionDetails
                 },
                 {
                     "New-RscQueryArchival -Op LocationForecastRefreshStatus",
@@ -34950,6 +38447,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.archiveK8sCluster
                 },
                 {
+                    "New-RscQueryCluster -Op AreClusterAlertsPaused",
+                    GqlRootFieldName.areClusterAlertsPaused
+                },
+                {
                     "New-RscQueryMisc -Op AreMultiGeoBackupsEnabled",
                     GqlRootFieldName.areMultiGeoBackupsEnabled
                 },
@@ -34968,6 +38469,14 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationMssql -Op AssignSlaDomainPropertiesAsync",
                     GqlRootFieldName.assignMssqlSlaDomainPropertiesAsync
+                },
+                {
+                    "New-RscMutationMisc -Op AssignObjectsToTag",
+                    GqlRootFieldName.assignObjectsToTag
+                },
+                {
+                    "New-RscMutationMisc -Op AssignObjectsToTags",
+                    GqlRootFieldName.assignObjectsToTags
                 },
                 {
                     "New-RscMutationSla -Op AssignRetentionToSnappables",
@@ -35030,6 +38539,14 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.awsExocomputeGetClusterConnectionInfo
                 },
                 {
+                    "New-RscQueryAws -Op ExocomputeKmsMappingStatus",
+                    GqlRootFieldName.awsExocomputeKmsMappingStatus
+                },
+                {
+                    "New-RscQueryAws -Op KmsRegions",
+                    GqlRootFieldName.awsKmsRegions
+                },
+                {
                     "New-RscQueryAws -Op MarketplaceSubscriptionInfo",
                     GqlRootFieldName.awsMarketplaceSubscriptionInfo
                 },
@@ -35040,6 +38557,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryAwsNative -Op Accounts",
                     GqlRootFieldName.awsNativeAccounts
+                },
+                {
+                    "New-RscQueryAwsNative -Op CidrMappings",
+                    GqlRootFieldName.awsNativeCidrMappings
                 },
                 {
                     "New-RscQueryAwsNative -Op DynamoDbTable",
@@ -35090,6 +38611,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.awsNativeRdsPointInTimeRestoreWindow
                 },
                 {
+                    "New-RscQueryAwsNative -Op Regions",
+                    GqlRootFieldName.awsNativeRegions
+                },
+                {
                     "New-RscQueryAwsNative -Op Root",
                     GqlRootFieldName.awsNativeRoot
                 },
@@ -35098,12 +38623,24 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.awsNativeS3Bucket
                 },
                 {
+                    "New-RscQueryAwsNative -Op ValidateVpcForRecovery",
+                    GqlRootFieldName.awsNativeValidateVpcForRecovery
+                },
+                {
+                    "New-RscQueryAws -Op OrgEnabledFeatures",
+                    GqlRootFieldName.awsOrgEnabledFeatures
+                },
+                {
                     "New-RscQueryAws -Op PermissionDiff",
                     GqlRootFieldName.awsPermissionDiff
                 },
                 {
                     "New-RscQueryAws -Op RegionDetails",
                     GqlRootFieldName.awsRegionDetails
+                },
+                {
+                    "New-RscMutationAws -Op TriggerCftStatusPolling",
+                    GqlRootFieldName.awsTriggerCftStatusPolling
                 },
                 {
                     "New-RscQueryAws -Op TrustPolicy",
@@ -35154,8 +38691,16 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.azureClusterStorageAccountRedundancy
                 },
                 {
+                    "New-RscQueryAzure -Op DevOpsCheckIfAuthenticationMechanismValidForOrg",
+                    GqlRootFieldName.azureDevOpsCheckIfAuthenticationMechanismValidForOrg
+                },
+                {
                     "New-RscQueryAzure -Op DevOpsConnectionStatusSummary",
                     GqlRootFieldName.azureDevOpsConnectionStatusSummary
+                },
+                {
+                    "New-RscQueryAzure -Op DevOpsDevCollabSnapshotsByRepository",
+                    GqlRootFieldName.azureDevOpsDevCollabSnapshotsByRepository
                 },
                 {
                     "New-RscQueryAzure -Op DevOpsOrganization",
@@ -35322,6 +38867,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.azureResourceGroups
                 },
                 {
+                    "New-RscMutationAzure -Op SetRubrikCustomerAppForAzureDevops",
+                    GqlRootFieldName.azureSetRubrikCustomerAppForAzureDevops
+                },
+                {
                     "New-RscQueryAzure -Op SqlDatabase",
                     GqlRootFieldName.azureSqlDatabase
                 },
@@ -35478,6 +39027,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.batchQuarantineSnapshot
                 },
                 {
+                    "New-RscMutationMisc -Op BatchRefreshDomains",
+                    GqlRootFieldName.batchRefreshDomains
+                },
+                {
                     "New-RscMutationSnapshot -Op BatchReleaseFromQuarantine",
                     GqlRootFieldName.batchReleaseFromQuarantineSnapshot
                 },
@@ -35492,6 +39045,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationManagedVolume -Op BeginSnapshot",
                     GqlRootFieldName.beginManagedVolumeSnapshot
+                },
+                {
+                    "New-RscQueryMisc -Op BrandLogo",
+                    GqlRootFieldName.brandLogo
                 },
                 {
                     "New-RscQueryMisc -Op BrowseCalendar",
@@ -35540,6 +39097,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op BrowseTeamsDrive",
                     GqlRootFieldName.browseTeamsDrive
+                },
+                {
+                    "New-RscMutationMisc -Op BulkAddKmipServer",
+                    GqlRootFieldName.bulkAddKmipServer
                 },
                 {
                     "New-RscMutationNas -Op BulkAddNasShares",
@@ -35634,6 +39195,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.bulkRegisterSecondaryHosts
                 },
                 {
+                    "New-RscMutationCluster -Op BulkRotateClusterEncryptionKey",
+                    GqlRootFieldName.bulkRotateClusterEncryptionKey
+                },
+                {
                     "New-RscMutationSnapshot -Op BulkTierExistings",
                     GqlRootFieldName.bulkTierExistingSnapshots
                 },
@@ -35710,6 +39275,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.canIgnoreClusterRemovalPrechecks
                 },
                 {
+                    "New-RscMutationActiveDirectory -Op CancelForestRestore",
+                    GqlRootFieldName.cancelActiveDirectoryForestRestore
+                },
+                {
                     "New-RscMutationActivitySeries -Op Cancel",
                     GqlRootFieldName.cancelActivitySeries
                 },
@@ -35778,8 +39347,28 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.cdmMssqlLogShippingTargets
                 },
                 {
+                    "New-RscQueryMisc -Op CdmRbacMigrationStatuses",
+                    GqlRootFieldName.cdmRbacMigrationStatuses
+                },
+                {
+                    "New-RscQueryMisc -Op CdmRolesForMigration",
+                    GqlRootFieldName.cdmRolesForMigration
+                },
+                {
+                    "New-RscQueryMisc -Op CdmSSOGroupsForMigration",
+                    GqlRootFieldName.cdmSSOGroupsForMigration
+                },
+                {
+                    "New-RscQueryMisc -Op CdmUsersForMigration",
+                    GqlRootFieldName.cdmUsersForMigration
+                },
+                {
                     "New-RscQueryMisc -Op CdmVersionCheck",
                     GqlRootFieldName.cdmVersionCheck
+                },
+                {
+                    "New-RscQueryCertificate -Op AuthoritySettings",
+                    GqlRootFieldName.certificateAuthoritySettings
                 },
                 {
                     "New-RscQueryCertificate -Op Info",
@@ -36154,6 +39743,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.clusterProxy
                 },
                 {
+                    "New-RscQueryRcv -Op ClusterLocations",
+                    GqlRootFieldName.clusterRcvLocations
+                },
+                {
                     "New-RscQueryCluster -Op Refs",
                     GqlRootFieldName.clusterRefs
                 },
@@ -36196,6 +39789,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryCluster -Op WithUpgradesInfo",
                     GqlRootFieldName.clusterWithUpgradesInfo
+                },
+                {
+                    "New-RscQueryArchival -Op CnpGroupsEncryptionDetails",
+                    GqlRootFieldName.cnpArchivalGroupsEncryptionDetails
                 },
                 {
                     "New-RscQueryAzure -Op CompareAdObjectAttributes",
@@ -36250,6 +39847,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.configureDb2Restore
                 },
                 {
+                    "New-RscMutationMisc -Op ConfigureLogExport",
+                    GqlRootFieldName.configureLogExport
+                },
+                {
                     "New-RscMutationSapHana -Op ConfigureRestore",
                     GqlRootFieldName.configureSapHanaRestore
                 },
@@ -36296,6 +39897,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationActiveDirectory -Op CreateUnmount",
                     GqlRootFieldName.createActiveDirectoryUnmount
+                },
+                {
+                    "New-RscMutationPolicy -Op CreateAgentCloudPolicies",
+                    GqlRootFieldName.createAgentCloudPolicies
                 },
                 {
                     "New-RscMutationMisc -Op CreateAutomatedRestoreMysqldbInstance",
@@ -36370,12 +39975,24 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.createCloudNativeAzureStorageSetting
                 },
                 {
+                    "New-RscMutationCloudNative -Op CreateGcpStorageSetting",
+                    GqlRootFieldName.createCloudNativeGcpStorageSetting
+                },
+                {
                     "New-RscMutationCloudNative -Op CreateLabelRule",
                     GqlRootFieldName.createCloudNativeLabelRule
                 },
                 {
+                    "New-RscMutationAws -Op CreateCloudNativeRcvStorageSetting",
+                    GqlRootFieldName.createCloudNativeRcvAwsStorageSetting
+                },
+                {
                     "New-RscMutationAzure -Op CreateCloudNativeRcvStorageSetting",
                     GqlRootFieldName.createCloudNativeRcvAzureStorageSetting
+                },
+                {
+                    "New-RscMutationCloudNative -Op CreateRcvGcpStorageSetting",
+                    GqlRootFieldName.createCloudNativeRcvGcpStorageSetting
                 },
                 {
                     "New-RscMutationCloudNative -Op CreateTagRule",
@@ -36542,10 +40159,6 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.createOnDemandGlueIcebergTableBackup
                 },
                 {
-                    "New-RscMutationMongo -Op CreateOnDemandDatabaseBackup",
-                    GqlRootFieldName.createOnDemandMongoDatabaseBackup
-                },
-                {
                     "New-RscMutationMongo -Op CreateOnDemandDatabaseBackupV2",
                     GqlRootFieldName.createOnDemandMongoDatabaseBackupV2
                 },
@@ -36586,6 +40199,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.createOpsManagerManagedMongoSourceOnDemandSnapshot
                 },
                 {
+                    "New-RscMutationAzure -Op CreateOrGetKmsAppId",
+                    GqlRootFieldName.createOrGetKmsAzureAppId
+                },
+                {
                     "New-RscMutationOracle -Op CreatePdbRestore",
                     GqlRootFieldName.createOraclePdbRestore
                 },
@@ -36596,6 +40213,14 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationAccount -Op CreateOrgSwitchSession",
                     GqlRootFieldName.createOrgSwitchSession
+                },
+                {
+                    "New-RscMutationMisc -Op CreatePasskey",
+                    GqlRootFieldName.createPasskey
+                },
+                {
+                    "New-RscMutationReport -Op CreatePolaris",
+                    GqlRootFieldName.createPolarisReport
                 },
                 {
                     "New-RscMutationPolicy -Op CreatePolicy",
@@ -36612,6 +40237,18 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationRcs -Op CreateRcsTarget",
                     GqlRootFieldName.createRcsTarget
+                },
+                {
+                    "New-RscMutationAws -Op CreateRcvLocationsFromTemplate",
+                    GqlRootFieldName.createRcvAwsLocationsFromTemplate
+                },
+                {
+                    "New-RscMutationAws -Op CreateRcvReaderTarget",
+                    GqlRootFieldName.createRcvAwsReaderTarget
+                },
+                {
+                    "New-RscMutationGcp -Op CreateRcvReaderTarget",
+                    GqlRootFieldName.createRcvGcpReaderTarget
                 },
                 {
                     "New-RscMutationRcv -Op CreateLocationsFromTemplate",
@@ -36640,6 +40277,14 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationAccount -Op CreateRole",
                     GqlRootFieldName.createRole
+                },
+                {
+                    "New-RscMutationMisc -Op CreateRscTag",
+                    GqlRootFieldName.createRscTag
+                },
+                {
+                    "New-RscMutationMisc -Op CreateS3Bucket",
+                    GqlRootFieldName.createS3Bucket
                 },
                 {
                     "New-RscMutationArchival -Op CreateS3CompatibleReaderTarget",
@@ -36718,10 +40363,6 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.createVsphereVcenter
                 },
                 {
-                    "New-RscMutationWebhook -Op Create",
-                    GqlRootFieldName.createWebhook
-                },
-                {
                     "New-RscMutationWebhook -Op CreateV2",
                     GqlRootFieldName.createWebhookV2
                 },
@@ -36740,6 +40381,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryActivitySeries -Op CrowdstrikeCaseSummary",
                     GqlRootFieldName.crowdstrikeCaseActivitySummary
+                },
+                {
+                    "New-RscQueryMisc -Op CsrKeyConfig",
+                    GqlRootFieldName.csrKeyConfig
                 },
                 {
                     "New-RscQueryMisc -Op CurrentIpAddress",
@@ -36774,6 +40419,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.customTprPolicies
                 },
                 {
+                    "New-RscQueryRcv -Op CustomerZonesDetailsList",
+                    GqlRootFieldName.customerRcvZonesDetailsList
+                },
+                {
                     "New-RscQueryMisc -Op DailyViolationsSummary",
                     GqlRootFieldName.dailyViolationsSummary
                 },
@@ -36788,6 +40437,14 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op DataDiscoveryObjectsCount",
                     GqlRootFieldName.dataDiscoveryObjectsCount
+                },
+                {
+                    "New-RscQueryMisc -Op DataLocationsPerKmipServer",
+                    GqlRootFieldName.dataLocationsPerKmipServer
+                },
+                {
+                    "New-RscQueryMisc -Op DataLocationsPerKmsKeyVault",
+                    GqlRootFieldName.dataLocationsPerKmsKeyVault
                 },
                 {
                     "New-RscQueryMisc -Op DataPreview",
@@ -36858,6 +40515,14 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.deactivateDocumentAttribute
                 },
                 {
+                    "New-RscMutationMisc -Op DeactivateOthersPat",
+                    GqlRootFieldName.deactivateOthersPat
+                },
+                {
+                    "New-RscMutationMisc -Op DeactivateOwnPat",
+                    GqlRootFieldName.deactivateOwnPat
+                },
+                {
                     "New-RscMutationPolicy -Op DeactivatePolicy",
                     GqlRootFieldName.deactivatePolicy
                 },
@@ -36870,8 +40535,16 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.deleteAdGroupsFromHierarchy
                 },
                 {
+                    "New-RscMutationPolicy -Op DeleteAgentCloudPolicies",
+                    GqlRootFieldName.deleteAgentCloudPolicies
+                },
+                {
                     "New-RscMutationOracle -Op DeleteAllDatabaseSnapshots",
                     GqlRootFieldName.deleteAllOracleDatabaseSnapshots
+                },
+                {
+                    "New-RscMutationAws -Op DeleteDataCenterKeyBasedCloudAccount",
+                    GqlRootFieldName.deleteAwsDataCenterKeyBasedCloudAccount
                 },
                 {
                     "New-RscMutationAws -Op DeleteExocomputeConfigs",
@@ -36894,8 +40567,20 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.deleteAzureCloudAccountWithoutOauth
                 },
                 {
+                    "New-RscMutationAzure -Op DeleteDataCenterCloudAccount",
+                    GqlRootFieldName.deleteAzureDataCenterCloudAccount
+                },
+                {
                     "New-RscMutationAzure -Op DeleteDevOpsCloudAccount",
                     GqlRootFieldName.deleteAzureDevOpsCloudAccount
+                },
+                {
+                    "New-RscMutationAzure -Op DeleteDevOpsCloudAccountWithoutOauth",
+                    GqlRootFieldName.deleteAzureDevOpsCloudAccountWithoutOauth
+                },
+                {
+                    "New-RscMutationMisc -Op DeleteBrandLogo",
+                    GqlRootFieldName.deleteBrandLogo
                 },
                 {
                     "New-RscMutationMisc -Op DeleteCephSetting",
@@ -37046,6 +40731,14 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.deleteK8sVmMount
                 },
                 {
+                    "New-RscMutationMisc -Op DeleteKmipServer",
+                    GqlRootFieldName.deleteKmipServer
+                },
+                {
+                    "New-RscMutationMisc -Op DeleteKmsInstance",
+                    GqlRootFieldName.deleteKmsInstance
+                },
+                {
                     "New-RscMutationLdap -Op DeletePrincipals",
                     GqlRootFieldName.deleteLdapPrincipals
                 },
@@ -37130,6 +40823,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.deleteOrg
                 },
                 {
+                    "New-RscMutationMisc -Op DeletePasskey",
+                    GqlRootFieldName.deletePasskey
+                },
+                {
                     "New-RscMutationCluster -Op DeletePostgreSqlDb",
                     GqlRootFieldName.deletePostgreSQLDbCluster
                 },
@@ -37152,6 +40849,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationAccount -Op DeleteRole",
                     GqlRootFieldName.deleteRole
+                },
+                {
+                    "New-RscMutationMisc -Op DeleteRscTag",
+                    GqlRootFieldName.deleteRscTag
                 },
                 {
                     "New-RscMutationSapHana -Op DeleteDbSnapshot",
@@ -37184,6 +40885,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationSnapshot -Op DeletesOfUnmanagedObjects",
                     GqlRootFieldName.deleteSnapshotsOfUnmanagedObjects
+                },
+                {
+                    "New-RscMutationAccount -Op DeleteSsoGroups",
+                    GqlRootFieldName.deleteSsoGroupsFromAccount
                 },
                 {
                     "New-RscMutationStorageArray -Op Delete",
@@ -37222,6 +40927,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.deleteUnmanagedSnapshots
                 },
                 {
+                    "New-RscMutationMisc -Op DeleteUserDevice",
+                    GqlRootFieldName.deleteUserDevice
+                },
+                {
                     "New-RscMutationAccount -Op DeleteUsers",
                     GqlRootFieldName.deleteUsersFromAccount
                 },
@@ -37236,10 +40945,6 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationVsphere -Op DeleteLiveMount",
                     GqlRootFieldName.deleteVsphereLiveMount
-                },
-                {
-                    "New-RscMutationWebhook -Op Delete",
-                    GqlRootFieldName.deleteWebhook
                 },
                 {
                     "New-RscMutationWebhook -Op DeleteV2",
@@ -37274,12 +40979,20 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.devOpsObjectStatsSummary
                 },
                 {
+                    "New-RscQuerySnapshot -Op DevOpsObjectsWithClosest",
+                    GqlRootFieldName.devOpsObjectsWithClosestSnapshot
+                },
+                {
                     "New-RscQueryMisc -Op DevOpsProtectedObjectCountSummary",
                     GqlRootFieldName.devOpsProtectedObjectCountSummary
                 },
                 {
                     "New-RscQueryMisc -Op DiffFmd",
                     GqlRootFieldName.diffFmd
+                },
+                {
+                    "New-RscMutationMisc -Op DisableEmailDomainAllowlist",
+                    GqlRootFieldName.disableEmailDomainAllowlist
                 },
                 {
                     "New-RscMutationReplication -Op DisablePause",
@@ -37338,6 +41051,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.doesAzureNativeResourceGroupExist
                 },
                 {
+                    "New-RscQueryMisc -Op DoesEmailDomainAllowlistEntryExist",
+                    GqlRootFieldName.doesEmailDomainAllowlistEntryExist
+                },
+                {
                     "New-RscMutationDownload -Op ActiveDirectorySnapshotFromLocation",
                     GqlRootFieldName.downloadActiveDirectorySnapshotFromLocation
                 },
@@ -37352,10 +41069,6 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryDownload -Op ApplicationResources",
                     GqlRootFieldName.downloadApplicationResources
-                },
-                {
-                    "New-RscMutationDownload -Op AuditLogCsvAsync",
-                    GqlRootFieldName.downloadAuditLogCsvAsync
                 },
                 {
                     "New-RscMutationDownload -Op CdmTprConfigurationAsync",
@@ -37388,6 +41101,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationDownload -Op ExchangeSnapshotV2",
                     GqlRootFieldName.downloadExchangeSnapshotV2
+                },
+                {
+                    "New-RscMutationDownload -Op File",
+                    GqlRootFieldName.downloadFile
                 },
                 {
                     "New-RscMutationDownload -Op FilesFromFusionComputeSnapshot",
@@ -37590,12 +41307,36 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.downloadedVersionList
                 },
                 {
+                    "New-RscQueryAws -Op Ec2InstanceTypesFromByAz",
+                    GqlRootFieldName.ec2InstanceTypesFromAwsByAz
+                },
+                {
                     "New-RscQueryMisc -Op EdgeWindowsToolLink",
                     GqlRootFieldName.edgeWindowsToolLink
                 },
                 {
+                    "New-RscMutationMisc -Op EditPasskey",
+                    GqlRootFieldName.editPasskey
+                },
+                {
+                    "New-RscMutationMisc -Op EditUserDevice",
+                    GqlRootFieldName.editUserDevice
+                },
+                {
+                    "New-RscQueryMisc -Op EffectiveGpo",
+                    GqlRootFieldName.effectiveGpo
+                },
+                {
+                    "New-RscQueryMisc -Op EffectiveSessionTimeouts",
+                    GqlRootFieldName.effectiveSessionTimeouts
+                },
+                {
                     "New-RscQueryAws -Op EligibleAccountsForMigrationToOrg",
                     GqlRootFieldName.eligibleAccountsForMigrationToAwsOrg
+                },
+                {
+                    "New-RscQueryMisc -Op EmailDomainAllowlistConfig",
+                    GqlRootFieldName.emailDomainAllowlistConfig
                 },
                 {
                     "New-RscMutationMisc -Op EnableAutomaticFmdUpload",
@@ -37604,6 +41345,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationMisc -Op EnableDisableAppConsistency",
                     GqlRootFieldName.enableDisableAppConsistency
+                },
+                {
+                    "New-RscMutationMisc -Op EnableEmailDomainAllowlist",
+                    GqlRootFieldName.enableEmailDomainAllowlist
                 },
                 {
                     "New-RscMutationIntegration -Op EnableIntegration",
@@ -37652,6 +41397,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op EventSeriesOfWorkloadGroup",
                     GqlRootFieldName.eventSeriesOfWorkloadGroup
+                },
+                {
+                    "New-RscQueryMisc -Op EventSeriesPermissionInfo",
+                    GqlRootFieldName.eventSeriesPermissionInfo
                 },
                 {
                     "New-RscQueryExchange -Op Dag",
@@ -37866,6 +41615,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.federatedLoginStatus
                 },
                 {
+                    "New-RscQueryMisc -Op FetchedCdmRbacConfigSummaryStats",
+                    GqlRootFieldName.fetchedCdmRbacConfigSummaryStats
+                },
+                {
                     "New-RscQueryMisc -Op FileSchemaResults",
                     GqlRootFieldName.fileSchemaResults
                 },
@@ -37918,6 +41671,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.filesetTemplates
                 },
                 {
+                    "New-RscQueryFileset -Op TemplatesByFids",
+                    GqlRootFieldName.filesetTemplatesByFids
+                },
+                {
                     "New-RscMutationAws -Op FinalizeCloudAccountDeletion",
                     GqlRootFieldName.finalizeAwsCloudAccountDeletion
                 },
@@ -37928,6 +41685,14 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationArchival -Op FinishMigration",
                     GqlRootFieldName.finishArchivalMigration
+                },
+                {
+                    "New-RscMutationCloudAccount -Op ForceDelete",
+                    GqlRootFieldName.forceDeleteCloudAccount
+                },
+                {
+                    "New-RscQueryCloudAccount -Op ForceDeleteEligibility",
+                    GqlRootFieldName.forceDeleteCloudAccountEligibility
                 },
                 {
                     "New-RscQueryCluster -Op FusionCompute",
@@ -38026,6 +41791,18 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.fusionComputeVrms
                 },
                 {
+                    "New-RscQueryGcp -Op BigQueryDataset",
+                    GqlRootFieldName.gcpBigQueryDataset
+                },
+                {
+                    "New-RscQueryGcp -Op BigQueryDatasetPointInTimeRecoveryWindow",
+                    GqlRootFieldName.gcpBigQueryDatasetPointInTimeRecoveryWindow
+                },
+                {
+                    "New-RscQueryGcp -Op BigQueryDatasets",
+                    GqlRootFieldName.gcpBigQueryDatasets
+                },
+                {
                     "New-RscMutationGcp -Op BulkSetCloudAccountProperties",
                     GqlRootFieldName.gcpBulkSetCloudAccountProperties
                 },
@@ -38044,6 +41821,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryGcp -Op CloudAccountGetProject",
                     GqlRootFieldName.gcpCloudAccountGetProject
+                },
+                {
+                    "New-RscQueryGcp -Op CloudAccountGrantedPermissionsGroups",
+                    GqlRootFieldName.gcpCloudAccountGrantedPermissionsGroups
                 },
                 {
                     "New-RscMutationGcp -Op CloudAccountOauthComplete",
@@ -38070,12 +41851,20 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.gcpExocomputeConfigs
                 },
                 {
+                    "New-RscQueryGcp -Op ExocomputePrivateContainerRegistry",
+                    GqlRootFieldName.gcpExocomputePrivateContainerRegistry
+                },
+                {
                     "New-RscQueryGcp -Op GetDefaultCredentialsServiceAccount",
                     GqlRootFieldName.gcpGetDefaultCredentialsServiceAccount
                 },
                 {
                     "New-RscQueryGcp -Op GetResourceSetupTemplate",
                     GqlRootFieldName.gcpGetResourceSetupTemplate
+                },
+                {
+                    "New-RscQueryGcp -Op ListAllProjectsForOauth",
+                    GqlRootFieldName.gcpListAllProjectsForOauth
                 },
                 {
                     "New-RscQueryGcpNative -Op Disk",
@@ -38088,6 +41877,14 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationGcpNative -Op ExcludeDisksFromInstanceSnapshot",
                     GqlRootFieldName.gcpNativeExcludeDisksFromInstanceSnapshot
+                },
+                {
+                    "New-RscMutationGcpNative -Op ExportBigQueryDataset",
+                    GqlRootFieldName.gcpNativeExportBigQueryDataset
+                },
+                {
+                    "New-RscMutationGcpNative -Op ExportCloudSqlInstance",
+                    GqlRootFieldName.gcpNativeExportCloudSqlInstance
                 },
                 {
                     "New-RscMutationGcpNative -Op ExportDisk",
@@ -38118,6 +41915,14 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.gcpNativeRefreshProjects
                 },
                 {
+                    "New-RscMutationGcpNative -Op RestoreBigQueryDataset",
+                    GqlRootFieldName.gcpNativeRestoreBigQueryDataset
+                },
+                {
+                    "New-RscMutationGcpNative -Op RestoreCloudSqlInstance",
+                    GqlRootFieldName.gcpNativeRestoreCloudSqlInstance
+                },
+                {
                     "New-RscMutationGcpNative -Op RestoreGceInstance",
                     GqlRootFieldName.gcpNativeRestoreGceInstance
                 },
@@ -38132,6 +41937,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationGcp -Op SetDefaultServiceAccountJwtConfig",
                     GqlRootFieldName.gcpSetDefaultServiceAccountJwtConfig
+                },
+                {
+                    "New-RscQueryAzure -Op GenerateDevOpsOnboardingScript",
+                    GqlRootFieldName.generateAzureDevOpsOnboardingScript
                 },
                 {
                     "New-RscMutationMisc -Op GenerateCdmTotpSecret",
@@ -38162,6 +41971,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.generateK8sManifest
                 },
                 {
+                    "New-RscQueryReport -Op GenerateNasMigration",
+                    GqlRootFieldName.generateNasMigrationReport
+                },
+                {
                     "New-RscMutationMisc -Op GeneratePresignedUrlForDownload",
                     GqlRootFieldName.generatePresignedUrlForDownload
                 },
@@ -38190,8 +42003,20 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.geoLocationList
                 },
                 {
+                    "New-RscQueryMisc -Op GetAdForestTransitionAccountSetting",
+                    GqlRootFieldName.getAdForestTransitionAccountSetting
+                },
+                {
                     "New-RscQueryMisc -Op GetAllRolesInOrgList",
                     GqlRootFieldName.getAllRolesInOrgConnection
+                },
+                {
+                    "New-RscQueryAws -Op GetCustomerOrg",
+                    GqlRootFieldName.getAwsCustomerOrg
+                },
+                {
+                    "New-RscQueryAws -Op GetSecretRegionEnabledState",
+                    GqlRootFieldName.getAwsSecretRegionEnabledState
                 },
                 {
                     "New-RscQueryCluster -Op GetCdmReleaseDetailsForClusterFromSupportPortal",
@@ -38204,6 +42029,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op GetCdmReleaseDetailsFromSupportPortal",
                     GqlRootFieldName.getCdmReleaseDetailsFromSupportPortal
+                },
+                {
+                    "New-RscQueryCloudAccount -Op GetMissingPermissions",
+                    GqlRootFieldName.getCloudAccountsMissingPermissions
                 },
                 {
                     "New-RscQueryMisc -Op GetCloudObjectsCountByRegion",
@@ -38314,6 +42143,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.globalMfaSetting
                 },
                 {
+                    "New-RscQueryMisc -Op GlobalObjectLocations",
+                    GqlRootFieldName.globalObjectLocations
+                },
+                {
                     "New-RscQueryMisc -Op GlobalSearchResults",
                     GqlRootFieldName.globalSearchResults
                 },
@@ -38332,6 +42165,14 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op GlueIcebergTable",
                     GqlRootFieldName.glueIcebergTable
+                },
+                {
+                    "New-RscQueryMisc -Op GpoAlertDetails",
+                    GqlRootFieldName.gpoAlertDetails
+                },
+                {
+                    "New-RscQueryMisc -Op GpoSettingsChangeData",
+                    GqlRootFieldName.gpoSettingsChangeData
                 },
                 {
                     "New-RscQueryMisc -Op GroupsInCurrentAndDescendantOrganization",
@@ -38356,6 +42197,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryO365 -Op HasAccessToObjects",
                     GqlRootFieldName.hasAccessToO365Objects
+                },
+                {
+                    "New-RscQueryMisc -Op HasAnyInventoryItems",
+                    GqlRootFieldName.hasAnyInventoryItems
                 },
                 {
                     "New-RscQueryMisc -Op HasIdpConfigured",
@@ -38630,6 +42475,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.isCloudNativeFileRecoveryFeasible
                 },
                 {
+                    "New-RscQueryMisc -Op IsEmailAllowedByDomainAllowlist",
+                    GqlRootFieldName.isEmailAllowedByDomainAllowlist
+                },
+                {
                     "New-RscQueryMisc -Op IsIdPSetupComplete",
                     GqlRootFieldName.isIdPSetupComplete
                 },
@@ -38746,6 +42595,22 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.k8sSnapshotInfo
                 },
                 {
+                    "New-RscQueryAws -Op KeyIdsInKms",
+                    GqlRootFieldName.keyIdsInAwsKms
+                },
+                {
+                    "New-RscQueryAzure -Op KeyNamesInKeyVault",
+                    GqlRootFieldName.keyNamesInAzureKeyVault
+                },
+                {
+                    "New-RscQueryAzure -Op KeyVersionsForKeyNameInKeyVault",
+                    GqlRootFieldName.keyVersionsForKeyNameInAzureKeyVault
+                },
+                {
+                    "New-RscQueryMisc -Op KmsInstances",
+                    GqlRootFieldName.kmsInstances
+                },
+                {
                     "New-RscQueryMisc -Op KnowledgeBaseArticle",
                     GqlRootFieldName.knowledgeBaseArticle
                 },
@@ -38826,12 +42691,12 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.listAllUploadRecords
                 },
                 {
-                    "New-RscQueryCloudAccount -Op ListCertificateUsages",
-                    GqlRootFieldName.listCertificateUsagesForCloudAccount
+                    "New-RscQueryAws -Op ListOrgChildren",
+                    GqlRootFieldName.listAwsOrgChildren
                 },
                 {
-                    "New-RscMutationMisc -Op ListCidrsForComputeSetting",
-                    GqlRootFieldName.listCidrsForComputeSetting
+                    "New-RscQueryCloudAccount -Op ListCertificateUsages",
+                    GqlRootFieldName.listCertificateUsagesForCloudAccount
                 },
                 {
                     "New-RscQueryMisc -Op ListDataAccessIdentities",
@@ -38844,6 +42709,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op ListLinkedEntitiesForGpo",
                     GqlRootFieldName.listLinkedEntitiesForGpo
+                },
+                {
+                    "New-RscQueryMisc -Op ListNasAutomigrationTasks",
+                    GqlRootFieldName.listNasAutomigrationTasks
                 },
                 {
                     "New-RscQueryO365 -Op ListApps",
@@ -38940,6 +42809,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryManagedVolume -Op ManagedVolumes",
                     GqlRootFieldName.managedVolumes
+                },
+                {
+                    "New-RscQueryMisc -Op MandatoryTotpGracePeriod",
+                    GqlRootFieldName.mandatoryTotpGracePeriod
                 },
                 {
                     "New-RscMutationAzure -Op MapCloudAccountExocomputeSubscription",
@@ -39234,6 +43107,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.nfAnomalyResultsGrouped
                 },
                 {
+                    "New-RscQueryMisc -Op NodeKeyRotation",
+                    GqlRootFieldName.nodeKeyRotation
+                },
+                {
                     "New-RscQueryMisc -Op NodeRemovalCancelPermission",
                     GqlRootFieldName.nodeRemovalCancelPermission
                 },
@@ -39514,6 +43391,58 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.objectTypeAccessSummary
                 },
                 {
+                    "New-RscQueryMisc -Op OktaApplicationSchemas",
+                    GqlRootFieldName.oktaApplicationSchemas
+                },
+                {
+                    "New-RscQueryMisc -Op OktaAuthenticators",
+                    GqlRootFieldName.oktaAuthenticators
+                },
+                {
+                    "New-RscQueryMisc -Op OktaBehaviorDetections",
+                    GqlRootFieldName.oktaBehaviorDetections
+                },
+                {
+                    "New-RscQueryMisc -Op OktaConfigurationRules",
+                    GqlRootFieldName.oktaConfigurationRules
+                },
+                {
+                    "New-RscQueryMisc -Op OktaConfigurationSettings",
+                    GqlRootFieldName.oktaConfigurationSettings
+                },
+                {
+                    "New-RscQueryPolicy -Op OktaDeviceAssurancePolicies",
+                    GqlRootFieldName.oktaDeviceAssurancePolicies
+                },
+                {
+                    "New-RscQueryPolicy -Op OktaDeviceAssurancePolicyConditions",
+                    GqlRootFieldName.oktaDeviceAssurancePolicyConditions
+                },
+                {
+                    "New-RscQueryMisc -Op OktaGeneralSecuritySettings",
+                    GqlRootFieldName.oktaGeneralSecuritySettings
+                },
+                {
+                    "New-RscQueryMisc -Op OktaGroupSchemas",
+                    GqlRootFieldName.oktaGroupSchemas
+                },
+                {
+                    "New-RscQueryMisc -Op OktaIdentityProviders",
+                    GqlRootFieldName.oktaIdentityProviders
+                },
+                {
+                    "New-RscQueryMisc -Op OktaIdpRoutingRules",
+                    GqlRootFieldName.oktaIdpRoutingRules
+                },
+                {
+                    "New-RscQueryMisc -Op OktaSchemaAttributes",
+                    GqlRootFieldName.oktaSchemaAttributes
+                },
+                {
+                    "New-RscQueryMisc -Op OktaUserSchemas",
+                    GqlRootFieldName.oktaUserSchemas
+                },
+                {
                     "New-RscQuerySnapshot -Op OldestForCloudDirectObject",
                     GqlRootFieldName.oldestSnapshotForCloudDirectObject
                 },
@@ -39626,6 +43555,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.passwordComplexityPolicy
                 },
                 {
+                    "New-RscQueryMisc -Op PatConfigurations",
+                    GqlRootFieldName.patConfigurations
+                },
+                {
                     "New-RscMutationAws -Op PatchAuthenticationServerBasedCloudAccount",
                     GqlRootFieldName.patchAwsAuthenticationServerBasedCloudAccount
                 },
@@ -39670,6 +43603,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.patchSapHanaSystem
                 },
                 {
+                    "New-RscMutationCluster -Op PauseClusterAlerts",
+                    GqlRootFieldName.pauseClusterAlerts
+                },
+                {
                     "New-RscMutationArchival -Op PauseResumeUploadJob",
                     GqlRootFieldName.pauseResumeArchivalUploadJob
                 },
@@ -39688,6 +43625,18 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op PendingAction",
                     GqlRootFieldName.pendingAction
+                },
+                {
+                    "New-RscQueryMisc -Op PermissionVersionDescriptions",
+                    GqlRootFieldName.permissionVersionDescriptions
+                },
+                {
+                    "New-RscQueryMisc -Op PersonalAccessToken",
+                    GqlRootFieldName.personalAccessToken
+                },
+                {
+                    "New-RscQueryMisc -Op PersonalAccessTokens",
+                    GqlRootFieldName.personalAccessTokens
                 },
                 {
                     "New-RscQueryMisc -Op PhoenixRolloutProgress",
@@ -39716,6 +43665,18 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op PolarisInventorySubHierarchyRoot",
                     GqlRootFieldName.polarisInventorySubHierarchyRoot
+                },
+                {
+                    "New-RscQueryReport -Op PolarisConfig",
+                    GqlRootFieldName.polarisReportConfig
+                },
+                {
+                    "New-RscQueryReport -Op Polarischema",
+                    GqlRootFieldName.polarisReportSchema
+                },
+                {
+                    "New-RscQueryReport -Op PolarisTableIntrospection",
+                    GqlRootFieldName.polarisReportTableIntrospection
                 },
                 {
                     "New-RscQuerySnapshot -Op Polaris",
@@ -39802,6 +43763,14 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.postgresDbClusterLiveMounts
                 },
                 {
+                    "New-RscQueryMisc -Op PowerPlatformApps",
+                    GqlRootFieldName.powerPlatformApps
+                },
+                {
+                    "New-RscQueryMisc -Op PowerPlatformFlows",
+                    GqlRootFieldName.powerPlatformFlows
+                },
+                {
                     "New-RscQueryMisc -Op PrechecksStatus",
                     GqlRootFieldName.prechecksStatus
                 },
@@ -39816,6 +43785,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationAws -Op PrepareFeatureUpdateForCloudAccount",
                     GqlRootFieldName.prepareFeatureUpdateForAwsCloudAccount
+                },
+                {
+                    "New-RscMutationArchival -Op PreprocessEnablement",
+                    GqlRootFieldName.preprocessArchivalEnablement
                 },
                 {
                     "New-RscQueryMisc -Op PrincipalApiPermissions",
@@ -39886,6 +43859,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.productDocumentation
                 },
                 {
+                    "New-RscMutationHost -Op PromotePostForestRestore",
+                    GqlRootFieldName.promoteHostPostForestRestore
+                },
+                {
                     "New-RscMutationArchival -Op PromoteReaderTarget",
                     GqlRootFieldName.promoteReaderTarget
                 },
@@ -39904,6 +43881,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationMisc -Op ProvisionCloudDirectCloudVm",
                     GqlRootFieldName.provisionCloudDirectCloudVm
+                },
+                {
+                    "New-RscMutationMisc -Op ProvisionCloudDirectContainer",
+                    GqlRootFieldName.provisionCloudDirectContainer
                 },
                 {
                     "New-RscQueryStorageArray -Op PureStorageArrayV1",
@@ -39998,8 +43979,20 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.rcvAzureBliMigrationDetails
                 },
                 {
+                    "New-RscQueryRcv -Op CustomerSpecificString",
+                    GqlRootFieldName.rcvCustomerSpecificString
+                },
+                {
+                    "New-RscQueryRcv -Op Regions",
+                    GqlRootFieldName.rcvRegions
+                },
+                {
                     "New-RscQueryAws -Op RdsInstanceDetails",
                     GqlRootFieldName.rdsInstanceDetailsFromAws
+                },
+                {
+                    "New-RscQueryRcv -Op ReaderOwnerEncryptionKey",
+                    GqlRootFieldName.readerRcvOwnerEncryptionKey
                 },
                 {
                     "New-RscMutationCluster -Op RecoverCloud",
@@ -40102,6 +44095,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.refreshGlobalManagerConnectivityStatus
                 },
                 {
+                    "New-RscMutationPolicy -Op RefreshHarmfulLifecyclePolicies",
+                    GqlRootFieldName.refreshHarmfulLifecyclePolicies
+                },
+                {
                     "New-RscMutationHost -Op Refresh",
                     GqlRootFieldName.refreshHost
                 },
@@ -40202,8 +44199,20 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.registerProductInterest
                 },
                 {
+                    "New-RscMutationAws -Op RekeyArchivalLocationMasterKeyWithKmsKey",
+                    GqlRootFieldName.rekeyArchivalLocationMasterKeyWithAwsKmsKey
+                },
+                {
+                    "New-RscMutationAzure -Op RekeyArchivalLocationMasterKeyWithKeyVaultKey",
+                    GqlRootFieldName.rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey
+                },
+                {
                     "New-RscMutationCluster -Op ReleasePersistentExo",
                     GqlRootFieldName.releasePersistentExoclusters
+                },
+                {
+                    "New-RscMutationPolicy -Op RemoveAgentCloudPolicyPacks",
+                    GqlRootFieldName.removeAgentCloudPolicyPacks
                 },
                 {
                     "New-RscMutationCluster -Op RemoveCdm",
@@ -40216,6 +44225,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationMisc -Op RemoveDisk",
                     GqlRootFieldName.removeDisk
+                },
+                {
+                    "New-RscMutationMisc -Op RemoveEmailDomainAllowlistEntries",
+                    GqlRootFieldName.removeEmailDomainAllowlistEntries
                 },
                 {
                     "New-RscMutationMisc -Op RemoveInventoryWorkloads",
@@ -40262,6 +44275,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.replaceClusterNode
                 },
                 {
+                    "New-RscQueryMisc -Op ReplicatedObjects",
+                    GqlRootFieldName.replicatedObjects
+                },
+                {
                     "New-RscQueryReplication -Op IncomingStats",
                     GqlRootFieldName.replicationIncomingStats
                 },
@@ -40282,12 +44299,24 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.replicationPairs
                 },
                 {
+                    "New-RscQueryReport -Op ChartData",
+                    GqlRootFieldName.reportChartData
+                },
+                {
                     "New-RscQueryReport -Op Data",
                     GqlRootFieldName.reportData
                 },
                 {
                     "New-RscQueryReport -Op Objects",
                     GqlRootFieldName.reportObjects
+                },
+                {
+                    "New-RscQueryReport -Op Chema",
+                    GqlRootFieldName.reportSchema
+                },
+                {
+                    "New-RscQueryReport -Op TableData",
+                    GqlRootFieldName.reportTableData
                 },
                 {
                     "New-RscMutationCluster -Op RequestPersistentExo",
@@ -40304,6 +44333,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationMisc -Op ResetAllOrgUsersPasswords",
                     GqlRootFieldName.resetAllOrgUsersPasswords
+                },
+                {
+                    "New-RscMutationMisc -Op ResetPasskeys",
+                    GqlRootFieldName.resetPasskeys
                 },
                 {
                     "New-RscQueryMisc -Op ResetTypeOfRemovalJob",
@@ -40332,6 +44365,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op ResourceGroups",
                     GqlRootFieldName.resourceGroups
+                },
+                {
+                    "New-RscMutationActiveDirectory -Op RestoreForest",
+                    GqlRootFieldName.restoreActiveDirectoryForest
                 },
                 {
                     "New-RscMutationActiveDirectory -Op RestoreForestV2",
@@ -40466,8 +44503,28 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.rscPermsToCdmInfo
                 },
                 {
+                    "New-RscQueryMisc -Op RscTagById",
+                    GqlRootFieldName.rscTagById
+                },
+                {
+                    "New-RscQueryMisc -Op RscTagUniqueness",
+                    GqlRootFieldName.rscTagUniqueness
+                },
+                {
+                    "New-RscQueryMisc -Op RscTags",
+                    GqlRootFieldName.rscTags
+                },
+                {
                     "New-RscQueryMisc -Op RscpUpgradeStatus",
                     GqlRootFieldName.rscpUpgradeStatus
+                },
+                {
+                    "New-RscMutationActiveDirectory -Op RunForestRestoreFailedHealthChecks",
+                    GqlRootFieldName.runActiveDirectoryForestRestoreFailedHealthChecks
+                },
+                {
+                    "New-RscQueryCertificate -Op RunRotationPrechecks",
+                    GqlRootFieldName.runCertificateRotationPrechecks
                 },
                 {
                     "New-RscMutationMisc -Op RunCustomAnalyzer",
@@ -40484,6 +44541,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op S3TablesIcebergInventoryStats",
                     GqlRootFieldName.s3TablesIcebergInventoryStats
+                },
+                {
+                    "New-RscQueryMisc -Op S3TablesIcebergTable",
+                    GqlRootFieldName.s3TablesIcebergTable
                 },
                 {
                     "New-RscQueryMisc -Op SaasAppCascadingImpact",
@@ -40532,6 +44593,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQuerySapHana -Op Systems",
                     GqlRootFieldName.sapHanaSystems
+                },
+                {
+                    "New-RscMutationMisc -Op ScheduleBulkCertRotation",
+                    GqlRootFieldName.scheduleBulkCertRotation
                 },
                 {
                     "New-RscMutationMisc -Op ScheduleUpgradeBatchJob",
@@ -40626,8 +44691,16 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.serviceAccounts
                 },
                 {
+                    "New-RscQueryMisc -Op ServiceProviderMetadataFields",
+                    GqlRootFieldName.serviceProviderMetadataFields
+                },
+                {
                     "New-RscQueryActivitySeries -Op SessionInTimeoutInSeconds",
                     GqlRootFieldName.sessionInactivityTimeoutInSeconds
+                },
+                {
+                    "New-RscMutationMisc -Op SetAdForestTransitionAccountSetting",
+                    GqlRootFieldName.setAdForestTransitionAccountSetting
                 },
                 {
                     "New-RscMutationMisc -Op SetAnalyzerRisks",
@@ -40636,6 +44709,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationAzure -Op SetCloudAccountCustomerAppCredentials",
                     GqlRootFieldName.setAzureCloudAccountCustomerAppCredentials
+                },
+                {
+                    "New-RscMutationMisc -Op SetBrandLogo",
+                    GqlRootFieldName.setBrandLogo
                 },
                 {
                     "New-RscMutationMisc -Op SetBundleApprovalStatus",
@@ -40682,6 +44759,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.setDatastoreFreespaceThresholds
                 },
                 {
+                    "New-RscMutationMisc -Op SetFederatedLoginStatus",
+                    GqlRootFieldName.setFederatedLoginStatus
+                },
+                {
                     "New-RscMutationGcp -Op SetExocomputeConfigs",
                     GqlRootFieldName.setGcpExocomputeConfigs
                 },
@@ -40722,6 +44803,14 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.setObjectBackupWindows
                 },
                 {
+                    "New-RscMutationMisc -Op SetObjectsTagsAssignment",
+                    GqlRootFieldName.setObjectsTagsAssignment
+                },
+                {
+                    "New-RscMutationMisc -Op SetPasskeyConfig",
+                    GqlRootFieldName.setPasskeyConfig
+                },
+                {
                     "New-RscMutationPolicy -Op SetPasswordComplexityPolicy",
                     GqlRootFieldName.setPasswordComplexityPolicy
                 },
@@ -40738,6 +44827,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.setSsoCertificate
                 },
                 {
+                    "New-RscMutationMisc -Op SetTempServiceProvider",
+                    GqlRootFieldName.setTempServiceProvider
+                },
+                {
                     "New-RscMutationMisc -Op SetTotpConfig",
                     GqlRootFieldName.setTotpConfig
                 },
@@ -40752,6 +44845,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationMisc -Op SetUserSessionManagementConfig",
                     GqlRootFieldName.setUserSessionManagementConfig
+                },
+                {
+                    "New-RscMutationMisc -Op SetUserSetting",
+                    GqlRootFieldName.setUserSetting
                 },
                 {
                     "New-RscMutationCertificate -Op SetWebSigned",
@@ -40990,6 +45087,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.ssoGroupAlreadyExists
                 },
                 {
+                    "New-RscMutationActiveDirectory -Op StartSnapshotComparison",
+                    GqlRootFieldName.startActiveDirectorySnapshotComparison
+                },
+                {
                     "New-RscMutationAws -Op StartExocomputeDisableJob",
                     GqlRootFieldName.startAwsExocomputeDisableJob
                 },
@@ -41090,6 +45191,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.startExportRdsInstanceJob
                 },
                 {
+                    "New-RscMutationMisc -Op StartFetchCdmRbacConfigJob",
+                    GqlRootFieldName.startFetchCdmRbacConfigJob
+                },
+                {
                     "New-RscMutationMisc -Op StartGitHubAppSetup",
                     GqlRootFieldName.startGitHubAppSetup
                 },
@@ -41104,6 +45209,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationK8s -Op StartVmMountJob",
                     GqlRootFieldName.startK8sVmMountJob
+                },
+                {
+                    "New-RscMutationMisc -Op StartMigrateCdmRbacConfigJob",
+                    GqlRootFieldName.startMigrateCdmRbacConfigJob
                 },
                 {
                     "New-RscMutationMssql -Op StartLogShippingApplyLogsJob",
@@ -41194,10 +45303,6 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.staticRoutes
                 },
                 {
-                    "New-RscMutationMisc -Op StopJobInstance",
-                    GqlRootFieldName.stopJobInstance
-                },
-                {
                     "New-RscMutationMisc -Op StopJobInstanceFromEventSeries",
                     GqlRootFieldName.stopJobInstanceFromEventSeries
                 },
@@ -41246,12 +45351,20 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.switchProductToOnboardingMode
                 },
                 {
+                    "New-RscMutationCluster -Op SyncRotateClusterEncryptionKey",
+                    GqlRootFieldName.syncRotateClusterEncryptionKey
+                },
+                {
                     "New-RscQuerySyslog -Op ExportRules",
                     GqlRootFieldName.syslogExportRules
                 },
                 {
                     "New-RscQueryMisc -Op TableFilters",
                     GqlRootFieldName.tableFilters
+                },
+                {
+                    "New-RscQueryMisc -Op TaggedObjectsByTagId",
+                    GqlRootFieldName.taggedObjectsByTagId
                 },
                 {
                     "New-RscMutationSnapshot -Op TakeCloudDirect",
@@ -41328,10 +45441,6 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationSyslog -Op TestExportRule",
                     GqlRootFieldName.testSyslogExportRule
-                },
-                {
-                    "New-RscMutationWebhook -Op Test",
-                    GqlRootFieldName.testWebhook
                 },
                 {
                     "New-RscQueryThreat -Op AnalyticsEnablement",
@@ -41462,6 +45571,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.triggerRansomwareDetection
                 },
                 {
+                    "New-RscMutationRcv -Op TriggerGrsCustomFailover",
+                    GqlRootFieldName.triggerRcvGrsCustomFailover
+                },
+                {
                     "New-RscQueryMisc -Op TunnelStatus",
                     GqlRootFieldName.tunnelStatus
                 },
@@ -41470,8 +45583,28 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.unassignCloudDirectCopySchedule
                 },
                 {
+                    "New-RscMutationMisc -Op UnassignObjectsFromTag",
+                    GqlRootFieldName.unassignObjectsFromTag
+                },
+                {
                     "New-RscMutationSapHana -Op UnconfigureRestore",
                     GqlRootFieldName.unconfigureSapHanaRestore
+                },
+                {
+                    "New-RscQueryActiveDirectory -Op UnifiedDomain",
+                    GqlRootFieldName.unifiedActiveDirectoryDomain
+                },
+                {
+                    "New-RscQueryActiveDirectory -Op UnifiedDomainControllers",
+                    GqlRootFieldName.unifiedActiveDirectoryDomainControllers
+                },
+                {
+                    "New-RscQueryActiveDirectory -Op UnifiedDomains",
+                    GqlRootFieldName.unifiedActiveDirectoryDomains
+                },
+                {
+                    "New-RscQueryActiveDirectory -Op UnifiedForests",
+                    GqlRootFieldName.unifiedActiveDirectoryForests
                 },
                 {
                     "New-RscQueryMisc -Op UnifiedUnregisteredDomainControllers",
@@ -41518,12 +45651,20 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.unmountDisk
                 },
                 {
+                    "New-RscMutationCluster -Op UnpauseClusterAlerts",
+                    GqlRootFieldName.unpauseClusterAlerts
+                },
+                {
                     "New-RscMutationMisc -Op UpdateAccountOwner",
                     GqlRootFieldName.updateAccountOwner
                 },
                 {
                     "New-RscMutationMisc -Op UpdateAdGroup",
                     GqlRootFieldName.updateAdGroup
+                },
+                {
+                    "New-RscMutationPolicy -Op UpdateAgentCloudPolicies",
+                    GqlRootFieldName.updateAgentCloudPolicies
                 },
                 {
                     "New-RscMutationMisc -Op UpdateAgentDeploymentSetting",
@@ -41574,6 +45715,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.updateAwsIamPair
                 },
                 {
+                    "New-RscMutationAws -Op UpdateKms",
+                    GqlRootFieldName.updateAwsKms
+                },
+                {
                     "New-RscMutationAws -Op UpdateTarget",
                     GqlRootFieldName.updateAwsTarget
                 },
@@ -41592,6 +45737,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationAzure -Op UpdateDevOpsCloudAccount",
                     GqlRootFieldName.updateAzureDevOpsCloudAccount
+                },
+                {
+                    "New-RscMutationAzure -Op UpdateKeyVaultKms",
+                    GqlRootFieldName.updateAzureKeyVaultKms
                 },
                 {
                     "New-RscMutationAzure -Op UpdateTarget",
@@ -41616,6 +45765,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationCertificate -Op Update",
                     GqlRootFieldName.updateCertificate
+                },
+                {
+                    "New-RscMutationCertificate -Op UpdateAuthoritySettings",
+                    GqlRootFieldName.updateCertificateAuthoritySettings
                 },
                 {
                     "New-RscMutationCertificate -Op UpdateHost",
@@ -41650,6 +45803,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.updateCloudNativeCustomerSettings
                 },
                 {
+                    "New-RscMutationCloudNative -Op UpdateGcpStorageSetting",
+                    GqlRootFieldName.updateCloudNativeGcpStorageSetting
+                },
+                {
                     "New-RscMutationCloudNative -Op UpdateIndexingStatus",
                     GqlRootFieldName.updateCloudNativeIndexingStatus
                 },
@@ -41658,8 +45815,16 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.updateCloudNativeLabelRule
                 },
                 {
+                    "New-RscMutationAws -Op UpdateCloudNativeRcvStorageSetting",
+                    GqlRootFieldName.updateCloudNativeRcvAwsStorageSetting
+                },
+                {
                     "New-RscMutationAzure -Op UpdateCloudNativeRcvStorageSetting",
                     GqlRootFieldName.updateCloudNativeRcvAzureStorageSetting
+                },
+                {
+                    "New-RscMutationCloudNative -Op UpdateRcvGcpStorageSetting",
+                    GqlRootFieldName.updateCloudNativeRcvGcpStorageSetting
                 },
                 {
                     "New-RscMutationCloudNative -Op UpdateRootThreatMonitoringEnablement",
@@ -41728,6 +45893,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationMisc -Op UpdateDocumentType",
                     GqlRootFieldName.updateDocumentType
+                },
+                {
+                    "New-RscMutationMisc -Op UpdateEmailDomainAllowlistEntry",
+                    GqlRootFieldName.updateEmailDomainAllowlistEntry
                 },
                 {
                     "New-RscMutationRcv -Op UpdateEncryptionKeyForMigration",
@@ -41842,6 +46011,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.updateK8sProtectionSet
                 },
                 {
+                    "New-RscMutationMisc -Op UpdateKmipServer",
+                    GqlRootFieldName.updateKmipServer
+                },
+                {
                     "New-RscMutationMisc -Op UpdateLambdaSettings",
                     GqlRootFieldName.updateLambdaSettings
                 },
@@ -41854,16 +46027,16 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.updateLockoutConfig
                 },
                 {
-                    "New-RscMutationMisc -Op UpdateManagedIdentities",
-                    GqlRootFieldName.updateManagedIdentities
-                },
-                {
                     "New-RscMutationMisc -Op UpdateManagedIdentitiesAsync",
                     GqlRootFieldName.updateManagedIdentitiesAsync
                 },
                 {
                     "New-RscMutationManagedVolume -Op Update",
                     GqlRootFieldName.updateManagedVolume
+                },
+                {
+                    "New-RscMutationMisc -Op UpdateManualKmsMapping",
+                    GqlRootFieldName.updateManualKmsMapping
                 },
                 {
                     "New-RscMutationArchival -Op UpdateManualTargetMapping",
@@ -41934,6 +46107,14 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.updateOrgSecurityPolicy
                 },
                 {
+                    "New-RscMutationMisc -Op UpdatePatConfigurations",
+                    GqlRootFieldName.updatePatConfigurations
+                },
+                {
+                    "New-RscMutationReport -Op UpdatePolaris",
+                    GqlRootFieldName.updatePolarisReport
+                },
+                {
                     "New-RscMutationPolicy -Op UpdatePolicy",
                     GqlRootFieldName.updatePolicy
                 },
@@ -41970,12 +46151,24 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.updateRcsAutomaticTargetMapping
                 },
                 {
+                    "New-RscMutationAzure -Op UpdateRcvChildCnpLocation",
+                    GqlRootFieldName.updateRcvAzureChildCnpLocation
+                },
+                {
                     "New-RscMutationRcv -Op UpdatePrivateEndpoint",
                     GqlRootFieldName.updateRcvPrivateEndpoint
                 },
                 {
                     "New-RscMutationRcv -Op UpdateTarget",
                     GqlRootFieldName.updateRcvTarget
+                },
+                {
+                    "New-RscMutationAzure -Op UpdateReaderLocationMasterKeyWithKeyVaultKey",
+                    GqlRootFieldName.updateReaderLocationMasterKeyWithAzureKeyVaultKey
+                },
+                {
+                    "New-RscMutationMisc -Op UpdateReaderLocationMasterKeyWithOwnerLocationKey",
+                    GqlRootFieldName.updateReaderLocationMasterKeyWithOwnerLocationKey
                 },
                 {
                     "New-RscMutationMisc -Op UpdateRecoveryPlanV2",
@@ -42000,6 +46193,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationMisc -Op UpdateRoleAssignments",
                     GqlRootFieldName.updateRoleAssignments
+                },
+                {
+                    "New-RscMutationMisc -Op UpdateRscTag",
+                    GqlRootFieldName.updateRscTag
                 },
                 {
                     "New-RscMutationArchival -Op UpdateS3CompatibleTarget",
@@ -42136,6 +46333,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationAzure -Op UpgradeDevOpsCloudAccount",
                     GqlRootFieldName.upgradeAzureDevOpsCloudAccount
+                },
+                {
+                    "New-RscMutationAzure -Op UpgradeDevOpsCloudAccountWithoutOauth",
+                    GqlRootFieldName.upgradeAzureDevOpsCloudAccountWithoutOauth
                 },
                 {
                     "New-RscMutationArchival -Op UpgradeCdmManagedTarget",
@@ -42394,6 +46595,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.validateAndCreateAwsCloudAccount
                 },
                 {
+                    "New-RscMutationAws -Op ValidateAndCreateOrganization",
+                    GqlRootFieldName.validateAndCreateAwsOrganization
+                },
+                {
                     "New-RscMutationAws -Op ValidateAndInitiateOutpostAccount",
                     GqlRootFieldName.validateAndInitiateAwsOutpostAccount
                 },
@@ -42418,6 +46623,14 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.validateAzureCloudAccountExocomputeConfigurations
                 },
                 {
+                    "New-RscQueryAzure -Op ValidateDevOpsProjectName",
+                    GqlRootFieldName.validateAzureDevOpsProjectName
+                },
+                {
+                    "New-RscQueryAzure -Op ValidateDevOpsRepositoryName",
+                    GqlRootFieldName.validateAzureDevOpsRepositoryName
+                },
+                {
                     "New-RscQueryAzureNative -Op ValidateSqlDatabaseDbNameForExport",
                     GqlRootFieldName.validateAzureNativeSqlDatabaseDbNameForExport
                 },
@@ -42434,6 +46647,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.validateBulkThreatHunt
                 },
                 {
+                    "New-RscQueryCertificate -Op Validate",
+                    GqlRootFieldName.validateCertificate
+                },
+                {
                     "New-RscQueryCluster -Op ValidateClusterLicenseCapacity",
                     GqlRootFieldName.validateClusterLicenseCapacity
                 },
@@ -42446,8 +46663,20 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.validateCreateAzureClusterInput
                 },
                 {
+                    "New-RscQueryGcp -Op ValidatePcrServiceAccount",
+                    GqlRootFieldName.validateGcpPcrServiceAccount
+                },
+                {
+                    "New-RscQueryMisc -Op ValidateGitHubRepositoryName",
+                    GqlRootFieldName.validateGitHubRepositoryName
+                },
+                {
                     "New-RscQueryMisc -Op ValidateIocEntry",
                     GqlRootFieldName.validateIocEntry
+                },
+                {
+                    "New-RscQueryMisc -Op ValidateKmsList",
+                    GqlRootFieldName.validateKmsConnection
                 },
                 {
                     "New-RscMutationOracle -Op ValidateAcoFile",
@@ -42504,6 +46733,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryVcenter -Op AsyncRequestStatus",
                     GqlRootFieldName.vcenterAsyncRequestStatus
+                },
+                {
+                    "New-RscQueryMisc -Op VerifyKmsName",
+                    GqlRootFieldName.verifyKmsName
                 },
                 {
                     "New-RscQuerySla -Op VerifyWithReplicationToCluster",
@@ -42722,6 +46955,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.workloadForeverId
                 },
                 {
+                    "New-RscQueryMisc -Op WorkloadGroupByAtSpecifiedTime",
+                    GqlRootFieldName.workloadGroupByAtSpecifiedTime
+                },
+                {
                     "New-RscQueryMisc -Op WorkloadsProtectionDetails",
                     GqlRootFieldName.workloadsProtectionDetails
                 },
@@ -42762,6 +46999,10 @@ namespace RubrikSecurityCloud.Types
                         "accountSettings",
                     }
                 },
+                {   "AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksReply", new List<string> {
+                        "acknowledgeActiveDirectoryForestRestoreFailedHealthChecks",
+                    }
+                },
                 {   "AcknowledgeClusterNotificationReply", new List<string> {
                         "acknowledgeClusterNotification",
                     }
@@ -42792,10 +47033,39 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "ActiveDirectoryDomainControllerConnection", new List<string> {
                         "activeDirectoryDomainControllers",
+                        "unifiedActiveDirectoryDomainControllers",
+                    }
+                },
+                {   "ActiveDirectoryForestCleanRecoverySnapshots", new List<string> {
+                        "activeDirectoryForestCleanRecoverySnapshots",
+                    }
+                },
+                {   "ActiveDirectoryForestConnection", new List<string> {
+                        "activeDirectoryForests",
+                    }
+                },
+                {   "ActiveDirectoryObjectAttributesDiffResponseListResponse", new List<string> {
+                        "activeDirectoryObjectDiff",
                     }
                 },
                 {   "ActiveDirectorySnappableSearchResponseConnection", new List<string> {
                         "activeDirectorySearchSnapshots",
+                    }
+                },
+                {   "ActiveDirectorySnapshotBrowseConnection", new List<string> {
+                        "activeDirectorySnapshotSearch",
+                    }
+                },
+                {   "ActiveDirectorySnapshotComparisonJobConnection", new List<string> {
+                        "activeDirectorySnapshotComparisonJobs",
+                    }
+                },
+                {   "ActiveDirectorySnapshotComparisonJobSummary", new List<string> {
+                        "activeDirectorySnapshotComparisonJobSummary",
+                    }
+                },
+                {   "ActiveDirectorySnapshotDiffObjectConnection", new List<string> {
+                        "activeDirectorySnapshotDiffJobObjects",
                     }
                 },
                 {   "ActivityEntryConnection", new List<string> {
@@ -42810,6 +47080,10 @@ namespace RubrikSecurityCloud.Types
                         "activitySeriesConnection",
                     }
                 },
+                {   "ActivitySeriesGroupByConnection", new List<string> {
+                        "activitySeriesGroupByConnection",
+                    }
+                },
                 {   "ActivityTimelineResultConnection", new List<string> {
                         "userActivityTimeline",
                         "userFileActivityTimeline",
@@ -42817,6 +47091,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "AdVolumeExportConnection", new List<string> {
                         "adVolumeExports",
+                    }
+                },
+                {   "AddAgentCloudPolicyPacksReply", new List<string> {
+                        "addAgentCloudPolicyPacks",
                     }
                 },
                 {   "AddAndJoinSmbDomainReply", new List<string> {
@@ -42831,6 +47109,14 @@ namespace RubrikSecurityCloud.Types
                         "addAwsIamUserBasedCloudAccount",
                     }
                 },
+                {   "AddAwsKmsReply", new List<string> {
+                        "addAwsKms",
+                    }
+                },
+                {   "AddAwsKmsWithCloudAccountReply", new List<string> {
+                        "addAwsKmsWithCloudAccount",
+                    }
+                },
                 {   "AddAzureCloudAccountExocomputeConfigurationsReply", new List<string> {
                         "addAzureCloudAccountExocomputeConfigurations",
                     }
@@ -42841,6 +47127,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "AddAzureCloudAccountWithoutOauthReply", new List<string> {
                         "addAzureCloudAccountWithoutOauth",
+                    }
+                },
+                {   "AddAzureKeyVaultKmsReply", new List<string> {
+                        "addAzureKeyVaultKms",
                     }
                 },
                 {   "AddCloudDirectKerberosCredentialReply", new List<string> {
@@ -42928,6 +47218,10 @@ namespace RubrikSecurityCloud.Types
                         "addSapHanaSystem",
                     }
                 },
+                {   "AddSecureAuthAzureKeyVaultReply", new List<string> {
+                        "addSecureAuthAzureKeyVault",
+                    }
+                },
                 {   "AddStorageArraysReply", new List<string> {
                         "addStorageArrays",
                     }
@@ -42942,6 +47236,26 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "AddVmAppConsistentSpecsReply", new List<string> {
                         "addVmAppConsistentSpecs",
+                    }
+                },
+                {   "AgentCloudAgentConnection", new List<string> {
+                        "agentCloudAgents",
+                    }
+                },
+                {   "AgentCloudPolicy", new List<string> {
+                        "agentCloudPolicy",
+                    }
+                },
+                {   "AgentCloudPolicyConnection", new List<string> {
+                        "agentCloudPolicies",
+                    }
+                },
+                {   "AgentCloudPolicyPackConnection", new List<string> {
+                        "agentCloudPolicyPacks",
+                    }
+                },
+                {   "AgentCloudToolConnection", new List<string> {
+                        "agentCloudTools",
                     }
                 },
                 {   "AgentDeploymentSettings", new List<string> {
@@ -43035,8 +47349,16 @@ namespace RubrikSecurityCloud.Types
                         "approveRcvPrivateEndpoint",
                     }
                 },
+                {   "ArchivalBandwidthStatsReply", new List<string> {
+                        "archivalBandwidthStats",
+                    }
+                },
                 {   "ArchivalEntityConnection", new List<string> {
                         "archivalEntities",
+                    }
+                },
+                {   "ArchivalLocationEncryptionDetailsConnection", new List<string> {
+                        "archivalLocationEncryptionDetails",
                     }
                 },
                 {   "ArchivalLocationForFailoverGroupConnection", new List<string> {
@@ -43073,15 +47395,20 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "AsyncDownloadReply", new List<string> {
-                        "downloadAuditLogCsvAsync",
+                        "downloadFile",
                         "downloadReportCsvAsync",
                         "downloadReportPdfAsync",
                         "sendScheduledReportAsync",
                     }
                 },
                 {   "AsyncJobStatus", new List<string> {
+                        "forceDeleteCloudAccount",
+                        "gcpNativeExportBigQueryDataset",
+                        "gcpNativeExportCloudSqlInstance",
                         "gcpNativeExportDisk",
                         "gcpNativeExportGceInstance",
+                        "gcpNativeRestoreBigQueryDataset",
+                        "gcpNativeRestoreCloudSqlInstance",
                         "gcpNativeRestoreGceInstance",
                         "startAwsExocomputeDisableJob",
                         "startAwsNativeAccountDisableJob",
@@ -43102,6 +47429,7 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "AsyncRequestStatus", new List<string> {
+                        "activeDirectoryAsyncRequestStatus",
                         "addStorageArrayV1",
                         "assignSlaToMongoDbCollection",
                         "bulkCreateOnDemandMssqlBackup",
@@ -43110,6 +47438,7 @@ namespace RubrikSecurityCloud.Types
                         "bulkTierExistingSnapshots",
                         "bulkUpdateSystemConfig",
                         "checkCloudComputeConnectivityJobProgress",
+                        "configureLogExport",
                         "configureSapHanaRestore",
                         "createActiveDirectoryDownloadFilesJob",
                         "createActiveDirectoryLiveMount",
@@ -43128,7 +47457,6 @@ namespace RubrikSecurityCloud.Types
                         "createNutanixCluster",
                         "createOnDemandDb2Backup",
                         "createOnDemandExchangeBackup",
-                        "createOnDemandMongoDatabaseBackup",
                         "createOnDemandMongoDatabaseBackupV2",
                         "createOnDemandMssqlBackup",
                         "createOnDemandMysqldbInstanceSnapshot",
@@ -43347,6 +47675,10 @@ namespace RubrikSecurityCloud.Types
                         "eligibleAccountsForMigrationToAwsOrg",
                     }
                 },
+                {   "AwsCloudAccountListKMSKeysResponse", new List<string> {
+                        "AwsCloudAccountListKMSKeys",
+                    }
+                },
                 {   "AwsCloudAccountListSecurityGroupsResponse", new List<string> {
                         "awsCloudAccountListSecurityGroups",
                     }
@@ -43367,12 +47699,24 @@ namespace RubrikSecurityCloud.Types
                         "awsCloudAccountsMigrateInitiate",
                     }
                 },
+                {   "AwsCustomerOrgReply", new List<string> {
+                        "getAwsCustomerOrg",
+                    }
+                },
+                {   "AwsCustomerOrgsReply", new List<string> {
+                        "allAWSOrgsForCloudType",
+                    }
+                },
                 {   "AwsExocomputeClusterConnectReply", new List<string> {
                         "awsExocomputeClusterConnect",
                     }
                 },
                 {   "AwsExocomputeGetClusterConnectionInfoReply", new List<string> {
                         "awsExocomputeGetClusterConnectionInfo",
+                    }
+                },
+                {   "AwsExocomputeKmsMappingStatusReply", new List<string> {
+                        "awsExocomputeKmsMappingStatus",
                     }
                 },
                 {   "AwsNativeAccount", new List<string> {
@@ -43421,12 +47765,20 @@ namespace RubrikSecurityCloud.Types
                         "awsNativeRdsPointInTimeRestoreWindow",
                     }
                 },
+                {   "AwsNativeRegionHierarchyObjectConnection", new List<string> {
+                        "awsNativeRegions",
+                    }
+                },
                 {   "AwsNativeRoot", new List<string> {
                         "awsNativeRoot",
                     }
                 },
                 {   "AwsNativeS3Bucket", new List<string> {
                         "awsNativeS3Bucket",
+                    }
+                },
+                {   "AwsOrgEnabledFeaturesReply", new List<string> {
+                        "awsOrgEnabledFeatures",
                     }
                 },
                 {   "AwsPermissionDiff", new List<string> {
@@ -43488,6 +47840,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "AzureClusterStorageAccountRedundancyReply", new List<string> {
                         "azureClusterStorageAccountRedundancy",
+                    }
+                },
+                {   "AzureDevOpsCheckIfAuthenticationMechanismValidForOrgReply", new List<string> {
+                        "azureDevOpsCheckIfAuthenticationMechanismValidForOrg",
                     }
                 },
                 {   "AzureDevOpsConnectionStatusSummaryReply", new List<string> {
@@ -43689,6 +48045,7 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "BatchAsyncRequestStatus", new List<string> {
+                        "batchRefreshDomains",
                         "bulkCreateFusionComputeVmBackup",
                         "bulkDeleteNasSystems",
                         "createNutanixPrismCentral",
@@ -43758,6 +48115,7 @@ namespace RubrikSecurityCloud.Types
                 {   "Boolean", new List<string> {
                         "addInventoryWorkloads",
                         "addRoleAssignments",
+                        "areClusterAlertsPaused",
                         "areMultiGeoBackupsEnabled",
                         "batchDeassignRoleFromUserGroups",
                         "cancelActivitySeries",
@@ -43770,6 +48128,7 @@ namespace RubrikSecurityCloud.Types
                         "deleteOrg",
                         "deleteRole",
                         "deleteServiceAccountsFromAccount",
+                        "deleteSsoGroupsFromAccount",
                         "deleteTotpConfig",
                         "deleteTotpConfigs",
                         "deleteUsersFromAccount",
@@ -43777,6 +48136,8 @@ namespace RubrikSecurityCloud.Types
                         "gcpBulkSetCloudAccountProperties",
                         "gcpCloudAccountAddManualAuthProject",
                         "gcpSetDefaultServiceAccountJwtConfig",
+                        "getAdForestTransitionAccountSetting",
+                        "hasAnyInventoryItems",
                         "hasIdpConfigured",
                         "inviteSsoGroup",
                         "isAppAccessGraphReady",
@@ -43803,6 +48164,7 @@ namespace RubrikSecurityCloud.Types
                         "removeInventoryWorkloads",
                         "removeLdapIntegration",
                         "setAzureCloudAccountCustomerAppCredentials",
+                        "setFederatedLoginStatus",
                         "setIpWhitelistEnabled",
                         "setLdapMfaSetting",
                         "setMfaSetting",
@@ -43830,6 +48192,10 @@ namespace RubrikSecurityCloud.Types
                 {   "BrowseResponseListResponse", new List<string> {
                         "filesetSnapshotFiles",
                         "nutanixBrowseSnapshot",
+                    }
+                },
+                {   "BulkAddKmipServerReply", new List<string> {
+                        "bulkAddKmipServer",
                     }
                 },
                 {   "BulkAddNasSharesReply", new List<string> {
@@ -43875,6 +48241,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "BulkRegisterSecondaryHostsReply", new List<string> {
                         "bulkRegisterSecondaryHosts",
+                    }
+                },
+                {   "BulkRotateClusterEncryptionKeyReply", new List<string> {
+                        "bulkRotateClusterEncryptionKey",
                     }
                 },
                 {   "BulkUpdateFilesetTemplateReply", new List<string> {
@@ -43982,6 +48352,22 @@ namespace RubrikSecurityCloud.Types
                         "cdmClusterLocalConfigParams",
                     }
                 },
+                {   "CdmLocationBasicInfoConnection", new List<string> {
+                        "allRehydratedLocationsOnCdm",
+                    }
+                },
+                {   "CdmRbacConfigSummaryStats", new List<string> {
+                        "fetchedCdmRbacConfigSummaryStats",
+                    }
+                },
+                {   "CdmRoleConnection", new List<string> {
+                        "cdmRolesForMigration",
+                    }
+                },
+                {   "CdmSSOGroupConnection", new List<string> {
+                        "cdmSSOGroupsForMigration",
+                    }
+                },
                 {   "CdmSnapshot", new List<string> {
                         "snapshot",
                     }
@@ -44000,8 +48386,16 @@ namespace RubrikSecurityCloud.Types
                         "getCdmReleaseDetailsFromSupportPortal",
                     }
                 },
+                {   "CdmUserConnection", new List<string> {
+                        "cdmUsersForMigration",
+                    }
+                },
                 {   "CdpVmInfoConnection", new List<string> {
                         "allCdpVmsInfos",
+                    }
+                },
+                {   "CertificateAuthoritySettingsReply", new List<string> {
+                        "certificateAuthoritySettings",
                     }
                 },
                 {   "CertificateConnection", new List<string> {
@@ -44015,6 +48409,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "ChangeVfdOnHostReply", new List<string> {
                         "changeVfdOnHost",
+                    }
+                },
+                {   "ChartDataResult", new List<string> {
+                        "reportChartData",
                     }
                 },
                 {   "CheckArchivedSnapshotsLockedReply", new List<string> {
@@ -44311,6 +48709,10 @@ namespace RubrikSecurityCloud.Types
                         "clusterWebSignedCertificate",
                     }
                 },
+                {   "CnpArchivalGroupEncryptionDetailsConnection", new List<string> {
+                        "cnpArchivalGroupsEncryptionDetails",
+                    }
+                },
                 {   "CompareObjectAttributesResponse", new List<string> {
                         "compareAzureAdObjectAttributes",
                     }
@@ -44367,6 +48769,10 @@ namespace RubrikSecurityCloud.Types
                         "crawls",
                     }
                 },
+                {   "CreateAgentCloudPoliciesReply", new List<string> {
+                        "createAgentCloudPolicies",
+                    }
+                },
                 {   "CreateAutomatedRestoreMysqldbInstanceReply", new List<string> {
                         "createAutomatedRestoreMysqldbInstance",
                     }
@@ -44395,12 +48801,24 @@ namespace RubrikSecurityCloud.Types
                         "createCloudNativeAzureStorageSetting",
                     }
                 },
+                {   "CreateCloudNativeGcpStorageSettingReply", new List<string> {
+                        "createCloudNativeGcpStorageSetting",
+                    }
+                },
                 {   "CreateCloudNativeLabelRuleReply", new List<string> {
                         "createCloudNativeLabelRule",
                     }
                 },
+                {   "CreateCloudNativeRcvAwsStorageSettingReply", new List<string> {
+                        "createCloudNativeRcvAwsStorageSetting",
+                    }
+                },
                 {   "CreateCloudNativeRcvAzureStorageSettingReply", new List<string> {
                         "createCloudNativeRcvAzureStorageSetting",
+                    }
+                },
+                {   "CreateCloudNativeRcvGcpStorageSettingReply", new List<string> {
+                        "createCloudNativeRcvGcpStorageSetting",
                     }
                 },
                 {   "CreateCloudNativeTagRuleReply", new List<string> {
@@ -44465,6 +48883,7 @@ namespace RubrikSecurityCloud.Types
                         "manageProtectionForLinkedObjects",
                         "refreshK8sCluster",
                         "refreshO365Org",
+                        "restoreActiveDirectoryForest",
                         "restoreK8sNamespace",
                         "restoreO365FullTeams",
                         "restoreO365Mailbox",
@@ -44477,12 +48896,24 @@ namespace RubrikSecurityCloud.Types
                         "createOnDemandS3TablesIcebergTableBackup",
                     }
                 },
+                {   "CreateOrGetKmsAzureAppIdReply", new List<string> {
+                        "createOrGetKmsAzureAppId",
+                    }
+                },
                 {   "CreateOrgReply", new List<string> {
                         "createOrg",
                     }
                 },
                 {   "CreateOrgSwitchSessionReply", new List<string> {
                         "createOrgSwitchSession",
+                    }
+                },
+                {   "CreatePasskeyReply", new List<string> {
+                        "createPasskey",
+                    }
+                },
+                {   "CreatePolarisReportReply", new List<string> {
+                        "createPolarisReport",
                     }
                 },
                 {   "CreateRcvPrivateEndpointApprovalRequestReply", new List<string> {
@@ -44499,6 +48930,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "CreateRemediationMetadata", new List<string> {
                         "createViolationRemediation",
+                    }
+                },
+                {   "CreateRscTagReply", new List<string> {
+                        "createRscTag",
+                    }
+                },
+                {   "CreateS3BucketReply", new List<string> {
+                        "createS3Bucket",
                     }
                 },
                 {   "CreateScheduledReportReply", new List<string> {
@@ -44545,10 +48984,6 @@ namespace RubrikSecurityCloud.Types
                         "createVsphereVcenter",
                     }
                 },
-                {   "CreateWebhookReply", new List<string> {
-                        "createWebhook",
-                    }
-                },
                 {   "CreateWebhookV2Reply", new List<string> {
                         "createWebhookV2",
                     }
@@ -44582,6 +49017,10 @@ namespace RubrikSecurityCloud.Types
                         "certificateSigningRequests",
                     }
                 },
+                {   "CsrKeyConfig", new List<string> {
+                        "csrKeyConfig",
+                    }
+                },
                 {   "CustomReportInfoConnection", new List<string> {
                         "customReports",
                     }
@@ -44594,6 +49033,10 @@ namespace RubrikSecurityCloud.Types
                         "userFile",
                     }
                 },
+                {   "CustomerRcvZonesDetails", new List<string> {
+                        "customerRcvZonesDetailsList",
+                    }
+                },
                 {   "DailyViolationsSummary", new List<string> {
                         "dailyViolationsSummary",
                     }
@@ -44604,6 +49047,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "DataDiscoveryObjectsCount", new List<string> {
                         "dataDiscoveryObjectsCount",
+                    }
+                },
+                {   "DataLocationsPerKmipServerConnection", new List<string> {
+                        "dataLocationsPerKmipServer",
+                    }
+                },
+                {   "DataLocationsPerKmsKeyVaultConnection", new List<string> {
+                        "dataLocationsPerKmsKeyVault",
                     }
                 },
                 {   "DataProtectionCoverageSummary", new List<string> {
@@ -44667,6 +49118,10 @@ namespace RubrikSecurityCloud.Types
                         "deactivateDocumentAttribute",
                     }
                 },
+                {   "DeleteAgentCloudPoliciesReply", new List<string> {
+                        "deleteAgentCloudPolicies",
+                    }
+                },
                 {   "DeleteAwsExocomputeConfigsReply", new List<string> {
                         "deleteAwsExocomputeConfigs",
                     }
@@ -44691,8 +49146,16 @@ namespace RubrikSecurityCloud.Types
                         "deleteGlobalCertificate",
                     }
                 },
+                {   "DeleteKmipServerReply", new List<string> {
+                        "deleteKmipServer",
+                    }
+                },
                 {   "DeleteManagedVolumeReply", new List<string> {
                         "deleteManagedVolume",
+                    }
+                },
+                {   "DeletePasskeyReply", new List<string> {
+                        "deletePasskey",
                     }
                 },
                 {   "DeleteRecoveryPlansV2Reply", new List<string> {
@@ -44723,8 +49186,16 @@ namespace RubrikSecurityCloud.Types
                         "devOpsObjectStatsSummary",
                     }
                 },
+                {   "DevOpsObjectWithClosestSnapshotConnection", new List<string> {
+                        "devOpsObjectsWithClosestSnapshot",
+                    }
+                },
                 {   "DevOpsProtectedObjectCountSummary", new List<string> {
                         "devOpsProtectedObjectCountSummary",
+                    }
+                },
+                {   "DevOpsSnapshotConnection", new List<string> {
+                        "azureDevOpsDevCollabSnapshotsByRepository",
                     }
                 },
                 {   "DiffResult", new List<string> {
@@ -44742,6 +49213,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "DissolveLegalHoldReply", new List<string> {
                         "dissolveLegalHold",
+                    }
+                },
+                {   "DoesEmailDomainAllowlistEntryExistReply", new List<string> {
+                        "doesEmailDomainAllowlistEntryExist",
                     }
                 },
                 {   "DownloadAnchorResourcesResponse", new List<string> {
@@ -44822,6 +49297,18 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "EdgeWindowsToolLink", new List<string> {
                         "edgeWindowsToolLink",
+                    }
+                },
+                {   "EditPasskeyReply", new List<string> {
+                        "editPasskey",
+                    }
+                },
+                {   "EffectiveGpoReport", new List<string> {
+                        "effectiveGpo",
+                    }
+                },
+                {   "EmailDomainAllowlistEntryConnection", new List<string> {
+                        "emailDomainAllowlistConfig",
                     }
                 },
                 {   "EnableAutomaticFmdUploadReply", new List<string> {
@@ -44992,6 +49479,7 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "FilesetTemplateConnection", new List<string> {
                         "filesetTemplates",
+                        "filesetTemplatesByFids",
                     }
                 },
                 {   "FinalizeAwsCloudAccountDeletionReply", new List<string> {
@@ -45004,6 +49492,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "FinishArchivalMigrationReply", new List<string> {
                         "finishArchivalMigration",
+                    }
+                },
+                {   "ForceDeleteCloudAccountEligibilityReply", new List<string> {
+                        "forceDeleteCloudAccountEligibility",
+                    }
+                },
+                {   "ForestRestoreJobStatus", new List<string> {
+                        "activeDirectoryForestRestoreStatus",
                     }
                 },
                 {   "FusionComputeCluster", new List<string> {
@@ -45080,6 +49576,18 @@ namespace RubrikSecurityCloud.Types
                         "fusionComputeVrms",
                     }
                 },
+                {   "GcpBigQueryDataset", new List<string> {
+                        "gcpBigQueryDataset",
+                    }
+                },
+                {   "GcpBigQueryDatasetConnection", new List<string> {
+                        "gcpBigQueryDatasets",
+                    }
+                },
+                {   "GcpBigQueryDatasetPointInTimeRecoveryWindow", new List<string> {
+                        "gcpBigQueryDatasetPointInTimeRecoveryWindow",
+                    }
+                },
                 {   "GcpCloudAccountAddProjectsReply", new List<string> {
                         "gcpCloudAccountAddProjects",
                     }
@@ -45116,6 +49624,10 @@ namespace RubrikSecurityCloud.Types
                         "gcpGetResourceSetupTemplate",
                     }
                 },
+                {   "GcpListAllProjectsForOauthReply", new List<string> {
+                        "gcpListAllProjectsForOauth",
+                    }
+                },
                 {   "GcpNativeDisk", new List<string> {
                         "gcpNativeDisk",
                     }
@@ -45144,8 +49656,16 @@ namespace RubrikSecurityCloud.Types
                         "gcpNativeRoot",
                     }
                 },
+                {   "GenerateAzureDevOpsOnboardingScriptReply", new List<string> {
+                        "generateAzureDevOpsOnboardingScript",
+                    }
+                },
                 {   "GenerateCdmTotpSecretReply", new List<string> {
                         "generateCdmTotpSecret",
+                    }
+                },
+                {   "GenerateCidrMappingsReply", new List<string> {
+                        "awsNativeCidrMappings",
                     }
                 },
                 {   "GenerateCloudDirectTaskReportReply", new List<string> {
@@ -45185,6 +49705,10 @@ namespace RubrikSecurityCloud.Types
                         "accountResourceDependencyGraph",
                     }
                 },
+                {   "GetAdForestRestoreChildJobStatusesReply", new List<string> {
+                        "adForestRestoreChildJobStatuses",
+                    }
+                },
                 {   "GetAnomalyDetailsReply", new List<string> {
                         "anomalyResultOpt",
                     }
@@ -45197,6 +49721,10 @@ namespace RubrikSecurityCloud.Types
                         "archivalReaderInfo",
                     }
                 },
+                {   "GetAwsSecretRegionEnabledStateReply", new List<string> {
+                        "getAwsSecretRegionEnabledState",
+                    }
+                },
                 {   "GetAzureExocomputeNetworkSetupTemplateReply", new List<string> {
                         "azureExocomputeNetworkSetupTemplate",
                     }
@@ -45207,6 +49735,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "GetAzureO365ExocomputeResp", new List<string> {
                         "azureO365Exocompute",
+                    }
+                },
+                {   "GetBrandLogoReply", new List<string> {
+                        "brandLogo",
                     }
                 },
                 {   "GetCdmUserResponse", new List<string> {
@@ -45257,8 +49789,24 @@ namespace RubrikSecurityCloud.Types
                         "dataPreview",
                     }
                 },
+                {   "GetEc2InstanceTypesByAzReply", new List<string> {
+                        "ec2InstanceTypesFromAwsByAz",
+                    }
+                },
+                {   "GetEffectiveSessionTimeoutsReply", new List<string> {
+                        "effectiveSessionTimeouts",
+                    }
+                },
+                {   "GetEventSeriesPermissionInfoReply", new List<string> {
+                        "eventSeriesPermissionInfo",
+                    }
+                },
                 {   "GetExotaskImageBundleReply", new List<string> {
                         "exotaskImageBundle",
+                    }
+                },
+                {   "GetGcpExocomputePrivateContainerRegistryReply", new List<string> {
+                        "gcpExocomputePrivateContainerRegistry",
                     }
                 },
                 {   "GetHealthCheckErrorReportReply", new List<string> {
@@ -45310,6 +49858,10 @@ namespace RubrikSecurityCloud.Types
                         "mfaSetting",
                     }
                 },
+                {   "GetMissingPermissionsReply", new List<string> {
+                        "getCloudAccountsMissingPermissions",
+                    }
+                },
                 {   "GetMountDetailsReply", new List<string> {
                         "GetMountDetails",
                     }
@@ -45352,6 +49904,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "GetPendingSlaAssignmentsReply", new List<string> {
                         "getPendingSlaAssignments",
+                    }
+                },
+                {   "GetPersonalAccessTokenReply", new List<string> {
+                        "personalAccessToken",
                     }
                 },
                 {   "GetPipelineHealthReply", new List<string> {
@@ -45406,6 +49962,10 @@ namespace RubrikSecurityCloud.Types
                         "privilegedPrincipalSummaries",
                     }
                 },
+                {   "GetRCVRegionsReply", new List<string> {
+                        "rcvRegions",
+                    }
+                },
                 {   "GetRecoveryAnalysisResultResp", new List<string> {
                         "queryO365RecoveryAnalysisResult",
                     }
@@ -45414,8 +49974,16 @@ namespace RubrikSecurityCloud.Types
                         "allRemediationTypes",
                     }
                 },
+                {   "GetRscTagByIdReply", new List<string> {
+                        "rscTagById",
+                    }
+                },
                 {   "GetS3BucketStateForRecoveryReply", new List<string> {
                         "s3BucketStateForRecovery",
+                    }
+                },
+                {   "GetSPExplicitReply", new List<string> {
+                        "serviceProviderMetadataFields",
                     }
                 },
                 {   "GetScriptsForManualPermissionValidationReply", new List<string> {
@@ -45527,6 +50095,10 @@ namespace RubrikSecurityCloud.Types
                         "refreshGlobalManagerConnectivityStatus",
                     }
                 },
+                {   "GlobalObjectLocationConnection", new List<string> {
+                        "globalObjectLocations",
+                    }
+                },
                 {   "GlobalSlaForFilterConnection", new List<string> {
                         "globalSlaFilterConnection",
                     }
@@ -45546,6 +50118,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "GlueIcebergTable", new List<string> {
                         "glueIcebergTable",
+                    }
+                },
+                {   "GpoAlertDetailsReply", new List<string> {
+                        "gpoAlertDetails",
+                    }
+                },
+                {   "GpoSettingsChangeDataRes", new List<string> {
+                        "gpoSettingsChangeData",
                     }
                 },
                 {   "GroupConnection", new List<string> {
@@ -45769,6 +50349,10 @@ namespace RubrikSecurityCloud.Types
                         "checkCloudNativeTagRuleNameUniqueness",
                     }
                 },
+                {   "IsEmailAllowedByDomainAllowlistReply", new List<string> {
+                        "isEmailAllowedByDomainAllowlist",
+                    }
+                },
                 {   "IsValidCloudNativeApplicationNameResponse", new List<string> {
                         "isValidCloudNativeApplicationName",
                     }
@@ -45829,6 +50413,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "K8sSnapshotSummaryListResponse", new List<string> {
                         "k8sProtectionSetSnapshots",
+                    }
+                },
+                {   "KmsInstanceConnection", new List<string> {
+                        "kmsInstances",
+                    }
+                },
+                {   "KmsNameVerification", new List<string> {
+                        "verifyKmsName",
                     }
                 },
                 {   "KnowledgeBaseArticle", new List<string> {
@@ -45906,16 +50498,16 @@ namespace RubrikSecurityCloud.Types
                         "applicationRecoveries",
                     }
                 },
+                {   "ListAwsKmsRegionsReply", new List<string> {
+                        "awsKmsRegions",
+                    }
+                },
                 {   "ListCaseAttachmentsReply", new List<string> {
                         "allSupportCaseAttachments",
                     }
                 },
                 {   "ListCertificateUsagesForCloudAccountResp", new List<string> {
                         "listCertificateUsagesForCloudAccount",
-                    }
-                },
-                {   "ListCidrsForComputeSettingReply", new List<string> {
-                        "listCidrsForComputeSetting",
                     }
                 },
                 {   "ListCloudDirectSiteSettingsResp", new List<string> {
@@ -45952,6 +50544,7 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "Long", new List<string> {
+                        "addCertificate",
                         "sessionInactivityTimeoutInSeconds",
                     }
                 },
@@ -46180,8 +50773,16 @@ namespace RubrikSecurityCloud.Types
                         "mysqlInstances",
                     }
                 },
+                {   "NasAutomigrationTaskList", new List<string> {
+                        "listNasAutomigrationTasks",
+                    }
+                },
                 {   "NasFileset", new List<string> {
                         "nasFileset",
+                    }
+                },
+                {   "NasMigrationHostDetailConnection", new List<string> {
+                        "generateNasMigrationReport",
                     }
                 },
                 {   "NasNamespace", new List<string> {
@@ -46246,6 +50847,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "NfAnomalyResultGroupedDataConnection", new List<string> {
                         "nfAnomalyResultsGrouped",
+                    }
+                },
+                {   "NodeKeyRotationConnection", new List<string> {
+                        "nodeKeyRotation",
                     }
                 },
                 {   "NodeRemovalCancelPermissionReply", new List<string> {
@@ -46519,6 +51124,58 @@ namespace RubrikSecurityCloud.Types
                         "objectTypeAccessSummary",
                     }
                 },
+                {   "OktaApplicationSchemaConnection", new List<string> {
+                        "oktaApplicationSchemas",
+                    }
+                },
+                {   "OktaAuthenticatorConnection", new List<string> {
+                        "oktaAuthenticators",
+                    }
+                },
+                {   "OktaBehaviorDetectionConnection", new List<string> {
+                        "oktaBehaviorDetections",
+                    }
+                },
+                {   "OktaConfigurationRules", new List<string> {
+                        "oktaConfigurationRules",
+                    }
+                },
+                {   "OktaConfigurationSettings", new List<string> {
+                        "oktaConfigurationSettings",
+                    }
+                },
+                {   "OktaDeviceAssurancePolicyConditionConnection", new List<string> {
+                        "oktaDeviceAssurancePolicyConditions",
+                    }
+                },
+                {   "OktaDeviceAssurancePolicyConnection", new List<string> {
+                        "oktaDeviceAssurancePolicies",
+                    }
+                },
+                {   "OktaGeneralSecuritySettingsResp", new List<string> {
+                        "oktaGeneralSecuritySettings",
+                    }
+                },
+                {   "OktaGroupSchemaConnection", new List<string> {
+                        "oktaGroupSchemas",
+                    }
+                },
+                {   "OktaIdentityProviderConnection", new List<string> {
+                        "oktaIdentityProviders",
+                    }
+                },
+                {   "OktaIdpRoutingRuleConnection", new List<string> {
+                        "oktaIdpRoutingRules",
+                    }
+                },
+                {   "OktaSchemaAttributeConnection", new List<string> {
+                        "oktaSchemaAttributes",
+                    }
+                },
+                {   "OktaUserSchemaConnection", new List<string> {
+                        "oktaUserSchemas",
+                    }
+                },
                 {   "OnboardingModeBackupStats", new List<string> {
                         "m365OnboardingModeBackupStats",
                     }
@@ -46598,6 +51255,10 @@ namespace RubrikSecurityCloud.Types
                         "orgs",
                     }
                 },
+                {   "OrgEntityConnection", new List<string> {
+                        "listAwsOrgChildren",
+                    }
+                },
                 {   "OrgSecurityPolicy", new List<string> {
                         "orgSecurityPolicy",
                     }
@@ -46612,6 +51273,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "PasswordComplexityPolicy", new List<string> {
                         "passwordComplexityPolicy",
+                    }
+                },
+                {   "PatConfigurationsReply", new List<string> {
+                        "patConfigurations",
                     }
                 },
                 {   "PatchDb2DatabaseReply", new List<string> {
@@ -46650,6 +51315,14 @@ namespace RubrikSecurityCloud.Types
                         "pauseTarget",
                     }
                 },
+                {   "PermissionVersionDescriptions", new List<string> {
+                        "permissionVersionDescriptions",
+                    }
+                },
+                {   "PersonalAccessTokenConnection", new List<string> {
+                        "personalAccessTokens",
+                    }
+                },
                 {   "PhoenixRolloutProgress", new List<string> {
                         "phoenixRolloutProgress",
                     }
@@ -46672,6 +51345,18 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "PolarisInventorySubHierarchyRoot", new List<string> {
                         "polarisInventorySubHierarchyRoot",
+                    }
+                },
+                {   "PolarisReportConfig", new List<string> {
+                        "polarisReportConfig",
+                    }
+                },
+                {   "PolarisReportSchema", new List<string> {
+                        "polarisReportSchema",
+                    }
+                },
+                {   "PolarisReportTableIntrospection", new List<string> {
+                        "polarisReportTableIntrospection",
                     }
                 },
                 {   "PolarisSnapshot", new List<string> {
@@ -46729,6 +51414,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "PostgreSQLDbClusterConnection", new List<string> {
                         "postgreSQLDbClusters",
+                    }
+                },
+                {   "PowerPlatformAppConnection", new List<string> {
+                        "powerPlatformApps",
+                    }
+                },
+                {   "PowerPlatformFlowConnection", new List<string> {
+                        "powerPlatformFlows",
                     }
                 },
                 {   "PrechecksJobReply", new List<string> {
@@ -46790,6 +51483,10 @@ namespace RubrikSecurityCloud.Types
                         "productDocumentation",
                     }
                 },
+                {   "PromoteHostPostForestRestoreReply", new List<string> {
+                        "promoteHostPostForestRestore",
+                    }
+                },
                 {   "ProtectedObjectsConnection", new List<string> {
                         "protectedObjectsConnection",
                     }
@@ -46800,6 +51497,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "ProvisionCloudDirectCloudVmReply", new List<string> {
                         "provisionCloudDirectCloudVm",
+                    }
+                },
+                {   "ProvisionCloudDirectContainerReply", new List<string> {
+                        "provisionCloudDirectContainer",
                     }
                 },
                 {   "PureStorageArrayV1", new List<string> {
@@ -46840,6 +51541,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "QueryDatastoreFreespaceThresholdsReply", new List<string> {
                         "queryDatastoreFreespaceThresholds",
+                    }
+                },
+                {   "QueryRCVReadersOwnerEncryptionKeyReply", new List<string> {
+                        "readerRcvOwnerEncryptionKey",
                     }
                 },
                 {   "QuerySDDLReply", new List<string> {
@@ -46885,6 +51590,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "RcvBliMigrationDetailsConnection", new List<string> {
                         "rcvAzureBliMigrationDetails",
+                    }
+                },
+                {   "RcvLocationBasicInfoConnection", new List<string> {
+                        "clusterRcvLocations",
                     }
                 },
                 {   "RdsInstanceDetailsFromAws", new List<string> {
@@ -46943,6 +51652,10 @@ namespace RubrikSecurityCloud.Types
                         "refreshDevOpsOrganizations",
                     }
                 },
+                {   "RefreshHarmfulLifecyclePoliciesReply", new List<string> {
+                        "refreshHarmfulLifecyclePolicies",
+                    }
+                },
                 {   "RefreshHostReply", new List<string> {
                         "refreshHost",
                     }
@@ -46973,6 +51686,15 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "RegisterNasSystemReply", new List<string> {
                         "registerNasSystem",
+                    }
+                },
+                {   "RekeyArchivalLocationReply", new List<string> {
+                        "rekeyArchivalLocationMasterKeyWithAwsKmsKey",
+                        "rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey",
+                    }
+                },
+                {   "RemoveAgentCloudPolicyPacksReply", new List<string> {
+                        "removeAgentCloudPolicyPacks",
                     }
                 },
                 {   "RemoveNodeDetailsReply", new List<string> {
@@ -47017,6 +51739,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "ReportObjectConnection", new List<string> {
                         "reportObjects",
+                    }
+                },
+                {   "ReportSchema", new List<string> {
+                        "reportSchema",
                     }
                 },
                 {   "ReportsMigrationCount", new List<string> {
@@ -47066,6 +51792,10 @@ namespace RubrikSecurityCloud.Types
                         "upgradeIoFilter",
                         "vsphereVmRegisterAgent",
                         "vsphereVmRegisterAgentWithOrg",
+                    }
+                },
+                {   "ResetPasskeysReply", new List<string> {
+                        "resetPasskeys",
                     }
                 },
                 {   "ResetTypeOfRemovalJob", new List<string> {
@@ -47142,14 +51872,31 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "RowConnection", new List<string> {
                         "reportData",
+                        "reportTableData",
                     }
                 },
                 {   "RscPermsToCdmInfoOut", new List<string> {
                         "rscPermsToCdmInfo",
                     }
                 },
+                {   "RscTagConnection", new List<string> {
+                        "rscTags",
+                    }
+                },
+                {   "RscTagUniquenessReply", new List<string> {
+                        "rscTagUniqueness",
+                    }
+                },
                 {   "RscpUpgradeStatus", new List<string> {
                         "rscpUpgradeStatus",
+                    }
+                },
+                {   "RunActiveDirectoryForestRestoreFailedHealthChecksReply", new List<string> {
+                        "runActiveDirectoryForestRestoreFailedHealthChecks",
+                    }
+                },
+                {   "RunCertificateRotationPrechecksReply", new List<string> {
+                        "runCertificateRotationPrechecks",
                     }
                 },
                 {   "RunCustomAnalyzerReply", new List<string> {
@@ -47162,6 +51909,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "S3TablesIcebergInventoryStatsReply", new List<string> {
                         "s3TablesIcebergInventoryStats",
+                    }
+                },
+                {   "S3TablesIcebergTable", new List<string> {
+                        "s3TablesIcebergTable",
                     }
                 },
                 {   "SaasAppsOrganizationConnection", new List<string> {
@@ -47265,6 +52016,10 @@ namespace RubrikSecurityCloud.Types
                         "setAnalyzerRisks",
                     }
                 },
+                {   "SetBrandLogoReply", new List<string> {
+                        "setBrandLogo",
+                    }
+                },
                 {   "SetCephSettingsReply", new List<string> {
                         "setCephSettings",
                     }
@@ -47291,6 +52046,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "SetMissingClusterStatusReply", new List<string> {
                         "setMissingClusterStatus",
+                    }
+                },
+                {   "SetPasskeyConfigReply", new List<string> {
+                        "setPasskeyConfig",
                     }
                 },
                 {   "SetSelfServeRollingUpgradeReply", new List<string> {
@@ -47418,6 +52177,10 @@ namespace RubrikSecurityCloud.Types
                         "ssoGroupAlreadyExists",
                     }
                 },
+                {   "StartActiveDirectorySnapshotComparisonReply", new List<string> {
+                        "startActiveDirectorySnapshotComparison",
+                    }
+                },
                 {   "StartAzureAdAppSetupReply", new List<string> {
                         "startAzureAdAppSetup",
                     }
@@ -47491,7 +52254,7 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "StopJobInstanceReply", new List<string> {
-                        "stopJobInstance",
+                        "cancelActiveDirectoryForestRestore",
                     }
                 },
                 {   "StorageAccountConnection", new List<string> {
@@ -47510,6 +52273,8 @@ namespace RubrikSecurityCloud.Types
                         "externalDeploymentName",
                         "gcpGetDefaultCredentialsServiceAccount",
                         "o365TeamConversationsFolderID",
+                        "rcvCustomerSpecificString",
+                        "syncRotateClusterEncryptionKey",
                         "updateLdapIntegration",
                         "updateWhitelistedAnalyzers",
                     }
@@ -47558,6 +52323,10 @@ namespace RubrikSecurityCloud.Types
                         "tableFilters",
                     }
                 },
+                {   "TaggedObjectConnection", new List<string> {
+                        "taggedObjectsByTagId",
+                    }
+                },
                 {   "TakeOnDemandSnapshotReply", new List<string> {
                         "takeOnDemandSnapshot",
                     }
@@ -47578,6 +52347,8 @@ namespace RubrikSecurityCloud.Types
                         "createNfsTarget",
                         "createRcsReaderTarget",
                         "createRcsTarget",
+                        "createRcvAwsReaderTarget",
+                        "createRcvGcpReaderTarget",
                         "createS3CompatibleReaderTarget",
                         "createS3CompatibleTarget",
                         "createTapeReaderTarget",
@@ -47588,6 +52359,7 @@ namespace RubrikSecurityCloud.Types
                         "updateGcpTarget",
                         "updateGlacierTarget",
                         "updateNfsTarget",
+                        "updateRcvAzureChildCnpLocation",
                         "updateRcvTarget",
                         "updateS3CompatibleTarget",
                         "updateTapeTarget",
@@ -47635,10 +52407,6 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "TestSyslogExportRuleReply", new List<string> {
                         "testSyslogExportRule",
-                    }
-                },
-                {   "TestWebhookReply", new List<string> {
-                        "testWebhook",
                     }
                 },
                 {   "ThreatAnalyticsEnablement", new List<string> {
@@ -47767,6 +52535,18 @@ namespace RubrikSecurityCloud.Types
                         "unassignCloudDirectCopySchedule",
                     }
                 },
+                {   "UnifiedActiveDirectoryDomain", new List<string> {
+                        "unifiedActiveDirectoryDomain",
+                    }
+                },
+                {   "UnifiedActiveDirectoryDomainConnection", new List<string> {
+                        "unifiedActiveDirectoryDomains",
+                    }
+                },
+                {   "UnifiedActiveDirectoryForestConnection", new List<string> {
+                        "unifiedActiveDirectoryForests",
+                    }
+                },
                 {   "UnmanagedObjectDetailConnection", new List<string> {
                         "unmanagedObjects",
                     }
@@ -47781,6 +52561,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "UnregisteredDomainControllerWithDomainConnection", new List<string> {
                         "unifiedUnregisteredDomainControllers",
+                    }
+                },
+                {   "UpdateAgentCloudPoliciesReply", new List<string> {
+                        "updateAgentCloudPolicies",
                     }
                 },
                 {   "UpdateAgentDeploymentSettingInBatchNewReply", new List<string> {
@@ -47851,12 +52635,24 @@ namespace RubrikSecurityCloud.Types
                         "updateCloudNativeCustomerSettings",
                     }
                 },
+                {   "UpdateCloudNativeGcpStorageSettingReply", new List<string> {
+                        "updateCloudNativeGcpStorageSetting",
+                    }
+                },
                 {   "UpdateCloudNativeIndexingStatusReply", new List<string> {
                         "updateCloudNativeIndexingStatus",
                     }
                 },
+                {   "UpdateCloudNativeRcvAwsStorageSettingReply", new List<string> {
+                        "updateCloudNativeRcvAwsStorageSetting",
+                    }
+                },
                 {   "UpdateCloudNativeRcvAzureStorageSettingReply", new List<string> {
                         "updateCloudNativeRcvAzureStorageSetting",
+                    }
+                },
+                {   "UpdateCloudNativeRcvGcpStorageSettingReply", new List<string> {
+                        "updateCloudNativeRcvGcpStorageSetting",
                     }
                 },
                 {   "UpdateClusterDefaultAddressReply", new List<string> {
@@ -47947,16 +52743,20 @@ namespace RubrikSecurityCloud.Types
                         "updateInsightState",
                     }
                 },
+                {   "UpdateKmipServerReply", new List<string> {
+                        "updateKmipServer",
+                    }
+                },
                 {   "UpdateLockoutConfigReply", new List<string> {
                         "updateLockoutConfig",
                     }
                 },
-                {   "UpdateManagedIdentitiesReply", new List<string> {
-                        "updateManagedIdentities",
-                    }
-                },
                 {   "UpdateManagedVolumeReply", new List<string> {
                         "updateManagedVolume",
+                    }
+                },
+                {   "UpdateManualKmsMappingReply", new List<string> {
+                        "updateManualKmsMapping",
                     }
                 },
                 {   "UpdateMssqlDefaultPropertiesReply", new List<string> {
@@ -48108,6 +52908,10 @@ namespace RubrikSecurityCloud.Types
                         "upgradeAzureDevOpsCloudAccount",
                     }
                 },
+                {   "UpgradeAzureDevOpsCloudAccountWithoutOauthReply", new List<string> {
+                        "upgradeAzureDevOpsCloudAccountWithoutOauth",
+                    }
+                },
                 {   "UpgradeGcpCloudAccountPermissionsWithoutOauthReply", new List<string> {
                         "upgradeGcpCloudAccountPermissionsWithoutOauth",
                     }
@@ -48161,6 +52965,10 @@ namespace RubrikSecurityCloud.Types
                         "currentUserLoginContext",
                     }
                 },
+                {   "UserSetting", new List<string> {
+                        "setUserSetting",
+                    }
+                },
                 {   "UserSettings", new List<string> {
                         "userSettings",
                     }
@@ -48189,6 +52997,10 @@ namespace RubrikSecurityCloud.Types
                         "validateAndCreateAwsCloudAccount",
                     }
                 },
+                {   "ValidateAndCreateAwsOrganizationReply", new List<string> {
+                        "validateAndCreateAwsOrganization",
+                    }
+                },
                 {   "ValidateAndInitiateAwsOutpostAccountReply", new List<string> {
                         "validateAndInitiateAwsOutpostAccount",
                     }
@@ -48209,6 +53021,14 @@ namespace RubrikSecurityCloud.Types
                         "validateAwsNativeRdsInstanceNameForExport",
                     }
                 },
+                {   "ValidateAzureDevOpsProjectNameReply", new List<string> {
+                        "validateAzureDevOpsProjectName",
+                    }
+                },
+                {   "ValidateAzureDevOpsRepositoryNameReply", new List<string> {
+                        "validateAzureDevOpsRepositoryName",
+                    }
+                },
                 {   "ValidateAzureNativeSqlDatabaseDbNameForExportReply", new List<string> {
                         "validateAzureNativeSqlDatabaseDbNameForExport",
                     }
@@ -48225,12 +53045,28 @@ namespace RubrikSecurityCloud.Types
                         "validateBulkThreatHunt",
                     }
                 },
+                {   "ValidateCertificateReply", new List<string> {
+                        "validateCertificate",
+                    }
+                },
                 {   "ValidateCloudNativeFileRecoveryFeasibilityReply", new List<string> {
                         "isCloudNativeFileRecoveryFeasible",
                     }
                 },
                 {   "ValidateEntryReply", new List<string> {
                         "validateIocEntry",
+                    }
+                },
+                {   "ValidateGcpPcrServiceAccountReply", new List<string> {
+                        "validateGcpPcrServiceAccount",
+                    }
+                },
+                {   "ValidateGitHubRepositoryNameReply", new List<string> {
+                        "validateGitHubRepositoryName",
+                    }
+                },
+                {   "ValidateKmsConnectionReply", new List<string> {
+                        "validateKmsConnection",
                     }
                 },
                 {   "ValidateOracleAcoFileReply", new List<string> {
@@ -48255,6 +53091,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "ValidateScriptOutputForManualPermissionValidationReply", new List<string> {
                         "validateScriptOutputForManualPermissionValidation",
+                    }
+                },
+                {   "ValidateVpcForRecoveryReply", new List<string> {
+                        "awsNativeValidateVpcForRecovery",
                     }
                 },
                 {   "ValidationRecoveryReply", new List<string> {
@@ -48337,12 +53177,18 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "Void", new List<string> {
                         "addAzureDevOpsCloudAccount",
+                        "addAzureDevOpsCloudAccountWithoutOauth",
                         "addCloudDirectGenericS3TenantCredentials",
+                        "addEmailDomainAllowlistEntries",
                         "addGitHubCloudAccount",
                         "addIpWhitelistEntries",
                         "airGapStatus",
                         "approveTprRequest",
+                        "assignObjectsToTag",
+                        "assignObjectsToTags",
                         "assignVmName",
+                        "awsTriggerCftStatusPolling",
+                        "azureSetRubrikCustomerAppForAzureDevops",
                         "azureUpdateTenantForSubscription",
                         "batchQuarantineOperations",
                         "bulkDeleteNasShares",
@@ -48363,8 +53209,14 @@ namespace RubrikSecurityCloud.Types
                         "createEventDigestBatch",
                         "createRecoveryScheduleV2",
                         "createReplicationPair",
+                        "deactivateOthersPat",
+                        "deactivateOwnPat",
                         "deleteAllOracleDatabaseSnapshots",
+                        "deleteAwsDataCenterKeyBasedCloudAccount",
+                        "deleteAzureDataCenterCloudAccount",
                         "deleteAzureDevOpsCloudAccount",
+                        "deleteAzureDevOpsCloudAccountWithoutOauth",
+                        "deleteBrandLogo",
                         "deleteCephSetting",
                         "deleteCloudDirectGenericS3TenantCredential",
                         "deleteCloudDirectKerberosCredential",
@@ -48383,9 +53235,11 @@ namespace RubrikSecurityCloud.Types
                         "deleteIntegrations",
                         "deleteIntelFeed",
                         "deleteIpWhitelistEntries",
+                        "deleteKmsInstance",
                         "deleteMvcProfiles",
                         "deleteRecoveryScheduleV2",
                         "deleteReplicationPair",
+                        "deleteRscTag",
                         "deleteScheduledReport",
                         "deleteSecurityPolicy",
                         "deleteSmbDomain",
@@ -48394,14 +53248,17 @@ namespace RubrikSecurityCloud.Types
                         "deleteTarget",
                         "deleteTargetMapping",
                         "deleteTprPolicy",
-                        "deleteWebhook",
+                        "deleteUserDevice",
                         "deleteWebhookV2",
                         "denyTprRequests",
                         "deregisterPrivateContainerRegistry",
+                        "disableEmailDomainAllowlist",
                         "disableSupportUserAccess",
                         "disableTprOrg",
                         "disconnectAwsExocomputeCluster",
                         "disconnectExocomputeCluster",
+                        "editUserDevice",
+                        "enableEmailDomainAllowlist",
                         "enableIntegration",
                         "enableSupportUserAccess",
                         "enableThreatMonitoring",
@@ -48421,16 +53278,21 @@ namespace RubrikSecurityCloud.Types
                         "modifyEventDigestBatch",
                         "modifyIdentityProvider",
                         "patchFusionComputeVm",
+                        "pauseClusterAlerts",
+                        "preprocessArchivalEnablement",
                         "promoteReaderTarget",
                         "refreshReaderTarget",
                         "registerProductInterest",
                         "releasePersistentExoclusters",
+                        "removeEmailDomainAllowlistEntries",
                         "removePrivateEndpointConnection",
                         "resetAllOrgUsersPasswords",
                         "resetUsersPasswordsWithUserIds",
                         "resolveAnomaly",
                         "resumeRecovery",
                         "revokeAllOrgRoles",
+                        "scheduleBulkCertRotation",
+                        "setAdForestTransitionAccountSetting",
                         "setBundleApprovalStatus",
                         "setCloudDirectNamespaceOverride",
                         "setCloudDirectShareExclusions",
@@ -48441,23 +53303,33 @@ namespace RubrikSecurityCloud.Types
                         "setIpWhitelistSetting",
                         "setIsIdentitySecurityRoleAssignmentComplete",
                         "setObjectBackupWindows",
+                        "setObjectsTagsAssignment",
                         "setPasswordComplexityPolicy",
                         "setPrivateContainerRegistry",
                         "setSsoCertificate",
+                        "setTempServiceProvider",
                         "setupCdmTotp",
+                        "startFetchCdmRbacConfigJob",
+                        "startMigrateCdmRbacConfigJob",
                         "stopJobInstanceFromEventSeries",
                         "submitTprRequest",
                         "switchProductToOnboardingMode",
+                        "triggerRcvGrsCustomFailover",
+                        "unassignObjectsFromTag",
                         "uninstallGitHubApp",
                         "unlockUsersByAdmin",
                         "unmapAzurePersistentStorageSubscription",
                         "unmountDisk",
+                        "unpauseClusterAlerts",
                         "updateAdGroup",
                         "updateAuthDomainUsersHiddenStatus",
                         "updateAwsCloudAccount",
                         "updateAwsIamPair",
+                        "updateAwsKms",
                         "updateAzureDevOpsCloudAccount",
+                        "updateAzureKeyVaultKms",
                         "updateBackupTriggerForWorkloads",
+                        "updateCertificateAuthoritySettings",
                         "updateCertificateUsagesForCloudAccount",
                         "updateCloudNativeLabelRule",
                         "updateCloudNativeRootThreatMonitoringEnablement",
@@ -48465,6 +53337,7 @@ namespace RubrikSecurityCloud.Types
                         "updateConfiguredGroup",
                         "updateCustomerAppPermissionForAzureSql",
                         "updateCustomIntelFeed",
+                        "updateEmailDomainAllowlistEntry",
                         "updateFeed",
                         "updateFusionComputeUnmountTime",
                         "updateGitHubCloudAccount",
@@ -48475,8 +53348,13 @@ namespace RubrikSecurityCloud.Types
                         "updateNasShares",
                         "updateO365AppPermissions",
                         "updateOrgSecurityPolicy",
+                        "updatePatConfigurations",
+                        "updatePolarisReport",
+                        "updateReaderLocationMasterKeyWithAzureKeyVaultKey",
+                        "updateReaderLocationMasterKeyWithOwnerLocationKey",
                         "updateRecoveryScheduleV2",
                         "updateReplicationTarget",
+                        "updateRscTag",
                         "updateSecurityPolicy",
                         "updateSupportUserAccess",
                         "updateTprConfiguration",
@@ -48628,6 +53506,10 @@ namespace RubrikSecurityCloud.Types
                         "workloadAnomalies",
                     }
                 },
+                {   "WorkloadGroupByReply", new List<string> {
+                        "workloadGroupByAtSpecifiedTime",
+                    }
+                },
                 {   "ZrsAvailabilityReply", new List<string> {
                         "isZrsAvailableForLocation",
                     }
@@ -48640,8 +53522,20 @@ namespace RubrikSecurityCloud.Types
                         "allO365AdGroups",
                     }
                 },
+                {   "[AgentCloudPolicyCategory]", new List<string> {
+                        "allAgentCloudPolicyCategories",
+                    }
+                },
+                {   "[AgentCloudPolicyDraft]", new List<string> {
+                        "allAgentCloudPolicyDrafts",
+                    }
+                },
                 {   "[AgentDeploymentSettingsInfo]", new List<string> {
                         "allAgentDeploymentSettings",
+                    }
+                },
+                {   "[ArchivalLag]", new List<string> {
+                        "allLocationArchivalLag",
                     }
                 },
                 {   "[ArchivalLocationForecast]", new List<string> {
@@ -48658,6 +53552,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "[AwsCdmVersion]", new List<string> {
                         "allAwsCdmVersions",
+                    }
+                },
+                {   "[AwsCloudAccountFeaturesWithExoConfigs]", new List<string> {
+                        "allAwsCloudAccountsFeaturesWithExoConfigs",
                     }
                 },
                 {   "[AwsCloudAccountRegion]", new List<string> {
@@ -48684,8 +53582,24 @@ namespace RubrikSecurityCloud.Types
                         "allIamPairsByCloudAccountAndLocation",
                     }
                 },
+                {   "[AwsNativeEc2DedicatedHost]", new List<string> {
+                        "allEc2DedicatedHostsByRegionFromAws",
+                    }
+                },
                 {   "[AwsNativeEc2InstanceTypeOffering]", new List<string> {
                         "allEc2InstanceTypesByRegionFromAws",
+                    }
+                },
+                {   "[AwsNativeLambdaFunctionInfo]", new List<string> {
+                        "allAwsNativeLambdaFunctionsByRegionFromAws",
+                    }
+                },
+                {   "[AwsNativeOutpost]", new List<string> {
+                        "allAwsNativeOutposts",
+                    }
+                },
+                {   "[AwsNativeVpcInfo]", new List<string> {
+                        "allAwsNativeVpcInfoFromSnapshot",
                     }
                 },
                 {   "[AwsVpc]", new List<string> {
@@ -48819,6 +53733,10 @@ namespace RubrikSecurityCloud.Types
                         "cdmHierarchySnappablesNew",
                     }
                 },
+                {   "[CdmMigrationStatus]", new List<string> {
+                        "cdmRbacMigrationStatuses",
+                    }
+                },
                 {   "[CdmOvaDetail]", new List<string> {
                         "allCdmOvaDetails",
                         "allRvcLsOvaDetails",
@@ -48836,6 +53754,7 @@ namespace RubrikSecurityCloud.Types
                 {   "[CloudAccountFeaturePermission]", new List<string> {
                         "allCurrentFeaturePermissionsForCloudAccounts",
                         "allLatestFeaturePermissionsForCloudAccounts",
+                        "gcpCloudAccountGrantedPermissionsGroups",
                     }
                 },
                 {   "[CloudAccountInfo]", new List<string> {
@@ -48856,6 +53775,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "[CloudDirectSite]", new List<string> {
                         "allCloudDirectSites",
+                    }
+                },
+                {   "[CloudNativeAccount]", new List<string> {
+                        "allCloudNativeAccountsForCloudType",
                     }
                 },
                 {   "[ClusterReplicationTarget]", new List<string> {
@@ -48879,6 +53802,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "[CustomReportInfo]", new List<string> {
                         "allCustomReports",
+                    }
+                },
+                {   "[DailyComplianceStats]", new List<string> {
+                        "allComplianceTimeSeries",
                     }
                 },
                 {   "[DataLocationSupportedCluster]", new List<string> {
@@ -48946,12 +53873,20 @@ namespace RubrikSecurityCloud.Types
                         "allLatestPermissionsByPermissionsGroupGcp",
                     }
                 },
+                {   "[GcpNativeBucket]", new List<string> {
+                        "allGcpNativeBuckets",
+                    }
+                },
                 {   "[GcpNativeNetwork]", new List<string> {
                         "allGcpNativeNetworks",
                     }
                 },
                 {   "[GcpNativeRegion]", new List<string> {
                         "allGcpNativeRegions",
+                    }
+                },
+                {   "[GcpNetwork]", new List<string> {
+                        "allGcpNativeNetworksByCloudAccountId",
                     }
                 },
                 {   "[GcpPermission]", new List<string> {
@@ -48994,6 +53929,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "[InventoryCard]", new List<string> {
                         "allInventoryWorkloads",
+                    }
+                },
+                {   "[KeyVersionInAzureKeyVault]", new List<string> {
+                        "keyVersionsForKeyNameInAzureKeyVault",
                     }
                 },
                 {   "[KmsEncryptionKey]", new List<string> {
@@ -49051,6 +53990,10 @@ namespace RubrikSecurityCloud.Types
                         "allOptionGroupsByRegionFromAws",
                     }
                 },
+                {   "[OrgRuleOverlap]", new List<string> {
+                        "allOverlapsForOrgAdminPermissions",
+                    }
+                },
                 {   "[Org]", new List<string> {
                         "allOrgsByIds",
                     }
@@ -49065,6 +54008,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "[Permission]", new List<string> {
                         "getPermissions",
+                    }
+                },
+                {   "[PolarisReportConfig]", new List<string> {
+                        "allRscReportConfigs",
                     }
                 },
                 {   "[PolicyResult]", new List<string> {
@@ -49104,6 +54051,10 @@ namespace RubrikSecurityCloud.Types
                         "batchSupportedAwsRdsDatabaseInstanceClasses",
                     }
                 },
+                {   "[ReplicatedObjectInfo]", new List<string> {
+                        "replicatedObjects",
+                    }
+                },
                 {   "[ReplicatedSnapshotInfo]", new List<string> {
                         "allK8sReplicaSnapshotInfos",
                     }
@@ -49123,10 +54074,6 @@ namespace RubrikSecurityCloud.Types
                 {   "[S3BucketDetails]", new List<string> {
                         "allAwsNativeRdsExportS3Buckets",
                         "allS3BucketsDetailsFromAws",
-                    }
-                },
-                {   "[SecurityFeaturesStatusEntry]", new List<string> {
-                        "allSecurityFeaturesStatuses",
                     }
                 },
                 {   "[ShareExportIdPair]", new List<string> {
@@ -49154,6 +54101,8 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "[String]", new List<string> {
+                        "allActiveDirectoryDcObjectTypes",
+                        "allActiveDirectorySnapshotDiffObjectAttributes",
                         "allAvailabilityZonesByRegionFromAws",
                         "allAwsInstanceProfileNames",
                         "allAzureNativeVirtualMachineSizes",
@@ -49169,6 +54118,7 @@ namespace RubrikSecurityCloud.Types
                         "allCloudNativeTagValues",
                         "allDeploymentIpAddresses",
                         "allEc2KeyPairsByRegionFromAws",
+                        "allGcpNativeCloudSqlInstanceTiers",
                         "allGcpNativeCompatibleMachineTypes",
                         "allGcpNativeStoredMachineTypes",
                         "allGcpNativeStoredMachineTypesInProject",
@@ -49184,6 +54134,8 @@ namespace RubrikSecurityCloud.Types
                         "allSupportedAwsEksVersions",
                         "allSupportedAwsRdsDatabaseInstanceClasses",
                         "deactivatePolicy",
+                        "keyIdsInAwsKms",
+                        "keyNamesInAzureKeyVault",
                         "objectTagKeys",
                         "objectTagValues",
                         "principalDepartments",
@@ -49201,12 +54153,17 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "[Target]", new List<string> {
+                        "createRcvAwsLocationsFromTemplate",
                         "createRcvLocationsFromTemplate",
                     }
                 },
                 {   "[UpgradeJobReplyWithUuid]", new List<string> {
                         "scheduleUpgradeBatchJob",
                         "startUpgradeBatchJob",
+                    }
+                },
+                {   "[UserDevice]", new List<string> {
+                        "allUserDevices",
                     }
                 },
                 {   "[UserDownload]", new List<string> {
@@ -49251,6 +54208,10 @@ namespace RubrikSecurityCloud.Types
                         "allPendingActions",
                     }
                 },
+                {   "mandatoryTotpGracePeriod", new List<string> {
+                        "mandatoryTotpGracePeriod",
+                    }
+                },
                 {   "pendingAction", new List<string> {
                         "pendingAction",
                     }
@@ -49276,6 +54237,10 @@ namespace RubrikSecurityCloud.Types
                         "listDataAccessIdentities",
                     }
                 },
+                {   "AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksInput", new List<string> {
+                        "acknowledgeActiveDirectoryForestRestoreFailedHealthChecks",
+                    }
+                },
                 {   "AcknowledgeClusterNotificationInput", new List<string> {
                         "acknowledgeClusterNotification",
                     }
@@ -49297,8 +54262,18 @@ namespace RubrikSecurityCloud.Types
                         "activateDocumentAttribute",
                     }
                 },
+                {   "ActiveDirectoryAsyncRequestStatusInput", new List<string> {
+                        "activeDirectoryAsyncRequestStatus",
+                    }
+                },
+                {   "ActiveDirectoryDiffObjectSearchField", new List<string> {
+                        "activeDirectorySnapshotComparisonJobSummary",
+                        "activeDirectorySnapshotDiffJobObjects",
+                    }
+                },
                 {   "ActiveDirectoryObjectType", new List<string> {
                         "activeDirectorySearchSnapshots",
+                        "activeDirectorySnapshotSearch",
                     }
                 },
                 {   "ActivitySeriesFilter", new List<string> {
@@ -49306,13 +54281,26 @@ namespace RubrikSecurityCloud.Types
                         "eventSeriesOfWorkloadGroup",
                     }
                 },
+                {   "ActivitySeriesFilterInput", new List<string> {
+                        "activitySeriesGroupByConnection",
+                    }
+                },
+                {   "ActivitySeriesGroupByEnum", new List<string> {
+                        "activitySeriesGroupByConnection",
+                    }
+                },
                 {   "ActivitySeriesInput", new List<string> {
                         "activitySeries",
+                        "eventSeriesPermissionInfo",
                     }
                 },
                 {   "ActivitySeriesSortField", new List<string> {
                         "activitySeriesConnection",
                         "eventSeriesOfWorkloadGroup",
+                    }
+                },
+                {   "AdForestRecoveryTargetType", new List<string> {
+                        "activeDirectoryForestCleanRecoverySnapshots",
                     }
                 },
                 {   "AdGroupSpecInput", new List<string> {
@@ -49327,6 +54315,10 @@ namespace RubrikSecurityCloud.Types
                         "addAdGroupsToHierarchy",
                     }
                 },
+                {   "AddAgentCloudPolicyPacksInput", new List<string> {
+                        "addAgentCloudPolicyPacks",
+                    }
+                },
                 {   "AddAndJoinSmbDomainInput", new List<string> {
                         "addAndJoinSmbDomain",
                     }
@@ -49337,6 +54329,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "AddAwsIamUserBasedCloudAccountInput", new List<string> {
                         "addAwsIamUserBasedCloudAccount",
+                    }
+                },
+                {   "AddAwsKmsInput", new List<string> {
+                        "addAwsKms",
+                    }
+                },
+                {   "AddAwsKmsWithCloudAccountInput", new List<string> {
+                        "addAwsKmsWithCloudAccount",
                     }
                 },
                 {   "AddAzureCloudAccountExocomputeConfigurationsInput", new List<string> {
@@ -49353,6 +54353,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "AddAzureDevOpsCloudAccountInput", new List<string> {
                         "addAzureDevOpsCloudAccount",
+                    }
+                },
+                {   "AddAzureDevOpsCloudAccountWithoutOauthInput", new List<string> {
+                        "addAzureDevOpsCloudAccountWithoutOauth",
+                    }
+                },
+                {   "AddAzureKeyVaultKmsInput", new List<string> {
+                        "addAzureKeyVaultKms",
                     }
                 },
                 {   "AddCloudDirectGenericS3TenantCredentialsInput", new List<string> {
@@ -49401,6 +54409,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "AddDb2InstanceInput", new List<string> {
                         "addDb2Instance",
+                    }
+                },
+                {   "AddEmailDomainAllowlistEntriesInput", new List<string> {
+                        "addEmailDomainAllowlistEntries",
                     }
                 },
                 {   "AddGcpCloudAccountManualAuthProjectInput", new List<string> {
@@ -49467,6 +54479,10 @@ namespace RubrikSecurityCloud.Types
                         "addSapHanaSystem",
                     }
                 },
+                {   "AddSecureAuthAzureKeyVaultInput", new List<string> {
+                        "addSecureAuthAzureKeyVault",
+                    }
+                },
                 {   "AddStorageArrayV1Input", new List<string> {
                         "addStorageArrayV1",
                     }
@@ -49489,6 +54505,26 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "AddVmAppConsistentSpecsInput", new List<string> {
                         "addVmAppConsistentSpecs",
+                    }
+                },
+                {   "AgentCloudAgentFilter", new List<string> {
+                        "agentCloudAgents",
+                    }
+                },
+                {   "AgentCloudDocumentInput", new List<string> {
+                        "allAgentCloudPolicyDrafts",
+                    }
+                },
+                {   "AgentCloudPolicyFilter", new List<string> {
+                        "agentCloudPolicies",
+                    }
+                },
+                {   "AgentCloudPolicyPackFilter", new List<string> {
+                        "agentCloudPolicyPacks",
+                    }
+                },
+                {   "AgentCloudToolFilter", new List<string> {
+                        "agentCloudTools",
                     }
                 },
                 {   "AirGapStatusInput", new List<string> {
@@ -49588,6 +54624,10 @@ namespace RubrikSecurityCloud.Types
                         "approveTprRequest",
                     }
                 },
+                {   "ArchivalBandwidthStatsInput", new List<string> {
+                        "archivalBandwidthStats",
+                    }
+                },
                 {   "ArchivalEntityQuerySortByField", new List<string> {
                         "archivalEntities",
                     }
@@ -49617,6 +54657,10 @@ namespace RubrikSecurityCloud.Types
                         "archiveK8sCluster",
                     }
                 },
+                {   "AreClusterAlertsPausedInput", new List<string> {
+                        "areClusterAlertsPaused",
+                    }
+                },
                 {   "AssignCloudAccountToClusterInput", new List<string> {
                         "assignCloudAccountToCluster",
                     }
@@ -49631,6 +54675,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "AssignMssqlSlaDomainPropertiesInput", new List<string> {
                         "assignMssqlSlaDomainProperties",
+                    }
+                },
+                {   "AssignObjectsToTagInput", new List<string> {
+                        "assignObjectsToTag",
+                    }
+                },
+                {   "AssignObjectsToTagsInput", new List<string> {
+                        "assignObjectsToTags",
                     }
                 },
                 {   "AssignSlaInput", new List<string> {
@@ -49670,7 +54722,12 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "AwsCloudAccountsWithFeaturesInput", new List<string> {
+                        "allAwsCloudAccountsFeaturesWithExoConfigs",
                         "allAwsCloudAccountsWithFeatures",
+                    }
+                },
+                {   "AwsCloudType", new List<string> {
+                        "allAWSOrgsForCloudType",
                     }
                 },
                 {   "AwsExocomputeClusterConnectInput", new List<string> {
@@ -49745,9 +54802,11 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "AwsNativeRegion", new List<string> {
                         "allAvailabilityZonesByRegionFromAws",
+                        "allAwsNativeLambdaFunctionsByRegionFromAws",
                         "allAwsNativeRdsExportS3Buckets",
                         "allDbParameterGroupsByRegionFromAws",
                         "allDbSubnetGroupsByRegionFromAws",
+                        "allEc2DedicatedHostsByRegionFromAws",
                         "allEc2InstanceTypesByRegionFromAws",
                         "allEc2KeyPairsByRegionFromAws",
                         "allKmsEncryptionKeysByRegionFromAws",
@@ -49756,6 +54815,7 @@ namespace RubrikSecurityCloud.Types
                         "allSupportedAwsRdsDatabaseInstanceClasses",
                         "allVpcsByRegionFromAws",
                         "awsNativeRdsPointInTimeRestoreWindow",
+                        "awsNativeValidateVpcForRecovery",
                         "batchSupportedAwsRdsDatabaseInstanceClasses",
                         "isAwsNativeRdsInstanceLaunchConfigurationValid",
                         "rdsInstanceDetailsFromAws",
@@ -49765,7 +54825,20 @@ namespace RubrikSecurityCloud.Types
                         "validateAwsNativeRdsInstanceNameForExport",
                     }
                 },
+                {   "AwsNativeRegionFilters", new List<string> {
+                        "awsNativeRegions",
+                    }
+                },
+                {   "AwsNativeRegionSortFields", new List<string> {
+                        "awsNativeRegions",
+                    }
+                },
+                {   "AwsOrgChildrenSortFields", new List<string> {
+                        "listAwsOrgChildren",
+                    }
+                },
                 {   "AwsRegion", new List<string> {
+                        "AwsCloudAccountListKMSKeys",
                         "awsCloudAccountListSecurityGroups",
                         "awsCloudAccountListSubnets",
                         "awsCloudAccountListVpcs",
@@ -49773,6 +54846,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "AwsRegionDetailsReq", new List<string> {
                         "awsRegionDetails",
+                    }
+                },
+                {   "AwsTriggerCftStatusPollingInput", new List<string> {
+                        "awsTriggerCftStatusPolling",
                     }
                 },
                 {   "AwsTrustPolicyInput", new List<string> {
@@ -49805,6 +54882,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "AzureCloudAccountRegion", new List<string> {
                         "allAzureCloudAccountSubnetsByRegion",
+                    }
+                },
+                {   "AzureCloudType", new List<string> {
+                        "azureDevOpsCheckIfAuthenticationMechanismValidForOrg",
                     }
                 },
                 {   "AzureClusterStorageAccountRedundancyInput", new List<string> {
@@ -49909,6 +54990,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "AzurePostgresFlexibleServerSortFields", new List<string> {
                         "azurePostgresFlexibleServers",
+                    }
+                },
+                {   "AzureSetRubrikCustomerAppForAzureDevopsInput", new List<string> {
+                        "azureSetRubrikCustomerAppForAzureDevops",
                     }
                 },
                 {   "AzureSqlDatabaseFilters", new List<string> {
@@ -50072,6 +55157,8 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "Boolean", new List<string> {
+                        "activeDirectoryForestCleanRecoverySnapshots",
+                        "activeDirectoryObjectDiff",
                         "activities",
                         "allArchivalPerObjectInfo",
                         "allAzureCloudAccountTenants",
@@ -50084,6 +55171,7 @@ namespace RubrikSecurityCloud.Types
                         "allPolicyRiskSummaries",
                         "allPrincipalRiskSummaries",
                         "allQuarantinedDetailsForSnapshots",
+                        "allS3BucketsDetailsFromAws",
                         "allSecurityPolicies",
                         "allSnapshotPvcs",
                         "allSnapshotsByIds",
@@ -50132,17 +55220,20 @@ namespace RubrikSecurityCloud.Types
                         "deleteSecurityPolicy",
                         "discoveryTimeline",
                         "downloadSlaWithReplicationCsv",
+                        "effectiveGpo",
                         "filesetSnapshot",
                         "getAllRolesInOrgConnection",
                         "getCdmReleaseDetailsForClusterFromSupportPortal",
                         "getCdmReleaseDetailsForVersionFromSupportPortal",
                         "getCdmReleaseDetailsFromSupportPortal",
+                        "globalObjectLocations",
                         "globalSlaFilterConnection",
                         "glueIcebergTable",
                         "groupsInCurrentAndDescendantOrganization",
                         "isAwsNativeRdsInstanceLaunchConfigurationValid",
                         "k8sAppManifest",
                         "k8sSnapshotInfo",
+                        "kmsInstances",
                         "m365Mvc",
                         "microsoftSites",
                         "multiHopUpgradePath",
@@ -50172,16 +55263,21 @@ namespace RubrikSecurityCloud.Types
                         "recoveryPlansBasicInfo",
                         "removeCdmCluster",
                         "removePolicyObjects",
+                        "s3TablesIcebergTable",
                         "searchSnappableVersionedFiles",
                         "securityPolicy",
+                        "setAdForestTransitionAccountSetting",
                         "setIpWhitelistEnabled",
                         "setIsIdentitySecurityRoleAssignmentComplete",
+                        "setUserSetting",
                         "sidsPolicyHitsSummary",
                         "slaDomain",
                         "slaDomains",
                         "snapshotOfASnappableConnection",
                         "snapshotOfSnappablesConnection",
                         "snapshotsSecurityInfo",
+                        "unifiedActiveDirectoryDomain",
+                        "unifiedActiveDirectoryForests",
                         "updateLambdaSettings",
                         "updateRole",
                         "updateWhitelistedAnalyzers",
@@ -50202,6 +55298,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "BrowseNutanixSnapshotInput", new List<string> {
                         "nutanixBrowseSnapshot",
+                    }
+                },
+                {   "BulkAddKmipServerInput", new List<string> {
+                        "bulkAddKmipServer",
                     }
                 },
                 {   "BulkAddNasSharesInput", new List<string> {
@@ -50295,6 +55395,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "BulkRegisterSecondaryHostsInput", new List<string> {
                         "bulkRegisterSecondaryHosts",
+                    }
+                },
+                {   "BulkRotateClusterEncryptionKeyInput", new List<string> {
+                        "bulkRotateClusterEncryptionKey",
                     }
                 },
                 {   "BulkTierExistingSnapshotsInput", new List<string> {
@@ -50442,6 +55546,10 @@ namespace RubrikSecurityCloud.Types
                         "o365TeamChannels",
                     }
                 },
+                {   "ChartViewType", new List<string> {
+                        "reportChartData",
+                    }
+                },
                 {   "CheckAwsMarketplaceSubscriptionReq", new List<string> {
                         "awsMarketplaceSubscriptionInfo",
                     }
@@ -50483,6 +55591,7 @@ namespace RubrikSecurityCloud.Types
                         "allKmsEncryptionKeysByRegionFromAws",
                         "allResourceGroupsFromAzure",
                         "allVpcsByRegionFromAws",
+                        "AwsCloudAccountListKMSKeys",
                         "awsCloudAccountListSecurityGroups",
                         "awsCloudAccountListSubnets",
                         "awsCloudAccountListVpcs",
@@ -50491,6 +55600,7 @@ namespace RubrikSecurityCloud.Types
                         "azureCloudAccountTenantWithExoConfigs",
                         "checkAzurePersistentStorageSubscriptionCanUnmap",
                         "doesAzureNativeResourceGroupExist",
+                        "gcpCloudAccountGrantedPermissionsGroups",
                         "isAwsS3BucketNameAvailable",
                     }
                 },
@@ -50604,6 +55714,7 @@ namespace RubrikSecurityCloud.Types
                 {   "CloudVendor", new List<string> {
                         "allAccountsWithExocomputeMappings",
                         "allCloudAccountExocomputeMappings",
+                        "allCloudNativeAccountsForCloudType",
                         "allCurrentFeaturePermissionsForCloudAccounts",
                         "allLatestFeaturePermissionsForCloudAccounts",
                         "allUnmanagedObjectsSupportedTypes",
@@ -50633,6 +55744,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "ClusterOperationJobProgressInput", new List<string> {
                         "clusterOperationJobProgress",
+                    }
+                },
+                {   "ClusterProductType", new List<string> {
+                        "nodeKeyRotation",
                     }
                 },
                 {   "ClusterSortByEnum", new List<string> {
@@ -50708,6 +55823,10 @@ namespace RubrikSecurityCloud.Types
                         "configureDb2Restore",
                     }
                 },
+                {   "ConfigureLogExportInput", new List<string> {
+                        "configureLogExport",
+                    }
+                },
                 {   "ConfigureSapHanaRestoreInput", new List<string> {
                         "configureSapHanaRestore",
                     }
@@ -50738,6 +55857,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "CreateActiveDirectoryUnmountInput", new List<string> {
                         "createActiveDirectoryUnmount",
+                    }
+                },
+                {   "CreateAgentCloudPoliciesInput", new List<string> {
+                        "createAgentCloudPolicies",
                     }
                 },
                 {   "CreateAutomatedRestoreMysqldbInstanceInput", new List<string> {
@@ -50810,12 +55933,24 @@ namespace RubrikSecurityCloud.Types
                         "createCloudNativeAzureStorageSetting",
                     }
                 },
+                {   "CreateCloudNativeGcpStorageSettingInput", new List<string> {
+                        "createCloudNativeGcpStorageSetting",
+                    }
+                },
                 {   "CreateCloudNativeLabelRuleInput", new List<string> {
                         "createCloudNativeLabelRule",
                     }
                 },
+                {   "CreateCloudNativeRcvAwsStorageSettingInput", new List<string> {
+                        "createCloudNativeRcvAwsStorageSetting",
+                    }
+                },
                 {   "CreateCloudNativeRcvAzureStorageSettingInput", new List<string> {
                         "createCloudNativeRcvAzureStorageSetting",
+                    }
+                },
+                {   "CreateCloudNativeRcvGcpStorageSettingInput", new List<string> {
+                        "createCloudNativeRcvGcpStorageSetting",
                     }
                 },
                 {   "CreateCloudNativeTagRuleInput", new List<string> {
@@ -51008,7 +56143,6 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "CreateOnDemandMongoDatabaseSnapshotInput", new List<string> {
-                        "createOnDemandMongoDatabaseBackup",
                         "createOnDemandMongoDatabaseBackupV2",
                     }
                 },
@@ -51060,6 +56194,14 @@ namespace RubrikSecurityCloud.Types
                         "createOrgSwitchSession",
                     }
                 },
+                {   "CreatePasskeyInput", new List<string> {
+                        "createPasskey",
+                    }
+                },
+                {   "CreatePolarisReportInput", new List<string> {
+                        "createPolarisReport",
+                    }
+                },
                 {   "CreatePolicyInput", new List<string> {
                         "createPolicy",
                     }
@@ -51074,6 +56216,18 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "CreateRcsTargetInput", new List<string> {
                         "createRcsTarget",
+                    }
+                },
+                {   "CreateRcvAwsLocationsFromTemplateInput", new List<string> {
+                        "createRcvAwsLocationsFromTemplate",
+                    }
+                },
+                {   "CreateRcvAwsReaderTargetInput", new List<string> {
+                        "createRcvAwsReaderTarget",
+                    }
+                },
+                {   "CreateRcvGcpReaderTargetInput", new List<string> {
+                        "createRcvGcpReaderTarget",
                     }
                 },
                 {   "CreateRcvLocationsFromTemplateInput", new List<string> {
@@ -51098,6 +56252,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "CreateReplicationPairInput", new List<string> {
                         "createReplicationPair",
+                    }
+                },
+                {   "CreateRscTagInput", new List<string> {
+                        "createRscTag",
+                    }
+                },
+                {   "CreateS3BucketInput", new List<string> {
+                        "createS3Bucket",
                     }
                 },
                 {   "CreateS3CompatibleReaderTargetInput", new List<string> {
@@ -51172,10 +56334,6 @@ namespace RubrikSecurityCloud.Types
                         "createVsphereVcenter",
                     }
                 },
-                {   "CreateWebhookInput", new List<string> {
-                        "createWebhook",
-                    }
-                },
                 {   "CreateWebhookV2Input", new List<string> {
                         "createWebhookV2",
                     }
@@ -51206,14 +56364,17 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "DataViewTypeEnum", new List<string> {
                         "reportData",
+                        "reportSchema",
                     }
                 },
                 {   "DateTime", new List<string> {
+                        "activeDirectoryForestCleanRecoverySnapshots",
                         "activeDirectorySearchSnapshots",
                         "allAccountProducts",
                         "allDhrcScores",
                         "allSnapshotsClosestToPointInTime",
                         "dailyViolationsSummary",
+                        "devOpsObjectsWithClosestSnapshot",
                         "pipelineHealthForTimeRange",
                         "principalRiskChanges",
                         "principalRiskTrend",
@@ -51228,6 +56389,7 @@ namespace RubrikSecurityCloud.Types
                         "threatMonitoringObjects",
                         "userAccessInsights",
                         "workloadAnomalies",
+                        "workloadGroupByAtSpecifiedTime",
                     }
                 },
                 {   "Db2LogSnapshotFilterInput", new List<string> {
@@ -51254,12 +56416,28 @@ namespace RubrikSecurityCloud.Types
                         "deactivateDocumentAttribute",
                     }
                 },
+                {   "DeactivateOthersPatInput", new List<string> {
+                        "deactivateOthersPat",
+                    }
+                },
+                {   "DeactivateOwnPatInput", new List<string> {
+                        "deactivateOwnPat",
+                    }
+                },
                 {   "DeleteAdGroupsFromHierarchyInput", new List<string> {
                         "deleteAdGroupsFromHierarchy",
                     }
                 },
+                {   "DeleteAgentCloudPoliciesInput", new List<string> {
+                        "deleteAgentCloudPolicies",
+                    }
+                },
                 {   "DeleteAllOracleDatabaseSnapshotsInput", new List<string> {
                         "deleteAllOracleDatabaseSnapshots",
+                    }
+                },
+                {   "DeleteAwsDataCenterKeyBasedCloudAccountInput", new List<string> {
+                        "deleteAwsDataCenterKeyBasedCloudAccount",
                     }
                 },
                 {   "DeleteAwsExocomputeConfigsInput", new List<string> {
@@ -51282,8 +56460,16 @@ namespace RubrikSecurityCloud.Types
                         "deleteAzureCloudAccountWithoutOauth",
                     }
                 },
+                {   "DeleteAzureDataCenterAccountInput", new List<string> {
+                        "deleteAzureDataCenterCloudAccount",
+                    }
+                },
                 {   "DeleteAzureDevOpsCloudAccountInput", new List<string> {
                         "deleteAzureDevOpsCloudAccount",
+                    }
+                },
+                {   "DeleteAzureDevOpsCloudAccountWithoutOauthInput", new List<string> {
+                        "deleteAzureDevOpsCloudAccountWithoutOauth",
                     }
                 },
                 {   "DeleteCephSettingInput", new List<string> {
@@ -51426,6 +56612,14 @@ namespace RubrikSecurityCloud.Types
                         "deleteK8sVmMount",
                     }
                 },
+                {   "DeleteKmipServerInput", new List<string> {
+                        "deleteKmipServer",
+                    }
+                },
+                {   "DeleteKmsInstanceInput", new List<string> {
+                        "deleteKmsInstance",
+                    }
+                },
                 {   "DeleteLogShippingInput", new List<string> {
                         "deleteLogShipping",
                     }
@@ -51494,6 +56688,10 @@ namespace RubrikSecurityCloud.Types
                         "deleteOrg",
                     }
                 },
+                {   "DeletePasskeyInput", new List<string> {
+                        "deletePasskey",
+                    }
+                },
                 {   "DeletePostgresDbClusterInput", new List<string> {
                         "deletePostgreSQLDbCluster",
                     }
@@ -51512,6 +56710,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "DeleteReplicationPairInput", new List<string> {
                         "deleteReplicationPair",
+                    }
+                },
+                {   "DeleteRscTagInput", new List<string> {
+                        "deleteRscTag",
                     }
                 },
                 {   "DeleteSapHanaDbSnapshotInput", new List<string> {
@@ -51540,6 +56742,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "DeleteSnapshotsOfUnmanagedObjectsInput", new List<string> {
                         "deleteSnapshotsOfUnmanagedObjects",
+                    }
+                },
+                {   "DeleteSsoGroupsFromAccountInput", new List<string> {
+                        "deleteSsoGroupsFromAccount",
                     }
                 },
                 {   "DeleteStorageArraysInput", new List<string> {
@@ -51574,6 +56780,10 @@ namespace RubrikSecurityCloud.Types
                         "deleteUnmanagedSnapshots",
                     }
                 },
+                {   "DeleteUserDeviceInput", new List<string> {
+                        "deleteUserDevice",
+                    }
+                },
                 {   "DeleteVolumeGroupMountInput", new List<string> {
                         "deleteVolumeGroupMount",
                     }
@@ -51584,10 +56794,6 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "DeleteVsphereLiveMountInput", new List<string> {
                         "deleteVsphereLiveMount",
-                    }
-                },
-                {   "DeleteWebhookInput", new List<string> {
-                        "deleteWebhook",
                     }
                 },
                 {   "DeleteWebhookV2Input", new List<string> {
@@ -51608,6 +56814,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "DevOpsCloudAccountListLatestPermissionsReq", new List<string> {
                         "devOpsCloudAccountListLatestPermissions",
+                    }
+                },
+                {   "DevOpsObjectSelection", new List<string> {
+                        "devOpsObjectsWithClosestSnapshot",
+                    }
+                },
+                {   "DevOpsTimeRangeFilter", new List<string> {
+                        "azureDevOpsDevCollabSnapshotsByRepository",
                     }
                 },
                 {   "DevopsOrgType", new List<string> {
@@ -51682,6 +56896,10 @@ namespace RubrikSecurityCloud.Types
                         "documentTypesDetails",
                     }
                 },
+                {   "DoesEmailDomainAllowlistEntryExistReq", new List<string> {
+                        "doesEmailDomainAllowlistEntryExist",
+                    }
+                },
                 {   "DownloadActiveDirectorySnapshotFromLocationInput", new List<string> {
                         "downloadActiveDirectorySnapshotFromLocation",
                     }
@@ -51696,10 +56914,6 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "DownloadApplicationResourcesRequest", new List<string> {
                         "downloadApplicationResources",
-                    }
-                },
-                {   "DownloadAuditLogCsvAsyncInput", new List<string> {
-                        "downloadAuditLogCsvAsync",
                     }
                 },
                 {   "DownloadCdmUpgradesPdfFiltersInput", new List<string> {
@@ -51846,6 +57060,10 @@ namespace RubrikSecurityCloud.Types
                         "downloadReportCsvAsync",
                     }
                 },
+                {   "DownloadReportFileInput", new List<string> {
+                        "downloadFile",
+                    }
+                },
                 {   "DownloadReportPdfAsyncInput", new List<string> {
                         "downloadReportPdfAsync",
                     }
@@ -51909,6 +57127,22 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "DtaProduct", new List<string> {
                         "allSecurityFeatureSupportedObjectTypes",
+                    }
+                },
+                {   "EditPasskeyInput", new List<string> {
+                        "editPasskey",
+                    }
+                },
+                {   "EditUserDeviceInput", new List<string> {
+                        "editUserDevice",
+                    }
+                },
+                {   "EmailDomainAllowlistEntriesFilter", new List<string> {
+                        "emailDomainAllowlistConfig",
+                    }
+                },
+                {   "EmailDomainAllowlistEntriesSortByParam", new List<string> {
+                        "emailDomainAllowlistConfig",
                     }
                 },
                 {   "EnableAutomaticFmdUploadInput", new List<string> {
@@ -52112,6 +57346,10 @@ namespace RubrikSecurityCloud.Types
                         "minimumCdmVersionForFeatureSet",
                     }
                 },
+                {   "FederatedLoginStatusInput", new List<string> {
+                        "setFederatedLoginStatus",
+                    }
+                },
                 {   "FeedEntrySort", new List<string> {
                         "iocFeedEntries",
                     }
@@ -52181,6 +57419,7 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "Float", new List<string> {
+                        "activitySeriesGroupByConnection",
                         "anomalyResults",
                         "anomalyResultsGrouped",
                         "clusterGroupByConnection",
@@ -52192,6 +57431,19 @@ namespace RubrikSecurityCloud.Types
                         "taskDetailConnection",
                         "taskDetailGroupByConnection",
                         "updateLambdaSettings",
+                    }
+                },
+                {   "ForceDeleteCloudAccountEligibilityInput", new List<string> {
+                        "forceDeleteCloudAccountEligibility",
+                    }
+                },
+                {   "ForceDeleteCloudAccountInput", new List<string> {
+                        "forceDeleteCloudAccount",
+                    }
+                },
+                {   "FormatInput", new List<string> {
+                        "polarisReportTableIntrospection",
+                        "reportTableData",
                     }
                 },
                 {   "FusionComputeEchoRequest", new List<string> {
@@ -52216,6 +57468,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "FusionComputeVmRequestStatusInput", new List<string> {
                         "fusionComputeVmRequestStatus",
+                    }
+                },
+                {   "GcpBigQueryDatasetFilters", new List<string> {
+                        "gcpBigQueryDatasets",
+                    }
+                },
+                {   "GcpBigQueryDatasetSortFields", new List<string> {
+                        "gcpBigQueryDatasets",
                     }
                 },
                 {   "GcpBulkSetCloudAccountPropertiesInput", new List<string> {
@@ -52246,8 +57506,20 @@ namespace RubrikSecurityCloud.Types
                         "gcpCloudAccountOauthInitiate",
                     }
                 },
+                {   "GcpCloudAccountRegion", new List<string> {
+                        "allGcpNativeCloudSqlInstanceTiers",
+                    }
+                },
                 {   "GcpCloudAccountUpgradeProjectsInput", new List<string> {
                         "gcpCloudAccountUpgradeProjects",
+                    }
+                },
+                {   "GcpCloudSqlEdition", new List<string> {
+                        "allGcpNativeCloudSqlInstanceTiers",
+                    }
+                },
+                {   "GcpCloudSqlEngineType", new List<string> {
+                        "allGcpNativeCloudSqlInstanceTiers",
                     }
                 },
                 {   "GcpCloudSqlInstanceFilters", new List<string> {
@@ -52266,6 +57538,10 @@ namespace RubrikSecurityCloud.Types
                         "gcpGetResourceSetupTemplate",
                     }
                 },
+                {   "GcpListAllProjectsForOauthReq", new List<string> {
+                        "gcpListAllProjectsForOauth",
+                    }
+                },
                 {   "GcpNativeDiskFilters", new List<string> {
                         "gcpNativeDisks",
                     }
@@ -52276,6 +57552,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "GcpNativeExcludeDisksFromInstanceSnapshotInput", new List<string> {
                         "gcpNativeExcludeDisksFromInstanceSnapshot",
+                    }
+                },
+                {   "GcpNativeExportBigQueryDatasetInput", new List<string> {
+                        "gcpNativeExportBigQueryDataset",
+                    }
+                },
+                {   "GcpNativeExportCloudSqlInstanceInput", new List<string> {
+                        "gcpNativeExportCloudSqlInstance",
                     }
                 },
                 {   "GcpNativeExportDiskInput", new List<string> {
@@ -52306,12 +57590,24 @@ namespace RubrikSecurityCloud.Types
                         "gcpNativeRefreshProjects",
                     }
                 },
+                {   "GcpNativeRestoreBigQueryDatasetInput", new List<string> {
+                        "gcpNativeRestoreBigQueryDataset",
+                    }
+                },
+                {   "GcpNativeRestoreCloudSqlInstanceInput", new List<string> {
+                        "gcpNativeRestoreCloudSqlInstance",
+                    }
+                },
                 {   "GcpNativeRestoreGceInstanceInput", new List<string> {
                         "gcpNativeRestoreGceInstance",
                     }
                 },
                 {   "GcpSetDefaultServiceAccountJwtConfigInput", new List<string> {
                         "gcpSetDefaultServiceAccountJwtConfig",
+                    }
+                },
+                {   "GenerateAzureDevOpsOnboardingScriptReq", new List<string> {
+                        "generateAzureDevOpsOnboardingScript",
                     }
                 },
                 {   "GenerateCdmTotpSecretInput", new List<string> {
@@ -52368,6 +57664,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "GetArchivalReaderInfoReq", new List<string> {
                         "archivalReaderInfo",
+                    }
+                },
+                {   "GetAwsOrgFeaturesInput", new List<string> {
+                        "awsOrgEnabledFeatures",
+                    }
+                },
+                {   "GetAwsSecretRegionEnabledStateInput", new List<string> {
+                        "getAwsSecretRegionEnabledState",
                     }
                 },
                 {   "GetAzureExocomputeNetworkSetupTemplateReq", new List<string> {
@@ -52450,6 +57754,10 @@ namespace RubrikSecurityCloud.Types
                         "clusterDefaultGateway",
                     }
                 },
+                {   "GetEc2InstanceTypesByAzReq", new List<string> {
+                        "ec2InstanceTypesFromAwsByAz",
+                    }
+                },
                 {   "GetExotaskImageBundleInput", new List<string> {
                         "exotaskImageBundle",
                     }
@@ -52502,8 +57810,16 @@ namespace RubrikSecurityCloud.Types
                         "clusterIpmi",
                     }
                 },
+                {   "GetKeyVersionsOfAzureKeyInput", new List<string> {
+                        "keyVersionsForKeyNameInAzureKeyVault",
+                    }
+                },
                 {   "GetLatestGpoSettingsReq", new List<string> {
                         "latestGpoSettings",
+                    }
+                },
+                {   "GetLocationArchivalLagReq", new List<string> {
+                        "allLocationArchivalLag",
                     }
                 },
                 {   "GetMissedMongoCollectionSetSnapshotsInput", new List<string> {
@@ -52520,6 +57836,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "GetMissedOracleDbSnapshotsInput", new List<string> {
                         "oracleMissedSnapshots",
+                    }
+                },
+                {   "GetMissingPermissionsInput", new List<string> {
+                        "getCloudAccountsMissingPermissions",
                     }
                 },
                 {   "GetMongoSnapshotRbacSummaryInput", new List<string> {
@@ -52627,8 +57947,16 @@ namespace RubrikSecurityCloud.Types
                         "queryO365RecoveryAnalysisResult",
                     }
                 },
+                {   "GetReplicatedObjectsRequest", new List<string> {
+                        "replicatedObjects",
+                    }
+                },
                 {   "GetRoutesInput", new List<string> {
                         "staticRoutes",
+                    }
+                },
+                {   "GetRscTagByIdReq", new List<string> {
+                        "rscTagById",
                     }
                 },
                 {   "GetScriptsForManualPermissionValidationReq", new List<string> {
@@ -52705,6 +58033,14 @@ namespace RubrikSecurityCloud.Types
                         "globalFileSearch",
                     }
                 },
+                {   "GpoAlertDetailsReq", new List<string> {
+                        "gpoAlertDetails",
+                    }
+                },
+                {   "GpoSettingsChangeDataReq", new List<string> {
+                        "gpoSettingsChangeData",
+                    }
+                },
                 {   "GroupFilterInput", new List<string> {
                         "groupsInCurrentAndDescendantOrganization",
                     }
@@ -52748,6 +58084,7 @@ namespace RubrikSecurityCloud.Types
                 {   "HierarchySortByField", new List<string> {
                         "activeDirectoryDomainControllers",
                         "activeDirectoryDomains",
+                        "activeDirectoryForests",
                         "allVsphereVmsByFids",
                         "azureAdDirectories",
                         "azureDevOpsOrganizations",
@@ -52765,6 +58102,7 @@ namespace RubrikSecurityCloud.Types
                         "failoverClusterApps",
                         "failoverClusterTopLevelDescendants",
                         "filesetTemplates",
+                        "filesetTemplatesByFids",
                         "fusionComputeClusters",
                         "fusionComputeClustersAndHosts",
                         "fusionComputeDatastores",
@@ -52828,6 +58166,8 @@ namespace RubrikSecurityCloud.Types
                         "physicalHosts",
                         "postgreSQLDatabases",
                         "postgreSQLDbClusters",
+                        "powerPlatformApps",
+                        "powerPlatformFlows",
                         "protectedObjectsConnection",
                         "pureStorageArraysV1",
                         "pureStorageProtectionGroupsV1",
@@ -52837,6 +58177,9 @@ namespace RubrikSecurityCloud.Types
                         "sapHanaDatabases",
                         "sapHanaSystems",
                         "slaManagedVolumes",
+                        "unifiedActiveDirectoryDomainControllers",
+                        "unifiedActiveDirectoryDomains",
+                        "unifiedActiveDirectoryForests",
                         "vcdOrgs",
                         "vcdTopLevelDescendants",
                         "vcdVapps",
@@ -52852,6 +58195,10 @@ namespace RubrikSecurityCloud.Types
                         "vSphereTopLevelRecoveryTargets",
                         "vSphereVCenterConnection",
                         "vSphereVmNewConnection",
+                    }
+                },
+                {   "HierarchySortOrder", new List<string> {
+                        "azureDevOpsDevCollabSnapshotsByRepository",
                     }
                 },
                 {   "HostFailoverClusterRoot", new List<string> {
@@ -52929,11 +58276,21 @@ namespace RubrikSecurityCloud.Types
                         "activeCustomAnalyzers",
                         "activeDirectoryDomainControllers",
                         "activeDirectoryDomains",
+                        "activeDirectoryForests",
+                        "activeDirectoryObjectDiff",
                         "activeDirectorySearchSnapshots",
+                        "activeDirectorySnapshotComparisonJobs",
+                        "activeDirectorySnapshotDiffJobObjects",
+                        "activeDirectorySnapshotSearch",
                         "activities",
                         "activitySeriesConnection",
+                        "activitySeriesGroupByConnection",
                         "adGroupMembers",
                         "adVolumeExports",
+                        "agentCloudAgents",
+                        "agentCloudPolicies",
+                        "agentCloudPolicyPacks",
+                        "agentCloudTools",
                         "allArchivalPerObjectInfo",
                         "allAzureBlobContainersByStorageAccount",
                         "allCdpVmsInfos",
@@ -52947,6 +58304,7 @@ namespace RubrikSecurityCloud.Types
                         "allMissingClusters",
                         "allPrincipalRiskSummaries",
                         "allReclaimableClusterStats",
+                        "allRehydratedLocationsOnCdm",
                         "allTopRiskPolicySummaries",
                         "allUserFiles",
                         "allUsersOnAccount",
@@ -52961,6 +58319,7 @@ namespace RubrikSecurityCloud.Types
                         "appAccessPrincipals",
                         "applicationResources",
                         "archivalEntities",
+                        "archivalLocationEncryptionDetails",
                         "archivalLocationsForFailoverGroup",
                         "archivalPerObjectInfo",
                         "assignableGlobalCertificates",
@@ -52970,8 +58329,10 @@ namespace RubrikSecurityCloud.Types
                         "awsNativeEc2Instances",
                         "awsNativeEc2InstancesByName",
                         "awsNativeRdsInstances",
+                        "awsNativeRegions",
                         "azureAdDirectories",
                         "azureAdObjectsByType",
+                        "azureDevOpsDevCollabSnapshotsByRepository",
                         "azureDevOpsOrganizations",
                         "azureDevOpsProjects",
                         "azureDevOpsRepositories",
@@ -53008,6 +58369,9 @@ namespace RubrikSecurityCloud.Types
                         "cdmClusterLocalConfigParams",
                         "cdmClusterNodes",
                         "cdmMssqlLogShippingTargets",
+                        "cdmRolesForMigration",
+                        "cdmSSOGroupsForMigration",
+                        "cdmUsersForMigration",
                         "certificates",
                         "certificateSigningRequests",
                         "certificatesWithKey",
@@ -53025,10 +58389,12 @@ namespace RubrikSecurityCloud.Types
                         "clusterConnection",
                         "clusterEncryptionInfo",
                         "clusterGroupByConnection",
+                        "clusterRcvLocations",
                         "clusterRefs",
                         "clusterReportMigrationStatus",
                         "clusterSlaDomains",
                         "clusterWithUpgradesInfo",
+                        "cnpArchivalGroupsEncryptionDetails",
                         "configResourcePropertyValues",
                         "configResources",
                         "configuredGroupMembers",
@@ -53036,12 +58402,16 @@ namespace RubrikSecurityCloud.Types
                         "crossAccountPairs",
                         "customReports",
                         "customTprPolicies",
+                        "dataLocationsPerKmipServer",
+                        "dataLocationsPerKmsKeyVault",
                         "dataProtectionCoverageSummary",
                         "db2Databases",
                         "db2Instances",
                         "db2LogSnapshots",
                         "db2RecoverableRanges",
+                        "devOpsObjectsWithClosestSnapshot",
                         "eligibleAccountsForMigrationToAwsOrg",
+                        "emailDomainAllowlistConfig",
                         "entityInsights",
                         "eventSeriesOfWorkloadGroup",
                         "exchangeDags",
@@ -53057,6 +58427,7 @@ namespace RubrikSecurityCloud.Types
                         "fileSchemaResults",
                         "filesetSnapshotFiles",
                         "filesetTemplates",
+                        "filesetTemplatesByFids",
                         "fusionComputeClusters",
                         "fusionComputeClustersAndHosts",
                         "fusionComputeDatastores",
@@ -53070,15 +58441,18 @@ namespace RubrikSecurityCloud.Types
                         "fusionComputeVirtualDisks",
                         "fusionComputeVirtualMachines",
                         "fusionComputeVrms",
+                        "gcpBigQueryDatasets",
                         "gcpCloudSqlInstances",
                         "gcpNativeDisks",
                         "gcpNativeGceInstances",
                         "gcpNativeProjects",
+                        "generateNasMigrationReport",
                         "getAllRolesInOrgConnection",
                         "getUserDownloads",
                         "gitHubOrganizations",
                         "gitHubRepositories",
                         "globalCertificates",
+                        "globalObjectLocations",
                         "globalSearchResults",
                         "globalSlaFilterConnection",
                         "globalSlaStatuses",
@@ -53104,6 +58478,7 @@ namespace RubrikSecurityCloud.Types
                         "issues",
                         "k8sClusters",
                         "k8sNamespaces",
+                        "kmsInstances",
                         "kubernetesClusters",
                         "kubernetesProtectionSets",
                         "kubernetesRecoverableClusters",
@@ -53113,6 +58488,7 @@ namespace RubrikSecurityCloud.Types
                         "ldapPrincipalConnection",
                         "legalHoldSnapshotsForSnappable",
                         "listAccessGrantingIdentities",
+                        "listAwsOrgChildren",
                         "listDataAccessIdentities",
                         "listDiffFilesForSnapshot",
                         "listLinkedEntitiesForGpo",
@@ -53142,6 +58518,7 @@ namespace RubrikSecurityCloud.Types
                         "nasTopLevelDescendants",
                         "nfAnomalyResults",
                         "nfAnomalyResultsGrouped",
+                        "nodeKeyRotation",
                         "nodesToRemoveByCount",
                         "nutanixClusters",
                         "nutanixMounts",
@@ -53166,13 +58543,25 @@ namespace RubrikSecurityCloud.Types
                         "oauthCodesForEdgeReg",
                         "objectFiles",
                         "objectTypeAccessSummary",
+                        "oktaApplicationSchemas",
+                        "oktaAuthenticators",
+                        "oktaBehaviorDetections",
+                        "oktaDeviceAssurancePolicies",
+                        "oktaDeviceAssurancePolicyConditions",
+                        "oktaGroupSchemas",
+                        "oktaIdentityProviders",
+                        "oktaIdpRoutingRules",
+                        "oktaSchemaAttributes",
+                        "oktaUserSchemas",
                         "oracleDatabases",
                         "oracleLiveMounts",
                         "oracleTopLevelDescendants",
                         "orgs",
                         "overallRansomwareInvestigationSummary",
                         "pausedObjects",
+                        "personalAccessTokens",
                         "physicalHosts",
+                        "polarisReportConfig",
                         "policies",
                         "policy",
                         "policyDetails",
@@ -53185,6 +58574,8 @@ namespace RubrikSecurityCloud.Types
                         "postgresDbClusterLiveMounts",
                         "postgreSQLDatabases",
                         "postgreSQLDbClusters",
+                        "powerPlatformApps",
+                        "powerPlatformFlows",
                         "principalAttributes",
                         "principalCountsSummaries",
                         "principalObjectSummaries",
@@ -53202,10 +58593,13 @@ namespace RubrikSecurityCloud.Types
                         "recoveries",
                         "recoveryPlansBasicInfo",
                         "replicationPairs",
+                        "reportChartData",
                         "reportData",
                         "reportObjects",
+                        "reportTableData",
                         "roleTemplates",
                         "rscPermsToCdmInfo",
+                        "rscTags",
                         "saasAppOrganizations",
                         "salesforceObjects",
                         "sapHanaDatabases",
@@ -53262,6 +58656,7 @@ namespace RubrikSecurityCloud.Types
                         "sonarUsers",
                         "supportCases",
                         "supportUserAccesses",
+                        "taggedObjectsByTagId",
                         "targets",
                         "taskDetailConnection",
                         "taskDetailGroupByConnection",
@@ -53272,6 +58667,9 @@ namespace RubrikSecurityCloud.Types
                         "threatMonitoringMatchedObjects",
                         "topRiskPrincipals",
                         "tprRequestSummaries",
+                        "unifiedActiveDirectoryDomainControllers",
+                        "unifiedActiveDirectoryDomains",
+                        "unifiedActiveDirectoryForests",
                         "unifiedUnregisteredDomainControllers",
                         "unmanagedObjects",
                         "userAccessInsights",
@@ -53326,6 +58724,10 @@ namespace RubrikSecurityCloud.Types
                         "ipWhitelistEntries",
                     }
                 },
+                {   "IsAuthorizedOnDescendantsRequest", new List<string> {
+                        "hasAnyInventoryItems",
+                    }
+                },
                 {   "IsCloudClusterDiskUpgradeAvailableInput", new List<string> {
                         "isCloudClusterDiskUpgradeAvailable",
                     }
@@ -53352,6 +58754,18 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "KeyGenerationParamsInput", new List<string> {
                         "generateCsr",
+                    }
+                },
+                {   "KmipProtectedEntityType", new List<string> {
+                        "dataLocationsPerKmipServer",
+                    }
+                },
+                {   "KmipServerKeyAssignmentInfoSortBy", new List<string> {
+                        "dataLocationsPerKmipServer",
+                    }
+                },
+                {   "KmsInstancesSortBy", new List<string> {
+                        "kmsInstances",
                     }
                 },
                 {   "KosmosWorkloadLiveMountSortByInput", new List<string> {
@@ -53411,16 +58825,16 @@ namespace RubrikSecurityCloud.Types
                         "cloudNativeApplications",
                     }
                 },
+                {   "ListAwsOrgChildrenInput", new List<string> {
+                        "listAwsOrgChildren",
+                    }
+                },
                 {   "ListCaseAttachmentsReq", new List<string> {
                         "allSupportCaseAttachments",
                     }
                 },
                 {   "ListCertificateUsagesForCloudAccountInput", new List<string> {
                         "listCertificateUsagesForCloudAccount",
-                    }
-                },
-                {   "ListCidrsForComputeSettingInput", new List<string> {
-                        "listCidrsForComputeSetting",
                     }
                 },
                 {   "ListCloudDirectSiteSettingsReq", new List<string> {
@@ -53493,10 +58907,17 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "Long", new List<string> {
+                        "activeDirectorySnapshotComparisonJobs",
+                        "activeDirectorySnapshotComparisonJobSummary",
+                        "activeDirectorySnapshotDiffJobObjects",
+                        "addCertificate",
+                        "allActiveDirectoryDcObjectTypes",
+                        "allActiveDirectorySnapshotDiffObjectAttributes",
                         "allPendingActions",
                         "deleteCertificate",
                         "getCdmReleaseDetailsFromSupportPortal",
                         "getDownloadUrl",
+                        "polarisReportTableIntrospection",
                         "removeCdmCluster",
                         "snapshotResults",
                         "startDownloadPackageBatchJob",
@@ -53506,6 +58927,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "LookBackWindow", new List<string> {
                         "archivalStorageUsage",
+                    }
+                },
+                {   "LookbackPeriod", new List<string> {
+                        "allComplianceTimeSeries",
                     }
                 },
                 {   "LookupAccountInput", new List<string> {
@@ -53543,6 +58968,7 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "ManagedObjectType", new List<string> {
+                        "devOpsObjectsWithClosestSnapshot",
                         "devOpsProtectedObjectCountSummary",
                         "microsoftGroups",
                         "recoveries",
@@ -53677,6 +59103,10 @@ namespace RubrikSecurityCloud.Types
                         "nfAnomalyResults",
                     }
                 },
+                {   "NodeKeyRotationSortBy", new List<string> {
+                        "nodeKeyRotation",
+                    }
+                },
                 {   "NodeRemovalCancelPermissionInput", new List<string> {
                         "nodeRemovalCancelPermission",
                     }
@@ -53745,6 +59175,54 @@ namespace RubrikSecurityCloud.Types
                         "objectTypeAccessSummary",
                     }
                 },
+                {   "OktaApplicationSchemaSortByField", new List<string> {
+                        "oktaApplicationSchemas",
+                    }
+                },
+                {   "OktaAuthenticatorSortByField", new List<string> {
+                        "oktaAuthenticators",
+                    }
+                },
+                {   "OktaBehaviorDetectionSortByField", new List<string> {
+                        "oktaBehaviorDetections",
+                    }
+                },
+                {   "OktaConfigurationRulesInput", new List<string> {
+                        "oktaConfigurationRules",
+                    }
+                },
+                {   "OktaConfigurationSettingsInput", new List<string> {
+                        "oktaConfigurationSettings",
+                    }
+                },
+                {   "OktaDeviceAssurancePolicyConditionListSortByField", new List<string> {
+                        "oktaDeviceAssurancePolicyConditions",
+                    }
+                },
+                {   "OktaDeviceAssurancePolicySortByField", new List<string> {
+                        "oktaDeviceAssurancePolicies",
+                    }
+                },
+                {   "OktaIdentityProviderSortByField", new List<string> {
+                        "oktaIdentityProviders",
+                    }
+                },
+                {   "OktaIdpRoutingRuleSortByField", new List<string> {
+                        "oktaIdpRoutingRules",
+                    }
+                },
+                {   "OktaObjectType", new List<string> {
+                        "oktaSchemaAttributes",
+                    }
+                },
+                {   "OktaSchemaAttributeSortByField", new List<string> {
+                        "oktaSchemaAttributes",
+                    }
+                },
+                {   "OktaUserSchemaSortByField", new List<string> {
+                        "oktaUserSchemas",
+                    }
+                },
                 {   "OnedriveSearchFilter", new List<string> {
                         "browseOnedrive",
                         "browseSharepointDrive",
@@ -53802,6 +59280,7 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "Pagination", new List<string> {
+                        "azureDevOpsDevCollabSnapshotsByRepository",
                         "identityDataLocationsEncryptionInfo",
                     }
                 },
@@ -53849,6 +59328,10 @@ namespace RubrikSecurityCloud.Types
                         "patchSapHanaSystem",
                     }
                 },
+                {   "PauseClusterAlertsInput", new List<string> {
+                        "pauseClusterAlerts",
+                    }
+                },
                 {   "PauseResumeArchivalUploadJobInput", new List<string> {
                         "pauseResumeArchivalUploadJob",
                     }
@@ -53861,12 +59344,28 @@ namespace RubrikSecurityCloud.Types
                         "pauseTarget",
                     }
                 },
+                {   "PermissionVersionDescriptionsInput", new List<string> {
+                        "permissionVersionDescriptions",
+                    }
+                },
+                {   "PersonalAccessTokenFilter", new List<string> {
+                        "personalAccessTokens",
+                    }
+                },
+                {   "PersonalAccessTokenSortByParam", new List<string> {
+                        "personalAccessTokens",
+                    }
+                },
                 {   "PitRestoreMysqldbInstanceInput", new List<string> {
                         "pitRestoreMysqlInstance",
                     }
                 },
                 {   "PitRestorePostgresDbClusterInput", new List<string> {
                         "pitRestorePostgreSQLDbCluster",
+                    }
+                },
+                {   "PolarisReportViewType", new List<string> {
+                        "polarisReportSchema",
                     }
                 },
                 {   "PoliciesDetailSortByField", new List<string> {
@@ -53918,6 +59417,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "PrepareFeatureUpdateForAwsCloudAccountInput", new List<string> {
                         "prepareFeatureUpdateForAwsCloudAccount",
+                    }
+                },
+                {   "PreprocessArchivalEnablementInput", new List<string> {
+                        "preprocessArchivalEnablement",
                     }
                 },
                 {   "PreviewFilterInput", new List<string> {
@@ -53983,6 +59486,10 @@ namespace RubrikSecurityCloud.Types
                         "allUnmanagedObjectsSupportedTypes",
                     }
                 },
+                {   "PromoteHostPostForestRestoreInput", new List<string> {
+                        "promoteHostPostForestRestore",
+                    }
+                },
                 {   "PromoteReaderTargetInput", new List<string> {
                         "promoteReaderTarget",
                     }
@@ -53994,6 +59501,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "ProvisionCloudDirectCloudVmInput", new List<string> {
                         "provisionCloudDirectCloudVm",
+                    }
+                },
+                {   "ProvisionCloudDirectContainerInput", new List<string> {
+                        "provisionCloudDirectContainer",
                     }
                 },
                 {   "PureStorageProtectionGroupQuiesceCandidatesInput", new List<string> {
@@ -54010,6 +59521,11 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "QuarantineThreatHuntMatchesInput", new List<string> {
                         "quarantineThreatHuntMatches",
+                    }
+                },
+                {   "QueryArchivalLocationsEncryptionDetailsSortByField", new List<string> {
+                        "archivalLocationEncryptionDetails",
+                        "cnpArchivalGroupsEncryptionDetails",
                     }
                 },
                 {   "QueryByIdReplicationTargetInfoInput", new List<string> {
@@ -54046,6 +59562,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "QueryPureStorageProtectionGroupSnapshotInput", new List<string> {
                         "queryPureStorageProtectionGroupSnapshot",
+                    }
+                },
+                {   "QueryRCVReadersOwnerEncryptionKeyInput", new List<string> {
+                        "readerRcvOwnerEncryptionKey",
                     }
                 },
                 {   "QueryReplicationTargetInfoInput", new List<string> {
@@ -54302,6 +59822,14 @@ namespace RubrikSecurityCloud.Types
                         "registerProductInterest",
                     }
                 },
+                {   "RekeyArchivalLocationMasterKeyWithAwsKmsKeyInput", new List<string> {
+                        "rekeyArchivalLocationMasterKeyWithAwsKmsKey",
+                    }
+                },
+                {   "RekeyArchivalLocationMasterKeyWithAzureKeyVaultKeyInput", new List<string> {
+                        "rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey",
+                    }
+                },
                 {   "ReleasePersistentExoclustersInput", new List<string> {
                         "releasePersistentExoclusters",
                     }
@@ -54314,12 +59842,20 @@ namespace RubrikSecurityCloud.Types
                         "allRemediationTypes",
                     }
                 },
+                {   "RemoveAgentCloudPolicyPacksInput", new List<string> {
+                        "removeAgentCloudPolicyPacks",
+                    }
+                },
                 {   "RemoveClusterNodesInput", new List<string> {
                         "removeClusterNodes",
                     }
                 },
                 {   "RemoveDiskInput", new List<string> {
                         "removeDisk",
+                    }
+                },
+                {   "RemoveEmailDomainAllowlistEntriesInput", new List<string> {
+                        "removeEmailDomainAllowlistEntries",
                     }
                 },
                 {   "RemoveInventoryWorkloadsInput", new List<string> {
@@ -54374,8 +59910,20 @@ namespace RubrikSecurityCloud.Types
                         "replicationPairs",
                     }
                 },
+                {   "ReportChartConfigInput", new List<string> {
+                        "reportChartData",
+                    }
+                },
                 {   "ReportObjectSortByField", new List<string> {
                         "reportObjects",
+                    }
+                },
+                {   "ReportRoomType", new List<string> {
+                        "globalObjectLocations",
+                        "polarisReportSchema",
+                        "polarisReportTableIntrospection",
+                        "reportChartData",
+                        "reportTableData",
                     }
                 },
                 {   "RequestPersistentExoclusterInput", new List<string> {
@@ -54388,6 +59936,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "ReseedLogShippingSecondaryInput", new List<string> {
                         "reseedLogShippingSecondary",
+                    }
+                },
+                {   "ResetPasskeysInput", new List<string> {
+                        "resetPasskeys",
                     }
                 },
                 {   "ResetTypeOfRemovalJobInput", new List<string> {
@@ -54425,6 +59977,10 @@ namespace RubrikSecurityCloud.Types
                 {   "ResourceMetadataFiltersInput", new List<string> {
                         "allSecurityPolicies",
                         "policyViolations",
+                    }
+                },
+                {   "RestoreActiveDirectoryForestInput", new List<string> {
+                        "restoreActiveDirectoryForest",
                     }
                 },
                 {   "RestoreActiveDirectoryForestV2Input", new List<string> {
@@ -54536,6 +60092,22 @@ namespace RubrikSecurityCloud.Types
                         "rotateServiceAccountSecret",
                     }
                 },
+                {   "RscTagSortByParam", new List<string> {
+                        "rscTags",
+                    }
+                },
+                {   "RscTagUniquenessInput", new List<string> {
+                        "rscTagUniqueness",
+                    }
+                },
+                {   "RunActiveDirectoryForestRestoreFailedHealthChecksInput", new List<string> {
+                        "runActiveDirectoryForestRestoreFailedHealthChecks",
+                    }
+                },
+                {   "RunCertificateRotationPrechecksInput", new List<string> {
+                        "runCertificateRotationPrechecks",
+                    }
+                },
                 {   "RunCustomAnalyzerInput", new List<string> {
                         "runCustomAnalyzer",
                     }
@@ -54562,6 +60134,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "SapHanaRecoverableRangeSortBy", new List<string> {
                         "sapHanaRecoverableRanges",
+                    }
+                },
+                {   "ScheduleBulkCertRotationInput", new List<string> {
+                        "scheduleBulkCertRotation",
                     }
                 },
                 {   "ScheduledReportFilterInput", new List<string> {
@@ -54628,6 +60204,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "SetAzureCloudAccountCustomerAppCredentialsInput", new List<string> {
                         "setAzureCloudAccountCustomerAppCredentials",
+                    }
+                },
+                {   "SetBrandLogoInput", new List<string> {
+                        "setBrandLogo",
                     }
                 },
                 {   "SetBundleApprovalStatusInput", new List<string> {
@@ -54702,6 +60282,14 @@ namespace RubrikSecurityCloud.Types
                         "setObjectBackupWindows",
                     }
                 },
+                {   "SetObjectsTagsAssignmentInput", new List<string> {
+                        "setObjectsTagsAssignment",
+                    }
+                },
+                {   "SetPasskeyConfigInput", new List<string> {
+                        "setPasskeyConfig",
+                    }
+                },
                 {   "SetPasswordComplexityPolicyInput", new List<string> {
                         "setPasswordComplexityPolicy",
                     }
@@ -54716,6 +60304,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "SetSsoCertificateInput", new List<string> {
                         "setSsoCertificate",
+                    }
+                },
+                {   "SetTempServiceProviderInput", new List<string> {
+                        "setTempServiceProvider",
                     }
                 },
                 {   "SetTotpConfigInput", new List<string> {
@@ -54827,6 +60419,10 @@ namespace RubrikSecurityCloud.Types
                         "snappablesWithLegalHoldSnapshotsSummary",
                     }
                 },
+                {   "SnapshotComparisonJobStatusFilter", new List<string> {
+                        "activeDirectorySnapshotComparisonJobs",
+                    }
+                },
                 {   "SnapshotDeltaFilterInput", new List<string> {
                         "listDiffFilesForSnapshot",
                         "snapshotFilesDelta",
@@ -54865,7 +60461,9 @@ namespace RubrikSecurityCloud.Types
                 {   "SortOrder", new List<string> {
                         "activeDirectoryDomainControllers",
                         "activeDirectoryDomains",
+                        "activeDirectoryForests",
                         "activitySeriesConnection",
+                        "agentCloudPolicies",
                         "allArchivalPerObjectInfo",
                         "allCloudAccounts",
                         "allClusterConnection",
@@ -54873,6 +60471,7 @@ namespace RubrikSecurityCloud.Types
                         "allIntegrations",
                         "allPendingActions",
                         "allReclaimableClusterStats",
+                        "allRehydratedLocationsOnCdm",
                         "allSecurityPolicies",
                         "allTargetMappings",
                         "allUsersOnAccountConnection",
@@ -54882,6 +60481,7 @@ namespace RubrikSecurityCloud.Types
                         "analyzerUsages",
                         "anomalyResults",
                         "archivalEntities",
+                        "archivalLocationEncryptionDetails",
                         "archivalPerObjectInfo",
                         "assignableGlobalCertificates",
                         "awsNativeAccounts",
@@ -54890,6 +60490,7 @@ namespace RubrikSecurityCloud.Types
                         "awsNativeEc2Instances",
                         "awsNativeEc2InstancesByName",
                         "awsNativeRdsInstances",
+                        "awsNativeRegions",
                         "azureAdDirectories",
                         "azureAdObjectsByType",
                         "azureDevOpsOrganizations",
@@ -54919,10 +60520,13 @@ namespace RubrikSecurityCloud.Types
                         "cloudNativeTagRules",
                         "clusterConnection",
                         "clusterEncryptionInfo",
+                        "clusterRcvLocations",
                         "clusterWithUpgradesInfo",
+                        "cnpArchivalGroupsEncryptionDetails",
                         "crossAccountPairs",
                         "customReports",
                         "customTprPolicies",
+                        "dataLocationsPerKmipServer",
                         "db2Databases",
                         "db2Instances",
                         "db2LogSnapshots",
@@ -54934,6 +60538,7 @@ namespace RubrikSecurityCloud.Types
                         "failoverClusterApps",
                         "failoverClusterTopLevelDescendants",
                         "filesetTemplates",
+                        "filesetTemplatesByFids",
                         "fusionComputeClusters",
                         "fusionComputeClustersAndHosts",
                         "fusionComputeDatastores",
@@ -54947,6 +60552,7 @@ namespace RubrikSecurityCloud.Types
                         "fusionComputeVirtualDisks",
                         "fusionComputeVirtualMachines",
                         "fusionComputeVrms",
+                        "gcpBigQueryDatasets",
                         "gcpCloudSqlInstances",
                         "gcpNativeDisks",
                         "gcpNativeGceInstances",
@@ -54969,12 +60575,14 @@ namespace RubrikSecurityCloud.Types
                         "hypervVirtualMachines",
                         "k8sClusters",
                         "k8sNamespaces",
+                        "kmsInstances",
                         "kubernetesClusters",
                         "kubernetesProtectionSets",
                         "kubernetesRecoverableClusters",
                         "ldapAuthorizedPrincipalConnection",
                         "ldapIntegrationConnection",
                         "ldapPrincipalConnection",
+                        "listAwsOrgChildren",
                         "m365Mvc",
                         "managedVolumeLiveMounts",
                         "managedVolumes",
@@ -54992,6 +60600,7 @@ namespace RubrikSecurityCloud.Types
                         "nasSystems",
                         "nasTopLevelDescendants",
                         "nfAnomalyResults",
+                        "nodeKeyRotation",
                         "nutanixClusters",
                         "nutanixPrismCentrals",
                         "nutanixTopLevelDescendants",
@@ -55010,6 +60619,15 @@ namespace RubrikSecurityCloud.Types
                         "o365Teams",
                         "o365UserObjects",
                         "objectTypeAccessSummary",
+                        "oktaApplicationSchemas",
+                        "oktaAuthenticators",
+                        "oktaBehaviorDetections",
+                        "oktaDeviceAssurancePolicies",
+                        "oktaDeviceAssurancePolicyConditions",
+                        "oktaIdentityProviders",
+                        "oktaIdpRoutingRules",
+                        "oktaSchemaAttributes",
+                        "oktaUserSchemas",
                         "oracleDatabases",
                         "oracleTopLevelDescendants",
                         "orgs",
@@ -55021,6 +60639,8 @@ namespace RubrikSecurityCloud.Types
                         "policyViolationsByResource",
                         "postgreSQLDatabases",
                         "postgreSQLDbClusters",
+                        "powerPlatformApps",
+                        "powerPlatformFlows",
                         "protectedObjectsConnection",
                         "pureStorageArraysV1",
                         "pureStorageProtectionGroupsV1",
@@ -55030,6 +60650,7 @@ namespace RubrikSecurityCloud.Types
                         "replicationPairs",
                         "reportData",
                         "reportObjects",
+                        "reportTableData",
                         "saasAppOrganizations",
                         "salesforceObjects",
                         "sapHanaDatabases",
@@ -55053,6 +60674,9 @@ namespace RubrikSecurityCloud.Types
                         "supportUserAccesses",
                         "targets",
                         "taskDetailConnection",
+                        "unifiedActiveDirectoryDomainControllers",
+                        "unifiedActiveDirectoryDomains",
+                        "unifiedActiveDirectoryForests",
                         "unifiedUnregisteredDomainControllers",
                         "userAuditConnection",
                         "vcdOrgs",
@@ -55072,6 +60696,10 @@ namespace RubrikSecurityCloud.Types
                         "vSphereVCenterConnection",
                         "vSphereVmNewConnection",
                         "workloadAnomalies",
+                    }
+                },
+                {   "StartActiveDirectorySnapshotComparisonInput", new List<string> {
+                        "startActiveDirectorySnapshotComparison",
                     }
                 },
                 {   "StartAwsExocomputeDisableJobInput", new List<string> {
@@ -55162,6 +60790,10 @@ namespace RubrikSecurityCloud.Types
                         "startExportRdsInstanceJob",
                     }
                 },
+                {   "StartFetchCdmRbacConfigJobInput", new List<string> {
+                        "startFetchCdmRbacConfigJob",
+                    }
+                },
                 {   "StartGitHubAppSetupInput", new List<string> {
                         "startGitHubAppSetup",
                     }
@@ -55176,6 +60808,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "StartK8sVmMountJobInput", new List<string> {
                         "startK8sVmMountJob",
+                    }
+                },
+                {   "StartMigrateCdmRbacConfigJobInput", new List<string> {
+                        "startMigrateCdmRbacConfigJob",
                     }
                 },
                 {   "StartMssqlLogShippingApplyLogsJobInput", new List<string> {
@@ -55260,7 +60896,7 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "StopJobInstanceInput", new List<string> {
-                        "stopJobInstance",
+                        "cancelActiveDirectoryForestRestore",
                     }
                 },
                 {   "StorageAccountContainersSortByField", new List<string> {
@@ -55271,11 +60907,25 @@ namespace RubrikSecurityCloud.Types
                         "activeCustomAnalyzers",
                         "activeDirectoryDomainControllers",
                         "activeDirectoryDomains",
+                        "activeDirectoryForestRestoreStatus",
+                        "activeDirectoryForests",
+                        "activeDirectoryObjectDiff",
                         "activeDirectorySearchSnapshots",
+                        "activeDirectorySnapshotComparisonJobs",
+                        "activeDirectorySnapshotComparisonJobSummary",
+                        "activeDirectorySnapshotDiffJobObjects",
+                        "activeDirectorySnapshotSearch",
                         "activities",
                         "activitySeriesConnection",
+                        "activitySeriesGroupByConnection",
+                        "addCertificate",
                         "adGroupMembers",
                         "adVolumeExports",
+                        "agentCloudAgents",
+                        "agentCloudPolicies",
+                        "agentCloudPolicyPacks",
+                        "agentCloudTools",
+                        "allActiveDirectoryDcObjectTypes",
                         "allArchivalPerObjectInfo",
                         "allAwsExocomputeConfigs",
                         "allAwsInstanceProfileNames",
@@ -55312,12 +60962,14 @@ namespace RubrikSecurityCloud.Types
                         "allO365AdGroups",
                         "allObjectsAlreadyAssignedToOrgs",
                         "allOptionGroupsByRegionFromAws",
+                        "allOverlapsForOrgAdminPermissions",
                         "allPolicyFilterValues",
                         "allPolicyRiskSummaries",
                         "allPolicyViolationTicketNumbers",
                         "allPrincipalRiskSummaries",
                         "allQuarantinedDetailsForWorkload",
                         "allReclaimableClusterStats",
+                        "allRehydratedLocationsOnCdm",
                         "allRemediationTypes",
                         "allSecurityPolicies",
                         "allSnapshotPvcs",
@@ -55338,6 +60990,7 @@ namespace RubrikSecurityCloud.Types
                         "appAccessPrincipals",
                         "applicationResources",
                         "archivalEntities",
+                        "archivalLocationEncryptionDetails",
                         "archivalLocationsForFailoverGroup",
                         "archivalPerObjectInfo",
                         "archiveCrawl",
@@ -55348,6 +61001,7 @@ namespace RubrikSecurityCloud.Types
                         "awsCloudAccountListSecurityGroups",
                         "awsCloudAccountListSubnets",
                         "awsNativeAccounts",
+                        "awsNativeCidrMappings",
                         "awsNativeEbsVolumes",
                         "awsNativeEbsVolumesByName",
                         "awsNativeEc2Instances",
@@ -55355,10 +61009,14 @@ namespace RubrikSecurityCloud.Types
                         "awsNativeRdsExportDefaults",
                         "awsNativeRdsInstances",
                         "awsNativeRdsPointInTimeRestoreWindow",
+                        "awsNativeRegions",
+                        "awsNativeValidateVpcForRecovery",
                         "azureAdDirectories",
                         "azureAdObjectsByType",
                         "azureCloudAccountTenant",
                         "azureCloudAccountTenantWithExoConfigs",
+                        "azureDevOpsCheckIfAuthenticationMechanismValidForOrg",
+                        "azureDevOpsDevCollabSnapshotsByRepository",
                         "azureDevOpsOrganizations",
                         "azureDevOpsProjects",
                         "azureDevOpsRepositories",
@@ -55408,6 +61066,9 @@ namespace RubrikSecurityCloud.Types
                         "cdmClusterLocalConfigParams",
                         "cdmClusterNodes",
                         "cdmMssqlLogShippingTargets",
+                        "cdmRolesForMigration",
+                        "cdmSSOGroupsForMigration",
+                        "cdmUsersForMigration",
                         "certificates",
                         "certificateSigningRequests",
                         "certificatesWithKey",
@@ -55433,10 +61094,12 @@ namespace RubrikSecurityCloud.Types
                         "clusterConnection",
                         "clusterEncryptionInfo",
                         "clusterGroupByConnection",
+                        "clusterRcvLocations",
                         "clusterRefs",
                         "clusterReportMigrationStatus",
                         "clusterSlaDomains",
                         "clusterWithUpgradesInfo",
+                        "cnpArchivalGroupsEncryptionDetails",
                         "configResourcePropertyValues",
                         "configResources",
                         "configuredGroupMembers",
@@ -55450,6 +61113,8 @@ namespace RubrikSecurityCloud.Types
                         "customReports",
                         "customTprPolicies",
                         "datagovSecDesc",
+                        "dataLocationsPerKmipServer",
+                        "dataLocationsPerKmsKeyVault",
                         "db2Databases",
                         "db2Instances",
                         "db2LogSnapshots",
@@ -55462,13 +61127,16 @@ namespace RubrikSecurityCloud.Types
                         "deleteRole",
                         "deleteTotpConfig",
                         "devOpsObjectStatsSummary",
+                        "devOpsObjectsWithClosestSnapshot",
                         "diffFmd",
                         "discoverNodes",
                         "discoveryTimeline",
                         "doesAzureNativeResourceGroupExist",
                         "downloadResultsCsv",
                         "downloadSnapshotResultsCsv",
+                        "effectiveGpo",
                         "eligibleAccountsForMigrationToAwsOrg",
+                        "emailDomainAllowlistConfig",
                         "enableO365Teams",
                         "entityInsights",
                         "eventSeriesOfWorkloadGroup",
@@ -55483,10 +61151,12 @@ namespace RubrikSecurityCloud.Types
                         "failoverGroupArchivalLocations",
                         "failoverGroupHosts",
                         "failoverGroupWorkloads",
+                        "fetchedCdmRbacConfigSummaryStats",
                         "fileSchemaResults",
                         "filesetSnapshot",
                         "filesetSnapshotFiles",
                         "filesetTemplates",
+                        "filesetTemplatesByFids",
                         "fileSummariesCount",
                         "fusionComputeClusters",
                         "fusionComputeClustersAndHosts",
@@ -55501,11 +61171,13 @@ namespace RubrikSecurityCloud.Types
                         "fusionComputeVirtualDisks",
                         "fusionComputeVirtualMachines",
                         "fusionComputeVrms",
+                        "gcpBigQueryDatasets",
                         "gcpCloudSqlInstances",
                         "gcpNativeDisks",
                         "gcpNativeGceInstances",
                         "gcpNativeProjects",
                         "generateCsr",
+                        "generateNasMigrationReport",
                         "generateTotpSecret",
                         "getAllRolesInOrgConnection",
                         "getCdmReleaseDetailsForClusterFromSupportPortal",
@@ -55519,6 +61191,7 @@ namespace RubrikSecurityCloud.Types
                         "gitHubRepositories",
                         "globalCertificate",
                         "globalCertificates",
+                        "globalObjectLocations",
                         "globalSearchResults",
                         "globalSlaFilterConnection",
                         "globalSlaStatuses",
@@ -55547,6 +61220,7 @@ namespace RubrikSecurityCloud.Types
                         "isAwsNativeRdsInstanceLaunchConfigurationValid",
                         "isAwsS3BucketNameAvailable",
                         "isAzureStorageAccountNameAvailable",
+                        "isEmailAllowedByDomainAllowlist",
                         "isSfdcReachable",
                         "issue",
                         "issues",
@@ -55555,6 +61229,7 @@ namespace RubrikSecurityCloud.Types
                         "k8sAppManifest",
                         "k8sClusters",
                         "k8sNamespaces",
+                        "kmsInstances",
                         "knowledgeBaseArticle",
                         "kubernetesClusters",
                         "kubernetesProtectionSets",
@@ -55565,6 +61240,7 @@ namespace RubrikSecurityCloud.Types
                         "ldapPrincipalConnection",
                         "legalHoldSnapshotsForSnappable",
                         "listAccessGrantingIdentities",
+                        "listAwsOrgChildren",
                         "listDataAccessIdentities",
                         "listDiffFilesForSnapshot",
                         "listLinkedEntitiesForGpo",
@@ -55596,6 +61272,7 @@ namespace RubrikSecurityCloud.Types
                         "nasTopLevelDescendants",
                         "nfAnomalyResults",
                         "nfAnomalyResultsGrouped",
+                        "nodeKeyRotation",
                         "nodesToRemoveByCount",
                         "nutanixClusters",
                         "nutanixMounts",
@@ -55621,6 +61298,16 @@ namespace RubrikSecurityCloud.Types
                         "objectFiles",
                         "objectTagValues",
                         "objectTypeAccessSummary",
+                        "oktaApplicationSchemas",
+                        "oktaAuthenticators",
+                        "oktaBehaviorDetections",
+                        "oktaDeviceAssurancePolicies",
+                        "oktaDeviceAssurancePolicyConditions",
+                        "oktaGroupSchemas",
+                        "oktaIdentityProviders",
+                        "oktaIdpRoutingRules",
+                        "oktaSchemaAttributes",
+                        "oktaUserSchemas",
                         "oracleDatabases",
                         "oracleLiveMounts",
                         "oracleTopLevelDescendants",
@@ -55629,6 +61316,7 @@ namespace RubrikSecurityCloud.Types
                         "orgsForPrincipal",
                         "pausedObjects",
                         "pendingAction",
+                        "personalAccessTokens",
                         "physicalHosts",
                         "policies",
                         "policy",
@@ -55646,6 +61334,8 @@ namespace RubrikSecurityCloud.Types
                         "postgresDbClusterLiveMounts",
                         "postgreSQLDatabases",
                         "postgreSQLDbClusters",
+                        "powerPlatformApps",
+                        "powerPlatformFlows",
                         "principalAttributes",
                         "principalDepartments",
                         "principalDetails",
@@ -55669,11 +61359,15 @@ namespace RubrikSecurityCloud.Types
                         "recoveryPlansBasicInfo",
                         "regions",
                         "replicationPairs",
+                        "reportChartData",
                         "reportData",
                         "reportObjects",
+                        "reportSchema",
+                        "reportTableData",
                         "resourceGroups",
                         "roleTemplates",
                         "rscPermsToCdmInfo",
+                        "rscTags",
                         "s3BucketStateForRecovery",
                         "saasAppCascadingImpact",
                         "saasAppOrganizations",
@@ -55744,6 +61438,7 @@ namespace RubrikSecurityCloud.Types
                         "supportCaseComments",
                         "supportCases",
                         "supportUserAccesses",
+                        "taggedObjectsByTagId",
                         "targets",
                         "taskchain",
                         "taskDetailConnection",
@@ -55768,6 +61463,10 @@ namespace RubrikSecurityCloud.Types
                         "tprRequestDetail",
                         "tprRequestSummaries",
                         "tprRoleEligibility",
+                        "unifiedActiveDirectoryDomain",
+                        "unifiedActiveDirectoryDomainControllers",
+                        "unifiedActiveDirectoryDomains",
+                        "unifiedActiveDirectoryForests",
                         "unifiedUnregisteredDomainControllers",
                         "unmanagedObjects",
                         "updateAccountOwner",
@@ -55791,14 +61490,18 @@ namespace RubrikSecurityCloud.Types
                         "validateAwsNativeDynamoDbTableNameForRecovery",
                         "validateAwsNativeRdsClusterNameForExport",
                         "validateAwsNativeRdsInstanceNameForExport",
+                        "validateAzureDevOpsProjectName",
+                        "validateAzureDevOpsRepositoryName",
                         "validateAzureNativeSqlDatabaseDbNameForExport",
                         "validateAzureNativeSqlManagedInstanceDbNameForExport",
+                        "validateGitHubRepositoryName",
                         "vcdOrgs",
                         "vcdTopLevelDescendants",
                         "vcdVapps",
                         "vcdVappVms",
                         "vCenterHotAddProxyVmsV2",
                         "vDiskMountableNutanixVms",
+                        "verifyKmsName",
                         "volumeGroupMounts",
                         "vSphereComputeClusters",
                         "vSphereDatastoreClusters",
@@ -55839,6 +61542,19 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "SwitchProductToOnboardingModeInput", new List<string> {
                         "switchProductToOnboardingMode",
+                    }
+                },
+                {   "SyncRotateClusterEncryptionKeyInput", new List<string> {
+                        "syncRotateClusterEncryptionKey",
+                    }
+                },
+                {   "TableViewType", new List<string> {
+                        "polarisReportTableIntrospection",
+                        "reportTableData",
+                    }
+                },
+                {   "TaggedObjectSortByParam", new List<string> {
+                        "taggedObjectsByTagId",
                     }
                 },
                 {   "TakeCloudDirectSnapshotInput", new List<string> {
@@ -55911,10 +61627,6 @@ namespace RubrikSecurityCloud.Types
                         "testSyslogExportRule",
                     }
                 },
-                {   "TestWebhookInput", new List<string> {
-                        "testWebhook",
-                    }
-                },
                 {   "ThreatHuntMatchedFilesSort", new List<string> {
                         "threatHuntingObjectMatchedFiles",
                     }
@@ -55949,6 +61661,7 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "TimeRangeInput", new List<string> {
+                        "activeDirectorySnapshotComparisonJobs",
                         "allSecurityPolicies",
                         "policyViolations",
                         "policyViolationsByResource",
@@ -56008,13 +61721,22 @@ namespace RubrikSecurityCloud.Types
                         "triggerRansomwareDetection",
                     }
                 },
+                {   "TriggerRcvGrsCustomFailoverInput", new List<string> {
+                        "triggerRcvGrsCustomFailover",
+                    }
+                },
                 {   "UUID", new List<string> {
                         "activeDirectoryDomain",
                         "activeDirectoryDomainController",
+                        "adForestRestoreChildJobStatuses",
                         "adGroupMembers",
+                        "agentCloudPolicy",
                         "allAuthorizationsForObject",
                         "allAvailabilityZonesByRegionFromAws",
+                        "allAwsNativeLambdaFunctionsByRegionFromAws",
+                        "allAwsNativeOutposts",
                         "allAwsNativeRdsExportS3Buckets",
+                        "allAwsNativeVpcInfoFromSnapshot",
                         "allAzureCloudAccountSubnetsByRegion",
                         "allAzureDevOpsOrgsInTenant",
                         "allAzureDiskEncryptionSetsByRegion",
@@ -56033,12 +61755,17 @@ namespace RubrikSecurityCloud.Types
                         "allCloudNativeFileRecoveryEligibleSnapshots",
                         "allClusterGlobalSlas",
                         "allClusterReplicationTargets",
+                        "allComplianceTimeSeries",
                         "allDbParameterGroupsByRegionFromAws",
                         "allDbSubnetGroupsByRegionFromAws",
+                        "allEc2DedicatedHostsByRegionFromAws",
                         "allEc2InstanceTypesByRegionFromAws",
                         "allEc2KeyPairsByRegionFromAws",
+                        "allGcpNativeBuckets",
+                        "allGcpNativeCloudSqlInstanceTiers",
                         "allGcpNativeCompatibleMachineTypes",
                         "allGcpNativeNetworks",
+                        "allGcpNativeNetworksByCloudAccountId",
                         "allGcpNativeProjectsWithAccessibleNetworks",
                         "allGcpNativeRegions",
                         "allGcpNativeStoredMachineTypesInProject",
@@ -56052,6 +61779,7 @@ namespace RubrikSecurityCloud.Types
                         "allPendingActions",
                         "allRcvMigrationInfo",
                         "allRcvPrivateEndpointConnections",
+                        "allRehydratedLocationsOnCdm",
                         "allResourceGroupsFromAzure",
                         "allS3BucketsDetailsFromAws",
                         "allS3BucketsFromAws",
@@ -56073,11 +61801,13 @@ namespace RubrikSecurityCloud.Types
                         "assignRetentionSLAToSnappables",
                         "assignRetentionSLAToSnapshots",
                         "assignSlasForSnappableHierarchies",
+                        "AwsCloudAccountListKMSKeys",
                         "awsCloudAccountListSecurityGroups",
                         "awsCloudAccountListSubnets",
                         "awsCloudAccountListVpcs",
                         "awsCloudAccountWithFeatures",
                         "awsNativeAccount",
+                        "awsNativeCidrMappings",
                         "awsNativeDynamoDbTable",
                         "awsNativeDynamoDbTablePointInTimeRestoreWindow",
                         "awsNativeEbsVolume",
@@ -56086,12 +61816,14 @@ namespace RubrikSecurityCloud.Types
                         "awsNativeRdsInstance",
                         "awsNativeRdsPointInTimeRestoreWindow",
                         "awsNativeS3Bucket",
+                        "awsNativeValidateVpcForRecovery",
                         "awsPermissionDiff",
                         "azureAdDirectory",
                         "azureCloudAccountDetailsForFeature",
                         "azureCloudAccountSubscriptionWithFeatures",
                         "azureCloudAccountTenant",
                         "azureCloudAccountTenantWithExoConfigs",
+                        "azureDevOpsDevCollabSnapshotsByRepository",
                         "azureDevOpsOrganization",
                         "azureDevOpsProject",
                         "azureDevOpsRepository",
@@ -56175,6 +61907,7 @@ namespace RubrikSecurityCloud.Types
                         "cluster",
                         "clusterDns",
                         "clusterProxy",
+                        "clusterRcvLocations",
                         "clusterReportMigrationCount",
                         "clusterReportMigrationJobStatus",
                         "clusterReportMigrationStatus",
@@ -56182,6 +61915,7 @@ namespace RubrikSecurityCloud.Types
                         "configuredGroupMembers",
                         "coordinatorLabelsValidation",
                         "countOfObjectsProtectedBySlas",
+                        "dataLocationsPerKmsKeyVault",
                         "db2Database",
                         "db2Instance",
                         "db2LogSnapshot",
@@ -56191,6 +61925,7 @@ namespace RubrikSecurityCloud.Types
                         "deleteO365Org",
                         "deleteO365ServiceAccount",
                         "deleteSecurityPolicy",
+                        "devOpsObjectsWithClosestSnapshot",
                         "diffFmd",
                         "doesAzureNativeResourceGroupExist",
                         "downloadPackageStatus",
@@ -56213,11 +61948,15 @@ namespace RubrikSecurityCloud.Types
                         "fusionComputeVirtualDisks",
                         "fusionComputeVirtualMachine",
                         "fusionComputeVrm",
+                        "gcpBigQueryDataset",
+                        "gcpBigQueryDatasetPointInTimeRecoveryWindow",
+                        "gcpCloudAccountGrantedPermissionsGroups",
                         "gcpCloudSqlInstance",
                         "gcpNativeDisk",
                         "gcpNativeGceInstance",
                         "gcpNativeProject",
                         "gcpNativeStoredDiskLocations",
+                        "getAwsCustomerOrg",
                         "gitHubOrganization",
                         "gitHubRepository",
                         "globalSlaStatuses",
@@ -56249,6 +61988,8 @@ namespace RubrikSecurityCloud.Types
                         "k8sNamespace",
                         "k8sNamespaces",
                         "k8sSnapshotInfo",
+                        "keyIdsInAwsKms",
+                        "keyNamesInAzureKeyVault",
                         "kubernetesCluster",
                         "kubernetesProtectionSet",
                         "kubernetesProtectionSets",
@@ -56282,6 +62023,7 @@ namespace RubrikSecurityCloud.Types
                         "nasSystem",
                         "nasVolume",
                         "newestSnapshotForCloudDirectObject",
+                        "nodeKeyRotation",
                         "nodesToRemoveByCount",
                         "nutanixCategory",
                         "nutanixCategoryValue",
@@ -56318,6 +62060,17 @@ namespace RubrikSecurityCloud.Types
                         "o365Teams",
                         "o365User",
                         "o365UserObjects",
+                        "oktaApplicationSchemas",
+                        "oktaAuthenticators",
+                        "oktaBehaviorDetections",
+                        "oktaDeviceAssurancePolicies",
+                        "oktaDeviceAssurancePolicyConditions",
+                        "oktaGeneralSecuritySettings",
+                        "oktaGroupSchemas",
+                        "oktaIdentityProviders",
+                        "oktaIdpRoutingRules",
+                        "oktaSchemaAttributes",
+                        "oktaUserSchemas",
                         "oldestSnapshotForCloudDirectObject",
                         "oracleDatabase",
                         "oracleDataGuardGroup",
@@ -56331,6 +62084,8 @@ namespace RubrikSecurityCloud.Types
                         "postgresDbClusterAsyncRequestStatus",
                         "postgreSQLDatabase",
                         "postgreSQLDbCluster",
+                        "powerPlatformApps",
+                        "powerPlatformFlows",
                         "prechecksStatus",
                         "prechecksStatusWithNextJobInfo",
                         "protectedObjectsConnection",
@@ -56346,6 +62101,7 @@ namespace RubrikSecurityCloud.Types
                         "removeLdapIntegration",
                         "retryDownloadPackageJob",
                         "s3BucketStateForRecovery",
+                        "s3TablesIcebergTable",
                         "salesforceObjects",
                         "sapHanaDatabase",
                         "sapHanaLogSnapshot",
@@ -56383,6 +62139,7 @@ namespace RubrikSecurityCloud.Types
                         "snapshotsOfCloudDirectBucket",
                         "snapshotsOfCloudDirectShare",
                         "startPeriodicUpgradePrechecksOnDemandJob",
+                        "taggedObjectsByTagId",
                         "target",
                         "targetMapping",
                         "teamChannelNameAvailable",
@@ -56391,14 +62148,18 @@ namespace RubrikSecurityCloud.Types
                         "threatMonitoringMatchedFileDetailsV2",
                         "threatMonitoringMatchedFiles",
                         "tprPolicyDetail",
+                        "unifiedActiveDirectoryDomain",
                         "updateLdapIntegration",
                         "upgradePathEligibility",
                         "upgradeStatus",
                         "validateAwsNativeDynamoDbTableNameForRecovery",
                         "validateAwsNativeRdsClusterNameForExport",
                         "validateAwsNativeRdsInstanceNameForExport",
+                        "validateAzureDevOpsProjectName",
+                        "validateAzureDevOpsRepositoryName",
                         "validateAzureNativeSqlDatabaseDbNameForExport",
                         "validateAzureNativeSqlManagedInstanceDbNameForExport",
+                        "validateGitHubRepositoryName",
                         "verifySlaWithReplicationToCluster",
                         "vSphereComputeCluster",
                         "vSphereDatacenter",
@@ -56413,6 +62174,7 @@ namespace RubrikSecurityCloud.Types
                         "vSphereTag",
                         "vSphereTagCategory",
                         "vSphereVCenter",
+                        "vSphereVCenterConnection",
                         "vSphereVMAsyncRequestStatus",
                         "vSphereVmNew",
                         "vSphereVmWithProvisionOnInfrastructure",
@@ -56424,6 +62186,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "UnassignCloudDirectCopyScheduleInput", new List<string> {
                         "unassignCloudDirectCopySchedule",
+                    }
+                },
+                {   "UnassignObjectsFromTagInput", new List<string> {
+                        "unassignObjectsFromTag",
                     }
                 },
                 {   "UnconfigureSapHanaRestoreInput", new List<string> {
@@ -56466,12 +62232,20 @@ namespace RubrikSecurityCloud.Types
                         "unmountDisk",
                     }
                 },
+                {   "UnpauseClusterAlertsInput", new List<string> {
+                        "unpauseClusterAlerts",
+                    }
+                },
                 {   "UnregisteredDcSortByField", new List<string> {
                         "unifiedUnregisteredDomainControllers",
                     }
                 },
                 {   "UpdateAdGroupInput", new List<string> {
                         "updateAdGroup",
+                    }
+                },
+                {   "UpdateAgentCloudPoliciesInput", new List<string> {
+                        "updateAgentCloudPolicies",
                     }
                 },
                 {   "UpdateAgentDeploymentSettingInBatchInput", new List<string> {
@@ -56518,6 +62292,10 @@ namespace RubrikSecurityCloud.Types
                         "updateAwsIamPair",
                     }
                 },
+                {   "UpdateAwsKmsInput", new List<string> {
+                        "updateAwsKms",
+                    }
+                },
                 {   "UpdateAwsTargetInput", new List<string> {
                         "updateAwsTarget",
                     }
@@ -56538,6 +62316,10 @@ namespace RubrikSecurityCloud.Types
                         "updateAzureDevOpsCloudAccount",
                     }
                 },
+                {   "UpdateAzureKeyVaultKmsInput", new List<string> {
+                        "updateAzureKeyVaultKms",
+                    }
+                },
                 {   "UpdateAzureTargetInput", new List<string> {
                         "updateAzureTarget",
                     }
@@ -56556,6 +62338,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "UpdateCdmUserInput", new List<string> {
                         "updateCdmUser",
+                    }
+                },
+                {   "UpdateCertificateAuthoritySettingsInput", new List<string> {
+                        "updateCertificateAuthoritySettings",
                     }
                 },
                 {   "UpdateCertificateHostInput", new List<string> {
@@ -56590,6 +62376,10 @@ namespace RubrikSecurityCloud.Types
                         "updateCloudNativeCustomerSettings",
                     }
                 },
+                {   "UpdateCloudNativeGcpStorageSettingInput", new List<string> {
+                        "updateCloudNativeGcpStorageSetting",
+                    }
+                },
                 {   "UpdateCloudNativeIndexingStatusInput", new List<string> {
                         "updateCloudNativeIndexingStatus",
                     }
@@ -56598,8 +62388,16 @@ namespace RubrikSecurityCloud.Types
                         "updateCloudNativeLabelRule",
                     }
                 },
+                {   "UpdateCloudNativeRcvAwsStorageSettingInput", new List<string> {
+                        "updateCloudNativeRcvAwsStorageSetting",
+                    }
+                },
                 {   "UpdateCloudNativeRcvAzureStorageSettingInput", new List<string> {
                         "updateCloudNativeRcvAzureStorageSetting",
+                    }
+                },
+                {   "UpdateCloudNativeRcvGcpStorageSettingInput", new List<string> {
+                        "updateCloudNativeRcvGcpStorageSetting",
                     }
                 },
                 {   "UpdateCloudNativeRootThreatMonitoringEnablementInput", new List<string> {
@@ -56664,6 +62462,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "UpdateDocumentTypeInput", new List<string> {
                         "updateDocumentType",
+                    }
+                },
+                {   "UpdateEmailDomainAllowlistEntryInput", new List<string> {
+                        "updateEmailDomainAllowlistEntry",
                     }
                 },
                 {   "UpdateEncryptionKeyForRcvMigrationInput", new List<string> {
@@ -56770,6 +62572,10 @@ namespace RubrikSecurityCloud.Types
                         "updateK8sProtectionSet",
                     }
                 },
+                {   "UpdateKmipServerInput", new List<string> {
+                        "updateKmipServer",
+                    }
+                },
                 {   "UpdateLockoutConfigInput", new List<string> {
                         "updateLockoutConfig",
                     }
@@ -56778,12 +62584,12 @@ namespace RubrikSecurityCloud.Types
                         "updateManagedIdentitiesAsync",
                     }
                 },
-                {   "UpdateManagedIdentitiesInput", new List<string> {
-                        "updateManagedIdentities",
-                    }
-                },
                 {   "UpdateManagedVolumeInput", new List<string> {
                         "updateManagedVolume",
+                    }
+                },
+                {   "UpdateManualKmsMappingInput", new List<string> {
+                        "updateManualKmsMapping",
                     }
                 },
                 {   "UpdateManualTargetMappingInput", new List<string> {
@@ -56854,6 +62660,14 @@ namespace RubrikSecurityCloud.Types
                         "updateOrgSecurityPolicy",
                     }
                 },
+                {   "UpdatePatConfigurationsInput", new List<string> {
+                        "updatePatConfigurations",
+                    }
+                },
+                {   "UpdatePolarisReportInput", new List<string> {
+                        "updatePolarisReport",
+                    }
+                },
                 {   "UpdatePolicyInput", new List<string> {
                         "updatePolicy",
                     }
@@ -56886,12 +62700,24 @@ namespace RubrikSecurityCloud.Types
                         "updateRcsAutomaticTargetMapping",
                     }
                 },
+                {   "UpdateRcvAzureChildCnpLocationInput", new List<string> {
+                        "updateRcvAzureChildCnpLocation",
+                    }
+                },
                 {   "UpdateRcvPrivateEndpointInput", new List<string> {
                         "updateRcvPrivateEndpoint",
                     }
                 },
                 {   "UpdateRcvTargetInput", new List<string> {
                         "updateRcvTarget",
+                    }
+                },
+                {   "UpdateReaderLocationMasterKeyWithAzureKeyVaultKeyInput", new List<string> {
+                        "updateReaderLocationMasterKeyWithAzureKeyVaultKey",
+                    }
+                },
+                {   "UpdateReaderLocationMasterKeyWithOwnerLocationKeyInput", new List<string> {
+                        "updateReaderLocationMasterKeyWithOwnerLocationKey",
                     }
                 },
                 {   "UpdateRecoveryPlanV2Input", new List<string> {
@@ -56908,6 +62734,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "UpdateReplicationTargetInput", new List<string> {
                         "updateReplicationTarget",
+                    }
+                },
+                {   "UpdateRscTagInput", new List<string> {
+                        "updateRscTag",
                     }
                 },
                 {   "UpdateS3CompatibleTargetInput", new List<string> {
@@ -57046,6 +62876,10 @@ namespace RubrikSecurityCloud.Types
                         "upgradeAzureDevOpsCloudAccount",
                     }
                 },
+                {   "UpgradeAzureDevOpsCloudAccountWithoutOauthInput", new List<string> {
+                        "upgradeAzureDevOpsCloudAccountWithoutOauth",
+                    }
+                },
                 {   "UpgradeCdmManagedTargetInput", new List<string> {
                         "upgradeCdmManagedTarget",
                     }
@@ -57094,6 +62928,10 @@ namespace RubrikSecurityCloud.Types
                         "usersInCurrentAndDescendantOrganization",
                     }
                 },
+                {   "UserSettingInputType", new List<string> {
+                        "setUserSetting",
+                    }
+                },
                 {   "UserSortByParam", new List<string> {
                         "usersInCurrentAndDescendantOrganization",
                     }
@@ -57113,6 +62951,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "ValidateAndCreateAwsCloudAccountInput", new List<string> {
                         "validateAndCreateAwsCloudAccount",
+                    }
+                },
+                {   "ValidateAndCreateAwsOrganizationInput", new List<string> {
+                        "validateAndCreateAwsOrganization",
                     }
                 },
                 {   "ValidateAndInitiateAwsOutpostAccountInput", new List<string> {
@@ -57135,12 +62977,24 @@ namespace RubrikSecurityCloud.Types
                         "validateBulkThreatHunt",
                     }
                 },
+                {   "ValidateCertificateInput", new List<string> {
+                        "validateCertificate",
+                    }
+                },
                 {   "ValidateClusterLicenseCapacityInput", new List<string> {
                         "validateClusterLicenseCapacity",
                     }
                 },
+                {   "ValidateGcpPcrServiceAccountInput", new List<string> {
+                        "validateGcpPcrServiceAccount",
+                    }
+                },
                 {   "ValidateIocEntryInput", new List<string> {
                         "validateIocEntry",
+                    }
+                },
+                {   "ValidateKmsConnectionReq", new List<string> {
+                        "validateKmsConnection",
                     }
                 },
                 {   "ValidateOracleAcoFileInput", new List<string> {
@@ -57376,8 +63230,17 @@ namespace RubrikSecurityCloud.Types
                         "snapshotFilesDeltaV2",
                     }
                 },
+                {   "WorkloadFilter", new List<string> {
+                        "workloadGroupByAtSpecifiedTime",
+                    }
+                },
+                {   "WorkloadGroupByEnum", new List<string> {
+                        "workloadGroupByAtSpecifiedTime",
+                    }
+                },
                 {   "WorkloadLevelHierarchy", new List<string> {
                         "assignRetentionSLAToSnappables",
+                        "awsNativeRegions",
                         "azureDevOpsOrganizations",
                         "azureDevOpsProjects",
                         "azureDevOpsRepositories",
@@ -57395,6 +63258,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "[AccessVia]", new List<string> {
                         "policyObjs",
+                    }
+                },
+                {   "[ActiveDirectoryDriftChangeType]", new List<string> {
+                        "activeDirectorySnapshotDiffJobObjects",
+                    }
+                },
+                {   "[ActiveDirectorySnapshotComparisonPhase]", new List<string> {
+                        "activeDirectorySnapshotComparisonJobs",
                     }
                 },
                 {   "[ActivitySeverityEnum]", new List<string> {
@@ -57429,6 +63300,18 @@ namespace RubrikSecurityCloud.Types
                         "archivalEntities",
                     }
                 },
+                {   "[ArchivalLocationEncryptionJobStatus]", new List<string> {
+                        "archivalLocationEncryptionDetails",
+                    }
+                },
+                {   "[ArchivalLocationEncryptionKeyType]", new List<string> {
+                        "archivalLocationEncryptionDetails",
+                    }
+                },
+                {   "[ArchivalLocationEncryptionStatusFilter]", new List<string> {
+                        "archivalLocationEncryptionDetails",
+                    }
+                },
                 {   "[ArchivalPerObjectInfoFilterInput]", new List<string> {
                         "allArchivalPerObjectInfo",
                         "archivalPerObjectInfo",
@@ -57437,6 +63320,10 @@ namespace RubrikSecurityCloud.Types
                 {   "[AwsCloudAccountServiceType]", new List<string> {
                         "getCloudObjectsCountByRegion",
                         "getObjectProtectionAndSensitivitySummary",
+                    }
+                },
+                {   "[AwsNativeEc2DedicatedHostState]", new List<string> {
+                        "allEc2DedicatedHostsByRegionFromAws",
                     }
                 },
                 {   "[AwsNativeProtectionFeature]", new List<string> {
@@ -57449,6 +63336,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "[AzureAdObjectSearchType]", new List<string> {
                         "azureAdObjectsByType",
+                    }
+                },
+                {   "[AzureCloudAccountRegion]", new List<string> {
+                        "kmsInstances",
                     }
                 },
                 {   "[AzureNativeProtectionFeature]", new List<string> {
@@ -57472,6 +63363,10 @@ namespace RubrikSecurityCloud.Types
                         "allSecurityPolicies",
                         "policyViolations",
                         "policyViolationsByResource",
+                    }
+                },
+                {   "[CdmKeyRotationState]", new List<string> {
+                        "nodeKeyRotation",
                     }
                 },
                 {   "[CdmReportMigrationStatus]", new List<string> {
@@ -57553,6 +63448,10 @@ namespace RubrikSecurityCloud.Types
                         "devOpsObjectStatsSummary",
                     }
                 },
+                {   "[DevOpsQueryFilter]", new List<string> {
+                        "devOpsObjectsWithClosestSnapshot",
+                    }
+                },
                 {   "[DhrcCategory]", new List<string> {
                         "allDhrcActiveRecommendations",
                         "allDhrcLatestMetrics",
@@ -57583,10 +63482,6 @@ namespace RubrikSecurityCloud.Types
                         "excludeVmDisks",
                     }
                 },
-                {   "[FeatureFlagAttributeInput]", new List<string> {
-                        "createOnDemandMongoDatabaseBackup",
-                    }
-                },
                 {   "[FeatureWithPermissionsGroups]", new List<string> {
                         "allAzureCloudAccountSubscriptionsByFeature",
                         "allCurrentFeaturePermissionsForCloudAccounts",
@@ -57596,6 +63491,8 @@ namespace RubrikSecurityCloud.Types
                 {   "[Filter]", new List<string> {
                         "activeDirectoryDomainControllers",
                         "activeDirectoryDomains",
+                        "activeDirectoryForestCleanRecoverySnapshots",
+                        "activeDirectoryForests",
                         "azureAdDirectories",
                         "azureDevOpsOrganizations",
                         "azureDevOpsProjects",
@@ -57677,6 +63574,8 @@ namespace RubrikSecurityCloud.Types
                         "physicalHosts",
                         "postgreSQLDatabases",
                         "postgreSQLDbClusters",
+                        "powerPlatformApps",
+                        "powerPlatformFlows",
                         "protectedObjectsConnection",
                         "protectedVolumesCount",
                         "pureStorageArraysV1",
@@ -57687,6 +63586,9 @@ namespace RubrikSecurityCloud.Types
                         "sapHanaDatabases",
                         "sapHanaSystems",
                         "slaManagedVolumes",
+                        "unifiedActiveDirectoryDomainControllers",
+                        "unifiedActiveDirectoryDomains",
+                        "unifiedActiveDirectoryForests",
                         "uniqueHypervServersCount",
                         "uniqueVcdCount",
                         "vcdOrgs",
@@ -57720,6 +63622,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "[GetCrossAccountPairsFilter]", new List<string> {
                         "crossAccountPairs",
+                    }
+                },
+                {   "[GetRCVRegionsFilter]", new List<string> {
+                        "rcvRegions",
+                    }
+                },
+                {   "[GlobalObjectLocationsFilterInput]", new List<string> {
+                        "globalObjectLocations",
                     }
                 },
                 {   "[GlobalSlaFilterInput]", new List<string> {
@@ -57770,6 +63680,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "[IntegrationType]", new List<string> {
                         "allIntegrations",
+                    }
+                },
+                {   "[KmsType]", new List<string> {
+                        "kmsInstances",
                     }
                 },
                 {   "[KosmosWorkloadLiveMountFilterInput]", new List<string> {
@@ -57847,10 +63761,44 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "[ObjectIdsForHierarchyTypeInput]", new List<string> {
                         "allObjectsAlreadyAssignedToOrgs",
+                        "allOverlapsForOrgAdminPermissions",
                     }
                 },
                 {   "[ObjectTypeEnum]", new List<string> {
+                        "allComplianceTimeSeries",
                         "eventSeriesOfWorkloadGroup",
+                    }
+                },
+                {   "[OktaApplicationSchemaFilter]", new List<string> {
+                        "oktaApplicationSchemas",
+                    }
+                },
+                {   "[OktaAuthenticatorFilter]", new List<string> {
+                        "oktaAuthenticators",
+                    }
+                },
+                {   "[OktaBehaviorDetectionFilter]", new List<string> {
+                        "oktaBehaviorDetections",
+                    }
+                },
+                {   "[OktaDeviceAssurancePolicyFilter]", new List<string> {
+                        "oktaDeviceAssurancePolicies",
+                    }
+                },
+                {   "[OktaGeneralSecuritySettingType]", new List<string> {
+                        "oktaGeneralSecuritySettings",
+                    }
+                },
+                {   "[OktaIdentityProviderFilter]", new List<string> {
+                        "oktaIdentityProviders",
+                    }
+                },
+                {   "[OktaIdpRoutingRuleFilter]", new List<string> {
+                        "oktaIdpRoutingRules",
+                    }
+                },
+                {   "[OktaUserSchemaFilter]", new List<string> {
+                        "oktaUserSchemas",
                     }
                 },
                 {   "[OpenAccessType]", new List<string> {
@@ -57893,6 +63841,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "[Platform]", new List<string> {
                         "policyObjs",
+                    }
+                },
+                {   "[PolarisReportsFilterInput]", new List<string> {
+                        "allRscReportConfigs",
                     }
                 },
                 {   "[PolicyResourceType]", new List<string> {
@@ -57941,6 +63893,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "[PropertyFilterInput]", new List<string> {
                         "applicationResources",
+                    }
+                },
+                {   "[ProvisioningMethod]", new List<string> {
+                        "kmsInstances",
                     }
                 },
                 {   "[QuarantineFilter]", new List<string> {
@@ -58000,7 +63956,9 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "[ReportFilterInput]", new List<string> {
+                        "reportChartData",
                         "reportData",
+                        "reportTableData",
                     }
                 },
                 {   "[ReportObjectFilterInput]", new List<string> {
@@ -58070,13 +64028,19 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "[String]", new List<string> {
+                        "activeDirectoryObjectDiff",
+                        "activeDirectorySnapshotComparisonJobSummary",
+                        "activeDirectorySnapshotDiffJobObjects",
                         "addPolicyObjects",
                         "addRoleAssignments",
                         "allAzureCloudAccountTenants",
+                        "allComplianceTimeSeries",
+                        "allEc2DedicatedHostsByRegionFromAws",
                         "allGcpCloudAccountMissingPermissionsForAddition",
                         "allIssuesJobIds",
                         "allObjectsAlreadyAssignedToOrgs",
                         "allOrgsByIds",
+                        "allOverlapsForOrgAdminPermissions",
                         "allPendingActions",
                         "allPolicyRiskSummaries",
                         "allQuarantinedDetailsForSnapshots",
@@ -58085,6 +64049,8 @@ namespace RubrikSecurityCloud.Types
                         "allSnapshotsClosestToPointInTime",
                         "allVmwareCdpStateInfos",
                         "analyzerUsages",
+                        "batchRefreshDomains",
+                        "cdmRbacMigrationStatuses",
                         "configuredGroupMembers",
                         "createUser",
                         "crowdstrikeCaseActivitySummary",
@@ -58094,6 +64060,7 @@ namespace RubrikSecurityCloud.Types
                         "discoveryTimeline",
                         "fileSchemaResults",
                         "generateCsr",
+                        "generateNasMigrationReport",
                         "getRolesByIds",
                         "imageClassificationClusterConfigs",
                         "mutateRole",
@@ -58112,6 +64079,7 @@ namespace RubrikSecurityCloud.Types
                         "recoveryPlansBasicInfo",
                         "removePolicyObjects",
                         "reportData",
+                        "reportTableData",
                         "rscPermsToCdmInfo",
                         "sidsPolicyHitsSummary",
                         "snapshotOfSnappablesConnection",
@@ -58137,8 +64105,16 @@ namespace RubrikSecurityCloud.Types
                         "configResources",
                     }
                 },
+                {   "[TagFilter]", new List<string> {
+                        "rscTags",
+                    }
+                },
                 {   "[TagPermissionInput]", new List<string> {
                         "mutateRole",
+                    }
+                },
+                {   "[TaggedObjectFilter]", new List<string> {
+                        "taggedObjectsByTagId",
                     }
                 },
                 {   "[TargetFilterInput]", new List<string> {
@@ -58147,6 +64123,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "[TargetMappingFilterInput]", new List<string> {
                         "allTargetMappings",
+                    }
+                },
+                {   "[TargetType]", new List<string> {
+                        "cnpArchivalGroupsEncryptionDetails",
                     }
                 },
                 {   "[ThreatFeedType]", new List<string> {
@@ -58188,7 +64168,6 @@ namespace RubrikSecurityCloud.Types
                         "allNcdSlaComplianceData",
                         "allNcdTaskData",
                         "allNcdUsageOverTimeData",
-                        "allSecurityFeaturesStatuses",
                         "allSecurityPolicies",
                         "allSlaSummariesByIds",
                         "allSnapshotsByIds",
@@ -58199,6 +64178,7 @@ namespace RubrikSecurityCloud.Types
                         "assignRetentionSLAToSnappables",
                         "assignRetentionSLAToSnapshots",
                         "assignSlasForSnappableHierarchies",
+                        "awsExocomputeKmsMappingStatus",
                         "azureCloudAccountTenant",
                         "azureCloudAccountTenantWithExoConfigs",
                         "backupO365Mailbox",
@@ -58207,6 +64187,7 @@ namespace RubrikSecurityCloud.Types
                         "cloudNativeCheckArchivedSnapshotsLocked",
                         "clusterEncryptionInfo",
                         "countOfObjectsProtectedBySlas",
+                        "filesetTemplatesByFids",
                         "getAllRolesInOrgConnection",
                         "getCdmReleaseDetailsForClusterFromSupportPortal",
                         "getCdmReleaseDetailsForVersionFromSupportPortal",
@@ -58295,6 +64276,7 @@ namespace RubrikSecurityCloud.Types
                 { "sonarUserGroups", "AccessGroupConnection"},
                 { "sonarUsers", "AccessUserConnection"},
                 { "accountSettings", "AccountSetting"},
+                { "acknowledgeActiveDirectoryForestRestoreFailedHealthChecks", "AcknowledgeActiveDirectoryForestRestoreFailedHealthChecksReply"},
                 { "acknowledgeClusterNotification", "AcknowledgeClusterNotificationReply"},
                 { "activateDataCategory", "ActivateDataCategoryReply"},
                 { "activateDataType", "ActivateDataTypeReply"},
@@ -58303,19 +64285,32 @@ namespace RubrikSecurityCloud.Types
                 { "activeDirectoryDomains", "ActiveDirectoryDomainConnection"},
                 { "activeDirectoryDomainController", "ActiveDirectoryDomainController"},
                 { "activeDirectoryDomainControllers", "ActiveDirectoryDomainControllerConnection"},
+                { "unifiedActiveDirectoryDomainControllers", "ActiveDirectoryDomainControllerConnection"},
+                { "activeDirectoryForestCleanRecoverySnapshots", "ActiveDirectoryForestCleanRecoverySnapshots"},
+                { "activeDirectoryForests", "ActiveDirectoryForestConnection"},
+                { "activeDirectoryObjectDiff", "ActiveDirectoryObjectAttributesDiffResponseListResponse"},
                 { "activeDirectorySearchSnapshots", "ActiveDirectorySnappableSearchResponseConnection"},
+                { "activeDirectorySnapshotSearch", "ActiveDirectorySnapshotBrowseConnection"},
+                { "activeDirectorySnapshotComparisonJobs", "ActiveDirectorySnapshotComparisonJobConnection"},
+                { "activeDirectorySnapshotComparisonJobSummary", "ActiveDirectorySnapshotComparisonJobSummary"},
+                { "activeDirectorySnapshotDiffJobObjects", "ActiveDirectorySnapshotDiffObjectConnection"},
                 { "activities", "ActivityEntryConnection"},
                 { "activitySeries", "ActivitySeries"},
                 { "activitySeriesConnection", "ActivitySeriesConnection"},
+                { "activitySeriesGroupByConnection", "ActivitySeriesGroupByConnection"},
                 { "userActivityTimeline", "ActivityTimelineResultConnection"},
                 { "userFileActivityTimeline", "ActivityTimelineResultConnection"},
                 { "adVolumeExports", "AdVolumeExportConnection"},
+                { "addAgentCloudPolicyPacks", "AddAgentCloudPolicyPacksReply"},
                 { "addAndJoinSmbDomain", "AddAndJoinSmbDomainReply"},
                 { "addAwsAuthenticationServerBasedCloudAccount", "AddAwsAuthenticationServerBasedCloudAccountReply"},
                 { "addAwsIamUserBasedCloudAccount", "AddAwsIamUserBasedCloudAccountReply"},
+                { "addAwsKms", "AddAwsKmsReply"},
+                { "addAwsKmsWithCloudAccount", "AddAwsKmsWithCloudAccountReply"},
                 { "addAzureCloudAccountExocomputeConfigurations", "AddAzureCloudAccountExocomputeConfigurationsReply"},
                 { "addAzureCloudAccount", "AddAzureCloudAccountReply"},
                 { "addAzureCloudAccountWithoutOauth", "AddAzureCloudAccountWithoutOauthReply"},
+                { "addAzureKeyVaultKms", "AddAzureKeyVaultKmsReply"},
                 { "addCloudDirectKerberosCredential", "AddCloudDirectKerberosCredentialReply"},
                 { "addCloudDirectSharesToSystem", "AddCloudDirectSharesToSystemReply"},
                 { "addCloudDirectSystem", "AddCloudDirectSystemReply"},
@@ -58338,10 +64333,16 @@ namespace RubrikSecurityCloud.Types
                 { "addOpsManagerManagedMongoSource", "AddOpsManagerMongoSourceResponse"},
                 { "addPostgreSQLDbCluster", "AddPostgreSqlDbClusterReply"},
                 { "addSapHanaSystem", "AddSapHanaSystemReply"},
+                { "addSecureAuthAzureKeyVault", "AddSecureAuthAzureKeyVaultReply"},
                 { "addStorageArrays", "AddStorageArraysReply"},
                 { "addSupportCaseComment", "AddSupportCaseCommentReply"},
                 { "addSyslogExportRule", "AddSyslogExportRuleReply"},
                 { "addVmAppConsistentSpecs", "AddVmAppConsistentSpecsReply"},
+                { "agentCloudAgents", "AgentCloudAgentConnection"},
+                { "agentCloudPolicy", "AgentCloudPolicy"},
+                { "agentCloudPolicies", "AgentCloudPolicyConnection"},
+                { "agentCloudPolicyPacks", "AgentCloudPolicyPackConnection"},
+                { "agentCloudTools", "AgentCloudToolConnection"},
                 { "agentDeploymentSetting", "AgentDeploymentSettings"},
                 { "updateAgentDeploymentSetting", "AgentDeploymentSettings"},
                 { "airUpdateMcpGateway", "AirUpdateMcpGatewayReply"},
@@ -58367,7 +64368,9 @@ namespace RubrikSecurityCloud.Types
                 { "applicationConfigSnapshotDownloadLink", "ApplicationConfigSnapshotDownloadLinkResponse"},
                 { "applicationResources", "ApplicationResourceConnection"},
                 { "approveRcvPrivateEndpoint", "ApproveRcvPrivateEndpointReply"},
+                { "archivalBandwidthStats", "ArchivalBandwidthStatsReply"},
                 { "archivalEntities", "ArchivalEntityConnection"},
+                { "archivalLocationEncryptionDetails", "ArchivalLocationEncryptionDetailsConnection"},
                 { "archivalLocationsForFailoverGroup", "ArchivalLocationForFailoverGroupConnection"},
                 { "archivalLocationForecastRefreshStatus", "ArchivalLocationForecastRefreshStatus"},
                 { "archivalMigration", "ArchivalMigrationInfo"},
@@ -58377,12 +64380,17 @@ namespace RubrikSecurityCloud.Types
                 { "assignCloudAccountToCluster", "AssignCloudAccountToClusterReply"},
                 { "assignCloudDirectCopySchedule", "AssignCloudDirectCopyScheduleReply"},
                 { "assignMssqlSlaDomainPropertiesAsync", "AssignMssqlSlaDomainPropertiesAsyncReply"},
-                { "downloadAuditLogCsvAsync", "AsyncDownloadReply"},
+                { "downloadFile", "AsyncDownloadReply"},
                 { "downloadReportCsvAsync", "AsyncDownloadReply"},
                 { "downloadReportPdfAsync", "AsyncDownloadReply"},
                 { "sendScheduledReportAsync", "AsyncDownloadReply"},
+                { "forceDeleteCloudAccount", "AsyncJobStatus"},
+                { "gcpNativeExportBigQueryDataset", "AsyncJobStatus"},
+                { "gcpNativeExportCloudSqlInstance", "AsyncJobStatus"},
                 { "gcpNativeExportDisk", "AsyncJobStatus"},
                 { "gcpNativeExportGceInstance", "AsyncJobStatus"},
+                { "gcpNativeRestoreBigQueryDataset", "AsyncJobStatus"},
+                { "gcpNativeRestoreCloudSqlInstance", "AsyncJobStatus"},
                 { "gcpNativeRestoreGceInstance", "AsyncJobStatus"},
                 { "startAwsExocomputeDisableJob", "AsyncJobStatus"},
                 { "startAwsNativeAccountDisableJob", "AsyncJobStatus"},
@@ -58400,6 +64408,7 @@ namespace RubrikSecurityCloud.Types
                 { "startRestoreAwsNativeEc2InstanceSnapshotJob", "AsyncJobStatus"},
                 { "startRestoreAzureNativeVirtualMachineJob", "AsyncJobStatus"},
                 { "uploadDatabaseSnapshotToBlobstore", "AsyncJobStatus"},
+                { "activeDirectoryAsyncRequestStatus", "AsyncRequestStatus"},
                 { "addStorageArrayV1", "AsyncRequestStatus"},
                 { "assignSlaToMongoDbCollection", "AsyncRequestStatus"},
                 { "bulkCreateOnDemandMssqlBackup", "AsyncRequestStatus"},
@@ -58408,6 +64417,7 @@ namespace RubrikSecurityCloud.Types
                 { "bulkTierExistingSnapshots", "AsyncRequestStatus"},
                 { "bulkUpdateSystemConfig", "AsyncRequestStatus"},
                 { "checkCloudComputeConnectivityJobProgress", "AsyncRequestStatus"},
+                { "configureLogExport", "AsyncRequestStatus"},
                 { "configureSapHanaRestore", "AsyncRequestStatus"},
                 { "createActiveDirectoryDownloadFilesJob", "AsyncRequestStatus"},
                 { "createActiveDirectoryLiveMount", "AsyncRequestStatus"},
@@ -58426,7 +64436,6 @@ namespace RubrikSecurityCloud.Types
                 { "createNutanixCluster", "AsyncRequestStatus"},
                 { "createOnDemandDb2Backup", "AsyncRequestStatus"},
                 { "createOnDemandExchangeBackup", "AsyncRequestStatus"},
-                { "createOnDemandMongoDatabaseBackup", "AsyncRequestStatus"},
                 { "createOnDemandMongoDatabaseBackupV2", "AsyncRequestStatus"},
                 { "createOnDemandMssqlBackup", "AsyncRequestStatus"},
                 { "createOnDemandMysqldbInstanceSnapshot", "AsyncRequestStatus"},
@@ -58634,13 +64643,17 @@ namespace RubrikSecurityCloud.Types
                 { "ldapAuthorizedPrincipalConnection", "AuthorizedPrincipalConnection"},
                 { "awsArtifactsToDelete", "AwsArtifactsToDelete"},
                 { "eligibleAccountsForMigrationToAwsOrg", "AwsCloudAccountConnection"},
+                { "AwsCloudAccountListKMSKeys", "AwsCloudAccountListKMSKeysResponse"},
                 { "awsCloudAccountListSecurityGroups", "AwsCloudAccountListSecurityGroupsResponse"},
                 { "awsCloudAccountListSubnets", "AwsCloudAccountListSubnetsResponse"},
                 { "awsCloudAccountListVpcs", "AwsCloudAccountListVpcResponse"},
                 { "awsCloudAccountWithFeatures", "AwsCloudAccountWithFeatures"},
                 { "awsCloudAccountsMigrateInitiate", "AwsCloudAccountsMigrateInitiateReply"},
+                { "getAwsCustomerOrg", "AwsCustomerOrgReply"},
+                { "allAWSOrgsForCloudType", "AwsCustomerOrgsReply"},
                 { "awsExocomputeClusterConnect", "AwsExocomputeClusterConnectReply"},
                 { "awsExocomputeGetClusterConnectionInfo", "AwsExocomputeGetClusterConnectionInfoReply"},
+                { "awsExocomputeKmsMappingStatus", "AwsExocomputeKmsMappingStatusReply"},
                 { "awsNativeAccount", "AwsNativeAccount"},
                 { "awsNativeAccounts", "AwsNativeAccountConnection"},
                 { "awsNativeDynamoDbTable", "AwsNativeDynamoDbTable"},
@@ -58654,8 +64667,10 @@ namespace RubrikSecurityCloud.Types
                 { "awsNativeRdsInstance", "AwsNativeRdsInstance"},
                 { "awsNativeRdsInstances", "AwsNativeRdsInstanceConnection"},
                 { "awsNativeRdsPointInTimeRestoreWindow", "AwsNativeRdsPointInTimeRestoreWindow"},
+                { "awsNativeRegions", "AwsNativeRegionHierarchyObjectConnection"},
                 { "awsNativeRoot", "AwsNativeRoot"},
                 { "awsNativeS3Bucket", "AwsNativeS3Bucket"},
+                { "awsOrgEnabledFeatures", "AwsOrgEnabledFeaturesReply"},
                 { "awsPermissionDiff", "AwsPermissionDiff"},
                 { "awsRegionDetails", "AwsRegionDetailsReply"},
                 { "awsTrustPolicy", "AwsTrustPolicy"},
@@ -58672,6 +64687,7 @@ namespace RubrikSecurityCloud.Types
                 { "azureCloudAccountTenant", "AzureCloudAccountTenant"},
                 { "azureCloudAccountTenantWithExoConfigs", "AzureCloudAccountTenantWithExoConfigs"},
                 { "azureClusterStorageAccountRedundancy", "AzureClusterStorageAccountRedundancyReply"},
+                { "azureDevOpsCheckIfAuthenticationMechanismValidForOrg", "AzureDevOpsCheckIfAuthenticationMechanismValidForOrgReply"},
                 { "azureDevOpsConnectionStatusSummary", "AzureDevOpsConnectionStatusSummaryReply"},
                 { "azureDevOpsOrganization", "AzureDevOpsOrganization"},
                 { "azureDevOpsOrganizations", "AzureDevOpsOrganizationConnection"},
@@ -58738,6 +64754,7 @@ namespace RubrikSecurityCloud.Types
                 { "startRefreshAwsNativeAccountsJob", "BatchAsyncJobStatus"},
                 { "startRefreshAzureNativeSubscriptionsJob", "BatchAsyncJobStatus"},
                 { "takeSaasOnDemandSnapshot", "BatchAsyncJobStatus"},
+                { "batchRefreshDomains", "BatchAsyncRequestStatus"},
                 { "bulkCreateFusionComputeVmBackup", "BatchAsyncRequestStatus"},
                 { "bulkDeleteNasSystems", "BatchAsyncRequestStatus"},
                 { "createNutanixPrismCentral", "BatchAsyncRequestStatus"},
@@ -58765,6 +64782,7 @@ namespace RubrikSecurityCloud.Types
                 { "azureStorageAccountContainers", "BlobContainerConnection"},
                 { "addInventoryWorkloads", "Boolean"},
                 { "addRoleAssignments", "Boolean"},
+                { "areClusterAlertsPaused", "Boolean"},
                 { "areMultiGeoBackupsEnabled", "Boolean"},
                 { "batchDeassignRoleFromUserGroups", "Boolean"},
                 { "cancelActivitySeries", "Boolean"},
@@ -58777,6 +64795,7 @@ namespace RubrikSecurityCloud.Types
                 { "deleteOrg", "Boolean"},
                 { "deleteRole", "Boolean"},
                 { "deleteServiceAccountsFromAccount", "Boolean"},
+                { "deleteSsoGroupsFromAccount", "Boolean"},
                 { "deleteTotpConfig", "Boolean"},
                 { "deleteTotpConfigs", "Boolean"},
                 { "deleteUsersFromAccount", "Boolean"},
@@ -58784,6 +64803,8 @@ namespace RubrikSecurityCloud.Types
                 { "gcpBulkSetCloudAccountProperties", "Boolean"},
                 { "gcpCloudAccountAddManualAuthProject", "Boolean"},
                 { "gcpSetDefaultServiceAccountJwtConfig", "Boolean"},
+                { "getAdForestTransitionAccountSetting", "Boolean"},
+                { "hasAnyInventoryItems", "Boolean"},
                 { "hasIdpConfigured", "Boolean"},
                 { "inviteSsoGroup", "Boolean"},
                 { "isAppAccessGraphReady", "Boolean"},
@@ -58810,6 +64831,7 @@ namespace RubrikSecurityCloud.Types
                 { "removeInventoryWorkloads", "Boolean"},
                 { "removeLdapIntegration", "Boolean"},
                 { "setAzureCloudAccountCustomerAppCredentials", "Boolean"},
+                { "setFederatedLoginStatus", "Boolean"},
                 { "setIpWhitelistEnabled", "Boolean"},
                 { "setLdapMfaSetting", "Boolean"},
                 { "setMfaSetting", "Boolean"},
@@ -58828,6 +64850,7 @@ namespace RubrikSecurityCloud.Types
                 { "browseMssqlDatabaseSnapshot", "BrowseMssqlDatabaseSnapshotReply"},
                 { "filesetSnapshotFiles", "BrowseResponseListResponse"},
                 { "nutanixBrowseSnapshot", "BrowseResponseListResponse"},
+                { "bulkAddKmipServer", "BulkAddKmipServerReply"},
                 { "bulkAddNasShares", "BulkAddNasSharesReply"},
                 { "bulkCreateFilesetTemplates", "BulkCreateFilesetTemplatesReply"},
                 { "bulkCreateFilesets", "BulkCreateFilesetsReply"},
@@ -58840,6 +64863,7 @@ namespace RubrikSecurityCloud.Types
                 { "bulkRegisterHostAsync", "BulkRegisterHostAsyncReply"},
                 { "bulkRegisterHost", "BulkRegisterHostReply"},
                 { "bulkRegisterSecondaryHosts", "BulkRegisterSecondaryHostsReply"},
+                { "bulkRotateClusterEncryptionKey", "BulkRotateClusterEncryptionKeyReply"},
                 { "bulkUpdateFilesetTemplate", "BulkUpdateFilesetTemplateReply"},
                 { "bulkUpdateHost", "BulkUpdateHostReply"},
                 { "bulkUpdateMssqlAvailabilityGroup", "BulkUpdateMssqlAvailabilityGroupReply"},
@@ -58876,17 +64900,24 @@ namespace RubrikSecurityCloud.Types
                 { "cdmHierarchySnappableNew", "CdmHierarchySnappableNew"},
                 { "cdmInventorySubHierarchyRoot", "CdmInventorySubHierarchyRoot"},
                 { "cdmClusterLocalConfigParams", "CdmLocalConfigParamConnection"},
+                { "allRehydratedLocationsOnCdm", "CdmLocationBasicInfoConnection"},
+                { "fetchedCdmRbacConfigSummaryStats", "CdmRbacConfigSummaryStats"},
+                { "cdmRolesForMigration", "CdmRoleConnection"},
+                { "cdmSSOGroupsForMigration", "CdmSSOGroupConnection"},
                 { "snapshot", "CdmSnapshot"},
                 { "isUpgradeAvailable", "CdmUpgradeAvailabilityReply"},
                 { "isUpgradeRecommended", "CdmUpgradeRecommendationReply"},
                 { "getCdmReleaseDetailsForClusterFromSupportPortal", "CdmUpgradeReleaseDetailsFromSupportPortalReply"},
                 { "getCdmReleaseDetailsForVersionFromSupportPortal", "CdmUpgradeReleaseDetailsFromSupportPortalReply"},
                 { "getCdmReleaseDetailsFromSupportPortal", "CdmUpgradeReleaseDetailsFromSupportPortalReply"},
+                { "cdmUsersForMigration", "CdmUserConnection"},
                 { "allCdpVmsInfos", "CdpVmInfoConnection"},
+                { "certificateAuthoritySettings", "CertificateAuthoritySettingsReply"},
                 { "certificates", "CertificateConnection"},
                 { "certificatesWithKey", "CertificateConnection"},
                 { "clusterCertificates", "CertificateSummaryListResponse"},
                 { "changeVfdOnHost", "ChangeVfdOnHostReply"},
+                { "reportChartData", "ChartDataResult"},
                 { "cloudNativeCheckArchivedSnapshotsLocked", "CheckArchivedSnapshotsLockedReply"},
                 { "awsMarketplaceSubscriptionInfo", "CheckAwsMarketplaceSubscriptionReply"},
                 { "azureMarketplaceTermsInfo", "CheckAzureMarketplaceTermsReply"},
@@ -58971,6 +65002,7 @@ namespace RubrikSecurityCloud.Types
                 { "clusterRoutes", "ClusterRoutesReply"},
                 { "clusterSlaDomains", "ClusterSlaDomainConnection"},
                 { "clusterWebSignedCertificate", "ClusterWebSignedCertificateReply"},
+                { "cnpArchivalGroupsEncryptionDetails", "CnpArchivalGroupEncryptionDetailsConnection"},
                 { "compareAzureAdObjectAttributes", "CompareObjectAttributesResponse"},
                 { "completeAzureAdAppSetup", "CompleteAzureAdAppSetupReply"},
                 { "completeAzureCloudAccountOauth", "CompleteAzureCloudAccountOauthReply"},
@@ -58985,6 +65017,7 @@ namespace RubrikSecurityCloud.Types
                 { "countOfObjectsProtectedBySlas", "CountOfObjectsProtectedBySLAsResult"},
                 { "crawl", "Crawl"},
                 { "crawls", "CrawlConnection"},
+                { "createAgentCloudPolicies", "CreateAgentCloudPoliciesReply"},
                 { "createAutomatedRestoreMysqldbInstance", "CreateAutomatedRestoreMysqldbInstanceReply"},
                 { "createAwsExocomputeConfigs", "CreateAwsExocomputeConfigsReply"},
                 { "createAzureSaasAppAad", "CreateAzureSaasAppAadReply"},
@@ -58992,8 +65025,11 @@ namespace RubrikSecurityCloud.Types
                 { "createCloudNativeApplication", "CreateCloudNativeApplicationReply"},
                 { "createCloudNativeAwsStorageSetting", "CreateCloudNativeAwsStorageSettingReply"},
                 { "createCloudNativeAzureStorageSetting", "CreateCloudNativeAzureStorageSettingReply"},
+                { "createCloudNativeGcpStorageSetting", "CreateCloudNativeGcpStorageSettingReply"},
                 { "createCloudNativeLabelRule", "CreateCloudNativeLabelRuleReply"},
+                { "createCloudNativeRcvAwsStorageSetting", "CreateCloudNativeRcvAwsStorageSettingReply"},
                 { "createCloudNativeRcvAzureStorageSetting", "CreateCloudNativeRcvAzureStorageSettingReply"},
+                { "createCloudNativeRcvGcpStorageSetting", "CreateCloudNativeRcvGcpStorageSettingReply"},
                 { "createCloudNativeTagRule", "CreateCloudNativeTagRuleReply"},
                 { "createCrossAccountRegOauthPayload", "CreateCrossAccountRegOauthPayloadReply"},
                 { "createCustomDataType", "CreateCustomDataTypeReply"},
@@ -59016,6 +65052,7 @@ namespace RubrikSecurityCloud.Types
                 { "manageProtectionForLinkedObjects", "CreateOnDemandJobReply"},
                 { "refreshK8sCluster", "CreateOnDemandJobReply"},
                 { "refreshO365Org", "CreateOnDemandJobReply"},
+                { "restoreActiveDirectoryForest", "CreateOnDemandJobReply"},
                 { "restoreK8sNamespace", "CreateOnDemandJobReply"},
                 { "restoreO365FullTeams", "CreateOnDemandJobReply"},
                 { "restoreO365Mailbox", "CreateOnDemandJobReply"},
@@ -59023,12 +65060,17 @@ namespace RubrikSecurityCloud.Types
                 { "restoreO365TeamsConversations", "CreateOnDemandJobReply"},
                 { "restoreO365TeamsFiles", "CreateOnDemandJobReply"},
                 { "createOnDemandS3TablesIcebergTableBackup", "CreateOnDemandS3TablesIcebergTableBackupReply"},
+                { "createOrGetKmsAzureAppId", "CreateOrGetKmsAzureAppIdReply"},
                 { "createOrg", "CreateOrgReply"},
                 { "createOrgSwitchSession", "CreateOrgSwitchSessionReply"},
+                { "createPasskey", "CreatePasskeyReply"},
+                { "createPolarisReport", "CreatePolarisReportReply"},
                 { "createRcvPrivateEndpointApprovalRequest", "CreateRcvPrivateEndpointApprovalRequestReply"},
                 { "createRecoveryPlanV2", "CreateRecoveryPlanV2Reply"},
                 { "createRecoverySpecs", "CreateRecoverySpecsReply"},
                 { "createViolationRemediation", "CreateRemediationMetadata"},
+                { "createRscTag", "CreateRscTagReply"},
+                { "createS3Bucket", "CreateS3BucketReply"},
                 { "createScheduledReport", "CreateScheduledReportReply"},
                 { "createSecurityPolicy", "CreateSecurityPolicyReply"},
                 { "createServiceAccount", "CreateServiceAccountReply"},
@@ -59040,7 +65082,6 @@ namespace RubrikSecurityCloud.Types
                 { "createVrm", "CreateVrmReply"},
                 { "createVsphereAdvancedTag", "CreateVsphereAdvancedTagReply"},
                 { "createVsphereVcenter", "CreateVsphereVcenterReply"},
-                { "createWebhook", "CreateWebhookReply"},
                 { "createWebhookV2", "CreateWebhookV2Reply"},
                 { "allCrossAccountClusters", "CrossAccountClusterConnection"},
                 { "crossAccountPairs", "CrossAccountPairInfoConnection"},
@@ -59050,12 +65091,16 @@ namespace RubrikSecurityCloud.Types
                 { "certificateSigningRequest", "Csr"},
                 { "generateCsr", "Csr"},
                 { "certificateSigningRequests", "CsrConnection"},
+                { "csrKeyConfig", "CsrKeyConfig"},
                 { "customReports", "CustomReportInfoConnection"},
                 { "customTprPolicies", "CustomTprPolicyConnection"},
                 { "userFile", "CustomerFacingFile"},
+                { "customerRcvZonesDetailsList", "CustomerRcvZonesDetails"},
                 { "dailyViolationsSummary", "DailyViolationsSummary"},
                 { "dataAccessStats", "DataAccessStatsResponse"},
                 { "dataDiscoveryObjectsCount", "DataDiscoveryObjectsCount"},
+                { "dataLocationsPerKmipServer", "DataLocationsPerKmipServerConnection"},
+                { "dataLocationsPerKmsKeyVault", "DataLocationsPerKmsKeyVaultConnection"},
                 { "dataProtectionCoverageSummary", "DataProtectionCoverageSummary"},
                 { "m365DayToDayModeStats", "DayToDayModeStats"},
                 { "configureDb2Restore", "Db2ConfigureRestoreResponse"},
@@ -59072,13 +65117,16 @@ namespace RubrikSecurityCloud.Types
                 { "databaseLogReportForCluster", "DbLogReportSummaryListReply"},
                 { "deactivateDataType", "DeactivateDataTypeReply"},
                 { "deactivateDocumentAttribute", "DeactivateDocumentAttributeReply"},
+                { "deleteAgentCloudPolicies", "DeleteAgentCloudPoliciesReply"},
                 { "deleteAwsExocomputeConfigs", "DeleteAwsExocomputeConfigsReply"},
                 { "deleteAzureCloudAccountExocomputeConfigurations", "DeleteAzureCloudAccountExocomputeConfigurationsReply"},
                 { "deleteAzureCloudAccount", "DeleteAzureCloudAccountReply"},
                 { "deleteAzureCloudAccountWithoutOauth", "DeleteAzureCloudAccountWithoutOauthReply"},
                 { "deleteCloudDirectCopySchedule", "DeleteCloudDirectCopyScheduleReply"},
                 { "deleteGlobalCertificate", "DeleteGlobalCertificateReply"},
+                { "deleteKmipServer", "DeleteKmipServerReply"},
                 { "deleteManagedVolume", "DeleteManagedVolumeReply"},
+                { "deletePasskey", "DeletePasskeyReply"},
                 { "deleteRecoveryPlansV2", "DeleteRecoveryPlansV2Reply"},
                 { "deleteStorageArrays", "DeleteStorageArraysReply"},
                 { "deleteTerminatedClusterOperationJobData", "DeleteTerminatedClusterOperationJobDataReply"},
@@ -59086,12 +65134,15 @@ namespace RubrikSecurityCloud.Types
                 { "devOpsCloudAccountListCurrentPermissions", "DevOpsCloudAccountListCurrentPermissionsReply"},
                 { "devOpsCloudAccountListLatestPermissions", "DevOpsCloudAccountListLatestPermissionsReply"},
                 { "devOpsObjectStatsSummary", "DevOpsObjectStats"},
+                { "devOpsObjectsWithClosestSnapshot", "DevOpsObjectWithClosestSnapshotConnection"},
                 { "devOpsProtectedObjectCountSummary", "DevOpsProtectedObjectCountSummary"},
+                { "azureDevOpsDevCollabSnapshotsByRepository", "DevOpsSnapshotConnection"},
                 { "diffFmd", "DiffResult"},
                 { "searchFileByPrefix", "DiffResult"},
                 { "disableTarget", "DisableTargetReply"},
                 { "setupDisk", "DiskInfo"},
                 { "dissolveLegalHold", "DissolveLegalHoldReply"},
+                { "doesEmailDomainAllowlistEntryExist", "DoesEmailDomainAllowlistEntryExistReply"},
                 { "downloadAnchorResources", "DownloadAnchorResourcesResponse"},
                 { "downloadAnomalyDetailsCsv", "DownloadAnomalyDetailsCsvReply"},
                 { "downloadApplicationResources", "DownloadApplicationResourcesResponse"},
@@ -59115,6 +65166,9 @@ namespace RubrikSecurityCloud.Types
                 { "downloadThreatHuntV2ResultsCsv", "DownloadThreatHuntV2CsvResponse"},
                 { "downloadTurboThreatHuntCsv", "DownloadTurboThreatHuntResultsCsvResponse"},
                 { "edgeWindowsToolLink", "EdgeWindowsToolLink"},
+                { "editPasskey", "EditPasskeyReply"},
+                { "effectiveGpo", "EffectiveGpoReport"},
+                { "emailDomainAllowlistConfig", "EmailDomainAllowlistEntryConnection"},
                 { "enableAutomaticFmdUpload", "EnableAutomaticFmdUploadReply"},
                 { "enableDisableAppConsistency", "EnableDisableAppConsistencyReply"},
                 { "enableTarget", "EnableTargetReply"},
@@ -59159,9 +65213,12 @@ namespace RubrikSecurityCloud.Types
                 { "filesetSnapshot", "FilesetSnapshotDetail"},
                 { "filesetTemplate", "FilesetTemplate"},
                 { "filesetTemplates", "FilesetTemplateConnection"},
+                { "filesetTemplatesByFids", "FilesetTemplateConnection"},
                 { "finalizeAwsCloudAccountDeletion", "FinalizeAwsCloudAccountDeletionReply"},
                 { "finalizeAwsCloudAccountProtection", "FinalizeAwsCloudAccountProtectionReply"},
                 { "finishArchivalMigration", "FinishArchivalMigrationReply"},
+                { "forceDeleteCloudAccountEligibility", "ForceDeleteCloudAccountEligibilityReply"},
+                { "activeDirectoryForestRestoreStatus", "ForestRestoreJobStatus"},
                 { "fusionComputeCluster", "FusionComputeCluster"},
                 { "fusionComputeClusters", "FusionComputeClusterConnection"},
                 { "fusionComputeDatastore", "FusionComputeDatastore"},
@@ -59182,6 +65239,9 @@ namespace RubrikSecurityCloud.Types
                 { "fusionComputeVirtualMachines", "FusionComputeVirtualMachineConnection"},
                 { "fusionComputeVrm", "FusionComputeVrm"},
                 { "fusionComputeVrms", "FusionComputeVrmConnection"},
+                { "gcpBigQueryDataset", "GcpBigQueryDataset"},
+                { "gcpBigQueryDatasets", "GcpBigQueryDatasetConnection"},
+                { "gcpBigQueryDatasetPointInTimeRecoveryWindow", "GcpBigQueryDatasetPointInTimeRecoveryWindow"},
                 { "gcpCloudAccountAddProjects", "GcpCloudAccountAddProjectsReply"},
                 { "gcpCloudAccountGetProject", "GcpCloudAccountGetProjectResponse"},
                 { "gcpCloudAccountOauthComplete", "GcpCloudAccountOauthCompleteReply"},
@@ -59191,6 +65251,7 @@ namespace RubrikSecurityCloud.Types
                 { "gcpCloudSqlInstances", "GcpCloudSqlInstanceConnection"},
                 { "gcpExocomputeConfigs", "GcpGetExocomputeConfigsReply"},
                 { "gcpGetResourceSetupTemplate", "GcpGetResourceSetupTemplateReply"},
+                { "gcpListAllProjectsForOauth", "GcpListAllProjectsForOauthReply"},
                 { "gcpNativeDisk", "GcpNativeDisk"},
                 { "gcpNativeDisks", "GcpNativeDiskConnection"},
                 { "gcpNativeGceInstance", "GcpNativeGceInstance"},
@@ -59198,7 +65259,9 @@ namespace RubrikSecurityCloud.Types
                 { "gcpNativeProject", "GcpNativeProject"},
                 { "gcpNativeProjects", "GcpNativeProjectConnection"},
                 { "gcpNativeRoot", "GcpNativeRoot"},
+                { "generateAzureDevOpsOnboardingScript", "GenerateAzureDevOpsOnboardingScriptReply"},
                 { "generateCdmTotpSecret", "GenerateCdmTotpSecretReply"},
+                { "awsNativeCidrMappings", "GenerateCidrMappingsReply"},
                 { "generateCloudDirectTaskReport", "GenerateCloudDirectTaskReportReply"},
                 { "generateConfigProtectionRestoreForm", "GenerateConfigProtectionRestoreFormReply"},
                 { "generatePresignedUrlForDownload", "GeneratePresignedUrlForDownloadReply"},
@@ -59209,12 +65272,15 @@ namespace RubrikSecurityCloud.Types
                 { "snapshotOfASnappableConnection", "GenericSnapshotConnection"},
                 { "snapshotOfSnappablesConnection", "GenericSnapshotConnection"},
                 { "accountResourceDependencyGraph", "GetAccountResourceDependencyGraphResponse"},
+                { "adForestRestoreChildJobStatuses", "GetAdForestRestoreChildJobStatusesReply"},
                 { "anomalyResultOpt", "GetAnomalyDetailsReply"},
                 { "applicationResourceCount", "GetApplicationResourceCountResponse"},
                 { "archivalReaderInfo", "GetArchivalReaderInfoResp"},
+                { "getAwsSecretRegionEnabledState", "GetAwsSecretRegionEnabledStateReply"},
                 { "azureExocomputeNetworkSetupTemplate", "GetAzureExocomputeNetworkSetupTemplateReply"},
                 { "azureO365GetAzureHostType", "GetAzureHostTypeResp"},
                 { "azureO365Exocompute", "GetAzureO365ExocomputeResp"},
+                { "brandLogo", "GetBrandLogoReply"},
                 { "cdmAdminUser", "GetCdmUserResponse"},
                 { "certificateInfo", "GetCertificateInfoReply"},
                 { "cloudNativeApplicationSnapshots", "GetCloudNativeApplicationSnapshotsReply"},
@@ -59227,7 +65293,11 @@ namespace RubrikSecurityCloud.Types
                 { "configResourceCount", "GetConfigResourceCountResponse"},
                 { "dashboardSummary", "GetDashboardSummaryReply"},
                 { "dataPreview", "GetDataPreviewReply"},
+                { "ec2InstanceTypesFromAwsByAz", "GetEc2InstanceTypesByAzReply"},
+                { "effectiveSessionTimeouts", "GetEffectiveSessionTimeoutsReply"},
+                { "eventSeriesPermissionInfo", "GetEventSeriesPermissionInfoReply"},
                 { "exotaskImageBundle", "GetExotaskImageBundleReply"},
+                { "gcpExocomputePrivateContainerRegistry", "GetGcpExocomputePrivateContainerRegistryReply"},
                 { "healthCheckErrorReport", "GetHealthCheckErrorReportReply"},
                 { "getHealthMonitorPolicyStatus", "GetHealthMonitorPolicyStatusReply"},
                 { "hitsExposureStats", "GetHitsExposureStatsReply"},
@@ -59241,6 +65311,7 @@ namespace RubrikSecurityCloud.Types
                 { "allLicensedProducts", "GetLicensedProductsInfoReply"},
                 { "globalMfaSetting", "GetMfaSettingReply"},
                 { "mfaSetting", "GetMfaSettingReply"},
+                { "getCloudAccountsMissingPermissions", "GetMissingPermissionsReply"},
                 { "GetMountDetails", "GetMountDetailsReply"},
                 { "nutanixMountsV2", "GetNutanixMountsReply"},
                 { "o365ServiceStatus", "GetO365ServiceStatusResp"},
@@ -59252,6 +65323,7 @@ namespace RubrikSecurityCloud.Types
                 { "passkeyInfo", "GetPasskeyInfoReply"},
                 { "pausedObjects", "GetPausedObjectResConnection"},
                 { "getPendingSlaAssignments", "GetPendingSlaAssignmentsReply"},
+                { "personalAccessToken", "GetPersonalAccessTokenReply"},
                 { "pipelineHealthForTimeRange", "GetPipelineHealthReply"},
                 { "policiesMaxLastEvaluatedAt", "GetPoliciesMaxLastEvaluatedAtType"},
                 { "discoveryTimeline", "GetPoliciesTimelineReply"},
@@ -59265,9 +65337,12 @@ namespace RubrikSecurityCloud.Types
                 { "principalSummary", "GetPrincipalSummaryReply"},
                 { "principalTagStats", "GetPrincipalTagStatsReply"},
                 { "privilegedPrincipalSummaries", "GetPrivilegedPrincipalsSummaryResp"},
+                { "rcvRegions", "GetRCVRegionsReply"},
                 { "queryO365RecoveryAnalysisResult", "GetRecoveryAnalysisResultResp"},
                 { "allRemediationTypes", "GetRemediationTypesType"},
+                { "rscTagById", "GetRscTagByIdReply"},
                 { "s3BucketStateForRecovery", "GetS3BucketStateForRecoveryReply"},
+                { "serviceProviderMetadataFields", "GetSPExplicitReply"},
                 { "scriptsForManualPermissionValidation", "GetScriptsForManualPermissionValidationReply"},
                 { "selfServeRollingUpgrade", "GetSelfServeRollingUpgradeReply"},
                 { "o365UserSelfServiceInfo", "GetSelfServiceInfoForUserResp"},
@@ -59296,12 +65371,15 @@ namespace RubrikSecurityCloud.Types
                 { "globalCertificates", "GlobalCertificateConnection"},
                 { "globalFileSearch", "GlobalFileSearchReply"},
                 { "refreshGlobalManagerConnectivityStatus", "GlobalManagerConnectivity"},
+                { "globalObjectLocations", "GlobalObjectLocationConnection"},
                 { "globalSlaFilterConnection", "GlobalSlaForFilterConnection"},
                 { "createGlobalSla", "GlobalSlaReply"},
                 { "updateGlobalSla", "GlobalSlaReply"},
                 { "globalSlaStatuses", "GlobalSlaStatusConnection"},
                 { "glueIcebergInventoryStats", "GlueIcebergInventoryStatsReply"},
                 { "glueIcebergTable", "GlueIcebergTable"},
+                { "gpoAlertDetails", "GpoAlertDetailsReply"},
+                { "gpoSettingsChangeData", "GpoSettingsChangeDataRes"},
                 { "groupsInCurrentAndDescendantOrganization", "GroupConnection"},
                 { "getGroupCountByCdmClusterStatus", "GroupCountListWithTotal"},
                 { "guestCredentials", "GuestCredentialDetailListResponse"},
@@ -59361,6 +65439,7 @@ namespace RubrikSecurityCloud.Types
                 { "isCloudClusterDiskUpgradeAvailable", "IsCloudClusterDiskUpgradeAvailableReply"},
                 { "checkCloudNativeLabelRuleNameUniqueness", "IsCloudNativeTagRuleNameUniqueReply"},
                 { "checkCloudNativeTagRuleNameUniqueness", "IsCloudNativeTagRuleNameUniqueReply"},
+                { "isEmailAllowedByDomainAllowlist", "IsEmailAllowedByDomainAllowlistReply"},
                 { "isValidCloudNativeApplicationName", "IsValidCloudNativeApplicationNameResponse"},
                 { "isAwsNativeEbsVolumeSnapshotRestorable", "IsVolumeSnapshotRestorableReply"},
                 { "issue", "Issue"},
@@ -59378,6 +65457,8 @@ namespace RubrikSecurityCloud.Types
                 { "addK8sProtectionSet", "K8sProtectionSetSummary"},
                 { "k8sSnapshotInfo", "K8sSnapshotInfo"},
                 { "k8sProtectionSetSnapshots", "K8sSnapshotSummaryListResponse"},
+                { "kmsInstances", "KmsInstanceConnection"},
+                { "verifyKmsName", "KmsNameVerification"},
                 { "knowledgeBaseArticle", "KnowledgeBaseArticle"},
                 { "mysqlInstanceLiveMounts", "KosmosWorkloadLiveMountConnection"},
                 { "postgresDbClusterLiveMounts", "KosmosWorkloadLiveMountConnection"},
@@ -59399,9 +65480,9 @@ namespace RubrikSecurityCloud.Types
                 { "linuxRbsBulkInstall", "LinuxRbsBulkInstallReply"},
                 { "listAllUploadRecords", "ListAllUploadRecordsReply"},
                 { "applicationRecoveries", "ListApplicationRecoveriesReply"},
+                { "awsKmsRegions", "ListAwsKmsRegionsReply"},
                 { "allSupportCaseAttachments", "ListCaseAttachmentsReply"},
                 { "listCertificateUsagesForCloudAccount", "ListCertificateUsagesForCloudAccountResp"},
-                { "listCidrsForComputeSetting", "ListCidrsForComputeSettingReply"},
                 { "cloudDirectSiteSettings", "ListCloudDirectSiteSettingsResp"},
                 { "documentTypesDetails", "ListDocumentTypesDetailsReply"},
                 { "allIntegrations", "ListIntegrationsReply"},
@@ -59411,6 +65492,7 @@ namespace RubrikSecurityCloud.Types
                 { "threatFeeds", "ListThreatFeedsResponse"},
                 { "globalLockoutConfig", "LockoutConfig"},
                 { "lockoutConfig", "LockoutConfig"},
+                { "addCertificate", "Long"},
                 { "sessionInactivityTimeoutInSeconds", "Long"},
                 { "lookupAccount", "LookupAccountReply"},
                 { "m365BackupStorageLicenseUsage", "M365BackupStorageLicenseUsage"},
@@ -59475,7 +65557,9 @@ namespace RubrikSecurityCloud.Types
                 { "mysqlDatabases", "MysqldbDatabaseConnection"},
                 { "mysqlInstance", "MysqldbInstance"},
                 { "mysqlInstances", "MysqldbInstanceConnection"},
+                { "listNasAutomigrationTasks", "NasAutomigrationTaskList"},
                 { "nasFileset", "NasFileset"},
+                { "generateNasMigrationReport", "NasMigrationHostDetailConnection"},
                 { "nasNamespace", "NasNamespace"},
                 { "nasNamespaces", "NasNamespaceConnection"},
                 { "nasShare", "NasShare"},
@@ -59492,6 +65576,7 @@ namespace RubrikSecurityCloud.Types
                 { "networkThrottle", "NetworkThrottleSummaryListResponse"},
                 { "nfAnomalyResults", "NfAnomalyResultConnection"},
                 { "nfAnomalyResultsGrouped", "NfAnomalyResultGroupedDataConnection"},
+                { "nodeKeyRotation", "NodeKeyRotationConnection"},
                 { "nodeRemovalCancelPermission", "NodeRemovalCancelPermissionReply"},
                 { "clusterNodes", "NodeStatusListResponse"},
                 { "nodesToRemoveByCount", "NodeToRemoveByCountConnection"},
@@ -59580,6 +65665,19 @@ namespace RubrikSecurityCloud.Types
                 { "o365UserObjects", "O365UserDescendantMetadataConnection"},
                 { "oauthCodesForEdgeReg", "OauthCodesForEdgeRegReply"},
                 { "objectTypeAccessSummary", "ObjectTypeAccessSummaryConnection"},
+                { "oktaApplicationSchemas", "OktaApplicationSchemaConnection"},
+                { "oktaAuthenticators", "OktaAuthenticatorConnection"},
+                { "oktaBehaviorDetections", "OktaBehaviorDetectionConnection"},
+                { "oktaConfigurationRules", "OktaConfigurationRules"},
+                { "oktaConfigurationSettings", "OktaConfigurationSettings"},
+                { "oktaDeviceAssurancePolicyConditions", "OktaDeviceAssurancePolicyConditionConnection"},
+                { "oktaDeviceAssurancePolicies", "OktaDeviceAssurancePolicyConnection"},
+                { "oktaGeneralSecuritySettings", "OktaGeneralSecuritySettingsResp"},
+                { "oktaGroupSchemas", "OktaGroupSchemaConnection"},
+                { "oktaIdentityProviders", "OktaIdentityProviderConnection"},
+                { "oktaIdpRoutingRules", "OktaIdpRoutingRuleConnection"},
+                { "oktaSchemaAttributes", "OktaSchemaAttributeConnection"},
+                { "oktaUserSchemas", "OktaUserSchemaConnection"},
                 { "m365OnboardingModeBackupStats", "OnboardingModeBackupStats"},
                 { "m365OnboardingModeStats", "OnboardingModeStats"},
                 { "oracleAcoParameters", "OracleAcoParameterList"},
@@ -59602,10 +65700,12 @@ namespace RubrikSecurityCloud.Types
                 { "currentOrg", "Org"},
                 { "org", "Org"},
                 { "orgs", "OrgConnection"},
+                { "listAwsOrgChildren", "OrgEntityConnection"},
                 { "orgSecurityPolicy", "OrgSecurityPolicy"},
                 { "orgsForPrincipal", "OrgsForPrincipalReply"},
                 { "overallRansomwareInvestigationSummary", "OverallRansomwareInvestigationSummary"},
                 { "passwordComplexityPolicy", "PasswordComplexityPolicy"},
+                { "patConfigurations", "PatConfigurationsReply"},
                 { "patchDb2Database", "PatchDb2DatabaseReply"},
                 { "patchDb2Instance", "PatchDb2InstanceReply"},
                 { "patchMysqlInstance", "PatchMysqldbInstanceResponse"},
@@ -59615,12 +65715,17 @@ namespace RubrikSecurityCloud.Types
                 { "pauseResumeArchivalUploadJob", "PauseResumeArchivalUploadJobReply"},
                 { "pauseSla", "PauseSlaReply"},
                 { "pauseTarget", "PauseTargetReply"},
+                { "permissionVersionDescriptions", "PermissionVersionDescriptions"},
+                { "personalAccessTokens", "PersonalAccessTokenConnection"},
                 { "phoenixRolloutProgress", "PhoenixRolloutProgress"},
                 { "physicalHost", "PhysicalHost"},
                 { "physicalHosts", "PhysicalHostConnection"},
                 { "pitRestoreMysqlInstance", "PitRestoreMysqldbInstanceResponse"},
                 { "pitRestorePostgreSQLDbCluster", "PitRestorePostgresDbClusterResponse"},
                 { "polarisInventorySubHierarchyRoot", "PolarisInventorySubHierarchyRoot"},
+                { "polarisReportConfig", "PolarisReportConfig"},
+                { "polarisReportSchema", "PolarisReportSchema"},
+                { "polarisReportTableIntrospection", "PolarisReportTableIntrospection"},
                 { "polarisSnapshot", "PolarisSnapshot"},
                 { "policyDetails", "PolicyDetailConnection"},
                 { "policyObj", "PolicyObj"},
@@ -59636,6 +65741,8 @@ namespace RubrikSecurityCloud.Types
                 { "postgreSQLDatabases", "PostgreSQLDatabaseConnection"},
                 { "postgreSQLDbCluster", "PostgreSQLDbCluster"},
                 { "postgreSQLDbClusters", "PostgreSQLDbClusterConnection"},
+                { "powerPlatformApps", "PowerPlatformAppConnection"},
+                { "powerPlatformFlows", "PowerPlatformFlowConnection"},
                 { "startPeriodicUpgradePrechecksOnDemandJob", "PrechecksJobReply"},
                 { "prechecksStatus", "PrechecksStatusReply"},
                 { "prechecksStatusWithNextJobInfo", "PrechecksStatusReply"},
@@ -59653,9 +65760,11 @@ namespace RubrikSecurityCloud.Types
                 { "privateContainerRegistry", "PrivateContainerRegistryReplyType"},
                 { "processedRansomwareInvestigationWorkloadCount", "ProcessedRansomwareInvestigationWorkloadCountReply"},
                 { "productDocumentation", "ProductDocumentation"},
+                { "promoteHostPostForestRestore", "PromoteHostPostForestRestoreReply"},
                 { "protectedObjectsConnection", "ProtectedObjectsConnection"},
                 { "protectionSummaryV2", "ProtectionSummaryV2"},
                 { "provisionCloudDirectCloudVm", "ProvisionCloudDirectCloudVmReply"},
+                { "provisionCloudDirectContainer", "ProvisionCloudDirectContainerReply"},
                 { "pureStorageArrayV1", "PureStorageArrayV1"},
                 { "pureStorageArraysV1", "PureStorageArrayV1Connection"},
                 { "queryPureStorageProtectionGroupSnapshot", "PureStorageProtectionGroupSnapshotSummaryListResponse"},
@@ -59666,6 +65775,7 @@ namespace RubrikSecurityCloud.Types
                 { "putSmbConfiguration", "PutSmbConfigurationReply"},
                 { "quarantineThreatHuntMatches", "QuarantineThreatHuntMatchesReply"},
                 { "queryDatastoreFreespaceThresholds", "QueryDatastoreFreespaceThresholdsReply"},
+                { "readerRcvOwnerEncryptionKey", "QueryRCVReadersOwnerEncryptionKeyReply"},
                 { "datagovSecDesc", "QuerySDDLReply"},
                 { "pureStorageProtectionGroupQuiesceCandidates", "QuiesceCandidateListResponse"},
                 { "ransomwareInvestigationAnalysisSummary", "RansomwareInvestigationAnalysisSummaryReply"},
@@ -59678,6 +65788,7 @@ namespace RubrikSecurityCloud.Types
                 { "rcsArchivalLocationsConsumptionStats", "RcsAzureArchivalLocationsConsumptionStatsOutput"},
                 { "rcvAccountEntitlement", "RcvAccountEntitlement"},
                 { "rcvAzureBliMigrationDetails", "RcvBliMigrationDetailsConnection"},
+                { "clusterRcvLocations", "RcvLocationBasicInfoConnection"},
                 { "rdsInstanceDetailsFromAws", "RdsInstanceDetailsFromAws"},
                 { "awsNativeRdsExportDefaults", "RdsInstanceExportDefaults"},
                 { "integration", "ReadIntegrationReply"},
@@ -59692,6 +65803,7 @@ namespace RubrikSecurityCloud.Types
                 { "recoverySpecs", "RecoverySpecsReply"},
                 { "refreshCloudNativeApplication", "RefreshCloudNativeApplicationReply"},
                 { "refreshDevOpsOrganizations", "RefreshDevOpsOrganizationsReply"},
+                { "refreshHarmfulLifecyclePolicies", "RefreshHarmfulLifecyclePoliciesReply"},
                 { "refreshHost", "RefreshHostReply"},
                 { "refreshNasSystems", "RefreshNasSystemsReply"},
                 { "refreshStorageArrays", "RefreshStorageArraysReply"},
@@ -59700,6 +65812,9 @@ namespace RubrikSecurityCloud.Types
                 { "registerAwsFeatureArtifacts", "RegisterAwsFeatureArtifactsReply"},
                 { "registerCloudCluster", "RegisterCloudClusterReply"},
                 { "registerNasSystem", "RegisterNasSystemReply"},
+                { "rekeyArchivalLocationMasterKeyWithAwsKmsKey", "RekeyArchivalLocationReply"},
+                { "rekeyArchivalLocationMasterKeyWithAzureKeyVaultKey", "RekeyArchivalLocationReply"},
+                { "removeAgentCloudPolicyPacks", "RemoveAgentCloudPolicyPacksReply"},
                 { "removedNodeDetails", "RemoveNodeDetailsReply"},
                 { "removeNodeForReplacement", "RemoveNodeForReplacementReply"},
                 { "removeUploadRecord", "RemoveUploadRecordReply"},
@@ -59711,6 +65826,7 @@ namespace RubrikSecurityCloud.Types
                 { "replicationNetworkThrottleBypass", "ReplicationTargetThrottleBypassSummaryListResponse"},
                 { "clusterReportMigrationStatus", "ReportMigrationStatusConnection"},
                 { "reportObjects", "ReportObjectConnection"},
+                { "reportSchema", "ReportSchema"},
                 { "clusterReportMigrationCount", "ReportsMigrationCount"},
                 { "requestPersistentExocluster", "RequestPersistentExoclusterReply"},
                 { "requestPureStorageProtectionGroupForceFullSnapshot", "RequestPureStorageProtectionGroupForceFullSnapshotReply"},
@@ -59745,6 +65861,7 @@ namespace RubrikSecurityCloud.Types
                 { "upgradeIoFilter", "RequestSuccess"},
                 { "vsphereVmRegisterAgent", "RequestSuccess"},
                 { "vsphereVmRegisterAgentWithOrg", "RequestSuccess"},
+                { "resetPasskeys", "ResetPasskeysReply"},
                 { "resetTypeOfRemovalJob", "ResetTypeOfRemovalJob"},
                 { "azureResourceGroups", "ResourceGroupConnection"},
                 { "addVlan", "ResponseSuccess"},
@@ -59782,11 +65899,17 @@ namespace RubrikSecurityCloud.Types
                 { "roleTemplates", "RoleTemplateConnection"},
                 { "rotateServiceAccountSecret", "RotateServiceAccountSecretReply"},
                 { "reportData", "RowConnection"},
+                { "reportTableData", "RowConnection"},
                 { "rscPermsToCdmInfo", "RscPermsToCdmInfoOut"},
+                { "rscTags", "RscTagConnection"},
+                { "rscTagUniqueness", "RscTagUniquenessReply"},
                 { "rscpUpgradeStatus", "RscpUpgradeStatus"},
+                { "runActiveDirectoryForestRestoreFailedHealthChecks", "RunActiveDirectoryForestRestoreFailedHealthChecksReply"},
+                { "runCertificateRotationPrechecks", "RunCertificateRotationPrechecksReply"},
                 { "runCustomAnalyzer", "RunCustomAnalyzerReply"},
                 { "rvcDeploymentToolLink", "RvcDeploymentToolLink"},
                 { "s3TablesIcebergInventoryStats", "S3TablesIcebergInventoryStatsReply"},
+                { "s3TablesIcebergTable", "S3TablesIcebergTable"},
                 { "saasAppOrganizations", "SaasAppsOrganizationConnection"},
                 { "saasWorkloadMetadataTypes", "SaasWorkloadMetadataTypesReply"},
                 { "salesforceObjects", "SalesforceObjectConnection"},
@@ -59813,6 +65936,7 @@ namespace RubrikSecurityCloud.Types
                 { "sensitiveFileDetails", "SensitiveFileDetailsReply"},
                 { "serviceAccounts", "ServiceAccountConnection"},
                 { "setAnalyzerRisks", "SetAnalyzerRisksReply"},
+                { "setBrandLogo", "SetBrandLogoReply"},
                 { "setCephSettings", "SetCephSettingsReply"},
                 { "setCloudDirectGlobalSmbSettings", "SetCloudDirectGlobalSmbSettingsReply"},
                 { "setClusterKmsKeyId", "SetClusterKmsKeyIdReply"},
@@ -59820,6 +65944,7 @@ namespace RubrikSecurityCloud.Types
                 { "setDatastoreFreespaceThresholds", "SetDatastoreFreespaceThresholdsReply"},
                 { "setHostRbsNetworkLimit", "SetHostRbsNetworkLimitReply"},
                 { "setMissingClusterStatus", "SetMissingClusterStatusReply"},
+                { "setPasskeyConfig", "SetPasskeyConfigReply"},
                 { "setSelfServeRollingUpgrade", "SetSelfServeRollingUpgradeReply"},
                 { "setUpgradeType", "SetUpgradeTypeReply"},
                 { "setUserSessionManagementConfig", "SetUserSessionManagementConfigReply"},
@@ -59855,6 +65980,7 @@ namespace RubrikSecurityCloud.Types
                 { "sonarReportRow", "SonarReportRowConnection"},
                 { "ssmDocumentForEc2", "SsmDocumentForEc2Reply"},
                 { "ssoGroupAlreadyExists", "SsoGroupAlreadyExistsReply"},
+                { "startActiveDirectorySnapshotComparison", "StartActiveDirectorySnapshotComparisonReply"},
                 { "startAzureAdAppSetup", "StartAzureAdAppSetupReply"},
                 { "startAzureAdAppUpdate", "StartAzureAdAppUpdateReply"},
                 { "startAzureCloudAccountOauth", "StartAzureCloudAccountOauthReply"},
@@ -59873,7 +65999,7 @@ namespace RubrikSecurityCloud.Types
                 { "startThreatHunt", "StartThreatHuntReply"},
                 { "startThreatHuntV2", "StartThreatHuntV2Reply"},
                 { "startTurboThreatHunt", "StartTurboThreatHuntReply"},
-                { "stopJobInstance", "StopJobInstanceReply"},
+                { "cancelActiveDirectoryForestRestore", "StopJobInstanceReply"},
                 { "azureStorageAccounts", "StorageAccountConnection"},
                 { "accountId", "String"},
                 { "addPolicyObjects", "String"},
@@ -59886,6 +66012,8 @@ namespace RubrikSecurityCloud.Types
                 { "externalDeploymentName", "String"},
                 { "gcpGetDefaultCredentialsServiceAccount", "String"},
                 { "o365TeamConversationsFolderID", "String"},
+                { "rcvCustomerSpecificString", "String"},
+                { "syncRotateClusterEncryptionKey", "String"},
                 { "updateLdapIntegration", "String"},
                 { "updateWhitelistedAnalyzers", "String"},
                 { "azureSubnets", "SubnetConnection"},
@@ -59899,6 +66027,7 @@ namespace RubrikSecurityCloud.Types
                 { "supportedAzureAdRegions", "SupportedAzureAdRegions"},
                 { "syslogExportRules", "SyslogExportRuleSummaryListResponse"},
                 { "tableFilters", "TableFilters"},
+                { "taggedObjectsByTagId", "TaggedObjectConnection"},
                 { "takeOnDemandSnapshot", "TakeOnDemandSnapshotReply"},
                 { "takeOnDemandSnapshotSync", "TakeOnDemandSnapshotSyncReply"},
                 { "createAwsReaderTarget", "Target"},
@@ -59912,6 +66041,8 @@ namespace RubrikSecurityCloud.Types
                 { "createNfsTarget", "Target"},
                 { "createRcsReaderTarget", "Target"},
                 { "createRcsTarget", "Target"},
+                { "createRcvAwsReaderTarget", "Target"},
+                { "createRcvGcpReaderTarget", "Target"},
                 { "createS3CompatibleReaderTarget", "Target"},
                 { "createS3CompatibleTarget", "Target"},
                 { "createTapeReaderTarget", "Target"},
@@ -59922,6 +66053,7 @@ namespace RubrikSecurityCloud.Types
                 { "updateGcpTarget", "Target"},
                 { "updateGlacierTarget", "Target"},
                 { "updateNfsTarget", "Target"},
+                { "updateRcvAzureChildCnpLocation", "Target"},
                 { "updateRcvTarget", "Target"},
                 { "updateS3CompatibleTarget", "Target"},
                 { "updateTapeTarget", "Target"},
@@ -59942,7 +66074,6 @@ namespace RubrikSecurityCloud.Types
                 { "terminateArchivalMigration", "TerminateArchivalMigrationReply"},
                 { "testExistingWebhook", "TestExistingWebhookReply"},
                 { "testSyslogExportRule", "TestSyslogExportRuleReply"},
-                { "testWebhook", "TestWebhookReply"},
                 { "threatAnalyticsEnablement", "ThreatAnalyticsEnablement"},
                 { "threatHuntDetail", "ThreatHunt"},
                 { "cloudDirectClusterLambdaConfig", "ThreatHuntCloudDirectClusterConnection"},
@@ -59976,10 +66107,14 @@ namespace RubrikSecurityCloud.Types
                 { "mutateRole", "UUID"},
                 { "workloadForeverId", "UUID"},
                 { "unassignCloudDirectCopySchedule", "UnassignCloudDirectCopyScheduleReply"},
+                { "unifiedActiveDirectoryDomain", "UnifiedActiveDirectoryDomain"},
+                { "unifiedActiveDirectoryDomains", "UnifiedActiveDirectoryDomainConnection"},
+                { "unifiedActiveDirectoryForests", "UnifiedActiveDirectoryForestConnection"},
                 { "unmanagedObjects", "UnmanagedObjectDetailConnection"},
                 { "unmapAzureCloudAccountExocomputeSubscription", "UnmapAzureCloudAccountExocomputeSubscriptionReply"},
                 { "unmapCloudAccountExocomputeAccount", "UnmapCloudAccountExocomputeAccountReply"},
                 { "unifiedUnregisteredDomainControllers", "UnregisteredDomainControllerWithDomainConnection"},
+                { "updateAgentCloudPolicies", "UpdateAgentCloudPoliciesReply"},
                 { "updateAgentDeploymentSettingInBatchNew", "UpdateAgentDeploymentSettingInBatchNewReply"},
                 { "updateAgentDeploymentSettingInBatch", "UpdateAgentDeploymentSettingInBatchReply"},
                 { "updateAutoEnablePolicyClusterConfig", "UpdateAutoEnablePolicyClusterConfigReply"},
@@ -59997,8 +66132,11 @@ namespace RubrikSecurityCloud.Types
                 { "updateCloudNativeAwsStorageSetting", "UpdateCloudNativeAwsStorageSettingReply"},
                 { "updateCloudNativeAzureStorageSetting", "UpdateCloudNativeAzureStorageSettingReply"},
                 { "updateCloudNativeCustomerSettings", "UpdateCloudNativeCustomerSettingsReply"},
+                { "updateCloudNativeGcpStorageSetting", "UpdateCloudNativeGcpStorageSettingReply"},
                 { "updateCloudNativeIndexingStatus", "UpdateCloudNativeIndexingStatusReply"},
+                { "updateCloudNativeRcvAwsStorageSetting", "UpdateCloudNativeRcvAwsStorageSettingReply"},
                 { "updateCloudNativeRcvAzureStorageSetting", "UpdateCloudNativeRcvAzureStorageSettingReply"},
+                { "updateCloudNativeRcvGcpStorageSetting", "UpdateCloudNativeRcvGcpStorageSettingReply"},
                 { "updateClusterDefaultAddress", "UpdateClusterDefaultAddressReply"},
                 { "updateClusterPauseStatus", "UpdateClusterPauseStatusReply"},
                 { "updateClusterSettings", "UpdateClusterSettingsReply"},
@@ -60021,9 +66159,10 @@ namespace RubrikSecurityCloud.Types
                 { "updateHypervVirtualMachineSnapshotMount", "UpdateHypervVirtualMachineSnapshotMountReply"},
                 { "updateImageClassificationConfig", "UpdateImageClassificationConfigReply"},
                 { "updateInsightState", "UpdateInsightStateReply"},
+                { "updateKmipServer", "UpdateKmipServerReply"},
                 { "updateLockoutConfig", "UpdateLockoutConfigReply"},
-                { "updateManagedIdentities", "UpdateManagedIdentitiesReply"},
                 { "updateManagedVolume", "UpdateManagedVolumeReply"},
+                { "updateManualKmsMapping", "UpdateManualKmsMappingReply"},
                 { "mssqlDefaultProperties", "UpdateMssqlDefaultPropertiesReply"},
                 { "updateMssqlDefaultProperties", "UpdateMssqlDefaultPropertiesReply"},
                 { "updateMssqlLogShippingConfiguration", "UpdateMssqlLogShippingConfigurationReply"},
@@ -60062,6 +66201,7 @@ namespace RubrikSecurityCloud.Types
                 { "upgradeAzureCloudAccountPermissionsWithoutOauth", "UpgradeAzureCloudAccountPermissionsWithoutOauthReply"},
                 { "upgradeAzureCloudAccount", "UpgradeAzureCloudAccountReply"},
                 { "upgradeAzureDevOpsCloudAccount", "UpgradeAzureDevOpsCloudAccountReply"},
+                { "upgradeAzureDevOpsCloudAccountWithoutOauth", "UpgradeAzureDevOpsCloudAccountWithoutOauthReply"},
                 { "upgradeGcpCloudAccountPermissionsWithoutOauth", "UpgradeGcpCloudAccountPermissionsWithoutOauthReply"},
                 { "upgradePathEligibility", "UpgradePathEligibilityReply"},
                 { "upgradeSlas", "UpgradeSlasReply"},
@@ -60076,6 +66216,7 @@ namespace RubrikSecurityCloud.Types
                 { "usersInCurrentAndDescendantOrganization", "UserConnection"},
                 { "getDownloadUrl", "UserDownloadUrl"},
                 { "currentUserLoginContext", "UserLoginContext"},
+                { "setUserSetting", "UserSetting"},
                 { "userSettings", "UserSettings"},
                 { "bulkUpdateExchangeDag", "V1BulkUpdateExchangeDagResponse"},
                 { "allMssqlDatabaseRestoreFiles", "V1MssqlGetRestoreFilesV1Response"},
@@ -60083,23 +66224,31 @@ namespace RubrikSecurityCloud.Types
                 { "allValidReplicationTargets", "ValidReplicationTargetConnection"},
                 { "validateAdForestTransition", "ValidateAdForestTransition"},
                 { "validateAndCreateAwsCloudAccount", "ValidateAndCreateAwsCloudAccountReply"},
+                { "validateAndCreateAwsOrganization", "ValidateAndCreateAwsOrganizationReply"},
                 { "validateAndInitiateAwsOutpostAccount", "ValidateAndInitiateAwsOutpostAccountReply"},
                 { "validateAndSaveCustomerKmsInfo", "ValidateAndSaveCustomerKmsInfoReply"},
                 { "validateAwsNativeDynamoDbTableNameForRecovery", "ValidateAwsNativeDynamoDbTableNameForRecoveryReply"},
                 { "validateAwsNativeRdsClusterNameForExport", "ValidateAwsNativeRdsClusterNameForExportReply"},
                 { "validateAwsNativeRdsInstanceNameForExport", "ValidateAwsNativeRdsInstanceNameForExportReply"},
+                { "validateAzureDevOpsProjectName", "ValidateAzureDevOpsProjectNameReply"},
+                { "validateAzureDevOpsRepositoryName", "ValidateAzureDevOpsRepositoryNameReply"},
                 { "validateAzureNativeSqlDatabaseDbNameForExport", "ValidateAzureNativeSqlDatabaseDbNameForExportReply"},
                 { "validateAzureNativeSqlManagedInstanceDbNameForExport", "ValidateAzureNativeSqlManagedInstanceDbNameForExportReply"},
                 { "validateAzureCloudAccountExocomputeConfigurations", "ValidateAzureSubnetsForCloudAccountExocomputeReply"},
                 { "validateBulkThreatHunt", "ValidateBulkThreatHuntResponse"},
+                { "validateCertificate", "ValidateCertificateReply"},
                 { "isCloudNativeFileRecoveryFeasible", "ValidateCloudNativeFileRecoveryFeasibilityReply"},
                 { "validateIocEntry", "ValidateEntryReply"},
+                { "validateGcpPcrServiceAccount", "ValidateGcpPcrServiceAccountReply"},
+                { "validateGitHubRepositoryName", "ValidateGitHubRepositoryNameReply"},
+                { "validateKmsConnection", "ValidateKmsConnectionReply"},
                 { "validateOracleAcoFile", "ValidateOracleAcoFileReply"},
                 { "validateOrgName", "ValidateOrgNameReply"},
                 { "validateOutpostAccountNetwork", "ValidateOutpostAccountNetworkReply"},
                 { "validateRdsExportExocomputePort", "ValidateRdsExportExocomputePortReply"},
                 { "validateRoleName", "ValidateRoleNameReply"},
                 { "validateScriptOutputForManualPermissionValidation", "ValidateScriptOutputForManualPermissionValidationReply"},
+                { "awsNativeValidateVpcForRecovery", "ValidateVpcForRecoveryReply"},
                 { "cloudClusterRecoveryValidation", "ValidationRecoveryReply"},
                 { "validateCreateAwsClusterInput", "ValidationReply"},
                 { "validateCreateAzureClusterInput", "ValidationReply"},
@@ -60122,12 +66271,18 @@ namespace RubrikSecurityCloud.Types
                 { "vmwareRecoverableRanges", "VmwareRecoverableRangeListResponse"},
                 { "azureVNets", "VnetConnection"},
                 { "addAzureDevOpsCloudAccount", "Void"},
+                { "addAzureDevOpsCloudAccountWithoutOauth", "Void"},
                 { "addCloudDirectGenericS3TenantCredentials", "Void"},
+                { "addEmailDomainAllowlistEntries", "Void"},
                 { "addGitHubCloudAccount", "Void"},
                 { "addIpWhitelistEntries", "Void"},
                 { "airGapStatus", "Void"},
                 { "approveTprRequest", "Void"},
+                { "assignObjectsToTag", "Void"},
+                { "assignObjectsToTags", "Void"},
                 { "assignVmName", "Void"},
+                { "awsTriggerCftStatusPolling", "Void"},
+                { "azureSetRubrikCustomerAppForAzureDevops", "Void"},
                 { "azureUpdateTenantForSubscription", "Void"},
                 { "batchQuarantineOperations", "Void"},
                 { "bulkDeleteNasShares", "Void"},
@@ -60148,8 +66303,14 @@ namespace RubrikSecurityCloud.Types
                 { "createEventDigestBatch", "Void"},
                 { "createRecoveryScheduleV2", "Void"},
                 { "createReplicationPair", "Void"},
+                { "deactivateOthersPat", "Void"},
+                { "deactivateOwnPat", "Void"},
                 { "deleteAllOracleDatabaseSnapshots", "Void"},
+                { "deleteAwsDataCenterKeyBasedCloudAccount", "Void"},
+                { "deleteAzureDataCenterCloudAccount", "Void"},
                 { "deleteAzureDevOpsCloudAccount", "Void"},
+                { "deleteAzureDevOpsCloudAccountWithoutOauth", "Void"},
+                { "deleteBrandLogo", "Void"},
                 { "deleteCephSetting", "Void"},
                 { "deleteCloudDirectGenericS3TenantCredential", "Void"},
                 { "deleteCloudDirectKerberosCredential", "Void"},
@@ -60168,9 +66329,11 @@ namespace RubrikSecurityCloud.Types
                 { "deleteIntegrations", "Void"},
                 { "deleteIntelFeed", "Void"},
                 { "deleteIpWhitelistEntries", "Void"},
+                { "deleteKmsInstance", "Void"},
                 { "deleteMvcProfiles", "Void"},
                 { "deleteRecoveryScheduleV2", "Void"},
                 { "deleteReplicationPair", "Void"},
+                { "deleteRscTag", "Void"},
                 { "deleteScheduledReport", "Void"},
                 { "deleteSecurityPolicy", "Void"},
                 { "deleteSmbDomain", "Void"},
@@ -60179,14 +66342,17 @@ namespace RubrikSecurityCloud.Types
                 { "deleteTarget", "Void"},
                 { "deleteTargetMapping", "Void"},
                 { "deleteTprPolicy", "Void"},
-                { "deleteWebhook", "Void"},
+                { "deleteUserDevice", "Void"},
                 { "deleteWebhookV2", "Void"},
                 { "denyTprRequests", "Void"},
                 { "deregisterPrivateContainerRegistry", "Void"},
+                { "disableEmailDomainAllowlist", "Void"},
                 { "disableSupportUserAccess", "Void"},
                 { "disableTprOrg", "Void"},
                 { "disconnectAwsExocomputeCluster", "Void"},
                 { "disconnectExocomputeCluster", "Void"},
+                { "editUserDevice", "Void"},
+                { "enableEmailDomainAllowlist", "Void"},
                 { "enableIntegration", "Void"},
                 { "enableSupportUserAccess", "Void"},
                 { "enableThreatMonitoring", "Void"},
@@ -60206,16 +66372,21 @@ namespace RubrikSecurityCloud.Types
                 { "modifyEventDigestBatch", "Void"},
                 { "modifyIdentityProvider", "Void"},
                 { "patchFusionComputeVm", "Void"},
+                { "pauseClusterAlerts", "Void"},
+                { "preprocessArchivalEnablement", "Void"},
                 { "promoteReaderTarget", "Void"},
                 { "refreshReaderTarget", "Void"},
                 { "registerProductInterest", "Void"},
                 { "releasePersistentExoclusters", "Void"},
+                { "removeEmailDomainAllowlistEntries", "Void"},
                 { "removePrivateEndpointConnection", "Void"},
                 { "resetAllOrgUsersPasswords", "Void"},
                 { "resetUsersPasswordsWithUserIds", "Void"},
                 { "resolveAnomaly", "Void"},
                 { "resumeRecovery", "Void"},
                 { "revokeAllOrgRoles", "Void"},
+                { "scheduleBulkCertRotation", "Void"},
+                { "setAdForestTransitionAccountSetting", "Void"},
                 { "setBundleApprovalStatus", "Void"},
                 { "setCloudDirectNamespaceOverride", "Void"},
                 { "setCloudDirectShareExclusions", "Void"},
@@ -60226,23 +66397,33 @@ namespace RubrikSecurityCloud.Types
                 { "setIpWhitelistSetting", "Void"},
                 { "setIsIdentitySecurityRoleAssignmentComplete", "Void"},
                 { "setObjectBackupWindows", "Void"},
+                { "setObjectsTagsAssignment", "Void"},
                 { "setPasswordComplexityPolicy", "Void"},
                 { "setPrivateContainerRegistry", "Void"},
                 { "setSsoCertificate", "Void"},
+                { "setTempServiceProvider", "Void"},
                 { "setupCdmTotp", "Void"},
+                { "startFetchCdmRbacConfigJob", "Void"},
+                { "startMigrateCdmRbacConfigJob", "Void"},
                 { "stopJobInstanceFromEventSeries", "Void"},
                 { "submitTprRequest", "Void"},
                 { "switchProductToOnboardingMode", "Void"},
+                { "triggerRcvGrsCustomFailover", "Void"},
+                { "unassignObjectsFromTag", "Void"},
                 { "uninstallGitHubApp", "Void"},
                 { "unlockUsersByAdmin", "Void"},
                 { "unmapAzurePersistentStorageSubscription", "Void"},
                 { "unmountDisk", "Void"},
+                { "unpauseClusterAlerts", "Void"},
                 { "updateAdGroup", "Void"},
                 { "updateAuthDomainUsersHiddenStatus", "Void"},
                 { "updateAwsCloudAccount", "Void"},
                 { "updateAwsIamPair", "Void"},
+                { "updateAwsKms", "Void"},
                 { "updateAzureDevOpsCloudAccount", "Void"},
+                { "updateAzureKeyVaultKms", "Void"},
                 { "updateBackupTriggerForWorkloads", "Void"},
+                { "updateCertificateAuthoritySettings", "Void"},
                 { "updateCertificateUsagesForCloudAccount", "Void"},
                 { "updateCloudNativeLabelRule", "Void"},
                 { "updateCloudNativeRootThreatMonitoringEnablement", "Void"},
@@ -60250,6 +66431,7 @@ namespace RubrikSecurityCloud.Types
                 { "updateConfiguredGroup", "Void"},
                 { "updateCustomerAppPermissionForAzureSql", "Void"},
                 { "updateCustomIntelFeed", "Void"},
+                { "updateEmailDomainAllowlistEntry", "Void"},
                 { "updateFeed", "Void"},
                 { "updateFusionComputeUnmountTime", "Void"},
                 { "updateGitHubCloudAccount", "Void"},
@@ -60260,8 +66442,13 @@ namespace RubrikSecurityCloud.Types
                 { "updateNasShares", "Void"},
                 { "updateO365AppPermissions", "Void"},
                 { "updateOrgSecurityPolicy", "Void"},
+                { "updatePatConfigurations", "Void"},
+                { "updatePolarisReport", "Void"},
+                { "updateReaderLocationMasterKeyWithAzureKeyVaultKey", "Void"},
+                { "updateReaderLocationMasterKeyWithOwnerLocationKey", "Void"},
                 { "updateRecoveryScheduleV2", "Void"},
                 { "updateReplicationTarget", "Void"},
+                { "updateRscTag", "Void"},
                 { "updateSecurityPolicy", "Void"},
                 { "updateSupportUserAccess", "Void"},
                 { "updateTprConfiguration", "Void"},
@@ -60312,21 +66499,30 @@ namespace RubrikSecurityCloud.Types
                 { "windowsFileset", "WindowsFileset"},
                 { "windowsRbsBulkInstall", "WindowsRbsBulkInstallReply"},
                 { "workloadAnomalies", "WorkloadAnomalyConnection"},
+                { "workloadGroupByAtSpecifiedTime", "WorkloadGroupByReply"},
                 { "isZrsAvailableForLocation", "ZrsAvailabilityReply"},
                 { "allAccountProducts", "[AccountProduct]"},
                 { "allO365AdGroups", "[AdGroup]"},
+                { "allAgentCloudPolicyCategories", "[AgentCloudPolicyCategory]"},
+                { "allAgentCloudPolicyDrafts", "[AgentCloudPolicyDraft]"},
                 { "allAgentDeploymentSettings", "[AgentDeploymentSettingsInfo]"},
+                { "allLocationArchivalLag", "[ArchivalLag]"},
                 { "allArchivalLocationForecasts", "[ArchivalLocationForecast]"},
                 { "archivalStorageUsage", "[ArchivalStorageUsage]"},
                 { "allAuthorizationsForObjects", "[AuthorizedOperations]"},
                 { "allAwsCdmVersions", "[AwsCdmVersion]"},
+                { "allAwsCloudAccountsFeaturesWithExoConfigs", "[AwsCloudAccountFeaturesWithExoConfigs]"},
                 { "allAwsRegions", "[AwsCloudAccountRegion]"},
                 { "allAwsCloudAccountsWithFeatures", "[AwsCloudAccountWithFeatures]"},
                 { "allAwsExocomputeConfigs", "[AwsExocomputeConfig]"},
                 { "allAwsCloudAccountConfigs", "[AwsFeatureConfig]"},
                 { "allAWSLatestPermissionsByPermissionsGroup", "[AwsFeaturePermissions]"},
                 { "allIamPairsByCloudAccountAndLocation", "[AwsIamPairsWithMissingPermission]"},
+                { "allEc2DedicatedHostsByRegionFromAws", "[AwsNativeEc2DedicatedHost]"},
                 { "allEc2InstanceTypesByRegionFromAws", "[AwsNativeEc2InstanceTypeOffering]"},
+                { "allAwsNativeLambdaFunctionsByRegionFromAws", "[AwsNativeLambdaFunctionInfo]"},
+                { "allAwsNativeOutposts", "[AwsNativeOutpost]"},
+                { "allAwsNativeVpcInfoFromSnapshot", "[AwsNativeVpcInfo]"},
                 { "allVpcsByRegionFromAws", "[AwsVpc]"},
                 { "allVpcsFromAws", "[AwsVpc]"},
                 { "allAzureArmTemplatesByFeature", "[AzureArmTemplateByFeature]"},
@@ -60362,6 +66558,7 @@ namespace RubrikSecurityCloud.Types
                 { "allCdmClusterConfigNamespaces", "[CdmConfigNamespace]"},
                 { "allCdmGuestCredentials", "[CdmGuestCredential]"},
                 { "cdmHierarchySnappablesNew", "[CdmHierarchySnappableNew]"},
+                { "cdmRbacMigrationStatuses", "[CdmMigrationStatus]"},
                 { "allCdmOvaDetails", "[CdmOvaDetail]"},
                 { "allRvcLsOvaDetails", "[CdmOvaDetail]"},
                 { "allRvcSsOvaDetails", "[CdmOvaDetail]"},
@@ -60369,11 +66566,13 @@ namespace RubrikSecurityCloud.Types
                 { "allSnapshotsClosestToPointInTime", "[ClosestSnapshotSearchResult]"},
                 { "allCurrentFeaturePermissionsForCloudAccounts", "[CloudAccountFeaturePermission]"},
                 { "allLatestFeaturePermissionsForCloudAccounts", "[CloudAccountFeaturePermission]"},
+                { "gcpCloudAccountGrantedPermissionsGroups", "[CloudAccountFeaturePermission]"},
                 { "cloudAccounts", "[CloudAccountInfo]"},
                 { "allAccountsWithExocomputeMappings", "[CloudAccountWithExocomputeMapping]"},
                 { "allCloudAccounts", "[CloudAccount]"},
                 { "allCloudAccountExocomputeMappings", "[CloudAccountsExocomputeAccountMapping]"},
                 { "allCloudDirectSites", "[CloudDirectSite]"},
+                { "allCloudNativeAccountsForCloudType", "[CloudNativeAccount]"},
                 { "allClusterReplicationTargets", "[ClusterReplicationTarget]"},
                 { "allClusterWebCertsAndIpmis", "[ClusterWebCertAndIpmi]"},
                 { "backupAzureAdDirectory", "[CreateOnDemandJobReply]"},
@@ -60385,6 +66584,7 @@ namespace RubrikSecurityCloud.Types
                 { "exportO365MailboxV2", "[CreateOnDemandJobReply]"},
                 { "restoreO365MailboxV2", "[CreateOnDemandJobReply]"},
                 { "allCustomReports", "[CustomReportInfo]"},
+                { "allComplianceTimeSeries", "[DailyComplianceStats]"},
                 { "allConnectedClusters", "[DataLocationSupportedCluster]"},
                 { "allDbParameterGroupsByRegionFromAws", "[DbParameterGroup]"},
                 { "allDefenderIngestionStatuses", "[DefenderIngestionStatus]"},
@@ -60402,8 +66602,10 @@ namespace RubrikSecurityCloud.Types
                 { "allGcpCloudAccountProjectsByFeature", "[GcpCloudAccountProjectDetail]"},
                 { "allGcpCloudAccountProjectsForOauth", "[GcpCloudAccountProjectForOauth]"},
                 { "allLatestPermissionsByPermissionsGroupGcp", "[GcpFeatureWithPermissionGroups]"},
+                { "allGcpNativeBuckets", "[GcpNativeBucket]"},
                 { "allGcpNativeNetworks", "[GcpNativeNetwork]"},
                 { "allGcpNativeRegions", "[GcpNativeRegion]"},
+                { "allGcpNativeNetworksByCloudAccountId", "[GcpNetwork]"},
                 { "allFeaturePermissionsForGcpCloudAccount", "[GcpPermission]"},
                 { "allSnapshotsByIds", "[GenericSnapshot]"},
                 { "allUserFiles", "[GetCustomerFacingDownloadsReply]"},
@@ -60419,6 +66621,7 @@ namespace RubrikSecurityCloud.Types
                 { "allCurrentOrgIdentityProviders", "[IdentityProvider]"},
                 { "installedVersionList", "[InstalledVersionGroupCount]"},
                 { "allInventoryWorkloads", "[InventoryCard]"},
+                { "keyVersionsForKeyNameInAzureKeyVault", "[KeyVersionInAzureKeyVault]"},
                 { "allKmsEncryptionKeysByRegionFromAws", "[KmsEncryptionKey]"},
                 { "allSecurityFeatureSupportedObjectTypes", "[ManagedObjectType]"},
                 { "allUnmanagedObjectsSupportedTypes", "[ManagedObjectType]"},
@@ -60435,10 +66638,12 @@ namespace RubrikSecurityCloud.Types
                 { "allAuthorizationsForGlobalResource", "[Operation]"},
                 { "allAuthorizationsForObject", "[Operation]"},
                 { "allOptionGroupsByRegionFromAws", "[OptionGroup]"},
+                { "allOverlapsForOrgAdminPermissions", "[OrgRuleOverlap]"},
                 { "allOrgsByIds", "[Org]"},
                 { "allRcvMigrationInfo", "[PerLocationMigrationInfo]"},
                 { "allAwsPermissionPolicies", "[PermissionPolicy]"},
                 { "getPermissions", "[Permission]"},
+                { "allRscReportConfigs", "[PolarisReportConfig]"},
                 { "allSecurityPolicies", "[PolicyResult]"},
                 { "allPolicyRiskSummaries", "[PolicyRiskSummary]"},
                 { "allTopRiskPolicySummaries", "[PolicySummary]"},
@@ -60449,19 +66654,21 @@ namespace RubrikSecurityCloud.Types
                 { "allEffectiveRbacPermissions", "[RbacPermission]"},
                 { "allRcvEntitlementRunways", "[RcvEntitlementRunway]"},
                 { "batchSupportedAwsRdsDatabaseInstanceClasses", "[RdsInstanceClassBatchResult]"},
+                { "replicatedObjects", "[ReplicatedObjectInfo]"},
                 { "allK8sReplicaSnapshotInfos", "[ReplicatedSnapshotInfo]"},
                 { "allReportTemplatesByCategories", "[ReportTemplatesByCategory]"},
                 { "resourceGroups", "[ResourceGroupInfo]"},
                 { "getRolesByIds", "[Role]"},
                 { "allAwsNativeRdsExportS3Buckets", "[S3BucketDetails]"},
                 { "allS3BucketsDetailsFromAws", "[S3BucketDetails]"},
-                { "allSecurityFeaturesStatuses", "[SecurityFeaturesStatusEntry]"},
                 { "allCloudDirectShares", "[ShareExportIdPair]"},
                 { "assignSlasForSnappableHierarchies", "[SlaAssignResult]"},
                 { "slaAuditDetail", "[SlaAuditDetail]"},
                 { "allSlaSummariesByIds", "[SlaDomain]"},
                 { "allClusterGlobalSlas", "[SlaInfo]"},
                 { "allSourceRecoverySpecsV2", "[SourceChildRecoverySpecMapV2]"},
+                { "allActiveDirectoryDcObjectTypes", "[String]"},
+                { "allActiveDirectorySnapshotDiffObjectAttributes", "[String]"},
                 { "allAvailabilityZonesByRegionFromAws", "[String]"},
                 { "allAwsInstanceProfileNames", "[String]"},
                 { "allAzureNativeVirtualMachineSizes", "[String]"},
@@ -60477,6 +66684,7 @@ namespace RubrikSecurityCloud.Types
                 { "allCloudNativeTagValues", "[String]"},
                 { "allDeploymentIpAddresses", "[String]"},
                 { "allEc2KeyPairsByRegionFromAws", "[String]"},
+                { "allGcpNativeCloudSqlInstanceTiers", "[String]"},
                 { "allGcpNativeCompatibleMachineTypes", "[String]"},
                 { "allGcpNativeStoredMachineTypes", "[String]"},
                 { "allGcpNativeStoredMachineTypesInProject", "[String]"},
@@ -60492,6 +66700,8 @@ namespace RubrikSecurityCloud.Types
                 { "allSupportedAwsEksVersions", "[String]"},
                 { "allSupportedAwsRdsDatabaseInstanceClasses", "[String]"},
                 { "deactivatePolicy", "[String]"},
+                { "keyIdsInAwsKms", "[String]"},
+                { "keyNamesInAzureKeyVault", "[String]"},
                 { "objectTagKeys", "[String]"},
                 { "objectTagValues", "[String]"},
                 { "principalDepartments", "[String]"},
@@ -60500,9 +66710,11 @@ namespace RubrikSecurityCloud.Types
                 { "removePolicyObjects", "[String]"},
                 { "allDbSubnetGroupsByRegionFromAws", "[SubnetGroup]"},
                 { "allTargetMappings", "[TargetMapping]"},
+                { "createRcvAwsLocationsFromTemplate", "[Target]"},
                 { "createRcvLocationsFromTemplate", "[Target]"},
                 { "scheduleUpgradeBatchJob", "[UpgradeJobReplyWithUuid]"},
                 { "startUpgradeBatchJob", "[UpgradeJobReplyWithUuid]"},
+                { "allUserDevices", "[UserDevice]"},
                 { "getUserDownloads", "[UserDownload]"},
                 { "allAccountOwners", "[User]"},
                 { "allUsersOnAccount", "[User]"},
@@ -60515,6 +66727,7 @@ namespace RubrikSecurityCloud.Types
                 { "allResourceSpecs", "[WorkloadResourceSpec]"},
                 { "allWorkloadResourceSpecs", "[WorkloadResourceSpec]"},
                 { "allPendingActions", "[pendingAction]"},
+                { "mandatoryTotpGracePeriod", "mandatoryTotpGracePeriod"},
                 { "pendingAction", "pendingAction"},
             };
             if (lookupDict.TryGetValue(rootFieldName, out var returnTypeName))
@@ -60829,6 +67042,7 @@ namespace RubrikSecurityCloud.Types
                     "CurrentUserLoginContext",
                     "DeleteOrg",
                     "DeleteRole",
+                    "DeleteSsoGroups",
                     "DeleteTotpConfig",
                     "DeleteTotpConfigs",
                     "DeleteUsers",
@@ -60849,17 +67063,37 @@ namespace RubrikSecurityCloud.Types
                 {
                     ApiDomainName.ActiveDirectory,
                     new List<string> {
+                    "AcknowledgeForestRestoreFailedHealthChecks",
+                    "AsyncRequestStatus",
+                    "CancelForestRestore",
                     "CreateDownloadFilesJob",
                     "CreateLiveMount",
                     "CreateUnmount",
+                    "DcObjectTypes",
                     "Domain",
                     "DomainController",
                     "DomainControllers",
                     "Domains",
+                    "ForestCleanRecoverySnapshots",
+                    "ForestRestoreStatus",
+                    "Forests",
                     "ModifyLiveMount",
+                    "ObjectDiff",
+                    "RestoreForest",
                     "RestoreForestV2",
                     "RestoreObjects",
+                    "RunForestRestoreFailedHealthChecks",
                     "SearchSnapshots",
+                    "SnapshotComparisonJobSummary",
+                    "SnapshotComparisonJobs",
+                    "SnapshotDiffJobObjects",
+                    "SnapshotDiffObjectAttributes",
+                    "SnapshotSearch",
+                    "StartSnapshotComparison",
+                    "UnifiedDomain",
+                    "UnifiedDomainControllers",
+                    "UnifiedDomains",
+                    "UnifiedForests",
                     }
                 },
                 {
@@ -60871,6 +67105,7 @@ namespace RubrikSecurityCloud.Types
                     "CrowdstrikeCaseSummary",
                     "DownloadUserCsv",
                     "DownloadUserFileCsv",
+                    "GroupByList",
                     "List",
                     "SessionInTimeoutInSeconds",
                     "UserFileTimeline",
@@ -60881,6 +67116,8 @@ namespace RubrikSecurityCloud.Types
                     ApiDomainName.Archival,
                     new List<string> {
                     "ArchivalPerObjectInfo",
+                    "BandwidthStats",
+                    "CnpGroupsEncryptionDetails",
                     "CreateGlacierReaderTarget",
                     "CreateManualTargetMapping",
                     "CreateS3CompatibleReaderTarget",
@@ -60897,13 +67134,16 @@ namespace RubrikSecurityCloud.Types
                     "FinishMigration",
                     "HierarchyObjectRecoveryTarget",
                     "IsTotpMandatoryInTargetVersion",
+                    "LocationEncryptionDetails",
                     "LocationForecastRefreshStatus",
                     "LocationForecasts",
+                    "LocationLag",
                     "LocationsForFailoverGroup",
                     "Migration",
                     "PauseResumeUploadJob",
                     "PauseTarget",
                     "PerObjectInfo",
+                    "PreprocessEnablement",
                     "PromoteReaderTarget",
                     "RcsLocationsConsumptionStats",
                     "ReaderInfo",
@@ -60929,43 +67169,61 @@ namespace RubrikSecurityCloud.Types
                     new List<string> {
                     "AddAuthenticationServerBasedCloudAccount",
                     "AddIamUserBasedCloudAccount",
+                    "AddKms",
+                    "AddKmsWithCloudAccount",
                     "ArtifactsToDelete",
                     "AvailabilityZonesByRegion",
                     "BatchSupportedRdsDatabaseInstanceClasses",
                     "BulkDeleteCloudAccountWithoutCft",
                     "CdmVersions",
                     "CloudAccountConfigs",
+                    "CloudAccountListKMSKeys",
                     "CloudAccountListSecurityGroups",
                     "CloudAccountListSubnets",
                     "CloudAccountListVpcs",
                     "CloudAccountWithFeatures",
+                    "CloudAccountsFeaturesWithExoConfigs",
                     "CloudAccountsMigrateInitiate",
                     "CloudAccountsWithFeatures",
                     "CreateAccount",
                     "CreateAutomaticTargetMapping",
+                    "CreateCloudNativeRcvStorageSetting",
                     "CreateCloudNativeStorageSetting",
                     "CreateCluster",
                     "CreateExocomputeConfigs",
+                    "CreateRcvLocationsFromTemplate",
+                    "CreateRcvReaderTarget",
                     "CreateReaderTarget",
                     "CreateTarget",
                     "DbParameterGroupsByRegion",
                     "DbSubnetGroupsByRegion",
+                    "DeleteDataCenterKeyBasedCloudAccount",
                     "DeleteExocomputeConfigs",
                     "DisconnectExocomputeCluster",
+                    "Ec2DedicatedHostsByRegion",
                     "Ec2InstanceTypesByRegion",
+                    "Ec2InstanceTypesFromByAz",
                     "Ec2KeyPairsByRegion",
                     "EligibleAccountsForMigrationToOrg",
                     "ExocomputeClusterConnect",
                     "ExocomputeConfigs",
                     "ExocomputeGetClusterConnectionInfo",
+                    "ExocomputeKmsMappingStatus",
                     "FinalizeCloudAccountDeletion",
                     "FinalizeCloudAccountProtection",
+                    "GetCustomerOrg",
+                    "GetSecretRegionEnabledState",
                     "InstanceProfileNames",
                     "IsS3BucketNameAvailable",
+                    "KeyIdsInKms",
                     "KmsEncryptionKeysByRegion",
+                    "KmsRegions",
                     "LatestPermissionsByPermissionsGroup",
+                    "ListOrgChildren",
                     "MarketplaceSubscriptionInfo",
                     "OptionGroupsByRegion",
+                    "OrgEnabledFeatures",
+                    "OrgsForCloudType",
                     "PatchAuthenticationServerBasedCloudAccount",
                     "PatchIamUserBasedCloudAccount",
                     "PermissionDiff",
@@ -60976,24 +67234,29 @@ namespace RubrikSecurityCloud.Types
                     "RegionDetails",
                     "Regions",
                     "RegisterFeatureArtifacts",
+                    "RekeyArchivalLocationMasterKeyWithKmsKey",
                     "S3BucketStateForRecovery",
                     "S3Buckets",
                     "S3BucketsDetails",
                     "StartExocomputeDisableJob",
                     "SupportedEksVersions",
                     "SupportedRdsDatabaseInstanceClasses",
+                    "TriggerCftStatusPolling",
                     "TrustPolicy",
                     "UpdateAccount",
                     "UpdateAutomaticTargetMapping",
                     "UpdateCloudAccount",
                     "UpdateCloudAccountFeature",
+                    "UpdateCloudNativeRcvStorageSetting",
                     "UpdateCloudNativeStorageSetting",
                     "UpdateExocomputeConfigs",
                     "UpdateIamPair",
+                    "UpdateKms",
                     "UpdateTarget",
                     "UpgradeCloudAccountFeaturesWithoutCft",
                     "UpgradeIamUserBasedCloudAccountPermissions",
                     "ValidateAndCreateCloudAccount",
+                    "ValidateAndCreateOrganization",
                     "ValidateAndInitiateOutpostAccount",
                     "ValidateCreateClusterInput",
                     "ValidatePermissions",
@@ -61007,6 +67270,7 @@ namespace RubrikSecurityCloud.Types
                     "Account",
                     "Accounts",
                     "AmiTypeForArchivedSnapshotExport",
+                    "CidrMappings",
                     "DynamoDbTable",
                     "DynamoDbTablePointInTimeRestoreWindow",
                     "EbsVolume",
@@ -61018,11 +67282,14 @@ namespace RubrikSecurityCloud.Types
                     "ExcludeEbsVolumesFromSnapshot",
                     "IsEbsVolumeSnapshotRestorable",
                     "IsRdsInstanceLaunchConfigurationValid",
+                    "LambdaFunctionsByRegionFromAws",
+                    "Outposts",
                     "RdsExportDefaults",
                     "RdsExportS3Buckets",
                     "RdsInstance",
                     "RdsInstances",
                     "RdsPointInTimeRestoreWindow",
+                    "Regions",
                     "Root",
                     "S3Bucket",
                     "StartAccountDisableJob",
@@ -61035,6 +67302,8 @@ namespace RubrikSecurityCloud.Types
                     "ValidateDynamoDbTableNameForRecovery",
                     "ValidateRdsClusterNameForExport",
                     "ValidateRdsInstanceNameForExport",
+                    "ValidateVpcForRecovery",
+                    "VpcInfoFromSnapshot",
                     }
                 },
                 {
@@ -61047,6 +67316,9 @@ namespace RubrikSecurityCloud.Types
                     "AddCloudAccountExocomputeConfigurations",
                     "AddCloudAccountWithoutOauth",
                     "AddDevOpsCloudAccount",
+                    "AddDevOpsCloudAccountWithoutOauth",
+                    "AddKeyVaultKms",
+                    "AddSecureAuthKeyVault",
                     "ArmTemplatesByFeature",
                     "AzureRegions",
                     "AzureStorageAccounts",
@@ -61076,6 +67348,7 @@ namespace RubrikSecurityCloud.Types
                     "CreateCloudNativeRcvStorageSetting",
                     "CreateCloudNativeStorageSetting",
                     "CreateCluster",
+                    "CreateOrGetKmsAppId",
                     "CreateReaderTarget",
                     "CreateSaasAppAad",
                     "CreateTarget",
@@ -61083,8 +67356,12 @@ namespace RubrikSecurityCloud.Types
                     "DeleteCloudAccount",
                     "DeleteCloudAccountExocomputeConfigurations",
                     "DeleteCloudAccountWithoutOauth",
+                    "DeleteDataCenterCloudAccount",
                     "DeleteDevOpsCloudAccount",
+                    "DeleteDevOpsCloudAccountWithoutOauth",
+                    "DevOpsCheckIfAuthenticationMechanismValidForOrg",
                     "DevOpsConnectionStatusSummary",
+                    "DevOpsDevCollabSnapshotsByRepository",
                     "DevOpsOrganization",
                     "DevOpsOrganizations",
                     "DevOpsOrgsInTenant",
@@ -61098,11 +67375,14 @@ namespace RubrikSecurityCloud.Types
                     "ExcludeStorageAccountContainers",
                     "ExocomputeConfigsInAccount",
                     "ExocomputeNetworkSetupTemplate",
+                    "GenerateDevOpsOnboardingScript",
                     "GetOrCreateByokApp",
                     "HasRelicAdSnapshot",
                     "HostedAzureRegions",
                     "IsStorageAccountNameAvailable",
+                    "KeyNamesInKeyVault",
                     "KeyVaultsByRegion",
+                    "KeyVersionsForKeyNameInKeyVault",
                     "ListManagementGroupHierarchy",
                     "ListManagementGroups",
                     "LocalExportTargetClusters",
@@ -61120,11 +67400,13 @@ namespace RubrikSecurityCloud.Types
                     "RcvBliMigrationDetails",
                     "Regions",
                     "RegionsWithAzDetails",
+                    "RekeyArchivalLocationMasterKeyWithKeyVaultKey",
                     "ResourceGroups",
                     "ResourceGroupsFromAzure",
                     "RestoreAdObjectsWithPasswords",
                     "SearchAdSnapshot",
                     "SetCloudAccountCustomerAppCredentials",
+                    "SetRubrikCustomerAppForAzureDevops",
                     "SqlDatabase",
                     "SqlDatabaseDbPointInTimeRestoreWindowFromAzure",
                     "SqlDatabaseServer",
@@ -61162,15 +67444,21 @@ namespace RubrikSecurityCloud.Types
                     "UpdateClusterStorageAccountRedundancy",
                     "UpdateCustomerAppPermissionForSql",
                     "UpdateDevOpsCloudAccount",
+                    "UpdateKeyVaultKms",
+                    "UpdateRcvChildCnpLocation",
+                    "UpdateReaderLocationMasterKeyWithKeyVaultKey",
                     "UpdateTarget",
                     "UpdateTenantForSubscription",
                     "UpgradeCloudAccount",
                     "UpgradeCloudAccountPermissionsWithoutOauth",
                     "UpgradeDevOpsCloudAccount",
+                    "UpgradeDevOpsCloudAccountWithoutOauth",
                     "VNets",
                     "ValidateBackupLocationUsableForDevOps",
                     "ValidateCloudAccountExocomputeConfigurations",
                     "ValidateCreateClusterInput",
+                    "ValidateDevOpsProjectName",
+                    "ValidateDevOpsRepositoryName",
                     }
                 },
                 {
@@ -61238,9 +67526,11 @@ namespace RubrikSecurityCloud.Types
                 {
                     ApiDomainName.Certificate,
                     new List<string> {
+                    "Add",
                     "AddClusterCertificate",
                     "AddGlobalCertificate",
                     "AssignableGlobalCertificates",
+                    "AuthoritySettings",
                     "Certificates",
                     "CertificatesWithKey",
                     "ClusterCertificates",
@@ -61254,13 +67544,16 @@ namespace RubrikSecurityCloud.Types
                     "GlobalCertificates",
                     "Info",
                     "MarkAgentSecondary",
+                    "RunRotationPrechecks",
                     "SetSso",
                     "SetWebSigned",
                     "SigningRequest",
                     "SigningRequests",
                     "Update",
+                    "UpdateAuthoritySettings",
                     "UpdateGlobalCertificate",
                     "UpdateHost",
+                    "Validate",
                     }
                 },
                 {
@@ -61276,7 +67569,10 @@ namespace RubrikSecurityCloud.Types
                     "DevOpsListCurrentPermissions",
                     "DevOpsListLatestPermissions",
                     "ExocomputeMappings",
+                    "ForceDelete",
+                    "ForceDeleteEligibility",
                     "GetListFilters",
+                    "GetMissingPermissions",
                     "IamPairsByAndLocation",
                     "LatestFeaturePermissions",
                     "ListCertificateUsages",
@@ -61290,6 +67586,7 @@ namespace RubrikSecurityCloud.Types
                 {
                     ApiDomainName.CloudNative,
                     new List<string> {
+                    "AccountsForCloudType",
                     "AddSqlServerBackupCredentials",
                     "Application",
                     "ApplicationSnapshots",
@@ -61302,7 +67599,9 @@ namespace RubrikSecurityCloud.Types
                     "CheckTagRuleNameUniqueness",
                     "ClearSqlServerBackupCredentials",
                     "CreateApplication",
+                    "CreateGcpStorageSetting",
                     "CreateLabelRule",
+                    "CreateRcvGcpStorageSetting",
                     "CreateTagRule",
                     "CustomerSettings",
                     "CustomerTags",
@@ -61334,8 +67633,10 @@ namespace RubrikSecurityCloud.Types
                     "TagValues",
                     "UpdateApplication",
                     "UpdateCustomerSettings",
+                    "UpdateGcpStorageSetting",
                     "UpdateIndexingStatus",
                     "UpdateLabelRule",
+                    "UpdateRcvGcpStorageSetting",
                     "UpdateRootThreatMonitoringEnablement",
                     "UpdateTagRule",
                     "WorkloadVersionedFiles",
@@ -61349,6 +67650,8 @@ namespace RubrikSecurityCloud.Types
                     "AddClusterRoute",
                     "AddNodesToCloud",
                     "AddPostgreSqlDb",
+                    "AreClusterAlertsPaused",
+                    "BulkRotateClusterEncryptionKey",
                     "CanIgnoreClusterRemovalPrechecks",
                     "CdmClusterConfigNamespaces",
                     "CdmClusterGlobalConfigParams",
@@ -61399,6 +67702,7 @@ namespace RubrikSecurityCloud.Types
                     "NtpServers",
                     "OperationJobProgress",
                     "PatchPostgreSqlDb",
+                    "PauseClusterAlerts",
                     "PitRestorePostgreSqlDb",
                     "PostgreSqlDb",
                     "PostgreSqlDbClusters",
@@ -61423,9 +67727,11 @@ namespace RubrikSecurityCloud.Types
                     "Routes",
                     "SetClusterKmsKeyId",
                     "SetMissingClusterStatus",
+                    "SyncRotateClusterEncryptionKey",
                     "TakeOnDemandPostgreSqlDbClusterSnapshot",
                     "TotpAckStatus",
                     "TypeList",
+                    "UnpauseClusterAlerts",
                     "UpdateClusterDefaultAddress",
                     "UpdateClusterNtpServers",
                     "UpdateClusterPauseStatus",
@@ -61484,13 +67790,13 @@ namespace RubrikSecurityCloud.Types
                     "AnchorResources",
                     "AnomalyDetailsCsv",
                     "ApplicationResources",
-                    "AuditLogCsvAsync",
                     "CdmTprConfigurationAsync",
                     "CdmUpgradesPdf",
                     "ConfigRecoveryReport",
                     "DownloadedVersionList",
                     "ExchangeSnapshot",
                     "ExchangeSnapshotV2",
+                    "File",
                     "FilesFromFusionComputeSnapshot",
                     "FilesetSnapshot",
                     "FilesetSnapshotFromLocation",
@@ -61569,6 +67875,7 @@ namespace RubrikSecurityCloud.Types
                     "Share",
                     "Template",
                     "Templates",
+                    "TemplatesByFids",
                     "Update",
                     "Windows",
                     }
@@ -61577,11 +67884,15 @@ namespace RubrikSecurityCloud.Types
                     ApiDomainName.Gcp,
                     new List<string> {
                     "AddCloudAccountManualAuthProject",
+                    "BigQueryDataset",
+                    "BigQueryDatasetPointInTimeRecoveryWindow",
+                    "BigQueryDatasets",
                     "BulkSetCloudAccountProperties",
                     "CloudAccountAddManualAuthProject",
                     "CloudAccountAddProjects",
                     "CloudAccountDeleteProjectsV2",
                     "CloudAccountGetProject",
+                    "CloudAccountGrantedPermissionsGroups",
                     "CloudAccountMissingPermissionsForAddition",
                     "CloudAccountOauthComplete",
                     "CloudAccountOauthInitiate",
@@ -61590,15 +67901,21 @@ namespace RubrikSecurityCloud.Types
                     "CloudAccountUpgradeProjects",
                     "CloudSqlInstance",
                     "CloudSqlInstances",
+                    "CreateRcvReaderTarget",
                     "CreateReaderTarget",
                     "CreateTarget",
                     "ExocomputeConfigs",
+                    "ExocomputePrivateContainerRegistry",
                     "FeaturePermissionsForCloudAccount",
                     "GetDefaultCredentialsServiceAccount",
                     "GetResourceSetupTemplate",
                     "LatestPermissionsByPermissionsGroup",
+                    "ListAllProjectsForOauth",
+                    "NativeBuckets",
+                    "NativeCloudSqlInstanceTiers",
                     "NativeCompatibleMachineTypes",
                     "NativeNetworks",
+                    "NativeNetworksByCloudAccountId",
                     "NativeProjectsWithAccessibleNetworks",
                     "NativeRegions",
                     "NativeStoredMachineTypes",
@@ -61611,6 +67928,7 @@ namespace RubrikSecurityCloud.Types
                     "SetExocomputeConfigs",
                     "UpdateTarget",
                     "UpgradeCloudAccountPermissionsWithoutOauth",
+                    "ValidatePcrServiceAccount",
                     }
                 },
                 {
@@ -61619,6 +67937,8 @@ namespace RubrikSecurityCloud.Types
                     "Disk",
                     "Disks",
                     "ExcludeDisksFromInstanceSnapshot",
+                    "ExportBigQueryDataset",
+                    "ExportCloudSqlInstance",
                     "ExportDisk",
                     "ExportGceInstance",
                     "GceInstance",
@@ -61626,6 +67946,8 @@ namespace RubrikSecurityCloud.Types
                     "Project",
                     "Projects",
                     "RefreshProjects",
+                    "RestoreBigQueryDataset",
+                    "RestoreCloudSqlInstance",
                     "RestoreGceInstance",
                     "Root",
                     "StoredDiskLocations",
@@ -61649,6 +67971,7 @@ namespace RubrikSecurityCloud.Types
                     "FusionComputeHosts",
                     "PhysicalHost",
                     "PhysicalHosts",
+                    "PromotePostForestRestore",
                     "RbsNetworkLimit",
                     "Refresh",
                     "Search",
@@ -61829,6 +68152,7 @@ namespace RubrikSecurityCloud.Types
                     "ActivateDocumentAttribute",
                     "ActiveCustomAnalyzers",
                     "Activities",
+                    "AdForestRestoreChildJobStatuses",
                     "AdGroupMembers",
                     "AdVolumeExports",
                     "AddAdGroupsToHierarchy",
@@ -61838,6 +68162,7 @@ namespace RubrikSecurityCloud.Types
                     "AddCloudDirectSystem",
                     "AddConfiguredGroupToHierarchy",
                     "AddCustomIntelFeed",
+                    "AddEmailDomainAllowlistEntries",
                     "AddIdentityProvider",
                     "AddInventoryWorkloads",
                     "AddIpWhitelistEntries",
@@ -61846,6 +68171,8 @@ namespace RubrikSecurityCloud.Types
                     "AddSupportCaseComment",
                     "AddVlan",
                     "AddVmAppConsistentSpecs",
+                    "AgentCloudAgents",
+                    "AgentCloudTools",
                     "AgentDeploymentSetting",
                     "AgentDeploymentSettings",
                     "AirGapStatus",
@@ -61866,6 +68193,8 @@ namespace RubrikSecurityCloud.Types
                     "ArchiveCrawl",
                     "AreMultiGeoBackupsEnabled",
                     "AssignCloudDirectCopySchedule",
+                    "AssignObjectsToTag",
+                    "AssignObjectsToTags",
                     "AssignVmName",
                     "AuthorizationsForGlobalResource",
                     "AuthorizationsForObject",
@@ -61877,7 +68206,9 @@ namespace RubrikSecurityCloud.Types
                     "BackupWindowsForObjects",
                     "BatchDeassignRoleFromUserGroups",
                     "BatchQuarantineOperations",
+                    "BatchRefreshDomains",
                     "BatchTriggerExocomputeHealthCheck",
+                    "BrandLogo",
                     "BrowseCalendar",
                     "BrowseContacts",
                     "BrowseFolder",
@@ -61885,6 +68216,7 @@ namespace RubrikSecurityCloud.Types
                     "BrowseTasks",
                     "BrowseTeamsChannels",
                     "BrowseTeamsDrive",
+                    "BulkAddKmipServer",
                     "BulkCreateFusionComputeVmBackup",
                     "BulkCreateNasFilesets",
                     "BulkObjectPause",
@@ -61901,6 +68233,10 @@ namespace RubrikSecurityCloud.Types
                     "CdmGuestCredentials",
                     "CdmInventorySubHierarchyRoot",
                     "CdmOvaDetails",
+                    "CdmRbacMigrationStatuses",
+                    "CdmRolesForMigration",
+                    "CdmSSOGroupsForMigration",
+                    "CdmUsersForMigration",
                     "CdmVersionCheck",
                     "CdpVmsInfos",
                     "ChangeCurrentUserPassword",
@@ -61934,9 +68270,11 @@ namespace RubrikSecurityCloud.Types
                     "CompleteGitHubAppInstallation",
                     "CompleteGitHubAppRegistration",
                     "CompleteUploadSession",
+                    "ComplianceTimeSeries",
                     "ConfigResourceCount",
                     "ConfigResourcePropertyValues",
                     "ConfigResources",
+                    "ConfigureLogExport",
                     "ConfiguredGroupMembers",
                     "ConfirmPartUpload",
                     "CoordinatorLabels",
@@ -61956,9 +68294,12 @@ namespace RubrikSecurityCloud.Types
                     "CreateOnDemandGlueIcebergTableBackup",
                     "CreateOnDemandS3TablesIcebergTableBackup",
                     "CreateOnDemandVolumeGroupBackup",
+                    "CreatePasskey",
                     "CreateRecoveryPlanV2",
                     "CreateRecoveryScheduleV2",
                     "CreateRecoverySpecs",
+                    "CreateRscTag",
+                    "CreateS3Bucket",
                     "CreateSsoUsers",
                     "CreateSupportCase",
                     "CreateVappsInstantRecovery",
@@ -61966,6 +68307,7 @@ namespace RubrikSecurityCloud.Types
                     "CreateVrm",
                     "CrossAccountPairs",
                     "CrowdStrikeIngestionStatus",
+                    "CsrKeyConfig",
                     "CurrentIpAddress",
                     "CurrentOrg",
                     "CurrentOrgAuthDomainConfig",
@@ -61975,15 +68317,20 @@ namespace RubrikSecurityCloud.Types
                     "DashboardSummary",
                     "DataAccessStats",
                     "DataDiscoveryObjectsCount",
+                    "DataLocationsPerKmipServer",
+                    "DataLocationsPerKmsKeyVault",
                     "DataPreview",
                     "DataProtectionCoverageSummary",
                     "DatagovSecDesc",
                     "DeactivateCustomAnalyzer",
                     "DeactivateDataType",
                     "DeactivateDocumentAttribute",
+                    "DeactivateOthersPat",
+                    "DeactivateOwnPat",
                     "DecryptExportUrl",
                     "DefenderIngestionStatuses",
                     "DeleteAdGroupsFromHierarchy",
+                    "DeleteBrandLogo",
                     "DeleteCephSetting",
                     "DeleteCloudDirectCopySchedule",
                     "DeleteCloudDirectGenericS3TenantCredential",
@@ -61996,11 +68343,16 @@ namespace RubrikSecurityCloud.Types
                     "DeleteIdentityProviderById",
                     "DeleteIntelFeed",
                     "DeleteIpWhitelistEntries",
+                    "DeleteKmipServer",
+                    "DeleteKmsInstance",
                     "DeleteMvcProfiles",
                     "DeleteMysqlInstance",
                     "DeleteMysqldbInstanceLiveMount",
+                    "DeletePasskey",
                     "DeleteRecoveryPlansV2",
                     "DeleteRecoveryScheduleV2",
+                    "DeleteRscTag",
+                    "DeleteUserDevice",
                     "DeleteVolumeGroupMount",
                     "DenyTprRequests",
                     "DeploymentIpAddresses",
@@ -62013,6 +68365,7 @@ namespace RubrikSecurityCloud.Types
                     "DhrcLatestMetrics",
                     "DhrcScores",
                     "DiffFmd",
+                    "DisableEmailDomainAllowlist",
                     "DisableSupportUserAccess",
                     "DisableTprOrg",
                     "DiscoverNodes",
@@ -62022,16 +68375,24 @@ namespace RubrikSecurityCloud.Types
                     "DistributionListDigests",
                     "DocumentTypes",
                     "DocumentTypesDetails",
+                    "DoesEmailDomainAllowlistEntryExist",
                     "EdgeWindowsToolLink",
+                    "EditPasskey",
+                    "EditUserDevice",
+                    "EffectiveGpo",
                     "EffectiveRbacPermissions",
+                    "EffectiveSessionTimeouts",
+                    "EmailDomainAllowlistConfig",
                     "EnableAutomaticFmdUpload",
                     "EnableDisableAppConsistency",
+                    "EnableEmailDomainAllowlist",
                     "EnableSupportUserAccess",
                     "EnableTprOrg",
                     "EntityInsights",
                     "EscalateSupportCaseWithComment",
                     "EventDigests",
                     "EventSeriesOfWorkloadGroup",
+                    "EventSeriesPermissionInfo",
                     "ExcludeVmDisks",
                     "ExecuteTprRequests",
                     "ExocomputeGetSupportedHealthChecks",
@@ -62044,6 +68405,7 @@ namespace RubrikSecurityCloud.Types
                     "FailedRestoreItemsInfo",
                     "FailoverGroupWorkloads",
                     "FederatedLoginStatus",
+                    "FetchedCdmRbacConfigSummaryStats",
                     "FileActivities",
                     "FileSchemaResults",
                     "FileSummariesCount",
@@ -62069,6 +68431,7 @@ namespace RubrikSecurityCloud.Types
                     "GeneratePresignedUrlForPartUpload",
                     "GenerateSupportBundle",
                     "GeoLocationList",
+                    "GetAdForestTransitionAccountSetting",
                     "GetAllRolesInOrgList",
                     "GetCdmReleaseDetailsForVersionFromSupportPortal",
                     "GetCdmReleaseDetailsFromSupportPortal",
@@ -62092,12 +68455,16 @@ namespace RubrikSecurityCloud.Types
                     "GlobalFileSearch",
                     "GlobalLockoutConfig",
                     "GlobalMfaSetting",
+                    "GlobalObjectLocations",
                     "GlobalSearchResults",
                     "GlueIcebergInventoryStats",
                     "GlueIcebergTable",
+                    "GpoAlertDetails",
+                    "GpoSettingsChangeData",
                     "GroupsInCurrentAndDescendantOrganization",
                     "GuestCredentials",
                     "GuestCredentialsV2",
+                    "HasAnyInventoryItems",
                     "HasIdpConfigured",
                     "HelpContentSnippets",
                     "HideRevealNasNamespaces",
@@ -62119,6 +68486,7 @@ namespace RubrikSecurityCloud.Types
                     "IpWhitelistSettings",
                     "IsAppAccessGraphReady",
                     "IsCloudDirectSharePathValid",
+                    "IsEmailAllowedByDomainAllowlist",
                     "IsIdPSetupComplete",
                     "IsIdentitySecurityRoleAssignmentComplete",
                     "IsIpmiEnabled",
@@ -62132,6 +68500,7 @@ namespace RubrikSecurityCloud.Types
                     "Issues",
                     "IssuesJobIds",
                     "JobInfo",
+                    "KmsInstances",
                     "KnowledgeBaseArticle",
                     "LacpConfigurations",
                     "LambdaSettings",
@@ -62141,15 +68510,16 @@ namespace RubrikSecurityCloud.Types
                     "LinuxRbsBulkInstall",
                     "ListAccessGrantingIdentities",
                     "ListAllUploadRecords",
-                    "ListCidrsForComputeSetting",
                     "ListDataAccessIdentities",
                     "ListLinkedEntitiesForGpo",
+                    "ListNasAutomigrationTasks",
                     "LockCyberRecovery",
                     "LockUsersByAdmin",
                     "LockoutConfig",
                     "LogoutFromRubrikSupportPortal",
                     "MakePrimary",
                     "ManageProtectionForLinkedObjects",
+                    "MandatoryTotpGracePeriod",
                     "MfaSetting",
                     "MicrosoftGroups",
                     "MicrosoftSites",
@@ -62171,6 +68541,7 @@ namespace RubrikSecurityCloud.Types
                     "NetworkThrottle",
                     "NfAnomalyResults",
                     "NfAnomalyResultsGrouped",
+                    "NodeKeyRotation",
                     "NodeRemovalCancelPermission",
                     "NodeToReplace",
                     "NodeTunnelStatuses",
@@ -62182,18 +68553,34 @@ namespace RubrikSecurityCloud.Types
                     "ObjectTagValues",
                     "ObjectTypeAccessSummary",
                     "ObjectsAlreadyAssignedToOrgs",
+                    "OktaApplicationSchemas",
+                    "OktaAuthenticators",
+                    "OktaBehaviorDetections",
+                    "OktaConfigurationRules",
+                    "OktaConfigurationSettings",
+                    "OktaGeneralSecuritySettings",
+                    "OktaGroupSchemas",
+                    "OktaIdentityProviders",
+                    "OktaIdpRoutingRules",
+                    "OktaSchemaAttributes",
+                    "OktaUserSchemas",
                     "Org",
                     "Orgs",
                     "OrgsByIds",
                     "OrgsForPrincipal",
+                    "OverlapsForOrgAdminPermissions",
                     "OwnersFilterValues",
                     "PasskeyConfig",
                     "PasskeyInfo",
+                    "PatConfigurations",
                     "PatchFusionComputeVm",
                     "PatchMysqlInstance",
                     "PausedObjects",
                     "PendingAction",
                     "PendingActions",
+                    "PermissionVersionDescriptions",
+                    "PersonalAccessToken",
+                    "PersonalAccessTokens",
                     "PhoenixRolloutProgress",
                     "PipelineHealthForTimeRange",
                     "PitRestoreMysqlInstance",
@@ -62210,6 +68597,8 @@ namespace RubrikSecurityCloud.Types
                     "PolicyViolationsByResource",
                     "PostgreSQLDatabase",
                     "PostgreSQLDatabases",
+                    "PowerPlatformApps",
+                    "PowerPlatformFlows",
                     "PrechecksStatus",
                     "PrechecksStatusWithNextJobInfo",
                     "PrincipalApiPermissions",
@@ -62233,6 +68622,7 @@ namespace RubrikSecurityCloud.Types
                     "ProtectedVolumesCount",
                     "ProtectionSummaryV2",
                     "ProvisionCloudDirectCloudVm",
+                    "ProvisionCloudDirectContainer",
                     "PureStorageProtectionGroupQuiesceCandidates",
                     "PureStorageProtectionGroupV1",
                     "PureStorageProtectionGroupsV1",
@@ -62254,8 +68644,10 @@ namespace RubrikSecurityCloud.Types
                     "RefreshMysqlInstance",
                     "Regions",
                     "RegisterProductInterest",
+                    "RehydratedLocationsOnCdm",
                     "RemediationTypes",
                     "RemoveDisk",
+                    "RemoveEmailDomainAllowlistEntries",
                     "RemoveInventoryWorkloads",
                     "RemoveNodeForReplacement",
                     "RemovePrivateEndpointList",
@@ -62264,8 +68656,10 @@ namespace RubrikSecurityCloud.Types
                     "RemoveVlans",
                     "RemovedNodeDetails",
                     "ReopenSupportCase",
+                    "ReplicatedObjects",
                     "ReseedLogShippingSecondary",
                     "ResetAllOrgUsersPasswords",
+                    "ResetPasskeys",
                     "ResetTypeOfRemovalJob",
                     "ResetUsersPasswordsWithUserIds",
                     "ResizeDisk",
@@ -62279,26 +68673,33 @@ namespace RubrikSecurityCloud.Types
                     "RevokeAllOrgRoles",
                     "RoleTemplates",
                     "RscPermsToCdmInfo",
+                    "RscTagById",
+                    "RscTagUniqueness",
+                    "RscTags",
                     "RscpUpgradeStatus",
                     "RunCustomAnalyzer",
                     "RvcDeploymentToolLink",
                     "RvcLsOvaDetails",
                     "RvcSsOvaDetails",
                     "S3TablesIcebergInventoryStats",
+                    "S3TablesIcebergTable",
                     "SaasAppCascadingImpact",
                     "SaasAppOrganizations",
                     "SaasWorkloadMetadataTypes",
                     "SalesforceObjects",
+                    "ScheduleBulkCertRotation",
                     "ScheduleUpgradeBatchJob",
                     "ScriptsForManualPermissionValidation",
                     "SearchCloudDirectWorkload",
                     "SearchFileByPrefix",
                     "SecurityFeatureSupportedObjectTypes",
-                    "SecurityFeaturesStatuses",
                     "SelfServeRollingUpgrade",
                     "SensitiveDataSummary",
                     "SensitiveFileDetails",
+                    "ServiceProviderMetadataFields",
+                    "SetAdForestTransitionAccountSetting",
                     "SetAnalyzerRisks",
+                    "SetBrandLogo",
                     "SetBundleApprovalStatus",
                     "SetCephSettings",
                     "SetCloudDirectNamespaceOverride",
@@ -62307,17 +68708,22 @@ namespace RubrikSecurityCloud.Types
                     "SetCoordinatorLabels",
                     "SetCustomerTags",
                     "SetDatastoreFreespaceThresholds",
+                    "SetFederatedLoginStatus",
                     "SetIpWhitelistEnabled",
                     "SetIpWhitelistSetting",
                     "SetIsIdentitySecurityRoleAssignmentComplete",
                     "SetMfaSetting",
                     "SetObjectBackupWindows",
+                    "SetObjectsTagsAssignment",
+                    "SetPasskeyConfig",
                     "SetPrivateContainerRegistry",
                     "SetSelfServeRollingUpgrade",
+                    "SetTempServiceProvider",
                     "SetTotpConfig",
                     "SetUpgradeType",
                     "SetUserLevelTotpEnforcement",
                     "SetUserSessionManagementConfig",
+                    "SetUserSetting",
                     "SetWorkloadAlertSetting",
                     "SetupCdmTotp",
                     "SetupDisk",
@@ -62332,8 +68738,10 @@ namespace RubrikSecurityCloud.Types
                     "StartCrawl",
                     "StartDownloadPackageBatchJob",
                     "StartExportRdsInstanceJob",
+                    "StartFetchCdmRbacConfigJob",
                     "StartGitHubAppSetup",
                     "StartInPlaceDataMasking",
+                    "StartMigrateCdmRbacConfigJob",
                     "StartPeriodicUpgradePrechecksOnDemandJob",
                     "StartRecovery",
                     "StartRscpPackageDownload",
@@ -62343,7 +68751,6 @@ namespace RubrikSecurityCloud.Types
                     "StartUpgradeBatchJob",
                     "StartVolumeGroupMount",
                     "StaticRoutes",
-                    "StopJobInstance",
                     "StopJobInstanceFromEventSeries",
                     "SubmitTprRequest",
                     "SupportBundle",
@@ -62357,6 +68764,7 @@ namespace RubrikSecurityCloud.Types
                     "SupportUserAccesses",
                     "SwitchProductToOnboardingMode",
                     "TableFilters",
+                    "TaggedObjectsByTagId",
                     "TaskDetailGroupByList",
                     "TaskDetailList",
                     "Taskchain",
@@ -62375,6 +68783,7 @@ namespace RubrikSecurityCloud.Types
                     "TriggerExocomputeHealthCheck",
                     "TunnelStatus",
                     "UnassignCloudDirectCopySchedule",
+                    "UnassignObjectsFromTag",
                     "UnifiedUnregisteredDomainControllers",
                     "UninstallGitHubApp",
                     "UninstallIoFilter",
@@ -62403,6 +68812,7 @@ namespace RubrikSecurityCloud.Types
                     "UpdateDistributionListDigest",
                     "UpdateDnsServersAndSearchDomains",
                     "UpdateDocumentType",
+                    "UpdateEmailDomainAllowlistEntry",
                     "UpdateEventDigest",
                     "UpdateFeed",
                     "UpdateFloatingIps",
@@ -62415,19 +68825,23 @@ namespace RubrikSecurityCloud.Types
                     "UpdateIocStatus",
                     "UpdateIpWhitelist",
                     "UpdateIpWhitelistEntry",
+                    "UpdateKmipServer",
                     "UpdateLambdaSettings",
                     "UpdateLockoutConfig",
-                    "UpdateManagedIdentities",
                     "UpdateManagedIdentitiesAsync",
+                    "UpdateManualKmsMapping",
                     "UpdateNetworkThrottle",
+                    "UpdatePatConfigurations",
                     "UpdatePredefinedDataType",
                     "UpdateProxmoxEnvironment",
                     "UpdateProxyConfig",
                     "UpdatePureStorageProtectionGroup",
                     "UpdatePureStorageProtectionGroupVolumeExclusions",
+                    "UpdateReaderLocationMasterKeyWithOwnerLocationKey",
                     "UpdateRecoveryPlanV2",
                     "UpdateRecoveryScheduleV2",
                     "UpdateRoleAssignments",
+                    "UpdateRscTag",
                     "UpdateSupportCase",
                     "UpdateSupportUserAccess",
                     "UpdateTprConfiguration",
@@ -62446,6 +68860,7 @@ namespace RubrikSecurityCloud.Types
                     "UserAnalyzerAccess",
                     "UserAuditList",
                     "UserDetail",
+                    "UserDevices",
                     "UserFile",
                     "UserFiles",
                     "UserGroups",
@@ -62457,7 +68872,9 @@ namespace RubrikSecurityCloud.Types
                     "ValidRegionsForDynamoDbRecovery",
                     "ValidateAdForestTransition",
                     "ValidateAndSaveCustomerKmsInfo",
+                    "ValidateGitHubRepositoryName",
                     "ValidateIocEntry",
+                    "ValidateKmsList",
                     "ValidateOrgName",
                     "ValidateOutpostAccountNetwork",
                     "ValidateRdsExportExocomputePort",
@@ -62467,6 +68884,7 @@ namespace RubrikSecurityCloud.Types
                     "VcdTopLevelDescendants",
                     "VcdVappVms",
                     "VcdVapps",
+                    "VerifyKmsName",
                     "VerifyTotp",
                     "ViolationsCategorySummary",
                     "ViolationsEnvironmentSummary",
@@ -62480,6 +68898,7 @@ namespace RubrikSecurityCloud.Types
                     "WorkloadAlertSetting",
                     "WorkloadAnomalies",
                     "WorkloadForeverId",
+                    "WorkloadGroupByAtSpecifiedTime",
                     "WorkloadResourceSpecs",
                     "WorkloadsProtectionDetails",
                     "WorkloadsRecoveryInfo",
@@ -62493,7 +68912,6 @@ namespace RubrikSecurityCloud.Types
                     "BulkRecoverableRanges",
                     "Collection",
                     "Collections",
-                    "CreateOnDemandDatabaseBackup",
                     "CreateOnDemandDatabaseBackupV2",
                     "CreateOpsManagerManagedSourceOnDemandSnapshot",
                     "Database",
@@ -62814,13 +69232,21 @@ namespace RubrikSecurityCloud.Types
                 {
                     ApiDomainName.Policy,
                     new List<string> {
+                    "AddAgentCloudPolicyPacks",
                     "AddPolicyObjects",
+                    "AgentCloudPolicies",
+                    "AgentCloudPolicy",
+                    "AgentCloudPolicyCategories",
+                    "AgentCloudPolicyDrafts",
+                    "AgentCloudPolicyPacks",
                     "BulkUpdatePolicyViolations",
+                    "CreateAgentCloudPolicies",
                     "CreatePolicy",
                     "CreateSecurityPolicy",
                     "CreateTprPolicy",
                     "CustomTprPolicies",
                     "DeactivatePolicy",
+                    "DeleteAgentCloudPolicies",
                     "DeleteSecurityPolicy",
                     "DeleteTprPolicy",
                     "ExportPolicyViolationsCsv",
@@ -62829,6 +69255,8 @@ namespace RubrikSecurityCloud.Types
                     "HaPolicies",
                     "HarmfulLifecyclePolicies",
                     "IsValidTprPolicyName",
+                    "OktaDeviceAssurancePolicies",
+                    "OktaDeviceAssurancePolicyConditions",
                     "OrgSecurityPolicy",
                     "PasswordComplexityPolicy",
                     "Policies",
@@ -62840,6 +69268,8 @@ namespace RubrikSecurityCloud.Types
                     "PolicyObjectUsages",
                     "PolicyRiskSummaries",
                     "PolicyViolationTicketNumbers",
+                    "RefreshHarmfulLifecyclePolicies",
+                    "RemoveAgentCloudPolicyPacks",
                     "RemovePolicyObjects",
                     "SecurityPolicies",
                     "SecurityPolicy",
@@ -62849,6 +69279,7 @@ namespace RubrikSecurityCloud.Types
                     "SidsPolicyHitsSummary",
                     "TopRiskPolicySummaries",
                     "TprPolicyDetail",
+                    "UpdateAgentCloudPolicies",
                     "UpdateAutoEnablePolicyClusterConfig",
                     "UpdateHealthMonitorPolicyStatus",
                     "UpdateOrgSecurityPolicy",
@@ -62888,12 +69319,18 @@ namespace RubrikSecurityCloud.Types
                     "AccountEntitlement",
                     "AccountEntitlements",
                     "ApprovePrivateEndpoint",
+                    "ClusterLocations",
                     "CreateLocationsFromTemplate",
                     "CreatePrivateEndpointApprovalRequest",
+                    "CustomerSpecificString",
+                    "CustomerZonesDetailsList",
                     "EntitlementRunways",
                     "IsTriggerGrsTprConfigured",
                     "MigrationInfo",
                     "PrivateEndpointConnections",
+                    "ReaderOwnerEncryptionKey",
+                    "Regions",
+                    "TriggerGrsCustomFailover",
                     "UpdateDestinationRoleForMigration",
                     "UpdateEncryptionKeyForMigration",
                     "UpdatePrivateEndpoint",
@@ -62921,11 +69358,14 @@ namespace RubrikSecurityCloud.Types
                 {
                     ApiDomainName.Report,
                     new List<string> {
+                    "ChartData",
+                    "Chema",
                     "CloudDirectEventSeriesTask",
                     "CloudDirectJobRecentErrors",
                     "ClusterMigrationCount",
                     "ClusterMigrationJobStatus",
                     "ClusterMigrationStatus",
+                    "CreatePolaris",
                     "CreateScheduled",
                     "Custom",
                     "CustomReports",
@@ -62935,10 +69375,15 @@ namespace RubrikSecurityCloud.Types
                     "DeleteCustom",
                     "DeleteScheduledReport",
                     "GenerateCloudDirectTask",
+                    "GenerateNasMigration",
                     "GenerateRecovery",
                     "HealthCheckError",
                     "Objects",
+                    "PolarisConfig",
+                    "PolarisTableIntrospection",
+                    "Polarischema",
                     "Recovery",
+                    "RscConfigs",
                     "ScheduledReport",
                     "ScheduledReports",
                     "SendPdf",
@@ -62948,8 +69393,10 @@ namespace RubrikSecurityCloud.Types
                     "SonarContent",
                     "SonarRow",
                     "StartClusterMigrationJob",
+                    "TableData",
                     "TemplatesByCategories",
                     "UpdateDatabaseLogingPropertiesForCluster",
+                    "UpdatePolaris",
                     "UpdateScheduledReport",
                     }
                 },
@@ -63097,6 +69544,7 @@ namespace RubrikSecurityCloud.Types
                     "DeleteUnmanageds",
                     "DeletesOfObjects",
                     "DeletesOfUnmanagedObjects",
+                    "DevOpsObjectsWithClosest",
                     "EmailSearch",
                     "EventSearch",
                     "ExportFusionCompute",
@@ -63348,16 +69796,13 @@ namespace RubrikSecurityCloud.Types
                     ApiDomainName.Webhook,
                     new List<string> {
                     "ById",
-                    "Create",
                     "CreateV2",
-                    "Delete",
                     "DeleteV2",
                     "GeneratePreviewMessageForTemplate",
                     "MessageTemplateById",
                     "MessageTemplates",
                     "SendTestMessageTo",
                     "SendTestMessageToExisting",
-                    "Test",
                     "TestExisting",
                     "Update",
                     "UpdateStatus",

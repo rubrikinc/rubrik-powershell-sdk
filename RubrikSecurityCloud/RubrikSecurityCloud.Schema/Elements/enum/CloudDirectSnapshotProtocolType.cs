@@ -22,7 +22,7 @@ namespace RubrikSecurityCloud.Types
         NFS,
 
         [EnumMember(Value = "NFSV4")]
-        NFS_V4,
+        NFSV4,
 
         [EnumMember(Value = "NFS_SMB")]
         NFS_SMB,

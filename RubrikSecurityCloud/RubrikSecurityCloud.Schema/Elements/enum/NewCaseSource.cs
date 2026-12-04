@@ -25,7 +25,10 @@ namespace RubrikSecurityCloud.Types
         CYBER_EVENT_LOCKDOWN,
 
         [EnumMember(Value = "MIGRATION")]
-        MIGRATION
+        MIGRATION,
+
+        [EnumMember(Value = "RUBRIK_AI")]
+        RUBRIK_AI
 
 
     } // enum NewCaseSource

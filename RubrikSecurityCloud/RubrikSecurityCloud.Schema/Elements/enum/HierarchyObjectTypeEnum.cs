@@ -24,6 +24,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "ACTIVE_DIRECTORY_DOMAIN_CONTROLLER")]
         ACTIVE_DIRECTORY_DOMAIN_CONTROLLER,
 
+        [EnumMember(Value = "AGENT_CLOUD_POLICY")]
+        AGENT_CLOUD_POLICY,
+
         [EnumMember(Value = "ANTHROPIC_CHILD_ORG")]
         ANTHROPIC_CHILD_ORG,
 
@@ -251,6 +254,15 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "GCP_CLOUD_SQL_INSTANCE")]
         GCP_CLOUD_SQL_INSTANCE,
+
+        [EnumMember(Value = "GCP_GCS_BUCKET")]
+        GCP_GCS_BUCKET,
+
+        [EnumMember(Value = "GCP_SPANNER_DATABASE")]
+        GCP_SPANNER_DATABASE,
+
+        [EnumMember(Value = "GCP_SPANNER_INSTANCE")]
+        GCP_SPANNER_INSTANCE,
 
         [EnumMember(Value = "GITHUB_ORGANIZATION")]
         GITHUB_ORGANIZATION,
@@ -722,6 +734,27 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "SALESFORCE_ORGANIZATION")]
         SALESFORCE_ORGANIZATION,
+
+        [EnumMember(Value = "SANGFOR_AVAILABILITY_ZONE")]
+        SANGFOR_AVAILABILITY_ZONE,
+
+        [EnumMember(Value = "SANGFOR_CLUSTER")]
+        SANGFOR_CLUSTER,
+
+        [EnumMember(Value = "SANGFOR_DATASTORE")]
+        SANGFOR_DATASTORE,
+
+        [EnumMember(Value = "SANGFOR_HOST")]
+        SANGFOR_HOST,
+
+        [EnumMember(Value = "SANGFOR_NETWORK")]
+        SANGFOR_NETWORK,
+
+        [EnumMember(Value = "SANGFOR_SCP")]
+        SANGFOR_SCP,
+
+        [EnumMember(Value = "SANGFOR_VIRTUAL_MACHINE")]
+        SANGFOR_VIRTUAL_MACHINE,
 
         [EnumMember(Value = "SAP_HANA_SYSTEM")]
         SAP_HANA_SYSTEM,

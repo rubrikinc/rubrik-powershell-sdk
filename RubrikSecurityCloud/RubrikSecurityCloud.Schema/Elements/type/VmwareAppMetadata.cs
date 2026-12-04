@@ -20,6 +20,11 @@ namespace RubrikSecurityCloud.Types
     {
         #region members
 
+        //      C# -> System.Boolean? IsVmServiceVmSnapshot
+        // GraphQL -> isVmServiceVmSnapshot: Boolean! (scalar)
+        [JsonProperty("isVmServiceVmSnapshot")]
+        public System.Boolean? IsVmServiceVmSnapshot { get; set; }
+
         //      C# -> VmwareSnapshotVmConfig? VmConfig
         // GraphQL -> vmConfig: VmwareSnapshotVmConfig (type)
         [JsonProperty("vmConfig")]
@@ -35,9 +40,13 @@ namespace RubrikSecurityCloud.Types
     }
 
     public VmwareAppMetadata Set(
+        System.Boolean? IsVmServiceVmSnapshot = null,
         VmwareSnapshotVmConfig? VmConfig = null
     ) 
     {
+        if ( IsVmServiceVmSnapshot != null ) {
+            this.IsVmServiceVmSnapshot = IsVmServiceVmSnapshot;
+        }
         if ( VmConfig != null ) {
             this.VmConfig = VmConfig;
         }
@@ -55,6 +64,15 @@ namespace RubrikSecurityCloud.Types
         }
         string ind = conf.IndentStr();
         string s = "";
+        //      C# -> System.Boolean? IsVmServiceVmSnapshot
+        // GraphQL -> isVmServiceVmSnapshot: Boolean! (scalar)
+        if (this.IsVmServiceVmSnapshot != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "isVmServiceVmSnapshot\n" ;
+            } else {
+                s += ind + "isVmServiceVmSnapshot\n" ;
+            }
+        }
         //      C# -> VmwareSnapshotVmConfig? VmConfig
         // GraphQL -> vmConfig: VmwareSnapshotVmConfig (type)
         if (this.VmConfig != null) {
@@ -74,6 +92,23 @@ namespace RubrikSecurityCloud.Types
     
     public override void ApplyExploratoryFieldSpec(AutofieldContext ec)
     {
+        //      C# -> System.Boolean? IsVmServiceVmSnapshot
+        // GraphQL -> isVmServiceVmSnapshot: Boolean! (scalar)
+        if (ec.Includes("isVmServiceVmSnapshot",true))
+        {
+            if(this.IsVmServiceVmSnapshot == null) {
+
+                this.IsVmServiceVmSnapshot = true;
+
+            } else {
+
+
+            }
+        }
+        else if (this.IsVmServiceVmSnapshot != null && ec.Excludes("isVmServiceVmSnapshot",true))
+        {
+            this.IsVmServiceVmSnapshot = null;
+        }
         //      C# -> VmwareSnapshotVmConfig? VmConfig
         // GraphQL -> vmConfig: VmwareSnapshotVmConfig (type)
         if (ec.Includes("vmConfig",false))

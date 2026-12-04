@@ -24,6 +24,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("vmId")]
         public System.Int32? VmId { get; set; }
 
+        //      C# -> System.Boolean? ShouldDisconnectNetwork
+        // GraphQL -> shouldDisconnectNetwork: Boolean (scalar)
+        [JsonProperty("shouldDisconnectNetwork")]
+        public System.Boolean? ShouldDisconnectNetwork { get; set; }
+
         //      C# -> System.Boolean? PowerOn
         // GraphQL -> powerOn: Boolean (scalar)
         [JsonProperty("powerOn")]
@@ -53,12 +58,27 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("nodeId")]
         public System.String? NodeId { get; set; }
 
+        //      C# -> List<ProxmoxNicNetworkMappingInput>? NicNetworkMappings
+        // GraphQL -> nicNetworkMappings: [ProxmoxNicNetworkMappingInput!] (input)
+        [JsonProperty("nicNetworkMappings")]
+        public List<ProxmoxNicNetworkMappingInput>? NicNetworkMappings { get; set; }
+
         //      C# -> System.String? NetworkId
         // GraphQL -> networkId: UUID! (scalar)
         [Required]
         [JsonRequired]
         [JsonProperty("networkId")]
         public System.String? NetworkId { get; set; }
+
+        //      C# -> System.Boolean? ShouldPreserveMacAddress
+        // GraphQL -> shouldPreserveMacAddress: Boolean (scalar)
+        [JsonProperty("shouldPreserveMacAddress")]
+        public System.Boolean? ShouldPreserveMacAddress { get; set; }
+
+        //      C# -> System.Boolean? ShouldRestoreDiskSettings
+        // GraphQL -> shouldRestoreDiskSettings: Boolean (scalar)
+        [JsonProperty("shouldRestoreDiskSettings")]
+        public System.Boolean? ShouldRestoreDiskSettings { get; set; }
 
         //      C# -> System.String? VmName
         // GraphQL -> vmName: String (scalar)

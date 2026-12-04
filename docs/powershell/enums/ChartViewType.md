@@ -1,0 +1,61 @@
+### ChartViewType
+All valid chart views.
+
+- CHART_UNSPECIFIED - The chart view type is unspecified.
+- PROTECTION_TASKS_CLUSTER_CHART - The Protection Tasks Details report's bar chart showing the status of each cluster.
+- PROTECTION_TASKS_CLUSTER_TYPE_CHART - The Protection Tasks Details report's bar chart showing the status of each cluster type.
+- PROTECTION_TASKS_ALL_CHART - The Protection Tasks Details report's donut chart showing the status of all tasks.
+- PROTECTION_TASKS_OBJECT_TYPE_CHART - The Protection Tasks Details report's bar chart showing the status of each object type.
+- PROTECTION_TASKS_STATUS_CHART - The Protection Tasks Details report's bar chart showing the number of tasks at each status.
+- PROTECTION_TASKS_TIME_CHART - The Protection Tasks Details report's time series chart showing the number of tasks at each status during a period of time.
+- PROTECTION_TASKS_DURATION_OVERTIME_CHART - The Protection Tasks Details report contains a time series chart displaying the duration of tasks over a specified period.
+- OBJECT_CAPACITY_OVERTIME_LOCAL_DATA_STORE_CHART - Local data store chart for the object-capacity-over-time report.
+- OBJECT_CAPACITY_OVERTIME_SOURCE_SIZE_CHART - Source size chart for the object-capacity-over-time report.
+- OBJECT_CAPACITY_OVERTIME_PROTECTED_OBJECTS_COUNT_CHART - Protected objects count chart for the object-capacity-over-time report.
+- OBJECT_CAPACITY_OVERTIME_LOGICAL_SIZE_CHART - Logical size chart for the Object Capacity Over Time report.
+- OBJECT_CAPACITY_OVERTIME_TRANSFERRED_BYTES_CHART - Transferred bytes chart for the Object Capacity Over Time report.
+- OBJECT_CAPACITY_OVERTIME_ARCHIVE_STORAGE_CHART - Archive storage chart for the Object Capacity Over Time report.
+- THREAT_MONITORING_MATCHED_OBJECTS_PIE_CHART - The Threat Monitoring report's pie chart showing the distribution of objects with and without threats found.
+- THREAT_MONITORING_FILE_MATCHES_TIMELINE - The Threat Monitoring report's timeline graph showing the trend of files matched by IOC rules.
+- RECOVERY_TASKS_CLUSTER_CHART - Recovery Tasks Details Report
+The Recovery Tasks Details report's bar chart showing the status of each cluster.
+- RECOVERY_TASKS_CLUSTER_TYPE_CHART - The Recovery Tasks Details report's bar chart showing the status of each cluster type.
+- RECOVERY_TASKS_ALL_CHART - The Recovery Tasks Details report's donut chart showing the status of all tasks.
+- RECOVERY_TASKS_OBJECT_TYPE_CHART - The Recovery Tasks Details report's bar chart showing the status of each object type.
+- RECOVERY_TASKS_TIME_CHART - The Recovery Tasks Details report's time series chart showing the number of tasks at each status during a period of time.
+- RECOVERY_TASKS_STATUS_CHART - The Recovery Tasks Details report's bar chart showing the number of tasks at each status.
+- COMPLIANCE_STATUS_ALL_CHART - Compliance report charts
+The Compliance report's donut chart showing the compliance status of all objects.
+- COMPLIANCE_STATUS_CLUSTER_TYPE_CHART - The Compliance report's bar chart showing the compliance status of each cluster type.
+- COMPLIANCE_STATUS_CLUSTER_CHART - The Compliance report's bar chart showing the compliance status of each cluster.
+- COMPLIANCE_STATUS_OBJECT_TYPE_CHART - The Compliance report's bar chart showing the compliance status of each object type.
+- INDEXING_REPORT_BY_OBJECT_CHART - The Indexing report's bar chart showing the indexing status of each object.
+- INDEXING_REPORT_BY_SLA_CHART - The Indexing report's bar chart showing the objects' indexing status of each SLA Domain.
+- OBJECT_CAPACITY_ALL_CHART - The Object Capacity report's donut chart showing the capacity of all objects.
+- OBJECT_CAPACITY_BY_CLUSTER_CHART - The Object Capacity report's donut chart showing the object capacity of each cluster.
+- OBJECT_CAPACITY_BY_CLUSTER_TYPE_CHART - The Object Capacity report's donut chart showing the object capacity of each cluster type.
+- OBJECT_CAPACITY_BY_OBJECT_TYPE_CHART - The Object Capacity report's donut chart showing the object capacity of each object type.
+- OBJECT_CAPACITY_BY_OBJECT_TYPE_BYTES_TRANSFERRED_CHART - The Object Capacity report's donut chart showing the transferred bytes of each object type.
+- OBJECT_CAPACITY_BY_OBJECT_TYPE_SOURCE_SIZE_CHART - The Object Capacity report's donut chart showing the source size of each object type.
+- OBJECT_BACKUP_TASK_SUMMARY_BY_SLA_CHART - The Object Backup Task Summary Report's chart showing backup data of each SLA Domain.
+- OBJECT_BACKUP_TASK_SUMMARY_MISSED_TASK_BY_OBJECT_CHART - The Object Backup Task Summary Report's chart showing the top 10 objects with the most missed tasks.
+- PROTECTION_ALL_CHART - The Protection report's donut chart showing the protection status of all objects.
+- PROTECTION_BY_CLUSTER_CHART - The Protection report's bar chart showing the protection status of each cluster.
+- PROTECTION_BY_CLUSTER_TYPE_CHART - The Protection report's bar chart showing the protection status of each cluster type.
+- PROTECTION_BY_OBJECT_TYPE_CHART - The Protection report's bar chart showing the protection status of each object type.
+- PROTECTION_BY_TIME_CHART - The Protection report's time series chart showing the protection status over time.
+- READABLE_SNAPSHOTS_BY_SEVERITY_DONUT_CHART - Chart for the Anomalies Report showing the number of readable snapshots for each severity.
+- READABLE_SNAPSHOTS_BY_CLUSTER_COLUMN_CHART - Chart for the Anomalies Report, showing the number of readable snapshots for each Rubrik cluster.
+- READABLE_SNAPSHOTS_BY_TIME_AREA_CHART - Chart for the Anomalies Report showing the number of readable snapshots for each time.
+- UNREADABLE_OBJECTS_BY_TIME_AREA_CHART - Chart for the Anomalies Report showing the number of unreadable objects for each time.
+- INFRASTRUCTURE_ALL_CHART - The Infrastructure report's donut chart showing the number of clusters.
+- INFRASTRUCTURE_BY_TYPE_CHART - The Infrastructure report's donut chart showing the number of clusters for each cluster type.
+- EVENT_SERIES_ALL_CHART - The Events report's donut chart showing the number of events.
+- EVENT_SERIES_BY_CLUSTER_CHART - The Events report's bar chart showing the number of events by cluster.
+- EVENT_SERIES_BY_CLUSTER_TYPE_CHART - The Events report's bar chart showing the number of events by cluster type.
+- EVENT_SERIES_BY_OBJECT_TYPE_CHART - The Events report's bar chart showing the number of events by object type.
+- EVENT_SERIES_BY_TIME_CHART - The Events report's line chart showing the number of events over time.
+- BACKUP_STRIKES_CHART - Backup strikes chart showing number of objects with and without strikes.
+- DATA_DISCOVERY_SENSITIVE_HITS_CHART - The Data Discovery Object Details report includes a bar chart displaying the number of sensitive hits for each workload.
+- DATA_DISCOVERY_SENSITIVE_FILES_CHART - The Data Discovery Object Details report includes a bar chart displaying the number of sensitive files for each workload.
+- CLOUD_COST_CHART - Cloud Cost Report chart displaying cost breakdown over time.

@@ -206,6 +206,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("crossAccountReplicatedObjectInfos")]
         public List<CrossAccountReplicatedObjectInfo>? CrossAccountReplicatedObjectInfos { get; set; }
 
+        //      C# -> OlvmVirtualMachineCurrentHost? CurrentHost
+        // GraphQL -> currentHost: OlvmVirtualMachineCurrentHost (type)
+        [JsonProperty("currentHost")]
+        public OlvmVirtualMachineCurrentHost? CurrentHost { get; set; }
+
         //      C# -> PathNode? EffectiveSlaSourceObject
         // GraphQL -> effectiveSlaSourceObject: PathNode (type)
         [JsonProperty("effectiveSlaSourceObject")]
@@ -475,6 +480,7 @@ namespace RubrikSecurityCloud.Types
         List<AssignedRscTag>? AllTags = null,
         Cluster? Cluster = null,
         List<CrossAccountReplicatedObjectInfo>? CrossAccountReplicatedObjectInfos = null,
+        OlvmVirtualMachineCurrentHost? CurrentHost = null,
         PathNode? EffectiveSlaSourceObject = null,
         FutureLegalHoldInfo? FutureLegalHoldInfo = null,
         LatestUserNote? LatestUserNote = null,
@@ -612,6 +618,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( CrossAccountReplicatedObjectInfos != null ) {
             this.CrossAccountReplicatedObjectInfos = CrossAccountReplicatedObjectInfos;
+        }
+        if ( CurrentHost != null ) {
+            this.CurrentHost = CurrentHost;
         }
         if ( EffectiveSlaSourceObject != null ) {
             this.EffectiveSlaSourceObject = EffectiveSlaSourceObject;
@@ -1064,6 +1073,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "crossAccountReplicatedObjectInfos" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> OlvmVirtualMachineCurrentHost? CurrentHost
+        // GraphQL -> currentHost: OlvmVirtualMachineCurrentHost (type)
+        if (this.CurrentHost != null) {
+            var fspec = this.CurrentHost.AsFieldSpec(conf.Child("currentHost"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "currentHost" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -2040,6 +2061,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.CrossAccountReplicatedObjectInfos != null && ec.Excludes("crossAccountReplicatedObjectInfos",false))
         {
             this.CrossAccountReplicatedObjectInfos = null;
+        }
+        //      C# -> OlvmVirtualMachineCurrentHost? CurrentHost
+        // GraphQL -> currentHost: OlvmVirtualMachineCurrentHost (type)
+        if (ec.Includes("currentHost",false))
+        {
+            if(this.CurrentHost == null) {
+
+                this.CurrentHost = new OlvmVirtualMachineCurrentHost();
+                this.CurrentHost.ApplyExploratoryFieldSpec(ec.NewChild("currentHost"));
+
+            } else {
+
+                this.CurrentHost.ApplyExploratoryFieldSpec(ec.NewChild("currentHost"));
+
+            }
+        }
+        else if (this.CurrentHost != null && ec.Excludes("currentHost",false))
+        {
+            this.CurrentHost = null;
         }
         //      C# -> PathNode? EffectiveSlaSourceObject
         // GraphQL -> effectiveSlaSourceObject: PathNode (type)

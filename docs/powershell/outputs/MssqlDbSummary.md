@@ -98,6 +98,9 @@ Specifies the interval, in seconds, the Rubrik cluster waits before the next log
   - A list of reasons that a SQL Server database cannot be protected by the Rubrik CDM.
 - unprotectableReasonsV90: list of System.Strings
   - A list of reasons that a SQL Server database cannot be protected by the Rubrik CDM.
+- slaProtection: SlaProtection
+  - Supported in v9.7
+How the database is protected, computed by the Rubrik cluster from the effective SLA Domain of the database, including an SLA Domain inherited from an availability group or an instance. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the database.
 - unprotectableReasonsV91: list of System.Strings
   - A list of reasons that a SQL Server database cannot be protected by the Rubrik CDM.
 - unprotectableReasonsV92: list of System.Strings

@@ -35,6 +35,11 @@ An M365 Configs organization managed by Rubrik.
   - The organization type that categorizes the SaaS provider.
 - storageRegions: SaasAppsOrgStorageLocations
   - The storage regions where RSC backs up organization's data.
+- url: System.String
+  - The initial domain of the M365 tenant.
+- workloadStats: list of M365ConfigsWorkloadStatss
+  - Activity and backup stats of the organization's workloads, one per
+workload.
 - authorizedOperations: list of Operations
   - The authorized operations on the object.
 - connectionStatus: ConnectionStatus

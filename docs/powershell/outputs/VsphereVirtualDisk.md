@@ -10,6 +10,9 @@ Virtual disk of a vSphere virtual machine.
 - fileName: System.String
 - size: System.Int64
 - virtualMachineId: System.String
+- virtualDeviceNode: System.String
+  - The vCenter Virtual Device Node of the disk, such as SCSI(0:1). Null when
+the cluster has not reported it.
 - datastoreFid: System.String
   - The datastore that holds the virtual disk.
 - datastore: VsphereDatastore

@@ -75,3 +75,5 @@ Inventory Card options that the user can select as a workload.
 - HPE_VME - Inventory card is HPE Virtual Machine Essentials.
 - M365_CONFIGS - Inventory card is Microsoft 365 tenant configurations.
 - M365_JOURNALING - Inventory card is Microsoft 365 Exchange Journal Vault.
+- GCP_GCS - Inventory card is GCP Cloud Storage.
+- SANGFOR - Inventory Card is Sangfor.

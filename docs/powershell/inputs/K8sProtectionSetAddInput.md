@@ -13,7 +13,8 @@ Name of the Kubernetes protection set to be added.
 Custom Resource types to capture alongside workloads. Only valid when rsType is "application".
 - labelSelector: CdmLabelSelectorInput
   - Supported in v9.6+
-Label selector for entry-point workload filtering. Only valid when rsType is "application".
+v9.6: Label selector for entry-point workload filtering. Only valid when rsType is "application".
+v9.7: Namespace label selector. Namespaces whose labels match are included, in addition to namespaceIncludePatterns. Only valid when rsType is "application".
 - rsType: System.String
   - Required. Supported in v9.1+
 v9.1-v9.5: Type of the Kubernetes protection set to be added.
@@ -26,7 +27,8 @@ Namespace patterns to exclude. Supports "regex:" prefix. Only valid when rsType 
 Definition of the Kubernetes protection set to be added.
 - namespaceIncludePatterns: list of System.Strings
   - Supported in v9.6+
-Namespace names to include. Required when rsType is "application". Use ["*"] for wildcard or ["regex:^..."] for patterns.
+v9.6: Namespace names to include. Required when rsType is "application". Use ["*"] for wildcard or ["regex:^..."] for patterns.
+v9.7: Namespace names or patterns to include. At least one of namespaceIncludePatterns or labelSelector is required when rsType is "application". Use ["*"] for wildcard or ["regex:^..."] for patterns.
 - kubernetesNamespace: System.String
   - Supported in v9.1+
 v9.1-v9.5: Kubernetes namespace to which the protection set to be added belongs.

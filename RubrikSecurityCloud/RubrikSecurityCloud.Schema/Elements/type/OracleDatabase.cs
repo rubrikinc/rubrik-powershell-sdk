@@ -101,6 +101,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("dbUniqueName")]
         public System.String? DbUniqueName { get; set; }
 
+        //      C# -> System.String? FailoverServiceId
+        // GraphQL -> failoverServiceId: String (scalar)
+        [JsonProperty("failoverServiceId")]
+        public System.String? FailoverServiceId { get; set; }
+
         //      C# -> System.Int32? HostLogRetentionHours
         // GraphQL -> hostLogRetentionHours: Int! (scalar)
         [JsonProperty("hostLogRetentionHours")]
@@ -531,6 +536,7 @@ namespace RubrikSecurityCloud.Types
         System.String? CdmLink = null,
         System.String? DbRole = null,
         System.String? DbUniqueName = null,
+        System.String? FailoverServiceId = null,
         System.Int32? HostLogRetentionHours = null,
         System.String? Id = null,
         System.Boolean? IsLiveMount = null,
@@ -639,6 +645,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( DbUniqueName != null ) {
             this.DbUniqueName = DbUniqueName;
+        }
+        if ( FailoverServiceId != null ) {
+            this.FailoverServiceId = FailoverServiceId;
         }
         if ( HostLogRetentionHours != null ) {
             this.HostLogRetentionHours = HostLogRetentionHours;
@@ -993,6 +1002,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "dbUniqueName\n" ;
             } else {
                 s += ind + "dbUniqueName\n" ;
+            }
+        }
+        //      C# -> System.String? FailoverServiceId
+        // GraphQL -> failoverServiceId: String (scalar)
+        if (this.FailoverServiceId != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "failoverServiceId\n" ;
+            } else {
+                s += ind + "failoverServiceId\n" ;
             }
         }
         //      C# -> System.Int32? HostLogRetentionHours
@@ -1936,6 +1954,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.DbUniqueName != null && ec.Excludes("dbUniqueName",true))
         {
             this.DbUniqueName = null;
+        }
+        //      C# -> System.String? FailoverServiceId
+        // GraphQL -> failoverServiceId: String (scalar)
+        if (ec.Includes("failoverServiceId",true))
+        {
+            if(this.FailoverServiceId == null) {
+
+                this.FailoverServiceId = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.FailoverServiceId != null && ec.Excludes("failoverServiceId",true))
+        {
+            this.FailoverServiceId = null;
         }
         //      C# -> System.Int32? HostLogRetentionHours
         // GraphQL -> hostLogRetentionHours: Int! (scalar)

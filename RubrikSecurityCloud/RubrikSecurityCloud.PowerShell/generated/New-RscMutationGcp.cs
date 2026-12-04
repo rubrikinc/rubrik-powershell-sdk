@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 14
+    /// Create a new RscQuery object for any of the 15
     /// operations in the 'Google Cloud Platform' API domain:
-    /// AddCloudAccountManualAuthProject, BulkSetCloudAccountProperties, CloudAccountAddManualAuthProject, CloudAccountAddProjects, CloudAccountDeleteProjectsV2, CloudAccountOauthComplete, CloudAccountOauthInitiate, CloudAccountUpgradeProjects, CreateReaderTarget, CreateTarget, SetDefaultServiceAccountJwtConfig, SetExocomputeConfigs, UpdateTarget, or UpgradeCloudAccountPermissionsWithoutOauth.
+    /// AddCloudAccountManualAuthProject, BulkSetCloudAccountProperties, CloudAccountAddManualAuthProject, CloudAccountAddProjects, CloudAccountDeleteProjectsV2, CloudAccountOauthComplete, CloudAccountOauthInitiate, CloudAccountUpgradeProjects, CreateRcvReaderTarget, CreateReaderTarget, CreateTarget, SetDefaultServiceAccountJwtConfig, SetExocomputeConfigs, UpdateTarget, or UpgradeCloudAccountPermissionsWithoutOauth.
     /// </summary>
     /// <description>
     /// New-RscMutationGcp creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 14 operations
+    /// There are 15 operations
     /// in the 'Google Cloud Platform' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AddCloudAccountManualAuthProject, BulkSetCloudAccountProperties, CloudAccountAddManualAuthProject, CloudAccountAddProjects, CloudAccountDeleteProjectsV2, CloudAccountOauthComplete, CloudAccountOauthInitiate, CloudAccountUpgradeProjects, CreateReaderTarget, CreateTarget, SetDefaultServiceAccountJwtConfig, SetExocomputeConfigs, UpdateTarget, or UpgradeCloudAccountPermissionsWithoutOauth.
+    /// one of: AddCloudAccountManualAuthProject, BulkSetCloudAccountProperties, CloudAccountAddManualAuthProject, CloudAccountAddProjects, CloudAccountDeleteProjectsV2, CloudAccountOauthComplete, CloudAccountOauthInitiate, CloudAccountUpgradeProjects, CreateRcvReaderTarget, CreateReaderTarget, CreateTarget, SetDefaultServiceAccountJwtConfig, SetExocomputeConfigs, UpdateTarget, or UpgradeCloudAccountPermissionsWithoutOauth.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -419,7 +419,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 
     /// # REQUIRED
     /// $query.Var.input = @{
-    /// 	# REQUIRED
+    /// 	# OPTIONAL
     /// 	customerUrl = $someString
     /// }
     /// 
@@ -496,6 +496,60 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: GcpCloudAccountUpgradeProjectsReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CreateRcvReaderTarget operation
+    /// of the 'Google Cloud Platform' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Gcp
+    /// # API Operation: CreateRcvReaderTarget
+    /// 
+    /// $query = New-RscMutationGcp -Operation CreateRcvReaderTarget
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	clusterUuid = $someString
+    /// 	# REQUIRED
+    /// 	readerLocationName = $someString
+    /// 	# REQUIRED
+    /// 	rcvGcpArchivalLocationName = $someString
+    /// 	# REQUIRED
+    /// 	readerRetrievalMethod = $someReaderRetrievalMethod # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReaderRetrievalMethod]) for enum values.
+    /// 	# OPTIONAL
+    /// 	archivalDataSourceIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	proxySettings = @{
+    /// 		# OPTIONAL
+    /// 		proxyServer = $someString
+    /// 		# OPTIONAL
+    /// 		portNumber = $someInt
+    /// 		# OPTIONAL
+    /// 		username = $someString
+    /// 		# OPTIONAL
+    /// 		password = $someString
+    /// 		# OPTIONAL
+    /// 		protocol = $someString
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: Target
     /// 
     /// 
     /// 
@@ -882,6 +936,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "CloudAccountOauthComplete",
                 "CloudAccountOauthInitiate",
                 "CloudAccountUpgradeProjects",
+                "CreateRcvReaderTarget",
                 "CreateReaderTarget",
                 "CreateTarget",
                 "SetDefaultServiceAccountJwtConfig",
@@ -926,6 +981,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "CloudAccountUpgradeProjects":
                         this.ProcessRecord_CloudAccountUpgradeProjects();
+                        break;
+                    case "CreateRcvReaderTarget":
+                        this.ProcessRecord_CreateRcvReaderTarget();
                         break;
                     case "CreateReaderTarget":
                         this.ProcessRecord_CreateReaderTarget();
@@ -1025,6 +1083,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -CloudAccountUpgradeProjects";
             // Create new graphql operation gcpCloudAccountUpgradeProjects
             InitMutationGcpCloudAccountUpgradeProjects();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // createRcvGcpReaderTarget.
+        internal void ProcessRecord_CreateRcvReaderTarget()
+        {
+            this._logger.name += " -CreateRcvReaderTarget";
+            // Create new graphql operation createRcvGcpReaderTarget
+            InitMutationCreateRcvGcpReaderTarget();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1379,7 +1446,7 @@ $query.Var.input = @{
                 Mutation.GcpCloudAccountOauthInitiateFieldSpec,
                 @"# REQUIRED
 $query.Var.input = @{
-	# REQUIRED
+	# OPTIONAL
 	customerUrl = $someString
 }"
             );
@@ -1441,6 +1508,52 @@ $query.Var.input = @{
 			)
 		}
 	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // createRcvGcpReaderTarget(input: CreateRcvGcpReaderTargetInput!): Target!
+        internal void InitMutationCreateRcvGcpReaderTarget()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "CreateRcvGcpReaderTargetInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationCreateRcvGcpReaderTarget",
+                "($input: CreateRcvGcpReaderTargetInput!)",
+                "Target",
+                Mutation.CreateRcvGcpReaderTarget,
+                Mutation.CreateRcvGcpReaderTargetFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	clusterUuid = $someString
+	# REQUIRED
+	readerLocationName = $someString
+	# REQUIRED
+	rcvGcpArchivalLocationName = $someString
+	# REQUIRED
+	readerRetrievalMethod = $someReaderRetrievalMethod # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReaderRetrievalMethod]) for enum values.
+	# OPTIONAL
+	archivalDataSourceIds = @(
+		$someString
+	)
+	# OPTIONAL
+	proxySettings = @{
+		# OPTIONAL
+		proxyServer = $someString
+		# OPTIONAL
+		portNumber = $someInt
+		# OPTIONAL
+		username = $someString
+		# OPTIONAL
+		password = $someString
+		# OPTIONAL
+		protocol = $someString
+	}
 }"
             );
         }

@@ -68,6 +68,34 @@ Returns a list of NAS Cloud Direct snapshots.
     - filter - list of CloudDirectSnapshotsFilterInputs: Filter for NAS Cloud Direct snapshots.
     - sortBy - CloudDirectSnapshotsSortByInput: Sort NAS Cloud Direct snapshots.
 - Returns CloudDirectSnapshotConnection.
+### devopsobjectswithclosest
+Lists the DevOps objects of one type under an Azure DevOps project or
+a GitHub organization, and returns each object's latest completed
+snapshot taken at or before a point in time. Archived objects are not
+returned. Use this to pick the snapshot to recover for every object
+under a parent as of the same point in time. Results are ordered by
+object ID and support forward pagination only (first and after).
+
+- There are 9 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - parentId - System.String: ID of the parent object: an Azure DevOps project for
+AZURE_DEVOPS_REPOSITORY, AZURE_DEVOPS_PROJECT_FIXED_OBJECT, and
+AZURE_DEVOPS_PROJECT_ARTIFACTS_FIXED_OBJECT, or a GitHub organization
+for GITHUB_REPOSITORY and GITHUB_ORG_PACKAGES_FIXED_OBJECT.
+    - objectType - ManagedObjectType: Type of objects to list: AZURE_DEVOPS_REPOSITORY,
+AZURE_DEVOPS_PROJECT_FIXED_OBJECT,
+AZURE_DEVOPS_PROJECT_ARTIFACTS_FIXED_OBJECT, GITHUB_REPOSITORY, or
+GITHUB_ORG_PACKAGES_FIXED_OBJECT.
+    - pointInTime - DateTime: Point in time to resolve snapshots for. Each
+object's closestSnapshot is its latest completed snapshot at or
+before this time.
+    - selection - DevOpsObjectSelection: Optional filter that limits the results to, or
+excludes, specific object IDs. When unset, all objects are returned.
+    - filters - list of DevOpsQueryFilters: Optional field filters, for example a name substring.
+- Returns DevOpsObjectWithClosestSnapshotConnection.
 ### emailsearch
 SearchSnapshotEmails returns a paginated, GraphQL-shaped list of
 mailbox folders and emails inside a single snapshot. Encapsulates
@@ -143,10 +171,7 @@ Retrieve summary information for a fileset snapshot by specifying the snapshot I
     - verbose - System.Boolean: Whether or not to retrieve verbose fileset snapshot information. The performance of this endpoint will decrease if set to true.
 - Returns FilesetSnapshotDetail.
 ### filesetfiles
-Lists all files and directories in a given path
-
-Supported in v5.0+
-Lists all files and directories in a given path.
+Lists the files and folders at a path inside a fileset snapshot, sorted by name.
 
 - There are 4 arguments.
     - id - System.String: ID of snapshot.

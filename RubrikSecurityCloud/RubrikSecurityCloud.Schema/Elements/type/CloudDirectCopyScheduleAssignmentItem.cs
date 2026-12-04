@@ -30,6 +30,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("clusterUuid")]
         public System.String? ClusterUuid { get; set; }
 
+        //      C# -> System.String? Prefix
+        // GraphQL -> prefix: String! (scalar)
+        [JsonProperty("prefix")]
+        public System.String? Prefix { get; set; }
+
         //      C# -> System.String? ScheduleId
         // GraphQL -> scheduleId: UUID! (scalar)
         [JsonProperty("scheduleId")]
@@ -52,6 +57,7 @@ namespace RubrikSecurityCloud.Types
     public CloudDirectCopyScheduleAssignmentItem Set(
         System.String? AssignmentId = null,
         System.String? ClusterUuid = null,
+        System.String? Prefix = null,
         System.String? ScheduleId = null,
         System.String? ShareId = null
     ) 
@@ -61,6 +67,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( ClusterUuid != null ) {
             this.ClusterUuid = ClusterUuid;
+        }
+        if ( Prefix != null ) {
+            this.Prefix = Prefix;
         }
         if ( ScheduleId != null ) {
             this.ScheduleId = ScheduleId;
@@ -98,6 +107,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "clusterUuid\n" ;
             } else {
                 s += ind + "clusterUuid\n" ;
+            }
+        }
+        //      C# -> System.String? Prefix
+        // GraphQL -> prefix: String! (scalar)
+        if (this.Prefix != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "prefix\n" ;
+            } else {
+                s += ind + "prefix\n" ;
             }
         }
         //      C# -> System.String? ScheduleId
@@ -158,6 +176,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.ClusterUuid != null && ec.Excludes("clusterUuid",true))
         {
             this.ClusterUuid = null;
+        }
+        //      C# -> System.String? Prefix
+        // GraphQL -> prefix: String! (scalar)
+        if (ec.Includes("prefix",true))
+        {
+            if(this.Prefix == null) {
+
+                this.Prefix = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.Prefix != null && ec.Excludes("prefix",true))
+        {
+            this.Prefix = null;
         }
         //      C# -> System.String? ScheduleId
         // GraphQL -> scheduleId: UUID! (scalar)

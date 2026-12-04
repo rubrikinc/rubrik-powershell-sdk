@@ -27,3 +27,8 @@ Crowdstrike alert violation details.
   - Actor endpoint IP.
 - patternId: System.String
   - CrowdStrike Falcon pattern ID (the vendor detection taxonomy ID).
+- actorIdpType: IdpType
+  - Identity provider of the actor identity when the alert was ingested.
+- actorDomainFid: System.String
+  - Rubrik's identifier for the domain or tenant the actor identity belonged to
+when the alert was ingested.

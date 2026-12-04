@@ -63,6 +63,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "DB2_ROOT")]
         DB2_ROOT,
 
+        [EnumMember(Value = "ENTRA_CONNECT_ROOT")]
+        ENTRA_CONNECT_ROOT,
+
         [EnumMember(Value = "EXCHANGE_ROOT")]
         EXCHANGE_ROOT,
 
@@ -170,6 +173,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "SALESFORCE_ROOT")]
         SALESFORCE_ROOT,
+
+        [EnumMember(Value = "SANGFOR_ROOT")]
+        SANGFOR_ROOT,
 
         [EnumMember(Value = "SAP_HANA_ROOT")]
         SAP_HANA_ROOT,

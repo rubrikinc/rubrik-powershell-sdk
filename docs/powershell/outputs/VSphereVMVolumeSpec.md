@@ -1,4 +1,6 @@
 ### VSphereVMVolumeSpec
+
+
 - key: System.String
   - Key value defined in Ebs Volume.
 - dataStoreId: System.String

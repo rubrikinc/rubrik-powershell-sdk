@@ -45,6 +45,16 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("policyVersion")]
         public System.Int32? PolicyVersion { get; set; }
 
+        //      C# -> List<GcpPermissionDetails>? PermissionsWithConditionsDetails
+        // GraphQL -> permissionsWithConditionsDetails: [GcpPermissionDetails!]! (type)
+        [JsonProperty("permissionsWithConditionsDetails")]
+        public List<GcpPermissionDetails>? PermissionsWithConditionsDetails { get; set; }
+
+        //      C# -> List<GcpPermissionDetails>? PermissionsWithoutConditionsDetails
+        // GraphQL -> permissionsWithoutConditionsDetails: [GcpPermissionDetails!]! (type)
+        [JsonProperty("permissionsWithoutConditionsDetails")]
+        public List<GcpPermissionDetails>? PermissionsWithoutConditionsDetails { get; set; }
+
 
         #endregion
 
@@ -59,7 +69,9 @@ namespace RubrikSecurityCloud.Types
         List<System.String>? Conditions = null,
         List<System.String>? PermissionsWithConditions = null,
         List<System.String>? PermissionsWithoutConditions = null,
-        System.Int32? PolicyVersion = null
+        System.Int32? PolicyVersion = null,
+        List<GcpPermissionDetails>? PermissionsWithConditionsDetails = null,
+        List<GcpPermissionDetails>? PermissionsWithoutConditionsDetails = null
     ) 
     {
         if ( PermissionGroupType != null ) {
@@ -76,6 +88,12 @@ namespace RubrikSecurityCloud.Types
         }
         if ( PolicyVersion != null ) {
             this.PolicyVersion = PolicyVersion;
+        }
+        if ( PermissionsWithConditionsDetails != null ) {
+            this.PermissionsWithConditionsDetails = PermissionsWithConditionsDetails;
+        }
+        if ( PermissionsWithoutConditionsDetails != null ) {
+            this.PermissionsWithoutConditionsDetails = PermissionsWithoutConditionsDetails;
         }
         return this;
     }
@@ -134,6 +152,30 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "policyVersion\n" ;
             } else {
                 s += ind + "policyVersion\n" ;
+            }
+        }
+        //      C# -> List<GcpPermissionDetails>? PermissionsWithConditionsDetails
+        // GraphQL -> permissionsWithConditionsDetails: [GcpPermissionDetails!]! (type)
+        if (this.PermissionsWithConditionsDetails != null) {
+            var fspec = this.PermissionsWithConditionsDetails.AsFieldSpec(conf.Child("permissionsWithConditionsDetails"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "permissionsWithConditionsDetails" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> List<GcpPermissionDetails>? PermissionsWithoutConditionsDetails
+        // GraphQL -> permissionsWithoutConditionsDetails: [GcpPermissionDetails!]! (type)
+        if (this.PermissionsWithoutConditionsDetails != null) {
+            var fspec = this.PermissionsWithoutConditionsDetails.AsFieldSpec(conf.Child("permissionsWithoutConditionsDetails"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "permissionsWithoutConditionsDetails" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
             }
         }
         return s;
@@ -227,6 +269,44 @@ namespace RubrikSecurityCloud.Types
         else if (this.PolicyVersion != null && ec.Excludes("policyVersion",true))
         {
             this.PolicyVersion = null;
+        }
+        //      C# -> List<GcpPermissionDetails>? PermissionsWithConditionsDetails
+        // GraphQL -> permissionsWithConditionsDetails: [GcpPermissionDetails!]! (type)
+        if (ec.Includes("permissionsWithConditionsDetails",false))
+        {
+            if(this.PermissionsWithConditionsDetails == null) {
+
+                this.PermissionsWithConditionsDetails = new List<GcpPermissionDetails>();
+                this.PermissionsWithConditionsDetails.ApplyExploratoryFieldSpec(ec.NewChild("permissionsWithConditionsDetails"));
+
+            } else {
+
+                this.PermissionsWithConditionsDetails.ApplyExploratoryFieldSpec(ec.NewChild("permissionsWithConditionsDetails"));
+
+            }
+        }
+        else if (this.PermissionsWithConditionsDetails != null && ec.Excludes("permissionsWithConditionsDetails",false))
+        {
+            this.PermissionsWithConditionsDetails = null;
+        }
+        //      C# -> List<GcpPermissionDetails>? PermissionsWithoutConditionsDetails
+        // GraphQL -> permissionsWithoutConditionsDetails: [GcpPermissionDetails!]! (type)
+        if (ec.Includes("permissionsWithoutConditionsDetails",false))
+        {
+            if(this.PermissionsWithoutConditionsDetails == null) {
+
+                this.PermissionsWithoutConditionsDetails = new List<GcpPermissionDetails>();
+                this.PermissionsWithoutConditionsDetails.ApplyExploratoryFieldSpec(ec.NewChild("permissionsWithoutConditionsDetails"));
+
+            } else {
+
+                this.PermissionsWithoutConditionsDetails.ApplyExploratoryFieldSpec(ec.NewChild("permissionsWithoutConditionsDetails"));
+
+            }
+        }
+        else if (this.PermissionsWithoutConditionsDetails != null && ec.Excludes("permissionsWithoutConditionsDetails",false))
+        {
+            this.PermissionsWithoutConditionsDetails = null;
         }
     }
 

@@ -19,3 +19,5 @@ Azure native subscription details.
   - The region specifications for the Azure subscription.
 - enabledFeatures: list of AzureNativeSubscriptionEnabledFeatures
   - Details of features enabled for the subscription.
+- serviceType: AzureCloudAccountServiceType
+  - Whether the subscription is onboarded for BaaS or non-BaaS.

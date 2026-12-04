@@ -11,7 +11,7 @@ Creates a manual target mapping scoped to the caller's account.
 - There is a single argument of type CreateManualTargetMappingInput.
 - Returns TargetMapping.
 ### creates3compatiblereadertarget
-Creates reader type for S3Compatible archival location on a CDM cluster.
+Creates a reader location on a Rubrik cluster for an existing S3-compatible archival location, so the cluster can read and recover data another cluster archived there. Setting a TLS certificate or certificate trust mode requires certificate binding to be enabled for the Rubrik cluster.
 
 - There is a single argument of type CreateS3CompatibleReaderTargetInput.
 - Returns Target.
@@ -26,7 +26,9 @@ Deletes an archival location.
 - There is a single argument of type DeleteTargetInput.
 - Returns System.String.
 ### deletetargetmapping
-Deletes mapping of a target.
+Deletes an archival group. Fails if an SLA Domain still uses the group.
+Deleting a cloud-native protection archival group also deletes its
+archival locations.
 
 - There is a single argument of type DeleteTargetMappingInput.
 - Returns System.String.
@@ -41,18 +43,12 @@ Enables an Archival Location.
 - There is a single argument of type EnableTargetInput.
 - Returns EnableTargetReply.
 ### filesetdownloadsnapshotfilesfromlocation
-Initiate a job to download files or folders
-
-Supported in v8.0+
-Initiates a job to download one or more files or folders from an archived Fileset snapshot. Returns the job instance ID.
+Starts a job that downloads files or folders from a fileset snapshot stored at an archival location; poll the returned request ID with filesetRequestStatus.
 
 - There is a single argument of type FilesetDownloadSnapshotFilesFromArchivalLocationInput.
 - Returns AsyncRequestStatus.
 ### filesetexportsnapshotfilesfromlocation
-Create an export job to export files from a snapshot stored at an archival location.
-
-Starts a job that exports one or more files or folders from a fileset snapshot
-at an archival location to the destination host.
+Starts a job that exports files or folders from a fileset snapshot at an archival location to a destination host; poll the returned request ID with filesetRequestStatus.
 
 - There is a single argument of type FilesetExportSnapshotFilesFromArchivalLocationInput.
 - Returns AsyncRequestStatus.
@@ -70,7 +66,10 @@ or an inconsistent location state.
 - There is a single argument of type FinishArchivalMigrationInput.
 - Returns FinishArchivalMigrationReply.
 ### pauseresumeuploadjob
-Pauses or resumes an in-flight archival upload job on a CDM cluster.
+Pauses or resumes an in-progress archival upload job on a Rubrik cluster.
+The job is identified by its event series ID. The request is acknowledged
+right away and the job pauses at its next pausable point. Pausing must be
+enabled for the cluster; resuming is always allowed.
 
 - There is a single argument of type PauseResumeArchivalUploadJobInput.
 - Returns PauseResumeArchivalUploadJobReply.
@@ -79,6 +78,14 @@ Pauses an Archival Location.
 
 - There is a single argument of type PauseTargetInput.
 - Returns PauseTargetReply.
+### preprocessenablement
+Prepares the caller's account for Azure archival locations by creating the
+account's Rubrik-managed Azure application in Rubrik's Microsoft Entra ID
+tenant, if it does not already exist. Location types other than AZURE
+return a not-implemented error.
+
+- There is a single argument of type PreprocessArchivalEnablementInput.
+- Returns System.String.
 ### promotereadertarget
 Promotes a reader Archival Location.
 
@@ -144,7 +151,11 @@ Updates an existing S3 compatible archival target.
 - There is a single argument of type UpdateS3CompatibleTargetInput.
 - Returns Target.
 ### upgradecdmmanagedtarget
-Upgrade archival locations managed through a Rubrik cluster.
+Starts converting archival locations managed by a Rubrik cluster into
+locations managed by Rubrik Security Cloud, keeping their IDs. Conversion
+runs in the background. Ineligible locations are skipped, and errors for
+individual locations are not returned. An empty list converts every
+eligible location.
 
 - There is a single argument of type UpgradeCdmManagedTargetInput.
 - Returns System.String.

@@ -17,7 +17,7 @@ namespace RubrikSecurityCloud.Types
 {
     #region Cluster
  
-    public class Cluster: BaseType, AnomalyResultGroupByInfo, NfAnomalyResultGroupByInfo, RansomwareResultGroupByInfo, SnappableGroupByInfo, TaskDetailGroupByInfo
+    public class Cluster: BaseType, ActivitySeriesGroupByInfo, AnomalyResultGroupByInfo, NfAnomalyResultGroupByInfo, RansomwareResultGroupByInfo, SnappableGroupByInfo, TaskDetailGroupByInfo
     {
         #region members
 

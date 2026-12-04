@@ -121,9 +121,8 @@ classification for a selected month.
 - CNP_RECOVERY_TASKS_DETAIL_BY_LOCATION_TABLE - CNP recovery tasks detail report grouped by location.
 - CNP_RECOVERY_TASKS_DETAIL_BY_TIME_TABLE - CNP recovery tasks detail report grouped by time.
 - CLOUD_COMPLIANCE_BY_CLOUD_ACCOUNT_TABLE - Cloud Compliance Report grouped by cloud account name.
-- CLOUD_COST_TABLE - Table displaying cloud cost data per cloud account with tag attribution.
-- CLOUD_COST_EXPORT_TABLE - Cloud cost export table with per-tag cost breakdown.
-Used by the CSV export path -- includes a Tags column.
+- CLOUD_COST_TABLE - Table displaying cloud cost data per cloud account and resource group.
+- CLOUD_COST_EXPORT_TABLE - Former Cloud Cost CSV export table with per-tag cost breakdown.
 - CLOUD_COST_BY_PROVIDER_TABLE - Cloud cost rolled up by cloud provider.
 - CLOUD_COST_BY_CLOUD_ACCOUNT_ID_TABLE - Cloud cost rolled up by raw native cloud account id.
 - CLOUD_COST_BY_ACCOUNT_NAME_TABLE - Cloud cost rolled up by cloud account, displayed by resolved account name.

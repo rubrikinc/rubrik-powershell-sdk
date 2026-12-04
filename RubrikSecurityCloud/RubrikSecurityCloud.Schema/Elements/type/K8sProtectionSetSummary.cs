@@ -35,6 +35,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("id")]
         public System.String? Id { get; set; }
 
+        //      C# -> System.Boolean? IsArchived
+        // GraphQL -> isArchived: Boolean (scalar)
+        [JsonProperty("isArchived")]
+        public System.Boolean? IsArchived { get; set; }
+
         //      C# -> System.String? KubernetesClusterUuid
         // GraphQL -> kubernetesClusterUuid: String! (scalar)
         [JsonProperty("kubernetesClusterUuid")]
@@ -75,6 +80,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("labelSelector")]
         public CdmLabelSelector? LabelSelector { get; set; }
 
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        [JsonProperty("slaProtection")]
+        public SlaProtection? SlaProtection { get; set; }
+
 
         #endregion
 
@@ -88,6 +98,7 @@ namespace RubrikSecurityCloud.Types
         System.String? Definition = null,
         List<System.String>? HookConfigs = null,
         System.String? Id = null,
+        System.Boolean? IsArchived = null,
         System.String? KubernetesClusterUuid = null,
         System.String? KubernetesNamespace = null,
         System.String? Name = null,
@@ -95,7 +106,8 @@ namespace RubrikSecurityCloud.Types
         List<System.String>? NamespaceIncludePatterns = null,
         System.String? RsType = null,
         List<CustomResourceDependency>? CustomResourceDependencies = null,
-        CdmLabelSelector? LabelSelector = null
+        CdmLabelSelector? LabelSelector = null,
+        SlaProtection? SlaProtection = null
     ) 
     {
         if ( Definition != null ) {
@@ -106,6 +118,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( Id != null ) {
             this.Id = Id;
+        }
+        if ( IsArchived != null ) {
+            this.IsArchived = IsArchived;
         }
         if ( KubernetesClusterUuid != null ) {
             this.KubernetesClusterUuid = KubernetesClusterUuid;
@@ -130,6 +145,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( LabelSelector != null ) {
             this.LabelSelector = LabelSelector;
+        }
+        if ( SlaProtection != null ) {
+            this.SlaProtection = SlaProtection;
         }
         return this;
     }
@@ -170,6 +188,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "id\n" ;
             } else {
                 s += ind + "id\n" ;
+            }
+        }
+        //      C# -> System.Boolean? IsArchived
+        // GraphQL -> isArchived: Boolean (scalar)
+        if (this.IsArchived != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "isArchived\n" ;
+            } else {
+                s += ind + "isArchived\n" ;
             }
         }
         //      C# -> System.String? KubernetesClusterUuid
@@ -250,6 +277,18 @@ namespace RubrikSecurityCloud.Types
                 }
             }
         }
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        if (this.SlaProtection != null) {
+            var fspec = this.SlaProtection.AsFieldSpec(conf.Child("slaProtection"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "slaProtection" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
         return s;
     }
 
@@ -307,6 +346,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.Id != null && ec.Excludes("id",true))
         {
             this.Id = null;
+        }
+        //      C# -> System.Boolean? IsArchived
+        // GraphQL -> isArchived: Boolean (scalar)
+        if (ec.Includes("isArchived",true))
+        {
+            if(this.IsArchived == null) {
+
+                this.IsArchived = true;
+
+            } else {
+
+
+            }
+        }
+        else if (this.IsArchived != null && ec.Excludes("isArchived",true))
+        {
+            this.IsArchived = null;
         }
         //      C# -> System.String? KubernetesClusterUuid
         // GraphQL -> kubernetesClusterUuid: String! (scalar)
@@ -447,6 +503,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.LabelSelector != null && ec.Excludes("labelSelector",false))
         {
             this.LabelSelector = null;
+        }
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        if (ec.Includes("slaProtection",false))
+        {
+            if(this.SlaProtection == null) {
+
+                this.SlaProtection = new SlaProtection();
+                this.SlaProtection.ApplyExploratoryFieldSpec(ec.NewChild("slaProtection"));
+
+            } else {
+
+                this.SlaProtection.ApplyExploratoryFieldSpec(ec.NewChild("slaProtection"));
+
+            }
+        }
+        else if (this.SlaProtection != null && ec.Excludes("slaProtection",false))
+        {
+            this.SlaProtection = null;
         }
     }
 

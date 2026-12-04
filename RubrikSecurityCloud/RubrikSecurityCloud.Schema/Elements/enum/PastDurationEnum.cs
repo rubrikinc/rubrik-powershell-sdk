@@ -37,7 +37,10 @@ namespace RubrikSecurityCloud.Types
         PAST_3_DAYS,
 
         [EnumMember(Value = "PAST_7_DAYS")]
-        PAST_7_DAYS
+        PAST_7_DAYS,
+
+        [EnumMember(Value = "PAST_90_DAYS")]
+        PAST_90_DAYS
 
 
     } // enum PastDurationEnum

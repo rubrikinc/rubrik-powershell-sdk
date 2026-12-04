@@ -25,6 +25,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("identityDetails")]
         public IdentityDetails? IdentityDetails { get; set; }
 
+        //      C# -> IntuneObjectDetails? IntuneObjectDetails
+        // GraphQL -> intuneObjectDetails: IntuneObjectDetails (type)
+        [JsonProperty("intuneObjectDetails")]
+        public IntuneObjectDetails? IntuneObjectDetails { get; set; }
+
         //      C# -> TenantDetails? TenantDetails
         // GraphQL -> tenantDetails: TenantDetails (type)
         [JsonProperty("tenantDetails")]
@@ -41,11 +46,15 @@ namespace RubrikSecurityCloud.Types
 
     public ActivityAuditorEntityDetails Set(
         IdentityDetails? IdentityDetails = null,
+        IntuneObjectDetails? IntuneObjectDetails = null,
         TenantDetails? TenantDetails = null
     ) 
     {
         if ( IdentityDetails != null ) {
             this.IdentityDetails = IdentityDetails;
+        }
+        if ( IntuneObjectDetails != null ) {
+            this.IntuneObjectDetails = IntuneObjectDetails;
         }
         if ( TenantDetails != null ) {
             this.TenantDetails = TenantDetails;
@@ -73,6 +82,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "identityDetails" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> IntuneObjectDetails? IntuneObjectDetails
+        // GraphQL -> intuneObjectDetails: IntuneObjectDetails (type)
+        if (this.IntuneObjectDetails != null) {
+            var fspec = this.IntuneObjectDetails.AsFieldSpec(conf.Child("intuneObjectDetails"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "intuneObjectDetails" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -113,6 +134,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.IdentityDetails != null && ec.Excludes("identityDetails",false))
         {
             this.IdentityDetails = null;
+        }
+        //      C# -> IntuneObjectDetails? IntuneObjectDetails
+        // GraphQL -> intuneObjectDetails: IntuneObjectDetails (type)
+        if (ec.Includes("intuneObjectDetails",false))
+        {
+            if(this.IntuneObjectDetails == null) {
+
+                this.IntuneObjectDetails = new IntuneObjectDetails();
+                this.IntuneObjectDetails.ApplyExploratoryFieldSpec(ec.NewChild("intuneObjectDetails"));
+
+            } else {
+
+                this.IntuneObjectDetails.ApplyExploratoryFieldSpec(ec.NewChild("intuneObjectDetails"));
+
+            }
+        }
+        else if (this.IntuneObjectDetails != null && ec.Excludes("intuneObjectDetails",false))
+        {
+            this.IntuneObjectDetails = null;
         }
         //      C# -> TenantDetails? TenantDetails
         // GraphQL -> tenantDetails: TenantDetails (type)

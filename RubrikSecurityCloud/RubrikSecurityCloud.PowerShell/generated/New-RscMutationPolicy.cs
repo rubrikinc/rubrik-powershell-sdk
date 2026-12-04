@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 21
+    /// Create a new RscQuery object for any of the 27
     /// operations in the 'Policy' API domain:
-    /// AddPolicyObjects, BulkUpdatePolicyViolations, CreatePolicy, CreateSecurityPolicy, CreateTprPolicy, DeactivatePolicy, DeleteSecurityPolicy, DeleteTprPolicy, ExportPolicyViolationsCsv, FailoverHaPolicy, GetHealthMonitorPolicyStatus, RemovePolicyObjects, SeedEnabledPolicies, SeedInitialPolicies, SetPasswordComplexityPolicy, UpdateAutoEnablePolicyClusterConfig, UpdateHealthMonitorPolicyStatus, UpdateOrgSecurityPolicy, UpdatePolicy, UpdateSecurityPolicy, or UpdateTprPolicy.
+    /// AddAgentCloudPolicyPacks, AddPolicyObjects, BulkUpdatePolicyViolations, CreateAgentCloudPolicies, CreatePolicy, CreateSecurityPolicy, CreateTprPolicy, DeactivatePolicy, DeleteAgentCloudPolicies, DeleteSecurityPolicy, DeleteTprPolicy, ExportPolicyViolationsCsv, FailoverHaPolicy, GetHealthMonitorPolicyStatus, RefreshHarmfulLifecyclePolicies, RemoveAgentCloudPolicyPacks, RemovePolicyObjects, SeedEnabledPolicies, SeedInitialPolicies, SetPasswordComplexityPolicy, UpdateAgentCloudPolicies, UpdateAutoEnablePolicyClusterConfig, UpdateHealthMonitorPolicyStatus, UpdateOrgSecurityPolicy, UpdatePolicy, UpdateSecurityPolicy, or UpdateTprPolicy.
     /// </summary>
     /// <description>
     /// New-RscMutationPolicy creates a new
@@ -35,15 +35,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 21 operations
+    /// There are 27 operations
     /// in the 'Policy' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AddPolicyObjects, BulkUpdatePolicyViolations, CreatePolicy, CreateSecurityPolicy, CreateTprPolicy, DeactivatePolicy, DeleteSecurityPolicy, DeleteTprPolicy, ExportPolicyViolationsCsv, FailoverHaPolicy, GetHealthMonitorPolicyStatus, RemovePolicyObjects, SeedEnabledPolicies, SeedInitialPolicies, SetPasswordComplexityPolicy, UpdateAutoEnablePolicyClusterConfig, UpdateHealthMonitorPolicyStatus, UpdateOrgSecurityPolicy, UpdatePolicy, UpdateSecurityPolicy, or UpdateTprPolicy.
+    /// one of: AddAgentCloudPolicyPacks, AddPolicyObjects, BulkUpdatePolicyViolations, CreateAgentCloudPolicies, CreatePolicy, CreateSecurityPolicy, CreateTprPolicy, DeactivatePolicy, DeleteAgentCloudPolicies, DeleteSecurityPolicy, DeleteTprPolicy, ExportPolicyViolationsCsv, FailoverHaPolicy, GetHealthMonitorPolicyStatus, RefreshHarmfulLifecyclePolicies, RemoveAgentCloudPolicyPacks, RemovePolicyObjects, SeedEnabledPolicies, SeedInitialPolicies, SetPasswordComplexityPolicy, UpdateAgentCloudPolicies, UpdateAutoEnablePolicyClusterConfig, UpdateHealthMonitorPolicyStatus, UpdateOrgSecurityPolicy, UpdatePolicy, UpdateSecurityPolicy, or UpdateTprPolicy.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscMutationPolicy -AddPolicyObjects).Info().
+    /// (New-RscMutationPolicy -AddAgentCloudPolicyPacks).Info().
     /// Each operation also has its own set of fields that can be
     /// selected for retrieval. If you do not specify any fields,
     /// a set of default fields will be selected. The selection is
@@ -70,11 +70,44 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// To know what [RubrikSecurityCloud.Types] object to use
     /// for a specific operation,
     /// call Info() on the object returned by this cmdlet, for example:
-    /// (New-RscMutationPolicy -AddPolicyObjects).Info().
+    /// (New-RscMutationPolicy -AddAgentCloudPolicyPacks).Info().
     /// You can combine a -Field parameter with patching parameters.
     /// -Field is applied first, then -FilePatch, -AddField and -RemoveField.
     ///
     /// </description>
+    ///
+    /// <example>
+    /// Runs the AddAgentCloudPolicyPacks operation
+    /// of the 'Policy' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Policy
+    /// # API Operation: AddAgentCloudPolicyPacks
+    /// 
+    /// $query = New-RscMutationPolicy -Operation AddAgentCloudPolicyPacks
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	packIds = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AddAgentCloudPolicyPacksReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
     ///
     /// <example>
     /// Runs the AddPolicyObjects operation
@@ -146,6 +179,105 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CreateAgentCloudPolicies operation
+    /// of the 'Policy' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Policy
+    /// # API Operation: CreateAgentCloudPolicies
+    /// 
+    /// $query = New-RscMutationPolicy -Operation CreateAgentCloudPolicies
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	policies = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			name = $someString
+    /// 			# OPTIONAL
+    /// 			description = $someString
+    /// 			# REQUIRED
+    /// 			status = $someAgentCloudPolicyStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicyStatus]) for enum values.
+    /// 			# REQUIRED
+    /// 			enforcementType = $someAgentCloudPolicyEnforcementType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicyEnforcementType]) for enum values.
+    /// 			# OPTIONAL
+    /// 			severity = $someAgentCloudPolicySeverity # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicySeverity]) for enum values.
+    /// 			# OPTIONAL
+    /// 			categories = @(
+    /// 				$someString
+    /// 			)
+    /// 			# REQUIRED
+    /// 			naturalLanguageRule = @{
+    /// 				# REQUIRED
+    /// 				instructions = $someString
+    /// 				# OPTIONAL
+    /// 				definitions = $someString
+    /// 				# OPTIONAL
+    /// 				violates = $someString
+    /// 				# OPTIONAL
+    /// 				safe = $someString
+    /// 				# OPTIONAL
+    /// 				examples = @(
+    /// 					@{
+    /// 						# REQUIRED
+    /// 						content = $someString
+    /// 						# REQUIRED
+    /// 						classification = $someAgentCloudExampleClassification # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudExampleClassification]) for enum values.
+    /// 					}
+    /// 				)
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			enforcedSurfaces = @(
+    /// 				$someAgentCloudPolicySurface # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicySurface]) for enum values.
+    /// 			)
+    /// 			# OPTIONAL
+    /// 			monitoredSurfaces = @(
+    /// 				$someAgentCloudPolicySurface # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicySurface]) for enum values.
+    /// 			)
+    /// 			# OPTIONAL
+    /// 			scope = @{
+    /// 				# OPTIONAL
+    /// 				agents = @{
+    /// 					# REQUIRED
+    /// 					mode = $someAgentCloudScopeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudScopeMode]) for enum values.
+    /// 					# REQUIRED
+    /// 					ids = @(
+    /// 						$someString
+    /// 					)
+    /// 				}
+    /// 				# OPTIONAL
+    /// 				tools = @{
+    /// 					# REQUIRED
+    /// 					mode = $someAgentCloudScopeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudScopeMode]) for enum values.
+    /// 					# REQUIRED
+    /// 					ids = @(
+    /// 						$someString
+    /// 					)
+    /// 				}
+    /// 			}
+    /// 		}
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	sourceDocumentName = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CreateAgentCloudPoliciesReply
     /// 
     /// 
     /// 
@@ -572,6 +704,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the DeleteAgentCloudPolicies operation
+    /// of the 'Policy' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Policy
+    /// # API Operation: DeleteAgentCloudPolicies
+    /// 
+    /// $query = New-RscMutationPolicy -Operation DeleteAgentCloudPolicies
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	policyIds = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: DeleteAgentCloudPoliciesReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the DeleteSecurityPolicy operation
     /// of the 'Policy' API domain.
     /// <code>
@@ -919,6 +1084,66 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the RefreshHarmfulLifecyclePolicies operation
+    /// of the 'Policy' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Policy
+    /// # API Operation: RefreshHarmfulLifecyclePolicies
+    /// 
+    /// $query = New-RscMutationPolicy -Operation RefreshHarmfulLifecyclePolicies
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: RefreshHarmfulLifecyclePoliciesReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the RemoveAgentCloudPolicyPacks operation
+    /// of the 'Policy' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Policy
+    /// # API Operation: RemoveAgentCloudPolicyPacks
+    /// 
+    /// $query = New-RscMutationPolicy -Operation RemoveAgentCloudPolicyPacks
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	packIds = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: RemoveAgentCloudPolicyPacksReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the RemovePolicyObjects operation
     /// of the 'Policy' API domain.
     /// <code>
@@ -1131,6 +1356,139 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the UpdateAgentCloudPolicies operation
+    /// of the 'Policy' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Policy
+    /// # API Operation: UpdateAgentCloudPolicies
+    /// 
+    /// $query = New-RscMutationPolicy -Operation UpdateAgentCloudPolicies
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	policies = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			policyId = $someString
+    /// 			# OPTIONAL
+    /// 			name = $someString
+    /// 			# OPTIONAL
+    /// 			description = $someString
+    /// 			# OPTIONAL
+    /// 			status = $someAgentCloudPolicyStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicyStatus]) for enum values.
+    /// 			# OPTIONAL
+    /// 			enforcementType = $someAgentCloudPolicyEnforcementType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicyEnforcementType]) for enum values.
+    /// 			# OPTIONAL
+    /// 			severity = $someAgentCloudPolicySeverity # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicySeverity]) for enum values.
+    /// 			# OPTIONAL
+    /// 			categories = @{
+    /// 				# REQUIRED
+    /// 				values = @(
+    /// 					$someString
+    /// 				)
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			naturalLanguageRule = @{
+    /// 				# REQUIRED
+    /// 				instructions = $someString
+    /// 				# OPTIONAL
+    /// 				definitions = $someString
+    /// 				# OPTIONAL
+    /// 				violates = $someString
+    /// 				# OPTIONAL
+    /// 				safe = $someString
+    /// 				# OPTIONAL
+    /// 				examples = @(
+    /// 					@{
+    /// 						# REQUIRED
+    /// 						content = $someString
+    /// 						# REQUIRED
+    /// 						classification = $someAgentCloudExampleClassification # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudExampleClassification]) for enum values.
+    /// 					}
+    /// 				)
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			enforcedSurfaces = @{
+    /// 				# REQUIRED
+    /// 				values = @(
+    /// 					$someAgentCloudPolicySurface # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicySurface]) for enum values.
+    /// 				)
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			monitoredSurfaces = @{
+    /// 				# REQUIRED
+    /// 				values = @(
+    /// 					$someAgentCloudPolicySurface # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicySurface]) for enum values.
+    /// 				)
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			scope = @{
+    /// 				# OPTIONAL
+    /// 				agents = @{
+    /// 					# REQUIRED
+    /// 					mode = $someAgentCloudScopeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudScopeMode]) for enum values.
+    /// 					# REQUIRED
+    /// 					ids = @(
+    /// 						$someString
+    /// 					)
+    /// 				}
+    /// 				# OPTIONAL
+    /// 				tools = @{
+    /// 					# REQUIRED
+    /// 					mode = $someAgentCloudScopeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudScopeMode]) for enum values.
+    /// 					# REQUIRED
+    /// 					ids = @(
+    /// 						$someString
+    /// 					)
+    /// 				}
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			scopeEdit = @{
+    /// 				# OPTIONAL
+    /// 				agents = @{
+    /// 					# OPTIONAL
+    /// 					include = @(
+    /// 						$someString
+    /// 					)
+    /// 					# OPTIONAL
+    /// 					exclude = @(
+    /// 						$someString
+    /// 					)
+    /// 				}
+    /// 				# OPTIONAL
+    /// 				tools = @{
+    /// 					# OPTIONAL
+    /// 					include = @(
+    /// 						$someString
+    /// 					)
+    /// 					# OPTIONAL
+    /// 					exclude = @(
+    /// 						$someString
+    /// 					)
+    /// 				}
+    /// 			}
+    /// 		}
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: UpdateAgentCloudPoliciesReply
     /// 
     /// 
     /// 
@@ -1677,21 +2035,27 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             ValueFromPipelineByPropertyName = true,
             ValueFromPipeline = true)]
             [ValidateSet(
+                "AddAgentCloudPolicyPacks",
                 "AddPolicyObjects",
                 "BulkUpdatePolicyViolations",
+                "CreateAgentCloudPolicies",
                 "CreatePolicy",
                 "CreateSecurityPolicy",
                 "CreateTprPolicy",
                 "DeactivatePolicy",
+                "DeleteAgentCloudPolicies",
                 "DeleteSecurityPolicy",
                 "DeleteTprPolicy",
                 "ExportPolicyViolationsCsv",
                 "FailoverHaPolicy",
                 "GetHealthMonitorPolicyStatus",
+                "RefreshHarmfulLifecyclePolicies",
+                "RemoveAgentCloudPolicyPacks",
                 "RemovePolicyObjects",
                 "SeedEnabledPolicies",
                 "SeedInitialPolicies",
                 "SetPasswordComplexityPolicy",
+                "UpdateAgentCloudPolicies",
                 "UpdateAutoEnablePolicyClusterConfig",
                 "UpdateHealthMonitorPolicyStatus",
                 "UpdateOrgSecurityPolicy",
@@ -1713,11 +2077,17 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             {
                 switch(this.GetOp().OpName())
                 {
+                    case "AddAgentCloudPolicyPacks":
+                        this.ProcessRecord_AddAgentCloudPolicyPacks();
+                        break;
                     case "AddPolicyObjects":
                         this.ProcessRecord_AddPolicyObjects();
                         break;
                     case "BulkUpdatePolicyViolations":
                         this.ProcessRecord_BulkUpdatePolicyViolations();
+                        break;
+                    case "CreateAgentCloudPolicies":
+                        this.ProcessRecord_CreateAgentCloudPolicies();
                         break;
                     case "CreatePolicy":
                         this.ProcessRecord_CreatePolicy();
@@ -1730,6 +2100,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "DeactivatePolicy":
                         this.ProcessRecord_DeactivatePolicy();
+                        break;
+                    case "DeleteAgentCloudPolicies":
+                        this.ProcessRecord_DeleteAgentCloudPolicies();
                         break;
                     case "DeleteSecurityPolicy":
                         this.ProcessRecord_DeleteSecurityPolicy();
@@ -1746,6 +2119,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "GetHealthMonitorPolicyStatus":
                         this.ProcessRecord_GetHealthMonitorPolicyStatus();
                         break;
+                    case "RefreshHarmfulLifecyclePolicies":
+                        this.ProcessRecord_RefreshHarmfulLifecyclePolicies();
+                        break;
+                    case "RemoveAgentCloudPolicyPacks":
+                        this.ProcessRecord_RemoveAgentCloudPolicyPacks();
+                        break;
                     case "RemovePolicyObjects":
                         this.ProcessRecord_RemovePolicyObjects();
                         break;
@@ -1757,6 +2136,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "SetPasswordComplexityPolicy":
                         this.ProcessRecord_SetPasswordComplexityPolicy();
+                        break;
+                    case "UpdateAgentCloudPolicies":
+                        this.ProcessRecord_UpdateAgentCloudPolicies();
                         break;
                     case "UpdateAutoEnablePolicyClusterConfig":
                         this.ProcessRecord_UpdateAutoEnablePolicyClusterConfig();
@@ -1787,6 +2169,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // addAgentCloudPolicyPacks.
+        internal void ProcessRecord_AddAgentCloudPolicyPacks()
+        {
+            this._logger.name += " -AddAgentCloudPolicyPacks";
+            // Create new graphql operation addAgentCloudPolicyPacks
+            InitMutationAddAgentCloudPolicyPacks();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // addPolicyObjects.
         internal void ProcessRecord_AddPolicyObjects()
         {
@@ -1802,6 +2193,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -BulkUpdatePolicyViolations";
             // Create new graphql operation bulkUpdatePolicyViolations
             InitMutationBulkUpdatePolicyViolations();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // createAgentCloudPolicies.
+        internal void ProcessRecord_CreateAgentCloudPolicies()
+        {
+            this._logger.name += " -CreateAgentCloudPolicies";
+            // Create new graphql operation createAgentCloudPolicies
+            InitMutationCreateAgentCloudPolicies();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1838,6 +2238,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -DeactivatePolicy";
             // Create new graphql operation deactivatePolicy
             InitMutationDeactivatePolicy();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // deleteAgentCloudPolicies.
+        internal void ProcessRecord_DeleteAgentCloudPolicies()
+        {
+            this._logger.name += " -DeleteAgentCloudPolicies";
+            // Create new graphql operation deleteAgentCloudPolicies
+            InitMutationDeleteAgentCloudPolicies();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1886,6 +2295,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // refreshHarmfulLifecyclePolicies.
+        internal void ProcessRecord_RefreshHarmfulLifecyclePolicies()
+        {
+            this._logger.name += " -RefreshHarmfulLifecyclePolicies";
+            // Create new graphql operation refreshHarmfulLifecyclePolicies
+            InitMutationRefreshHarmfulLifecyclePolicies();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // removeAgentCloudPolicyPacks.
+        internal void ProcessRecord_RemoveAgentCloudPolicyPacks()
+        {
+            this._logger.name += " -RemoveAgentCloudPolicyPacks";
+            // Create new graphql operation removeAgentCloudPolicyPacks
+            InitMutationRemoveAgentCloudPolicyPacks();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // removePolicyObjects.
         internal void ProcessRecord_RemovePolicyObjects()
         {
@@ -1919,6 +2346,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -SetPasswordComplexityPolicy";
             // Create new graphql operation setPasswordComplexityPolicy
             InitMutationSetPasswordComplexityPolicy();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // updateAgentCloudPolicies.
+        internal void ProcessRecord_UpdateAgentCloudPolicies()
+        {
+            this._logger.name += " -UpdateAgentCloudPolicies";
+            // Create new graphql operation updateAgentCloudPolicies
+            InitMutationUpdateAgentCloudPolicies();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1975,6 +2411,31 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             InitMutationUpdateTprPolicy();
         }
 
+
+        // Create new GraphQL Mutation:
+        // addAgentCloudPolicyPacks(input: AddAgentCloudPolicyPacksInput!): AddAgentCloudPolicyPacksReply!
+        internal void InitMutationAddAgentCloudPolicyPacks()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "AddAgentCloudPolicyPacksInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationAddAgentCloudPolicyPacks",
+                "($input: AddAgentCloudPolicyPacksInput!)",
+                "AddAgentCloudPolicyPacksReply",
+                Mutation.AddAgentCloudPolicyPacks,
+                Mutation.AddAgentCloudPolicyPacksFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	packIds = @(
+		$someString
+	)
+}"
+            );
+        }
 
         // Create new GraphQL Mutation:
         // addPolicyObjects(
@@ -2041,6 +2502,97 @@ $query.Var.input = @{
 	)
 	# REQUIRED
 	newPolicyViolationStatus = $somePolicyViolationStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolicyViolationStatus]) for enum values.
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // createAgentCloudPolicies(input: CreateAgentCloudPoliciesInput!): CreateAgentCloudPoliciesReply!
+        internal void InitMutationCreateAgentCloudPolicies()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "CreateAgentCloudPoliciesInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationCreateAgentCloudPolicies",
+                "($input: CreateAgentCloudPoliciesInput!)",
+                "CreateAgentCloudPoliciesReply",
+                Mutation.CreateAgentCloudPolicies,
+                Mutation.CreateAgentCloudPoliciesFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	policies = @(
+		@{
+			# REQUIRED
+			name = $someString
+			# OPTIONAL
+			description = $someString
+			# REQUIRED
+			status = $someAgentCloudPolicyStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicyStatus]) for enum values.
+			# REQUIRED
+			enforcementType = $someAgentCloudPolicyEnforcementType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicyEnforcementType]) for enum values.
+			# OPTIONAL
+			severity = $someAgentCloudPolicySeverity # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicySeverity]) for enum values.
+			# OPTIONAL
+			categories = @(
+				$someString
+			)
+			# REQUIRED
+			naturalLanguageRule = @{
+				# REQUIRED
+				instructions = $someString
+				# OPTIONAL
+				definitions = $someString
+				# OPTIONAL
+				violates = $someString
+				# OPTIONAL
+				safe = $someString
+				# OPTIONAL
+				examples = @(
+					@{
+						# REQUIRED
+						content = $someString
+						# REQUIRED
+						classification = $someAgentCloudExampleClassification # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudExampleClassification]) for enum values.
+					}
+				)
+			}
+			# OPTIONAL
+			enforcedSurfaces = @(
+				$someAgentCloudPolicySurface # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicySurface]) for enum values.
+			)
+			# OPTIONAL
+			monitoredSurfaces = @(
+				$someAgentCloudPolicySurface # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicySurface]) for enum values.
+			)
+			# OPTIONAL
+			scope = @{
+				# OPTIONAL
+				agents = @{
+					# REQUIRED
+					mode = $someAgentCloudScopeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudScopeMode]) for enum values.
+					# REQUIRED
+					ids = @(
+						$someString
+					)
+				}
+				# OPTIONAL
+				tools = @{
+					# REQUIRED
+					mode = $someAgentCloudScopeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudScopeMode]) for enum values.
+					# REQUIRED
+					ids = @(
+						$someString
+					)
+				}
+			}
+		}
+	)
+	# OPTIONAL
+	sourceDocumentName = $someString
 }"
             );
         }
@@ -2434,6 +2986,31 @@ $query.Var.disableDataCategory = $someBoolean"
         }
 
         // Create new GraphQL Mutation:
+        // deleteAgentCloudPolicies(input: DeleteAgentCloudPoliciesInput!): DeleteAgentCloudPoliciesReply!
+        internal void InitMutationDeleteAgentCloudPolicies()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DeleteAgentCloudPoliciesInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDeleteAgentCloudPolicies",
+                "($input: DeleteAgentCloudPoliciesInput!)",
+                "DeleteAgentCloudPoliciesReply",
+                Mutation.DeleteAgentCloudPolicies,
+                Mutation.DeleteAgentCloudPoliciesFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	policyIds = @(
+		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // deleteSecurityPolicy(policyId: UUID!, policyType: PolicyType!, keepViolationsOpenArg: Boolean = false): Void
         internal void InitMutationDeleteSecurityPolicy()
         {
@@ -2743,6 +3320,49 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // refreshHarmfulLifecyclePolicies: RefreshHarmfulLifecyclePoliciesReply!
+        internal void InitMutationRefreshHarmfulLifecyclePolicies()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationRefreshHarmfulLifecyclePolicies",
+                "",
+                "RefreshHarmfulLifecyclePoliciesReply",
+                Mutation.RefreshHarmfulLifecyclePolicies,
+                Mutation.RefreshHarmfulLifecyclePoliciesFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // removeAgentCloudPolicyPacks(input: RemoveAgentCloudPolicyPacksInput!): RemoveAgentCloudPolicyPacksReply!
+        internal void InitMutationRemoveAgentCloudPolicyPacks()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "RemoveAgentCloudPolicyPacksInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationRemoveAgentCloudPolicyPacks",
+                "($input: RemoveAgentCloudPolicyPacksInput!)",
+                "RemoveAgentCloudPolicyPacksReply",
+                Mutation.RemoveAgentCloudPolicyPacks,
+                Mutation.RemoveAgentCloudPolicyPacksFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	packIds = @(
+		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // removePolicyObjects(
         //     policyIds: [String!]!
         //     objectIds: [String!]! = []
@@ -2934,6 +3554,131 @@ $query.Var.input = @{
 	}
 	# OPTIONAL
 	shouldResetAllOrgUsersPasswords = $someBoolean
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // updateAgentCloudPolicies(input: UpdateAgentCloudPoliciesInput!): UpdateAgentCloudPoliciesReply!
+        internal void InitMutationUpdateAgentCloudPolicies()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateAgentCloudPoliciesInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateAgentCloudPolicies",
+                "($input: UpdateAgentCloudPoliciesInput!)",
+                "UpdateAgentCloudPoliciesReply",
+                Mutation.UpdateAgentCloudPolicies,
+                Mutation.UpdateAgentCloudPoliciesFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	policies = @(
+		@{
+			# REQUIRED
+			policyId = $someString
+			# OPTIONAL
+			name = $someString
+			# OPTIONAL
+			description = $someString
+			# OPTIONAL
+			status = $someAgentCloudPolicyStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicyStatus]) for enum values.
+			# OPTIONAL
+			enforcementType = $someAgentCloudPolicyEnforcementType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicyEnforcementType]) for enum values.
+			# OPTIONAL
+			severity = $someAgentCloudPolicySeverity # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicySeverity]) for enum values.
+			# OPTIONAL
+			categories = @{
+				# REQUIRED
+				values = @(
+					$someString
+				)
+			}
+			# OPTIONAL
+			naturalLanguageRule = @{
+				# REQUIRED
+				instructions = $someString
+				# OPTIONAL
+				definitions = $someString
+				# OPTIONAL
+				violates = $someString
+				# OPTIONAL
+				safe = $someString
+				# OPTIONAL
+				examples = @(
+					@{
+						# REQUIRED
+						content = $someString
+						# REQUIRED
+						classification = $someAgentCloudExampleClassification # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudExampleClassification]) for enum values.
+					}
+				)
+			}
+			# OPTIONAL
+			enforcedSurfaces = @{
+				# REQUIRED
+				values = @(
+					$someAgentCloudPolicySurface # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicySurface]) for enum values.
+				)
+			}
+			# OPTIONAL
+			monitoredSurfaces = @{
+				# REQUIRED
+				values = @(
+					$someAgentCloudPolicySurface # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudPolicySurface]) for enum values.
+				)
+			}
+			# OPTIONAL
+			scope = @{
+				# OPTIONAL
+				agents = @{
+					# REQUIRED
+					mode = $someAgentCloudScopeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudScopeMode]) for enum values.
+					# REQUIRED
+					ids = @(
+						$someString
+					)
+				}
+				# OPTIONAL
+				tools = @{
+					# REQUIRED
+					mode = $someAgentCloudScopeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudScopeMode]) for enum values.
+					# REQUIRED
+					ids = @(
+						$someString
+					)
+				}
+			}
+			# OPTIONAL
+			scopeEdit = @{
+				# OPTIONAL
+				agents = @{
+					# OPTIONAL
+					include = @(
+						$someString
+					)
+					# OPTIONAL
+					exclude = @(
+						$someString
+					)
+				}
+				# OPTIONAL
+				tools = @{
+					# OPTIONAL
+					include = @(
+						$someString
+					)
+					# OPTIONAL
+					exclude = @(
+						$someString
+					)
+				}
+			}
+		}
+	)
 }"
             );
         }

@@ -37,7 +37,7 @@ namespace RubrikSecurityCloud.Types
         ATLASSIAN_JIRA,
 
         [EnumMember(Value = "AUTH0")]
-        AUT_H0,
+        AUTH0,
 
         [EnumMember(Value = "DYNAMICS_365")]
         DYNAMICS_365,

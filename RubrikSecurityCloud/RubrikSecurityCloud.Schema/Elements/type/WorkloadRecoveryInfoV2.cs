@@ -35,6 +35,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("jobProgressPercentage")]
         public System.Single? JobProgressPercentage { get; set; }
 
+        //      C# -> DateTime? RecoverySnapshotTime
+        // GraphQL -> recoverySnapshotTime: DateTime (scalar)
+        [JsonProperty("recoverySnapshotTime")]
+        public DateTime? RecoverySnapshotTime { get; set; }
+
         //      C# -> System.String? WorkloadId
         // GraphQL -> workloadId: UUID! (scalar)
         [JsonProperty("workloadId")]
@@ -68,6 +73,7 @@ namespace RubrikSecurityCloud.Types
         RecoveryOutcome? WorkloadRecoveryOutcome = null,
         WorkloadRecoveryStatusV2? WorkloadRecoveryStatus = null,
         System.Single? JobProgressPercentage = null,
+        DateTime? RecoverySnapshotTime = null,
         System.String? WorkloadId = null,
         System.String? WorkloadName = null,
         System.String? WorkloadRecoveryId = null,
@@ -82,6 +88,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( JobProgressPercentage != null ) {
             this.JobProgressPercentage = JobProgressPercentage;
+        }
+        if ( RecoverySnapshotTime != null ) {
+            this.RecoverySnapshotTime = RecoverySnapshotTime;
         }
         if ( WorkloadId != null ) {
             this.WorkloadId = WorkloadId;
@@ -134,6 +143,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "jobProgressPercentage\n" ;
             } else {
                 s += ind + "jobProgressPercentage\n" ;
+            }
+        }
+        //      C# -> DateTime? RecoverySnapshotTime
+        // GraphQL -> recoverySnapshotTime: DateTime (scalar)
+        if (this.RecoverySnapshotTime != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "recoverySnapshotTime\n" ;
+            } else {
+                s += ind + "recoverySnapshotTime\n" ;
             }
         }
         //      C# -> System.String? WorkloadId
@@ -229,6 +247,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.JobProgressPercentage != null && ec.Excludes("jobProgressPercentage",true))
         {
             this.JobProgressPercentage = null;
+        }
+        //      C# -> DateTime? RecoverySnapshotTime
+        // GraphQL -> recoverySnapshotTime: DateTime (scalar)
+        if (ec.Includes("recoverySnapshotTime",true))
+        {
+            if(this.RecoverySnapshotTime == null) {
+
+                this.RecoverySnapshotTime = new DateTime();
+
+            } else {
+
+
+            }
+        }
+        else if (this.RecoverySnapshotTime != null && ec.Excludes("recoverySnapshotTime",true))
+        {
+            this.RecoverySnapshotTime = null;
         }
         //      C# -> System.String? WorkloadId
         // GraphQL -> workloadId: UUID! (scalar)

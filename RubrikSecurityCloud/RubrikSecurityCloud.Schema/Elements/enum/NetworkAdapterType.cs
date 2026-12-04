@@ -25,16 +25,16 @@ namespace RubrikSecurityCloud.Types
         E1000_E,
 
         [EnumMember(Value = "PCNET32")]
-        PCNE_T32,
+        PCNET32,
 
         [EnumMember(Value = "VMXNET")]
         VMXNET,
 
         [EnumMember(Value = "VMXNET2")]
-        VMXNE_T2,
+        VMXNET2,
 
         [EnumMember(Value = "VMXNET3")]
-        VMXNE_T3
+        VMXNET3
 
 
     } // enum NetworkAdapterType

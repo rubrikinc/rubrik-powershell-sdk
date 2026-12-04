@@ -1,0 +1,43 @@
+### MariadbTopologyReplicaInfo
+Per-replica details for a MariaDB HA topology.
+
+- replicaId: System.String
+  - Stable identifier for the replica.
+- replicaName: System.String
+  - Display name for the replica.
+- hostId: System.String
+  - Unique identifier of the host that runs this replica.
+- role: KosmosTopologyReplicaRole
+  - Replica role within the HA topology, as found by discovery.
+- status: KosmosTopologyReplicaStatus
+  - Current status of the replica.
+- statusMessages: list of System.Strings
+  - Free-form messages describing the replica status (e.g. validation failure reasons, replication warnings).
+- statusMessageDetails: list of KosmosUserMessages
+  - Structured messages describing the replica status. Superset of the data in statusMessages, carrying severity/messageCode/cause/remedy as separate fields instead of one formatted string.
+- serverId: System.Int64
+  - MariaDB server ID (@@server_id) discovered on this replica. Null until discovered.
+- portNumber: System.Int32
+  - The port this replica's MariaDB server listens on. Null when not overridden -- the replica uses the cluster-level default.
+- bindIpAddress: System.String
+  - Per-replica bind IP override. Null when not overridden.
+- socketFilePath: System.String
+  - Per-replica UNIX socket path override. Null when not overridden.
+- authenticationType: MariadbInstanceAuthenticationType
+  - Per-replica authentication-type override. Null when not overridden.
+- systemUsername: System.String
+  - Per-replica OS user override. Null when not overridden.
+- sslCaCertFilePath: System.String
+  - Per-replica SSL CA certificate path override. Null when not overridden.
+- sslCertFilePath: System.String
+  - Per-replica SSL client certificate path override. Null when not overridden.
+- sslKeyFilePath: System.String
+  - Per-replica SSL client key path override. Null when not overridden.
+- mariadbClientBinaryPath: System.String
+  - Per-replica path to the MariaDB client binary. Null when not overridden.
+- mariadbBackupBinaryPath: System.String
+  - Per-replica path to the MariaDB backup binary. Null when not overridden.
+- mariadbBinlogBinaryPath: System.String
+  - Per-replica path to the MariaDB binlog binary. Null when not overridden.
+- username: System.String
+  - Per-replica DB username. Null when not overridden (uses the cluster-level credentials).

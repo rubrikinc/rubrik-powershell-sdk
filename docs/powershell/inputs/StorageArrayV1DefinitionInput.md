@@ -15,6 +15,8 @@ A digital certificate, or concatenated chain of digital certificates, that permi
 - certificateId: System.String
   - Supported in v9.6+
 The ID corresponding to the imported certificate.
+- certificateSource: StorageArrayCertificateSource
+  - Where the certificate to trust comes from. Supplied means an administrator provided the certificate in caCerts or certificateId, and is the default when either is given. TrustOnFirstUse trusts the certificate the storage array presents at registration, takes neither caCerts nor certificateId, and is the default when neither is given.
 - isIrisdbProtectionEnabled: System.Boolean
   - Whether IrisDB Protection is enabled for this storage array. When true, apiToken must be provided in the request.
 - isSnapshotOffloadingEnabled: System.Boolean

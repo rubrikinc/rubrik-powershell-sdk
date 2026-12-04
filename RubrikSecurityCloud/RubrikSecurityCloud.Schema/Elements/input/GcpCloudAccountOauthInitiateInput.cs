@@ -20,9 +20,7 @@ namespace RubrikSecurityCloud.Types
         #region members
 
         //      C# -> System.String? CustomerUrl
-        // GraphQL -> customerUrl: String! (scalar)
-        [Required]
-        [JsonRequired]
+        // GraphQL -> customerUrl: String (scalar)
         [JsonProperty("customerUrl")]
         public System.String? CustomerUrl { get; set; }
 

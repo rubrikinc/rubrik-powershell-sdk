@@ -108,6 +108,16 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("versionTime")]
         public DateTime? VersionTime { get; set; }
 
+        //      C# -> MongoTargetShardToSourceShardMapInput? TargetShardToSourceShardMap
+        // GraphQL -> targetShardToSourceShardMap: MongoTargetShardToSourceShardMapInput (input)
+        [JsonProperty("targetShardToSourceShardMap")]
+        public MongoTargetShardToSourceShardMapInput? TargetShardToSourceShardMap { get; set; }
+
+        //      C# -> MongoSourceShardToTargetShardMapInput? SourceShardToTargetShardMap
+        // GraphQL -> sourceShardToTargetShardMap: MongoSourceShardToTargetShardMapInput (input)
+        [JsonProperty("sourceShardToTargetShardMap")]
+        public MongoSourceShardToTargetShardMapInput? SourceShardToTargetShardMap { get; set; }
+
 
         #endregion
 

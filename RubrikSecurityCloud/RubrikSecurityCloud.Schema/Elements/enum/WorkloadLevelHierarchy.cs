@@ -33,6 +33,15 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "ANTHROPIC_USER_CLAUDE_CHAT")]
         ANTHROPIC_USER_CLAUDE_CHAT,
 
+        [EnumMember(Value = "ATLASSIAN_CONFLUENCE_SPACE")]
+        ATLASSIAN_CONFLUENCE_SPACE,
+
+        [EnumMember(Value = "ATLASSIAN_JIRA_FIXED_OBJECT")]
+        ATLASSIAN_JIRA_FIXED_OBJECT,
+
+        [EnumMember(Value = "ATLASSIAN_JIRA_PROJECT")]
+        ATLASSIAN_JIRA_PROJECT,
+
         [EnumMember(Value = "AUTH0_TENANT")]
         AUTH0_TENANT,
 

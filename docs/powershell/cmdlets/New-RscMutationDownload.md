@@ -1,10 +1,7 @@
 # New-RscMutationDownload
 ## Subcommands
 ### activedirectorysnapshotfromlocation
-Download a snapshot from a remote target
-
-Supported in v9.0+
-Initiates a job to download a snapshot from the specified location when the snapshot does not exist locally. The specified location has to be a remote target connected to this Rubrik cluster. If an SLA Domain is not provided, the snapshot will be retained forever.
+Starts a job that downloads a domain controller snapshot from an archival or replication location to its Rubrik cluster; track it with activeDirectoryAsyncRequestStatus. Without an SLA Domain the snapshot is kept forever.
 
 - There is a single argument of type DownloadActiveDirectorySnapshotFromLocationInput.
 - Returns AsyncRequestStatus.
@@ -13,13 +10,9 @@ Trigger asynchronous Anomaly Details CSV file download.
 
 - There is a single argument of type DownloadAnomalyDetailsCsvInput.
 - Returns DownloadAnomalyDetailsCsvReply.
-### auditlogcsvasync
-Download audit log in CSV format asynchronously.
-
-- There is a single argument of type DownloadAuditLogCsvAsyncInput.
-- Returns AsyncDownloadReply.
 ### cdmtprconfigurationasync
-Download CDM two-person rule (TPR) configuration report for all Rubrik clusters connected to this RSC account.
+Starts a report of the quorum authorization (two-person rule) settings on every Rubrik cluster connected
+to the account. Get the file's link with getDownloadUrl once getUserDownloads shows it ready.
 
 - The cdmtprconfigurationasync subcommand takes no arguments.
 - Returns DownloadCdmTprConfigAsyncReply.
@@ -39,19 +32,20 @@ Downloads a Microsoft Exchange database snapshot from the specified archival loc
 
 - There is a single argument of type DownloadExchangeSnapshotV2Input.
 - Returns AsyncRequestStatus.
-### filesetsnapshot
-Create a download fileset snapshot from archival request
+### file
+Starts an asynchronous CSV or PDF download of a saved report or an unsaved
+report configuration. Track the file's state with allUserFiles; when it is
+ready, get its URL with getDownloadUrl using the returned downloadId.
 
-Supported in v5.0+
-Create a download fileset snapshot from archival request.
+- There is a single argument of type DownloadReportFileInput.
+- Returns AsyncDownloadReply.
+### filesetsnapshot
+Starts a job that downloads a fileset snapshot from its archival location back to the Rubrik cluster; poll the returned request ID with filesetRequestStatus.
 
 - There is a single argument of type DownloadFilesetSnapshotInput.
 - Returns AsyncRequestStatus.
 ### filesetsnapshotfromlocation
-Download a snapshot from a replication target
-
-Supported in v7.0+
-Initiates a job to download a snapshot from the specified location when the snapshot does not exist locally. The specified location has to be a replication target connected to this Rubrik cluster. If an SLA Domain is not provided, the snapshot will be retained forever.
+Starts a job that downloads a fileset snapshot from a connected replication target when it is not on this Rubrik cluster. Without an SLA Domain the snapshot is kept forever.
 
 - There is a single argument of type DownloadFilesetSnapshotFromLocationInput.
 - Returns AsyncRequestStatus.
@@ -97,12 +91,12 @@ Download a Pure Storage protection group snapshot from a remote target to the lo
 - There is a single argument of type DownloadPureStorageProtectionGroupSnapshotFromLocationInput.
 - Returns AsyncRequestStatus.
 ### reportcsvasync
-Download a report in CSV format asynchronously.
+Deprecated: use downloadFile. Starts an asynchronous CSV download of a saved report; track the file with allUserFiles.
 
 - There is a single argument of type DownloadReportCsvAsyncInput.
 - Returns AsyncDownloadReply.
 ### reportpdfasync
-Download a report asynchronously in PDF format.
+Deprecated: use downloadFile. Starts an asynchronous PDF download of a saved report; track the file with allUserFiles.
 
 - There is a single argument of type DownloadReportPdfAsyncInput.
 - Returns AsyncDownloadReply.
@@ -125,26 +119,17 @@ permissions (missing or excluded) for the Salesforce organization.
 - There is a single argument of type DownloadSalesforcePermissionsInput.
 - Returns DownloadSalesforcePermissionsReply.
 ### saphanasnapshot
-Download SAP HANA database snapshot from archive
-
-Supported in v8.0+
-Downloads a specific SAP HANA database snapshot from the specified archival location.
+Downloads one SAP HANA database snapshot from an archival location to the Rubrik cluster. Returns the async request.
 
 - There is a single argument of type DownloadSapHanaSnapshotInput.
 - Returns AsyncRequestStatus.
 ### saphanasnapshotfromlocation
-Download a snapshot from the remote location
-
-Supported in v8.1+
-Initiates a job to download a snapshot from the specified location when the snapshot does not exist locally. The specified location can be replication target or archival location. If SLA Domain is not selected, the snapshot will be retained forever.
+Downloads a SAP HANA snapshot that is not on the Rubrik cluster from a replication target or archival location; without an SLA Domain the copy is kept forever. Returns the async request.
 
 - There is a single argument of type DownloadSapHanaSnapshotFromLocationInput.
 - Returns AsyncRequestStatus.
 ### saphanasnapshotsforpointintimerecovery
-Download SAP HANA database snapshots from archive for a point in time recovery
-
-Supported in v8.0+
-Downloads the most recent full snapshot and the log snapshots taken after the full snapshot, required for the point in time recovery of an SAP HANA database.
+Downloads from archive the latest full snapshot and later log snapshots a SAP HANA database needs to recover to a point in time. Returns the async request.
 
 - There is a single argument of type DownloadSapHanaSnapshotsForPointInTimeRecoveryInput.
 - Returns AsyncRequestStatus.

@@ -1,7 +1,7 @@
 # New-RscMutationNfs
 ## Subcommands
 ### createreadertarget
-Creates reader type for NFS archival location on a CDM cluster.
+Creates a reader location on a Rubrik cluster for an existing NFS archival location, so the cluster can read and recover data another cluster archived there.
 
 - There is a single argument of type CreateNfsReaderTargetInput.
 - Returns Target.

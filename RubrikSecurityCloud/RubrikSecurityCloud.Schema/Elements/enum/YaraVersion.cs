@@ -19,10 +19,10 @@ namespace RubrikSecurityCloud.Types
         UNKNOWN,
 
         [EnumMember(Value = "YARA39")]
-        YAR_A39,
+        YARA39,
 
         [EnumMember(Value = "YARA43")]
-        YAR_A43
+        YARA43
 
 
     } // enum YaraVersion

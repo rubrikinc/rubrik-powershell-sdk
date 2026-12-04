@@ -11,3 +11,5 @@ EventActionType specifies the action type of the event.
 - EVENT_ACTION_TYPE_TENANT_SETTINGS_CHANGE - Event action type for tenant settings change.
 - EVENT_ACTION_TYPE_BASELINE - Event action type for baseline.
 - EVENT_ACTION_TYPE_AUTHENTICATION - Event action type for authentication-related changes.
+- EVENT_ACTION_TYPE_DEVICE_ACTION - Event action type for a remote action on a managed device, such as wipe,
+sync, or restart.

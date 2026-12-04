@@ -174,3 +174,4 @@ User audit object type.
 - AGENT_CLOUD_REWIND_OBJECT - Agent Cloud rewind object type.
 - IRISDB_INSTANCE - IRIS DB instance type.
 - K8S_POSTGRES_DB_CLUSTER - Kubernetes-hosted PostgreSQL database cluster type.
+- AGENT_CLOUD_MCP_SERVER - Agent Cloud governed MCP server object type.

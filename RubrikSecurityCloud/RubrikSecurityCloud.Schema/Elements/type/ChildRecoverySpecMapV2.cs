@@ -25,6 +25,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("bootPriority")]
         public System.Int32? BootPriority { get; set; }
 
+        //      C# -> System.String? CachedWorkloadName
+        // GraphQL -> cachedWorkloadName: String! (scalar)
+        [JsonProperty("cachedWorkloadName")]
+        public System.String? CachedWorkloadName { get; set; }
+
         //      C# -> System.String? PostFailoverSlaId
         // GraphQL -> postFailoverSlaId: UUID (scalar)
         [JsonProperty("postFailoverSlaId")]
@@ -61,6 +66,7 @@ namespace RubrikSecurityCloud.Types
 
     public ChildRecoverySpecMapV2 Set(
         System.Int32? BootPriority = null,
+        System.String? CachedWorkloadName = null,
         System.String? PostFailoverSlaId = null,
         System.Int64? RecoveryPoint = null,
         System.String? SnapshotId = null,
@@ -70,6 +76,9 @@ namespace RubrikSecurityCloud.Types
     {
         if ( BootPriority != null ) {
             this.BootPriority = BootPriority;
+        }
+        if ( CachedWorkloadName != null ) {
+            this.CachedWorkloadName = CachedWorkloadName;
         }
         if ( PostFailoverSlaId != null ) {
             this.PostFailoverSlaId = PostFailoverSlaId;
@@ -107,6 +116,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "bootPriority\n" ;
             } else {
                 s += ind + "bootPriority\n" ;
+            }
+        }
+        //      C# -> System.String? CachedWorkloadName
+        // GraphQL -> cachedWorkloadName: String! (scalar)
+        if (this.CachedWorkloadName != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "cachedWorkloadName\n" ;
+            } else {
+                s += ind + "cachedWorkloadName\n" ;
             }
         }
         //      C# -> System.String? PostFailoverSlaId
@@ -180,6 +198,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.BootPriority != null && ec.Excludes("bootPriority",true))
         {
             this.BootPriority = null;
+        }
+        //      C# -> System.String? CachedWorkloadName
+        // GraphQL -> cachedWorkloadName: String! (scalar)
+        if (ec.Includes("cachedWorkloadName",true))
+        {
+            if(this.CachedWorkloadName == null) {
+
+                this.CachedWorkloadName = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.CachedWorkloadName != null && ec.Excludes("cachedWorkloadName",true))
+        {
+            this.CachedWorkloadName = null;
         }
         //      C# -> System.String? PostFailoverSlaId
         // GraphQL -> postFailoverSlaId: UUID (scalar)

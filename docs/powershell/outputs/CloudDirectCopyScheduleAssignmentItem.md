@@ -11,3 +11,7 @@ scheduleId of the copy schedule.
 as a source for the schedule.
 - clusterUuid: System.String
   - Cluster UUID is the NCD cluster that owns the schedule and share.
+- prefix: System.String
+  - Prefix is the subdirectory of the copy target that receives this share's
+copies, as reported by the owning NCD cluster. Empty when the assignment
+has no prefix.

@@ -1854,6 +1854,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 					}
     /// 				)
     /// 			}
+    /// 			# OPTIONAL
+    /// 			targetMappingId = $someString
+    /// 			# OPTIONAL
+    /// 			catchupWindowInDays = $someInt
+    /// 			# OPTIONAL
+    /// 			catchupBehavior = $someReplicationCatchupBehavior # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReplicationCatchupBehavior]) for enum values.
     /// 		}
     /// 	)
     /// 	# OPTIONAL
@@ -3738,6 +3744,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 					}
     /// 				)
     /// 			}
+    /// 			# OPTIONAL
+    /// 			targetMappingId = $someString
+    /// 			# OPTIONAL
+    /// 			catchupWindowInDays = $someInt
+    /// 			# OPTIONAL
+    /// 			catchupBehavior = $someReplicationCatchupBehavior # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReplicationCatchupBehavior]) for enum values.
     /// 		}
     /// 	)
     /// 	# OPTIONAL
@@ -5845,6 +5857,12 @@ $query.Var.input = @{
 					}
 				)
 			}
+			# OPTIONAL
+			targetMappingId = $someString
+			# OPTIONAL
+			catchupWindowInDays = $someInt
+			# OPTIONAL
+			catchupBehavior = $someReplicationCatchupBehavior # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReplicationCatchupBehavior]) for enum values.
 		}
 	)
 	# OPTIONAL
@@ -7690,6 +7708,12 @@ $query.Var.input = @{
 					}
 				)
 			}
+			# OPTIONAL
+			targetMappingId = $someString
+			# OPTIONAL
+			catchupWindowInDays = $someInt
+			# OPTIONAL
+			catchupBehavior = $someReplicationCatchupBehavior # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReplicationCatchupBehavior]) for enum values.
 		}
 	)
 	# OPTIONAL

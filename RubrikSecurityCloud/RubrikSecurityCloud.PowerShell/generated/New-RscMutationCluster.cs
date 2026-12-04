@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 33
+    /// Create a new RscQuery object for any of the 37
     /// operations in the 'Cluster' API domain:
-    /// AcknowledgeClusterNotification, AddClusterNodes, AddClusterRoute, AddNodesToCloud, AddPostgreSqlDb, DeleteClusterRoute, DeletePostgreSqlDb, DeletePostgreSqlDbClusterLiveMount, DeleteTerminatedClusterOperationJobData, DisconnectExocompute, ExocomputeClusterConnect, GenerateClusterRegistrationToken, MigrateCloudClusterDisks, PatchPostgreSqlDb, PitRestorePostgreSqlDb, RecoverCloud, RefreshPostgreSqlDb, RegisterCloud, ReleasePersistentExo, RemoveCdm, RemoveClusterNodes, ReplaceClusterNode, RequestPersistentExo, RestorePostgreSqlDb, RestorePostgreSqlDbClusterToSnapshot, SetClusterKmsKeyId, SetMissingClusterStatus, TakeOnDemandPostgreSqlDbClusterSnapshot, UpdateClusterDefaultAddress, UpdateClusterNtpServers, UpdateClusterPauseStatus, UpdateClusterSettings, or UpdatePreviewerClusterConfig.
+    /// AcknowledgeClusterNotification, AddClusterNodes, AddClusterRoute, AddNodesToCloud, AddPostgreSqlDb, BulkRotateClusterEncryptionKey, DeleteClusterRoute, DeletePostgreSqlDb, DeletePostgreSqlDbClusterLiveMount, DeleteTerminatedClusterOperationJobData, DisconnectExocompute, ExocomputeClusterConnect, GenerateClusterRegistrationToken, MigrateCloudClusterDisks, PatchPostgreSqlDb, PauseClusterAlerts, PitRestorePostgreSqlDb, RecoverCloud, RefreshPostgreSqlDb, RegisterCloud, ReleasePersistentExo, RemoveCdm, RemoveClusterNodes, ReplaceClusterNode, RequestPersistentExo, RestorePostgreSqlDb, RestorePostgreSqlDbClusterToSnapshot, SetClusterKmsKeyId, SetMissingClusterStatus, SyncRotateClusterEncryptionKey, TakeOnDemandPostgreSqlDbClusterSnapshot, UnpauseClusterAlerts, UpdateClusterDefaultAddress, UpdateClusterNtpServers, UpdateClusterPauseStatus, UpdateClusterSettings, or UpdatePreviewerClusterConfig.
     /// </summary>
     /// <description>
     /// New-RscMutationCluster creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 33 operations
+    /// There are 37 operations
     /// in the 'Cluster' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AcknowledgeClusterNotification, AddClusterNodes, AddClusterRoute, AddNodesToCloud, AddPostgreSqlDb, DeleteClusterRoute, DeletePostgreSqlDb, DeletePostgreSqlDbClusterLiveMount, DeleteTerminatedClusterOperationJobData, DisconnectExocompute, ExocomputeClusterConnect, GenerateClusterRegistrationToken, MigrateCloudClusterDisks, PatchPostgreSqlDb, PitRestorePostgreSqlDb, RecoverCloud, RefreshPostgreSqlDb, RegisterCloud, ReleasePersistentExo, RemoveCdm, RemoveClusterNodes, ReplaceClusterNode, RequestPersistentExo, RestorePostgreSqlDb, RestorePostgreSqlDbClusterToSnapshot, SetClusterKmsKeyId, SetMissingClusterStatus, TakeOnDemandPostgreSqlDbClusterSnapshot, UpdateClusterDefaultAddress, UpdateClusterNtpServers, UpdateClusterPauseStatus, UpdateClusterSettings, or UpdatePreviewerClusterConfig.
+    /// one of: AcknowledgeClusterNotification, AddClusterNodes, AddClusterRoute, AddNodesToCloud, AddPostgreSqlDb, BulkRotateClusterEncryptionKey, DeleteClusterRoute, DeletePostgreSqlDb, DeletePostgreSqlDbClusterLiveMount, DeleteTerminatedClusterOperationJobData, DisconnectExocompute, ExocomputeClusterConnect, GenerateClusterRegistrationToken, MigrateCloudClusterDisks, PatchPostgreSqlDb, PauseClusterAlerts, PitRestorePostgreSqlDb, RecoverCloud, RefreshPostgreSqlDb, RegisterCloud, ReleasePersistentExo, RemoveCdm, RemoveClusterNodes, ReplaceClusterNode, RequestPersistentExo, RestorePostgreSqlDb, RestorePostgreSqlDbClusterToSnapshot, SetClusterKmsKeyId, SetMissingClusterStatus, SyncRotateClusterEncryptionKey, TakeOnDemandPostgreSqlDbClusterSnapshot, UnpauseClusterAlerts, UpdateClusterDefaultAddress, UpdateClusterNtpServers, UpdateClusterPauseStatus, UpdateClusterSettings, or UpdatePreviewerClusterConfig.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -397,6 +397,41 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: AddPostgreSqlDbClusterReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the BulkRotateClusterEncryptionKey operation
+    /// of the 'Cluster' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Cluster
+    /// # API Operation: BulkRotateClusterEncryptionKey
+    /// 
+    /// $query = New-RscMutationCluster -Operation BulkRotateClusterEncryptionKey
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	clusters = @(
+    /// 		$someString
+    /// 	)
+    /// 	# REQUIRED
+    /// 	targetKeyType = $someClusterKeyProtection # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ClusterKeyProtection]) for enum values.
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: BulkRotateClusterEncryptionKeyReply
     /// 
     /// 
     /// 
@@ -813,6 +848,37 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: PatchPostgresDbClusterResponse
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the PauseClusterAlerts operation
+    /// of the 'Cluster' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Cluster
+    /// # API Operation: PauseClusterAlerts
+    /// 
+    /// $query = New-RscMutationCluster -Operation PauseClusterAlerts
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	clusterUuid = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -1451,6 +1517,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 			postgresAutomatedRestoreDatabaseDetails = @{
     /// 				# OPTIONAL
     /// 				databasePrefixName = $someString
+    /// 				# OPTIONAL
+    /// 				shouldAllowInPlaceOverwrite = $someBoolean
     /// 			}
     /// 			# OPTIONAL
     /// 			shouldRestoreAsReplica = $someBoolean
@@ -1482,6 +1550,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 					postgresAutomatedRestoreDatabaseDetails = @{
     /// 						# OPTIONAL
     /// 						databasePrefixName = $someString
+    /// 						# OPTIONAL
+    /// 						shouldAllowInPlaceOverwrite = $someBoolean
     /// 					}
     /// 					# OPTIONAL
     /// 					shouldRestoreAsReplica = $someBoolean
@@ -1650,6 +1720,45 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the SyncRotateClusterEncryptionKey operation
+    /// of the 'Cluster' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Cluster
+    /// # API Operation: SyncRotateClusterEncryptionKey
+    /// 
+    /// $query = New-RscMutationCluster -Operation SyncRotateClusterEncryptionKey
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	clusterUuid = $someString
+    /// 	# REQUIRED
+    /// 	keyType = $someClusterKeyProtection # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ClusterKeyProtection]) for enum values.
+    /// 	# OPTIONAL
+    /// 	currentEncryptionPassword = $someString
+    /// 	# OPTIONAL
+    /// 	newEncryptionPassword = $someString
+    /// 	# OPTIONAL
+    /// 	clusterProductType = $someClusterProductType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ClusterProductType]) for enum values.
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the TakeOnDemandPostgreSqlDbClusterSnapshot operation
     /// of the 'Cluster' API domain.
     /// <code>
@@ -1680,6 +1789,37 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: AsyncRequestStatus
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the UnpauseClusterAlerts operation
+    /// of the 'Cluster' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Cluster
+    /// # API Operation: UnpauseClusterAlerts
+    /// 
+    /// $query = New-RscMutationCluster -Operation UnpauseClusterAlerts
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	clusterUuid = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -1908,6 +2048,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "AddClusterRoute",
                 "AddNodesToCloud",
                 "AddPostgreSqlDb",
+                "BulkRotateClusterEncryptionKey",
                 "DeleteClusterRoute",
                 "DeletePostgreSqlDb",
                 "DeletePostgreSqlDbClusterLiveMount",
@@ -1917,6 +2058,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "GenerateClusterRegistrationToken",
                 "MigrateCloudClusterDisks",
                 "PatchPostgreSqlDb",
+                "PauseClusterAlerts",
                 "PitRestorePostgreSqlDb",
                 "RecoverCloud",
                 "RefreshPostgreSqlDb",
@@ -1930,7 +2072,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "RestorePostgreSqlDbClusterToSnapshot",
                 "SetClusterKmsKeyId",
                 "SetMissingClusterStatus",
+                "SyncRotateClusterEncryptionKey",
                 "TakeOnDemandPostgreSqlDbClusterSnapshot",
+                "UnpauseClusterAlerts",
                 "UpdateClusterDefaultAddress",
                 "UpdateClusterNtpServers",
                 "UpdateClusterPauseStatus",
@@ -1966,6 +2110,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "AddPostgreSqlDb":
                         this.ProcessRecord_AddPostgreSqlDb();
                         break;
+                    case "BulkRotateClusterEncryptionKey":
+                        this.ProcessRecord_BulkRotateClusterEncryptionKey();
+                        break;
                     case "DeleteClusterRoute":
                         this.ProcessRecord_DeleteClusterRoute();
                         break;
@@ -1992,6 +2139,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "PatchPostgreSqlDb":
                         this.ProcessRecord_PatchPostgreSqlDb();
+                        break;
+                    case "PauseClusterAlerts":
+                        this.ProcessRecord_PauseClusterAlerts();
                         break;
                     case "PitRestorePostgreSqlDb":
                         this.ProcessRecord_PitRestorePostgreSqlDb();
@@ -2032,8 +2182,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "SetMissingClusterStatus":
                         this.ProcessRecord_SetMissingClusterStatus();
                         break;
+                    case "SyncRotateClusterEncryptionKey":
+                        this.ProcessRecord_SyncRotateClusterEncryptionKey();
+                        break;
                     case "TakeOnDemandPostgreSqlDbClusterSnapshot":
                         this.ProcessRecord_TakeOnDemandPostgreSqlDbClusterSnapshot();
+                        break;
+                    case "UnpauseClusterAlerts":
+                        this.ProcessRecord_UnpauseClusterAlerts();
                         break;
                     case "UpdateClusterDefaultAddress":
                         this.ProcessRecord_UpdateClusterDefaultAddress();
@@ -2103,6 +2259,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -AddPostgreSqlDb";
             // Create new graphql operation addPostgreSQLDbCluster
             InitMutationAddPostgreSqlDbCluster();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // bulkRotateClusterEncryptionKey.
+        internal void ProcessRecord_BulkRotateClusterEncryptionKey()
+        {
+            this._logger.name += " -BulkRotateClusterEncryptionKey";
+            // Create new graphql operation bulkRotateClusterEncryptionKey
+            InitMutationBulkRotateClusterEncryptionKey();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -2184,6 +2349,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -PatchPostgreSqlDb";
             // Create new graphql operation patchPostgreSQLDbCluster
             InitMutationPatchPostgreSqlDbCluster();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // pauseClusterAlerts.
+        internal void ProcessRecord_PauseClusterAlerts()
+        {
+            this._logger.name += " -PauseClusterAlerts";
+            // Create new graphql operation pauseClusterAlerts
+            InitMutationPauseClusterAlerts();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -2304,12 +2478,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // syncRotateClusterEncryptionKey.
+        internal void ProcessRecord_SyncRotateClusterEncryptionKey()
+        {
+            this._logger.name += " -SyncRotateClusterEncryptionKey";
+            // Create new graphql operation syncRotateClusterEncryptionKey
+            InitMutationSyncRotateClusterEncryptionKey();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // takeOnDemandPostgreSQLDbClusterSnapshot.
         internal void ProcessRecord_TakeOnDemandPostgreSqlDbClusterSnapshot()
         {
             this._logger.name += " -TakeOnDemandPostgreSqlDbClusterSnapshot";
             // Create new graphql operation takeOnDemandPostgreSQLDbClusterSnapshot
             InitMutationTakeOnDemandPostgreSqlDbClusterSnapshot();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // unpauseClusterAlerts.
+        internal void ProcessRecord_UnpauseClusterAlerts()
+        {
+            this._logger.name += " -UnpauseClusterAlerts";
+            // Create new graphql operation unpauseClusterAlerts
+            InitMutationUnpauseClusterAlerts();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -2642,6 +2834,33 @@ $query.Var.input = @{
 	}
 	# REQUIRED
 	clusterUuid = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // bulkRotateClusterEncryptionKey(input: BulkRotateClusterEncryptionKeyInput!): BulkRotateClusterEncryptionKeyReply!
+        internal void InitMutationBulkRotateClusterEncryptionKey()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "BulkRotateClusterEncryptionKeyInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationBulkRotateClusterEncryptionKey",
+                "($input: BulkRotateClusterEncryptionKeyInput!)",
+                "BulkRotateClusterEncryptionKeyReply",
+                Mutation.BulkRotateClusterEncryptionKey,
+                Mutation.BulkRotateClusterEncryptionKeyFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	clusters = @(
+		$someString
+	)
+	# REQUIRED
+	targetKeyType = $someClusterKeyProtection # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ClusterKeyProtection]) for enum values.
 }"
             );
         }
@@ -2986,6 +3205,29 @@ $query.Var.input = @{
 			}
 		}
 	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // pauseClusterAlerts(input: PauseClusterAlertsInput!): Void
+        internal void InitMutationPauseClusterAlerts()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "PauseClusterAlertsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationPauseClusterAlerts",
+                "($input: PauseClusterAlertsInput!)",
+                "System.String",
+                Mutation.PauseClusterAlerts,
+                Mutation.PauseClusterAlertsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	clusterUuid = $someString
 }"
             );
         }
@@ -3559,6 +3801,8 @@ $query.Var.input = @{
 			postgresAutomatedRestoreDatabaseDetails = @{
 				# OPTIONAL
 				databasePrefixName = $someString
+				# OPTIONAL
+				shouldAllowInPlaceOverwrite = $someBoolean
 			}
 			# OPTIONAL
 			shouldRestoreAsReplica = $someBoolean
@@ -3590,6 +3834,8 @@ $query.Var.input = @{
 					postgresAutomatedRestoreDatabaseDetails = @{
 						# OPTIONAL
 						databasePrefixName = $someString
+						# OPTIONAL
+						shouldAllowInPlaceOverwrite = $someBoolean
 					}
 					# OPTIONAL
 					shouldRestoreAsReplica = $someBoolean
@@ -3724,6 +3970,37 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // syncRotateClusterEncryptionKey(input: SyncRotateClusterEncryptionKeyInput!): String!
+        internal void InitMutationSyncRotateClusterEncryptionKey()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "SyncRotateClusterEncryptionKeyInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationSyncRotateClusterEncryptionKey",
+                "($input: SyncRotateClusterEncryptionKeyInput!)",
+                "System.String",
+                Mutation.SyncRotateClusterEncryptionKey,
+                Mutation.SyncRotateClusterEncryptionKeyFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	clusterUuid = $someString
+	# REQUIRED
+	keyType = $someClusterKeyProtection # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ClusterKeyProtection]) for enum values.
+	# OPTIONAL
+	currentEncryptionPassword = $someString
+	# OPTIONAL
+	newEncryptionPassword = $someString
+	# OPTIONAL
+	clusterProductType = $someClusterProductType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ClusterProductType]) for enum values.
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // takeOnDemandPostgreSQLDbClusterSnapshot(input: TakeOnDemandPostgreSQLDbClusterSnapshotInput!): AsyncRequestStatus!
         internal void InitMutationTakeOnDemandPostgreSqlDbClusterSnapshot()
         {
@@ -3749,6 +4026,29 @@ $query.Var.input = @{
 	}
 	# OPTIONAL
 	userNote = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // unpauseClusterAlerts(input: UnpauseClusterAlertsInput!): Void
+        internal void InitMutationUnpauseClusterAlerts()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UnpauseClusterAlertsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUnpauseClusterAlerts",
+                "($input: UnpauseClusterAlertsInput!)",
+                "System.String",
+                Mutation.UnpauseClusterAlerts,
+                Mutation.UnpauseClusterAlertsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	clusterUuid = $someString
 }"
             );
         }

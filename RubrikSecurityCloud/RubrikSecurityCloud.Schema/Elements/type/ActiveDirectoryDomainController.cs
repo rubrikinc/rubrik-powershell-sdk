@@ -350,6 +350,8 @@ namespace RubrikSecurityCloud.Types
     public class InlineVars {
         public RscGqlVars NumWorkloadDescendants { get; set; }
 
+        public RscGqlVars HypervVirtualMachines { get; set; }
+
         public RscGqlVars MissedSnapshotConnection { get; set; }
 
         public RscGqlVars MissedSnapshotGroupByConnection { get; set; }
@@ -377,6 +379,14 @@ namespace RubrikSecurityCloud.Types
                 };
             this.NumWorkloadDescendants =
                 new RscGqlVars(null, numWorkloadDescendantsArgs, null, true);
+            Tuple<string, string>[] hypervVirtualMachinesArgs = {
+                    Tuple.Create("first", "Int"),
+                    Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
+                };
+            this.HypervVirtualMachines =
+                new RscGqlVars(null, hypervVirtualMachinesArgs, null, true);
             Tuple<string, string>[] missedSnapshotConnectionArgs = {
                     Tuple.Create("first", "Int"),
                     Tuple.Create("after", "String"),
@@ -1152,7 +1162,7 @@ namespace RubrikSecurityCloud.Types
                 if (conf.Flat) {
                     s += conf.Prefix + fspec;
                 } else {
-                    s += ind + "hypervVirtualMachines" + " " + "{\n" + fspec + ind + "}\n" ;
+                    s += ind + "hypervVirtualMachines" + "\n(" + this.Vars.HypervVirtualMachines.ToInlineArguments() + ")\n" + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }

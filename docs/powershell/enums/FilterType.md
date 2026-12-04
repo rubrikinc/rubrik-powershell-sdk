@@ -167,3 +167,9 @@ configure the VulnerableChannelAllowList security option to a non-empty
 allow-list, which lets the listed principals use the vulnerable Netlogon
 secure channel (CVE-2020-1472, Zerologon). The predicate is fixed at
 IS_NOT [""].
+- SECURITY_GPO_WSUS_INSECURE_URL - GPO "insecure WSUS server URL" filter. Selects GPOs whose "Specify intranet
+Microsoft update service location" policy is Enabled with a server URL that
+uses the plain http scheme instead of https, so Windows clients download
+updates without TLS and an on-path attacker can forge update metadata. The predicate
+is a fixed IS or IS_NOT over "true" or "false", evaluated against the URL by a
+heuristic.

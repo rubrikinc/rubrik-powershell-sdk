@@ -33,6 +33,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "EVENT_ACTION_TYPE_DELETE")]
         EVENT_ACTION_TYPE_DELETE,
 
+        [EnumMember(Value = "EVENT_ACTION_TYPE_DEVICE_ACTION")]
+        EVENT_ACTION_TYPE_DEVICE_ACTION,
+
         [EnumMember(Value = "EVENT_ACTION_TYPE_MEMBERSHIP_CHANGE")]
         EVENT_ACTION_TYPE_MEMBERSHIP_CHANGE,
 

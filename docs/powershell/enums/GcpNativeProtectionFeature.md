@@ -5,3 +5,5 @@ GCP native protection features.
 - GCE - GCP native protection feature is GCE.
 - CLOUD_SQL - GCP native protection feature is Cloud SQL.
 - BIGQUERY - GCP native protection feature is BigQuery.
+- GCS - GCP native protection feature is GCS.
+- SPANNER - GCP native protection feature is Cloud Spanner.

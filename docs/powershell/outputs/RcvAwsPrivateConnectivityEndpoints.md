@@ -1,7 +1,8 @@
 ### RcvAwsPrivateConnectivityEndpoints
 Customer-provided VPC interface endpoint (PrivateLink) DNS names for
-routing a Rubrik Cloud Vault (RCV) AWS CDM location's S3 and STS traffic
-privately. These are the regional interface-endpoint DNS hostnames.
+routing the S3 and STS traffic of a Rubrik Cloud Vault AWS location on a
+Rubrik cluster privately. These are the regional interface-endpoint DNS
+hostnames.
 
 - s3EndpointHost: System.String
   - S3 interface VPC endpoint "bucket"-type regional DNS name, e.g.

@@ -82,3 +82,4 @@ per-user licensing classification for a selected month.
 - CLOUD_COST_MONTHLY - Cloud cost monthly report -- aggregated monthly costs per cloud account.
 - IDENTITY_INVENTORY - Specifies the Identity Inventory report information.
 - MONITORING_PAUSED - Specifies the monitoring paused jobs report information.
+- LOG_TASKS_INSTANCE - Specifies the log tasks report data with one row per log task.

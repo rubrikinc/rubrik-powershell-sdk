@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 383
+    /// Create a new RscQuery object for any of the 441
     /// operations in the 'Miscellaneous' API domain:
-    /// ActiveCustomAnalyzers, Activities, AdGroupMembers, AdVolumeExports, AgentDeploymentSetting, AgentDeploymentSettings, AllowedOrgAdminOperations, AnalyzerGroups, AnalyzerUsages, AnomalyResultOpt, AnomalyResults, AnomalyResultsGrouped, AppAccessGraph, AppAccessImpact, AppAccessPrincipals, ApplicationRecoveries, ApplicationResourceCount, ApplicationResources, AreMultiGeoBackupsEnabled, AuthorizationsForGlobalResource, AuthorizationsForObject, AuthorizationsForObjects, AzureResourceGroups, AzureSubnets, BackupThrottleSettings, BackupWindowsForObjects, BrowseCalendar, BrowseContacts, BrowseFolder, BrowseOnedrive, BrowseTasks, BrowseTeamsChannels, BrowseTeamsDrive, CapSettingsData, CcProvisionMetadata, CdmAdminUser, CdmGuestCredentials, CdmInventorySubHierarchyRoot, CdmOvaDetails, CdmVersionCheck, CdpVmsInfos, CheckCloudComputeConnectivityJobProgress, CheckLatestVersionMgmtAppExists, ClassifiableAssetCount, CloudDirectCheckSharePath, CloudDirectCopySchedule, CloudDirectCopyScheduleAssignments, CloudDirectCopySchedules, CloudDirectGlobalSearch, CloudDirectNasBucket, CloudDirectNasBuckets, CloudDirectNasExport, CloudDirectNasNamespace, CloudDirectNasNamespaces, CloudDirectNasShare, CloudDirectShares, CloudDirectSiteSettings, CloudDirectSites, CloudDirectSystems, ConfigResourceCount, ConfigResourcePropertyValues, ConfigResources, ConfiguredGroupMembers, CoordinatorLabels, CoordinatorLabelsValidation, Crawl, Crawls, CrossAccountPairs, CrowdStrikeIngestionStatus, CurrentIpAddress, CurrentOrg, CurrentOrgAuthDomainConfig, CurrentOrgIdentityProviders, CustomAnalyzer, DailyViolationsSummary, DashboardSummary, DataAccessStats, DataDiscoveryObjectsCount, DataPreview, DataProtectionCoverageSummary, DatagovSecDesc, DecryptExportUrl, DefenderIngestionStatuses, DeploymentIpAddresses, DeploymentVersion, DevOpsBackupJobInformation, DevOpsObjectStatsSummary, DevOpsProtectedObjectCountSummary, DhrcActiveRecommendations, DhrcLatestMetrics, DhrcScores, DiffFmd, DiscoverNodes, DiscoveryTimeline, DistributionListDigest, DistributionListDigests, DocumentTypes, DocumentTypesDetails, EdgeWindowsToolLink, EffectiveRbacPermissions, EntityInsights, EventDigests, EventSeriesOfWorkloadGroup, ExocomputeGetSupportedHealthChecks, ExocomputeHealthChecks, ExotaskImageBundle, ExternalDeploymentName, FailedRestoreItemsInfo, FailoverGroupWorkloads, FederatedLoginStatus, FileActivities, FileSchemaResults, FileSummariesCount, FusionComputeDatastore, FusionComputeDatastores, FusionComputeEcho, FusionComputeMounts, FusionComputeNetwork, FusionComputeNetworks, FusionComputeRecoverableDatastores, FusionComputeRecoverableNetworks, FusionComputeSite, FusionComputeSites, FusionComputeVirtualDisks, FusionComputeVirtualMachine, FusionComputeVirtualMachines, FusionComputeVmRequestStatus, FusionComputeVrm, FusionComputeVrms, GeoLocationList, GetAllRolesInOrgList, GetCdmReleaseDetailsForVersionFromSupportPortal, GetCdmReleaseDetailsFromSupportPortal, GetCloudObjectsCountByRegion, GetGroupCountByPrechecksStatus, GetGroupCountByUpgradeJobStatus, GetGroupCountByVersionStatus, GetKorgTaskchainStatus, GetLaminarFeatureStatus, GetMountDetails, GetObjectProtectionAndSensitivitySummary, GetPermissions, GetRolesByIds, GetUserDownloads, GitHubConnectionStatusSummary, GitHubOrganization, GitHubOrganizations, GitHubRepositories, GitHubRepository, GlobalFileSearch, GlobalLockoutConfig, GlobalMfaSetting, GlobalSearchResults, GlueIcebergInventoryStats, GlueIcebergTable, GroupsInCurrentAndDescendantOrganization, GuestCredentials, GuestCredentialsV2, HasIdpConfigured, HelpContentSnippets, HierarchyObject, HierarchyObjects, HitsExposureStats, IdentityDataLocationsEncryptionInfo, InstalledVersionList, InventoryRoot, InventorySubHierarchyRoot, InventoryWorkloads, InvestigationCsvDownloadLink, IocFeedEntries, IpWhitelist, IpWhitelistEntries, IpWhitelistSettings, IsAppAccessGraphReady, IsCloudDirectSharePathValid, IsIdPSetupComplete, IsIdentitySecurityRoleAssignmentComplete, IsIpmiEnabled, IsLoggedIntoRubrikSupportPortal, IsReplaceNodeTprConfigured, IsSfdcReachable, IsUpgradeAvailable, IsUpgradeRecommended, IsZrsAvailableForLocation, Issue, Issues, IssuesJobIds, JobInfo, KnowledgeBaseArticle, LacpConfigurations, LambdaSettings, LaminarSsoDetails, LatestGpoSettings, LicensedProducts, ListAccessGrantingIdentities, ListAllUploadRecords, ListDataAccessIdentities, ListLinkedEntitiesForGpo, LockoutConfig, MfaSetting, MicrosoftGroups, MicrosoftSites, MinimumCdmVersionForFeatureSet, MipLabels, MultiHopUpgradePath, MysqlDatabase, MysqlDatabases, MysqlInstance, MysqlInstanceLiveMounts, MysqlInstances, NetworkThrottle, NfAnomalyResults, NfAnomalyResultsGrouped, NodeRemovalCancelPermission, NodeToReplace, NodeTunnelStatuses, NodesToRemoveByCount, OauthCodesForEdgeReg, ObjectFiles, ObjectTagKeys, ObjectTagValues, ObjectTypeAccessSummary, ObjectsAlreadyAssignedToOrgs, Org, Orgs, OrgsByIds, OrgsForPrincipal, OwnersFilterValues, PasskeyConfig, PasskeyInfo, PausedObjects, PendingAction, PendingActions, PhoenixRolloutProgress, PipelineHealthForTimeRange, PolarisInventorySubHierarchyRoot, PoliciesMaxLastEvaluatedAt, PolicyDetails, PolicyObj, PolicyObjFolderChildren, PolicyObjOpt, PolicyObjs, PolicyViolation, PolicyViolationHistoryEntries, PolicyViolations, PolicyViolationsByResource, PostgreSQLDatabase, PostgreSQLDatabases, PrechecksStatus, PrechecksStatusWithNextJobInfo, PrincipalApiPermissions, PrincipalAttributes, PrincipalCountsSummaries, PrincipalDepartments, PrincipalDetails, PrincipalEntities, PrincipalObjectSummaries, PrincipalRiskChanges, PrincipalRiskSummaries, PrincipalRiskTrend, PrincipalSummaries, PrincipalSummary, PrincipalTagStats, PrincipalTitles, PrivateContainerRegistry, PrivilegedPrincipalSummaries, ProductDocumentation, ProtectedObjectsList, ProtectedVolumesCount, ProtectionSummaryV2, PureStorageProtectionGroupQuiesceCandidates, PureStorageProtectionGroupV1, PureStorageProtectionGroupsV1, PureStorageVolumeV1, PureStorageVolumesV1, QuarantinedDetailsForWorkload, QueryDatastoreFreespaceThresholds, Recoveries, RecoveryPlansBasicInfo, RecoverySpecs, Regions, RemediationTypes, RemovedNodeDetails, ResetTypeOfRemovalJob, ResourceGroups, ResourceSpecs, RoleTemplates, RscPermsToCdmInfo, RscpUpgradeStatus, RvcDeploymentToolLink, RvcLsOvaDetails, RvcSsOvaDetails, S3TablesIcebergInventoryStats, SaasAppCascadingImpact, SaasAppOrganizations, SaasWorkloadMetadataTypes, SalesforceObjects, ScriptsForManualPermissionValidation, SearchCloudDirectWorkload, SearchFileByPrefix, SecurityFeatureSupportedObjectTypes, SecurityFeaturesStatuses, SelfServeRollingUpgrade, SensitiveDataSummary, SensitiveFileDetails, SigninLogDetails, SigninLogFilterValues, SigninLogs, SnoozedDirectories, SourceRecoverySpecsV2, SqlServerSetupScriptsBulk, SsmDocumentForEc2, SsoGroupAlreadyExists, StaticRoutes, SupportBundle, SupportCase, SupportCaseAttachmentContent, SupportCaseAttachments, SupportCaseComments, SupportCases, SupportPortalRole, SupportUserAccesses, TableFilters, TaskDetailGroupByList, TaskDetailList, Taskchain, TeamChannelNameAvailable, TopRiskPrincipals, TotpConfigStatus, TprConfiguration, TprPublicConfiguration, TprRequestDetail, TprRequestSummaries, TprRoleEligibility, TprRulesMap, TprStatusForNodeRemoval, TunnelStatus, UnifiedUnregisteredDomainControllers, UniqueVcdCount, UnmanagedObjects, UnmanagedObjectsSupportedTypes, UpgradePathEligibility, UpgradeStatus, UserAccessInsights, UserAccessMetrics, UserActivities, UserAlreadyExists, UserAnalyzerAccess, UserAuditList, UserDetail, UserFile, UserFiles, UserGroups, UserSessionManagementConfig, UserSettings, UsersInCurrentAndDescendantOrganization, UsersOnAccountList, UsersSummary, ValidRegionsForDynamoDbRecovery, ValidateAdForestTransition, ValidateIocEntry, ValidateOrgName, ValidateOutpostAccountNetwork, ValidateRdsExportExocomputePort, ValidateRoleName, ValidateScriptOutputForManualPermissionValidation, VcdOrgs, VcdTopLevelDescendants, VcdVappVms, VcdVapps, VerifyTotp, ViolationsCategorySummary, ViolationsEnvironmentSummary, VirtualMachineFiles, VmRecoveryJobsInfo, VolumeGroupMounts, WorkdayIngestionStatus, WorkloadAlertSetting, WorkloadAnomalies, WorkloadForeverId, WorkloadResourceSpecs, WorkloadsProtectionDetails, or WorkloadsRecoveryInfo.
+    /// ActiveCustomAnalyzers, Activities, AdForestRestoreChildJobStatuses, AdGroupMembers, AdVolumeExports, AgentCloudAgents, AgentCloudTools, AgentDeploymentSetting, AgentDeploymentSettings, AllowedOrgAdminOperations, AnalyzerGroups, AnalyzerUsages, AnomalyResultOpt, AnomalyResults, AnomalyResultsGrouped, AppAccessGraph, AppAccessImpact, AppAccessPrincipals, ApplicationRecoveries, ApplicationResourceCount, ApplicationResources, AreMultiGeoBackupsEnabled, AuthorizationsForGlobalResource, AuthorizationsForObject, AuthorizationsForObjects, AzureResourceGroups, AzureSubnets, BackupThrottleSettings, BackupWindowsForObjects, BrandLogo, BrowseCalendar, BrowseContacts, BrowseFolder, BrowseOnedrive, BrowseTasks, BrowseTeamsChannels, BrowseTeamsDrive, CapSettingsData, CcProvisionMetadata, CdmAdminUser, CdmGuestCredentials, CdmInventorySubHierarchyRoot, CdmOvaDetails, CdmRbacMigrationStatuses, CdmRolesForMigration, CdmSSOGroupsForMigration, CdmUsersForMigration, CdmVersionCheck, CdpVmsInfos, CheckCloudComputeConnectivityJobProgress, CheckLatestVersionMgmtAppExists, ClassifiableAssetCount, CloudDirectCheckSharePath, CloudDirectCopySchedule, CloudDirectCopyScheduleAssignments, CloudDirectCopySchedules, CloudDirectGlobalSearch, CloudDirectNasBucket, CloudDirectNasBuckets, CloudDirectNasExport, CloudDirectNasNamespace, CloudDirectNasNamespaces, CloudDirectNasShare, CloudDirectShares, CloudDirectSiteSettings, CloudDirectSites, CloudDirectSystems, ComplianceTimeSeries, ConfigResourceCount, ConfigResourcePropertyValues, ConfigResources, ConfiguredGroupMembers, CoordinatorLabels, CoordinatorLabelsValidation, Crawl, Crawls, CrossAccountPairs, CrowdStrikeIngestionStatus, CsrKeyConfig, CurrentIpAddress, CurrentOrg, CurrentOrgAuthDomainConfig, CurrentOrgIdentityProviders, CustomAnalyzer, DailyViolationsSummary, DashboardSummary, DataAccessStats, DataDiscoveryObjectsCount, DataLocationsPerKmipServer, DataLocationsPerKmsKeyVault, DataPreview, DataProtectionCoverageSummary, DatagovSecDesc, DecryptExportUrl, DefenderIngestionStatuses, DeploymentIpAddresses, DeploymentVersion, DevOpsBackupJobInformation, DevOpsObjectStatsSummary, DevOpsProtectedObjectCountSummary, DhrcActiveRecommendations, DhrcLatestMetrics, DhrcScores, DiffFmd, DiscoverNodes, DiscoveryTimeline, DistributionListDigest, DistributionListDigests, DocumentTypes, DocumentTypesDetails, DoesEmailDomainAllowlistEntryExist, EdgeWindowsToolLink, EffectiveGpo, EffectiveRbacPermissions, EffectiveSessionTimeouts, EmailDomainAllowlistConfig, EntityInsights, EventDigests, EventSeriesOfWorkloadGroup, EventSeriesPermissionInfo, ExocomputeGetSupportedHealthChecks, ExocomputeHealthChecks, ExotaskImageBundle, ExternalDeploymentName, FailedRestoreItemsInfo, FailoverGroupWorkloads, FederatedLoginStatus, FetchedCdmRbacConfigSummaryStats, FileActivities, FileSchemaResults, FileSummariesCount, FusionComputeDatastore, FusionComputeDatastores, FusionComputeEcho, FusionComputeMounts, FusionComputeNetwork, FusionComputeNetworks, FusionComputeRecoverableDatastores, FusionComputeRecoverableNetworks, FusionComputeSite, FusionComputeSites, FusionComputeVirtualDisks, FusionComputeVirtualMachine, FusionComputeVirtualMachines, FusionComputeVmRequestStatus, FusionComputeVrm, FusionComputeVrms, GeoLocationList, GetAdForestTransitionAccountSetting, GetAllRolesInOrgList, GetCdmReleaseDetailsForVersionFromSupportPortal, GetCdmReleaseDetailsFromSupportPortal, GetCloudObjectsCountByRegion, GetGroupCountByPrechecksStatus, GetGroupCountByUpgradeJobStatus, GetGroupCountByVersionStatus, GetKorgTaskchainStatus, GetLaminarFeatureStatus, GetMountDetails, GetObjectProtectionAndSensitivitySummary, GetPermissions, GetRolesByIds, GetUserDownloads, GitHubConnectionStatusSummary, GitHubOrganization, GitHubOrganizations, GitHubRepositories, GitHubRepository, GlobalFileSearch, GlobalLockoutConfig, GlobalMfaSetting, GlobalObjectLocations, GlobalSearchResults, GlueIcebergInventoryStats, GlueIcebergTable, GpoAlertDetails, GpoSettingsChangeData, GroupsInCurrentAndDescendantOrganization, GuestCredentials, GuestCredentialsV2, HasAnyInventoryItems, HasIdpConfigured, HelpContentSnippets, HierarchyObject, HierarchyObjects, HitsExposureStats, IdentityDataLocationsEncryptionInfo, InstalledVersionList, InventoryRoot, InventorySubHierarchyRoot, InventoryWorkloads, InvestigationCsvDownloadLink, IocFeedEntries, IpWhitelist, IpWhitelistEntries, IpWhitelistSettings, IsAppAccessGraphReady, IsCloudDirectSharePathValid, IsEmailAllowedByDomainAllowlist, IsIdPSetupComplete, IsIdentitySecurityRoleAssignmentComplete, IsIpmiEnabled, IsLoggedIntoRubrikSupportPortal, IsReplaceNodeTprConfigured, IsSfdcReachable, IsUpgradeAvailable, IsUpgradeRecommended, IsZrsAvailableForLocation, Issue, Issues, IssuesJobIds, JobInfo, KmsInstances, KnowledgeBaseArticle, LacpConfigurations, LambdaSettings, LaminarSsoDetails, LatestGpoSettings, LicensedProducts, ListAccessGrantingIdentities, ListAllUploadRecords, ListDataAccessIdentities, ListLinkedEntitiesForGpo, ListNasAutomigrationTasks, LockoutConfig, MandatoryTotpGracePeriod, MfaSetting, MicrosoftGroups, MicrosoftSites, MinimumCdmVersionForFeatureSet, MipLabels, MultiHopUpgradePath, MysqlDatabase, MysqlDatabases, MysqlInstance, MysqlInstanceLiveMounts, MysqlInstances, NetworkThrottle, NfAnomalyResults, NfAnomalyResultsGrouped, NodeKeyRotation, NodeRemovalCancelPermission, NodeToReplace, NodeTunnelStatuses, NodesToRemoveByCount, OauthCodesForEdgeReg, ObjectFiles, ObjectTagKeys, ObjectTagValues, ObjectTypeAccessSummary, ObjectsAlreadyAssignedToOrgs, OktaApplicationSchemas, OktaAuthenticators, OktaBehaviorDetections, OktaConfigurationRules, OktaConfigurationSettings, OktaGeneralSecuritySettings, OktaGroupSchemas, OktaIdentityProviders, OktaIdpRoutingRules, OktaSchemaAttributes, OktaUserSchemas, Org, Orgs, OrgsByIds, OrgsForPrincipal, OverlapsForOrgAdminPermissions, OwnersFilterValues, PasskeyConfig, PasskeyInfo, PatConfigurations, PausedObjects, PendingAction, PendingActions, PermissionVersionDescriptions, PersonalAccessToken, PersonalAccessTokens, PhoenixRolloutProgress, PipelineHealthForTimeRange, PolarisInventorySubHierarchyRoot, PoliciesMaxLastEvaluatedAt, PolicyDetails, PolicyObj, PolicyObjFolderChildren, PolicyObjOpt, PolicyObjs, PolicyViolation, PolicyViolationHistoryEntries, PolicyViolations, PolicyViolationsByResource, PostgreSQLDatabase, PostgreSQLDatabases, PowerPlatformApps, PowerPlatformFlows, PrechecksStatus, PrechecksStatusWithNextJobInfo, PrincipalApiPermissions, PrincipalAttributes, PrincipalCountsSummaries, PrincipalDepartments, PrincipalDetails, PrincipalEntities, PrincipalObjectSummaries, PrincipalRiskChanges, PrincipalRiskSummaries, PrincipalRiskTrend, PrincipalSummaries, PrincipalSummary, PrincipalTagStats, PrincipalTitles, PrivateContainerRegistry, PrivilegedPrincipalSummaries, ProductDocumentation, ProtectedObjectsList, ProtectedVolumesCount, ProtectionSummaryV2, PureStorageProtectionGroupQuiesceCandidates, PureStorageProtectionGroupV1, PureStorageProtectionGroupsV1, PureStorageVolumeV1, PureStorageVolumesV1, QuarantinedDetailsForWorkload, QueryDatastoreFreespaceThresholds, Recoveries, RecoveryPlansBasicInfo, RecoverySpecs, Regions, RehydratedLocationsOnCdm, RemediationTypes, RemovedNodeDetails, ReplicatedObjects, ResetTypeOfRemovalJob, ResourceGroups, ResourceSpecs, RoleTemplates, RscPermsToCdmInfo, RscTagById, RscTagUniqueness, RscTags, RscpUpgradeStatus, RvcDeploymentToolLink, RvcLsOvaDetails, RvcSsOvaDetails, S3TablesIcebergInventoryStats, S3TablesIcebergTable, SaasAppCascadingImpact, SaasAppOrganizations, SaasWorkloadMetadataTypes, SalesforceObjects, ScriptsForManualPermissionValidation, SearchCloudDirectWorkload, SearchFileByPrefix, SecurityFeatureSupportedObjectTypes, SelfServeRollingUpgrade, SensitiveDataSummary, SensitiveFileDetails, ServiceProviderMetadataFields, SigninLogDetails, SigninLogFilterValues, SigninLogs, SnoozedDirectories, SourceRecoverySpecsV2, SqlServerSetupScriptsBulk, SsmDocumentForEc2, SsoGroupAlreadyExists, StaticRoutes, SupportBundle, SupportCase, SupportCaseAttachmentContent, SupportCaseAttachments, SupportCaseComments, SupportCases, SupportPortalRole, SupportUserAccesses, TableFilters, TaggedObjectsByTagId, TaskDetailGroupByList, TaskDetailList, Taskchain, TeamChannelNameAvailable, TopRiskPrincipals, TotpConfigStatus, TprConfiguration, TprPublicConfiguration, TprRequestDetail, TprRequestSummaries, TprRoleEligibility, TprRulesMap, TprStatusForNodeRemoval, TunnelStatus, UnifiedUnregisteredDomainControllers, UniqueVcdCount, UnmanagedObjects, UnmanagedObjectsSupportedTypes, UpgradePathEligibility, UpgradeStatus, UserAccessInsights, UserAccessMetrics, UserActivities, UserAlreadyExists, UserAnalyzerAccess, UserAuditList, UserDetail, UserDevices, UserFile, UserFiles, UserGroups, UserSessionManagementConfig, UserSettings, UsersInCurrentAndDescendantOrganization, UsersOnAccountList, UsersSummary, ValidRegionsForDynamoDbRecovery, ValidateAdForestTransition, ValidateGitHubRepositoryName, ValidateIocEntry, ValidateKmsList, ValidateOrgName, ValidateOutpostAccountNetwork, ValidateRdsExportExocomputePort, ValidateRoleName, ValidateScriptOutputForManualPermissionValidation, VcdOrgs, VcdTopLevelDescendants, VcdVappVms, VcdVapps, VerifyKmsName, VerifyTotp, ViolationsCategorySummary, ViolationsEnvironmentSummary, VirtualMachineFiles, VmRecoveryJobsInfo, VolumeGroupMounts, WorkdayIngestionStatus, WorkloadAlertSetting, WorkloadAnomalies, WorkloadForeverId, WorkloadGroupByAtSpecifiedTime, WorkloadResourceSpecs, WorkloadsProtectionDetails, or WorkloadsRecoveryInfo.
     /// </summary>
     /// <description>
     /// New-RscQueryMisc creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 383 operations
+    /// There are 441 operations
     /// in the 'Miscellaneous' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: ActiveCustomAnalyzers, Activities, AdGroupMembers, AdVolumeExports, AgentDeploymentSetting, AgentDeploymentSettings, AllowedOrgAdminOperations, AnalyzerGroups, AnalyzerUsages, AnomalyResultOpt, AnomalyResults, AnomalyResultsGrouped, AppAccessGraph, AppAccessImpact, AppAccessPrincipals, ApplicationRecoveries, ApplicationResourceCount, ApplicationResources, AreMultiGeoBackupsEnabled, AuthorizationsForGlobalResource, AuthorizationsForObject, AuthorizationsForObjects, AzureResourceGroups, AzureSubnets, BackupThrottleSettings, BackupWindowsForObjects, BrowseCalendar, BrowseContacts, BrowseFolder, BrowseOnedrive, BrowseTasks, BrowseTeamsChannels, BrowseTeamsDrive, CapSettingsData, CcProvisionMetadata, CdmAdminUser, CdmGuestCredentials, CdmInventorySubHierarchyRoot, CdmOvaDetails, CdmVersionCheck, CdpVmsInfos, CheckCloudComputeConnectivityJobProgress, CheckLatestVersionMgmtAppExists, ClassifiableAssetCount, CloudDirectCheckSharePath, CloudDirectCopySchedule, CloudDirectCopyScheduleAssignments, CloudDirectCopySchedules, CloudDirectGlobalSearch, CloudDirectNasBucket, CloudDirectNasBuckets, CloudDirectNasExport, CloudDirectNasNamespace, CloudDirectNasNamespaces, CloudDirectNasShare, CloudDirectShares, CloudDirectSiteSettings, CloudDirectSites, CloudDirectSystems, ConfigResourceCount, ConfigResourcePropertyValues, ConfigResources, ConfiguredGroupMembers, CoordinatorLabels, CoordinatorLabelsValidation, Crawl, Crawls, CrossAccountPairs, CrowdStrikeIngestionStatus, CurrentIpAddress, CurrentOrg, CurrentOrgAuthDomainConfig, CurrentOrgIdentityProviders, CustomAnalyzer, DailyViolationsSummary, DashboardSummary, DataAccessStats, DataDiscoveryObjectsCount, DataPreview, DataProtectionCoverageSummary, DatagovSecDesc, DecryptExportUrl, DefenderIngestionStatuses, DeploymentIpAddresses, DeploymentVersion, DevOpsBackupJobInformation, DevOpsObjectStatsSummary, DevOpsProtectedObjectCountSummary, DhrcActiveRecommendations, DhrcLatestMetrics, DhrcScores, DiffFmd, DiscoverNodes, DiscoveryTimeline, DistributionListDigest, DistributionListDigests, DocumentTypes, DocumentTypesDetails, EdgeWindowsToolLink, EffectiveRbacPermissions, EntityInsights, EventDigests, EventSeriesOfWorkloadGroup, ExocomputeGetSupportedHealthChecks, ExocomputeHealthChecks, ExotaskImageBundle, ExternalDeploymentName, FailedRestoreItemsInfo, FailoverGroupWorkloads, FederatedLoginStatus, FileActivities, FileSchemaResults, FileSummariesCount, FusionComputeDatastore, FusionComputeDatastores, FusionComputeEcho, FusionComputeMounts, FusionComputeNetwork, FusionComputeNetworks, FusionComputeRecoverableDatastores, FusionComputeRecoverableNetworks, FusionComputeSite, FusionComputeSites, FusionComputeVirtualDisks, FusionComputeVirtualMachine, FusionComputeVirtualMachines, FusionComputeVmRequestStatus, FusionComputeVrm, FusionComputeVrms, GeoLocationList, GetAllRolesInOrgList, GetCdmReleaseDetailsForVersionFromSupportPortal, GetCdmReleaseDetailsFromSupportPortal, GetCloudObjectsCountByRegion, GetGroupCountByPrechecksStatus, GetGroupCountByUpgradeJobStatus, GetGroupCountByVersionStatus, GetKorgTaskchainStatus, GetLaminarFeatureStatus, GetMountDetails, GetObjectProtectionAndSensitivitySummary, GetPermissions, GetRolesByIds, GetUserDownloads, GitHubConnectionStatusSummary, GitHubOrganization, GitHubOrganizations, GitHubRepositories, GitHubRepository, GlobalFileSearch, GlobalLockoutConfig, GlobalMfaSetting, GlobalSearchResults, GlueIcebergInventoryStats, GlueIcebergTable, GroupsInCurrentAndDescendantOrganization, GuestCredentials, GuestCredentialsV2, HasIdpConfigured, HelpContentSnippets, HierarchyObject, HierarchyObjects, HitsExposureStats, IdentityDataLocationsEncryptionInfo, InstalledVersionList, InventoryRoot, InventorySubHierarchyRoot, InventoryWorkloads, InvestigationCsvDownloadLink, IocFeedEntries, IpWhitelist, IpWhitelistEntries, IpWhitelistSettings, IsAppAccessGraphReady, IsCloudDirectSharePathValid, IsIdPSetupComplete, IsIdentitySecurityRoleAssignmentComplete, IsIpmiEnabled, IsLoggedIntoRubrikSupportPortal, IsReplaceNodeTprConfigured, IsSfdcReachable, IsUpgradeAvailable, IsUpgradeRecommended, IsZrsAvailableForLocation, Issue, Issues, IssuesJobIds, JobInfo, KnowledgeBaseArticle, LacpConfigurations, LambdaSettings, LaminarSsoDetails, LatestGpoSettings, LicensedProducts, ListAccessGrantingIdentities, ListAllUploadRecords, ListDataAccessIdentities, ListLinkedEntitiesForGpo, LockoutConfig, MfaSetting, MicrosoftGroups, MicrosoftSites, MinimumCdmVersionForFeatureSet, MipLabels, MultiHopUpgradePath, MysqlDatabase, MysqlDatabases, MysqlInstance, MysqlInstanceLiveMounts, MysqlInstances, NetworkThrottle, NfAnomalyResults, NfAnomalyResultsGrouped, NodeRemovalCancelPermission, NodeToReplace, NodeTunnelStatuses, NodesToRemoveByCount, OauthCodesForEdgeReg, ObjectFiles, ObjectTagKeys, ObjectTagValues, ObjectTypeAccessSummary, ObjectsAlreadyAssignedToOrgs, Org, Orgs, OrgsByIds, OrgsForPrincipal, OwnersFilterValues, PasskeyConfig, PasskeyInfo, PausedObjects, PendingAction, PendingActions, PhoenixRolloutProgress, PipelineHealthForTimeRange, PolarisInventorySubHierarchyRoot, PoliciesMaxLastEvaluatedAt, PolicyDetails, PolicyObj, PolicyObjFolderChildren, PolicyObjOpt, PolicyObjs, PolicyViolation, PolicyViolationHistoryEntries, PolicyViolations, PolicyViolationsByResource, PostgreSQLDatabase, PostgreSQLDatabases, PrechecksStatus, PrechecksStatusWithNextJobInfo, PrincipalApiPermissions, PrincipalAttributes, PrincipalCountsSummaries, PrincipalDepartments, PrincipalDetails, PrincipalEntities, PrincipalObjectSummaries, PrincipalRiskChanges, PrincipalRiskSummaries, PrincipalRiskTrend, PrincipalSummaries, PrincipalSummary, PrincipalTagStats, PrincipalTitles, PrivateContainerRegistry, PrivilegedPrincipalSummaries, ProductDocumentation, ProtectedObjectsList, ProtectedVolumesCount, ProtectionSummaryV2, PureStorageProtectionGroupQuiesceCandidates, PureStorageProtectionGroupV1, PureStorageProtectionGroupsV1, PureStorageVolumeV1, PureStorageVolumesV1, QuarantinedDetailsForWorkload, QueryDatastoreFreespaceThresholds, Recoveries, RecoveryPlansBasicInfo, RecoverySpecs, Regions, RemediationTypes, RemovedNodeDetails, ResetTypeOfRemovalJob, ResourceGroups, ResourceSpecs, RoleTemplates, RscPermsToCdmInfo, RscpUpgradeStatus, RvcDeploymentToolLink, RvcLsOvaDetails, RvcSsOvaDetails, S3TablesIcebergInventoryStats, SaasAppCascadingImpact, SaasAppOrganizations, SaasWorkloadMetadataTypes, SalesforceObjects, ScriptsForManualPermissionValidation, SearchCloudDirectWorkload, SearchFileByPrefix, SecurityFeatureSupportedObjectTypes, SecurityFeaturesStatuses, SelfServeRollingUpgrade, SensitiveDataSummary, SensitiveFileDetails, SigninLogDetails, SigninLogFilterValues, SigninLogs, SnoozedDirectories, SourceRecoverySpecsV2, SqlServerSetupScriptsBulk, SsmDocumentForEc2, SsoGroupAlreadyExists, StaticRoutes, SupportBundle, SupportCase, SupportCaseAttachmentContent, SupportCaseAttachments, SupportCaseComments, SupportCases, SupportPortalRole, SupportUserAccesses, TableFilters, TaskDetailGroupByList, TaskDetailList, Taskchain, TeamChannelNameAvailable, TopRiskPrincipals, TotpConfigStatus, TprConfiguration, TprPublicConfiguration, TprRequestDetail, TprRequestSummaries, TprRoleEligibility, TprRulesMap, TprStatusForNodeRemoval, TunnelStatus, UnifiedUnregisteredDomainControllers, UniqueVcdCount, UnmanagedObjects, UnmanagedObjectsSupportedTypes, UpgradePathEligibility, UpgradeStatus, UserAccessInsights, UserAccessMetrics, UserActivities, UserAlreadyExists, UserAnalyzerAccess, UserAuditList, UserDetail, UserFile, UserFiles, UserGroups, UserSessionManagementConfig, UserSettings, UsersInCurrentAndDescendantOrganization, UsersOnAccountList, UsersSummary, ValidRegionsForDynamoDbRecovery, ValidateAdForestTransition, ValidateIocEntry, ValidateOrgName, ValidateOutpostAccountNetwork, ValidateRdsExportExocomputePort, ValidateRoleName, ValidateScriptOutputForManualPermissionValidation, VcdOrgs, VcdTopLevelDescendants, VcdVappVms, VcdVapps, VerifyTotp, ViolationsCategorySummary, ViolationsEnvironmentSummary, VirtualMachineFiles, VmRecoveryJobsInfo, VolumeGroupMounts, WorkdayIngestionStatus, WorkloadAlertSetting, WorkloadAnomalies, WorkloadForeverId, WorkloadResourceSpecs, WorkloadsProtectionDetails, or WorkloadsRecoveryInfo.
+    /// one of: ActiveCustomAnalyzers, Activities, AdForestRestoreChildJobStatuses, AdGroupMembers, AdVolumeExports, AgentCloudAgents, AgentCloudTools, AgentDeploymentSetting, AgentDeploymentSettings, AllowedOrgAdminOperations, AnalyzerGroups, AnalyzerUsages, AnomalyResultOpt, AnomalyResults, AnomalyResultsGrouped, AppAccessGraph, AppAccessImpact, AppAccessPrincipals, ApplicationRecoveries, ApplicationResourceCount, ApplicationResources, AreMultiGeoBackupsEnabled, AuthorizationsForGlobalResource, AuthorizationsForObject, AuthorizationsForObjects, AzureResourceGroups, AzureSubnets, BackupThrottleSettings, BackupWindowsForObjects, BrandLogo, BrowseCalendar, BrowseContacts, BrowseFolder, BrowseOnedrive, BrowseTasks, BrowseTeamsChannels, BrowseTeamsDrive, CapSettingsData, CcProvisionMetadata, CdmAdminUser, CdmGuestCredentials, CdmInventorySubHierarchyRoot, CdmOvaDetails, CdmRbacMigrationStatuses, CdmRolesForMigration, CdmSSOGroupsForMigration, CdmUsersForMigration, CdmVersionCheck, CdpVmsInfos, CheckCloudComputeConnectivityJobProgress, CheckLatestVersionMgmtAppExists, ClassifiableAssetCount, CloudDirectCheckSharePath, CloudDirectCopySchedule, CloudDirectCopyScheduleAssignments, CloudDirectCopySchedules, CloudDirectGlobalSearch, CloudDirectNasBucket, CloudDirectNasBuckets, CloudDirectNasExport, CloudDirectNasNamespace, CloudDirectNasNamespaces, CloudDirectNasShare, CloudDirectShares, CloudDirectSiteSettings, CloudDirectSites, CloudDirectSystems, ComplianceTimeSeries, ConfigResourceCount, ConfigResourcePropertyValues, ConfigResources, ConfiguredGroupMembers, CoordinatorLabels, CoordinatorLabelsValidation, Crawl, Crawls, CrossAccountPairs, CrowdStrikeIngestionStatus, CsrKeyConfig, CurrentIpAddress, CurrentOrg, CurrentOrgAuthDomainConfig, CurrentOrgIdentityProviders, CustomAnalyzer, DailyViolationsSummary, DashboardSummary, DataAccessStats, DataDiscoveryObjectsCount, DataLocationsPerKmipServer, DataLocationsPerKmsKeyVault, DataPreview, DataProtectionCoverageSummary, DatagovSecDesc, DecryptExportUrl, DefenderIngestionStatuses, DeploymentIpAddresses, DeploymentVersion, DevOpsBackupJobInformation, DevOpsObjectStatsSummary, DevOpsProtectedObjectCountSummary, DhrcActiveRecommendations, DhrcLatestMetrics, DhrcScores, DiffFmd, DiscoverNodes, DiscoveryTimeline, DistributionListDigest, DistributionListDigests, DocumentTypes, DocumentTypesDetails, DoesEmailDomainAllowlistEntryExist, EdgeWindowsToolLink, EffectiveGpo, EffectiveRbacPermissions, EffectiveSessionTimeouts, EmailDomainAllowlistConfig, EntityInsights, EventDigests, EventSeriesOfWorkloadGroup, EventSeriesPermissionInfo, ExocomputeGetSupportedHealthChecks, ExocomputeHealthChecks, ExotaskImageBundle, ExternalDeploymentName, FailedRestoreItemsInfo, FailoverGroupWorkloads, FederatedLoginStatus, FetchedCdmRbacConfigSummaryStats, FileActivities, FileSchemaResults, FileSummariesCount, FusionComputeDatastore, FusionComputeDatastores, FusionComputeEcho, FusionComputeMounts, FusionComputeNetwork, FusionComputeNetworks, FusionComputeRecoverableDatastores, FusionComputeRecoverableNetworks, FusionComputeSite, FusionComputeSites, FusionComputeVirtualDisks, FusionComputeVirtualMachine, FusionComputeVirtualMachines, FusionComputeVmRequestStatus, FusionComputeVrm, FusionComputeVrms, GeoLocationList, GetAdForestTransitionAccountSetting, GetAllRolesInOrgList, GetCdmReleaseDetailsForVersionFromSupportPortal, GetCdmReleaseDetailsFromSupportPortal, GetCloudObjectsCountByRegion, GetGroupCountByPrechecksStatus, GetGroupCountByUpgradeJobStatus, GetGroupCountByVersionStatus, GetKorgTaskchainStatus, GetLaminarFeatureStatus, GetMountDetails, GetObjectProtectionAndSensitivitySummary, GetPermissions, GetRolesByIds, GetUserDownloads, GitHubConnectionStatusSummary, GitHubOrganization, GitHubOrganizations, GitHubRepositories, GitHubRepository, GlobalFileSearch, GlobalLockoutConfig, GlobalMfaSetting, GlobalObjectLocations, GlobalSearchResults, GlueIcebergInventoryStats, GlueIcebergTable, GpoAlertDetails, GpoSettingsChangeData, GroupsInCurrentAndDescendantOrganization, GuestCredentials, GuestCredentialsV2, HasAnyInventoryItems, HasIdpConfigured, HelpContentSnippets, HierarchyObject, HierarchyObjects, HitsExposureStats, IdentityDataLocationsEncryptionInfo, InstalledVersionList, InventoryRoot, InventorySubHierarchyRoot, InventoryWorkloads, InvestigationCsvDownloadLink, IocFeedEntries, IpWhitelist, IpWhitelistEntries, IpWhitelistSettings, IsAppAccessGraphReady, IsCloudDirectSharePathValid, IsEmailAllowedByDomainAllowlist, IsIdPSetupComplete, IsIdentitySecurityRoleAssignmentComplete, IsIpmiEnabled, IsLoggedIntoRubrikSupportPortal, IsReplaceNodeTprConfigured, IsSfdcReachable, IsUpgradeAvailable, IsUpgradeRecommended, IsZrsAvailableForLocation, Issue, Issues, IssuesJobIds, JobInfo, KmsInstances, KnowledgeBaseArticle, LacpConfigurations, LambdaSettings, LaminarSsoDetails, LatestGpoSettings, LicensedProducts, ListAccessGrantingIdentities, ListAllUploadRecords, ListDataAccessIdentities, ListLinkedEntitiesForGpo, ListNasAutomigrationTasks, LockoutConfig, MandatoryTotpGracePeriod, MfaSetting, MicrosoftGroups, MicrosoftSites, MinimumCdmVersionForFeatureSet, MipLabels, MultiHopUpgradePath, MysqlDatabase, MysqlDatabases, MysqlInstance, MysqlInstanceLiveMounts, MysqlInstances, NetworkThrottle, NfAnomalyResults, NfAnomalyResultsGrouped, NodeKeyRotation, NodeRemovalCancelPermission, NodeToReplace, NodeTunnelStatuses, NodesToRemoveByCount, OauthCodesForEdgeReg, ObjectFiles, ObjectTagKeys, ObjectTagValues, ObjectTypeAccessSummary, ObjectsAlreadyAssignedToOrgs, OktaApplicationSchemas, OktaAuthenticators, OktaBehaviorDetections, OktaConfigurationRules, OktaConfigurationSettings, OktaGeneralSecuritySettings, OktaGroupSchemas, OktaIdentityProviders, OktaIdpRoutingRules, OktaSchemaAttributes, OktaUserSchemas, Org, Orgs, OrgsByIds, OrgsForPrincipal, OverlapsForOrgAdminPermissions, OwnersFilterValues, PasskeyConfig, PasskeyInfo, PatConfigurations, PausedObjects, PendingAction, PendingActions, PermissionVersionDescriptions, PersonalAccessToken, PersonalAccessTokens, PhoenixRolloutProgress, PipelineHealthForTimeRange, PolarisInventorySubHierarchyRoot, PoliciesMaxLastEvaluatedAt, PolicyDetails, PolicyObj, PolicyObjFolderChildren, PolicyObjOpt, PolicyObjs, PolicyViolation, PolicyViolationHistoryEntries, PolicyViolations, PolicyViolationsByResource, PostgreSQLDatabase, PostgreSQLDatabases, PowerPlatformApps, PowerPlatformFlows, PrechecksStatus, PrechecksStatusWithNextJobInfo, PrincipalApiPermissions, PrincipalAttributes, PrincipalCountsSummaries, PrincipalDepartments, PrincipalDetails, PrincipalEntities, PrincipalObjectSummaries, PrincipalRiskChanges, PrincipalRiskSummaries, PrincipalRiskTrend, PrincipalSummaries, PrincipalSummary, PrincipalTagStats, PrincipalTitles, PrivateContainerRegistry, PrivilegedPrincipalSummaries, ProductDocumentation, ProtectedObjectsList, ProtectedVolumesCount, ProtectionSummaryV2, PureStorageProtectionGroupQuiesceCandidates, PureStorageProtectionGroupV1, PureStorageProtectionGroupsV1, PureStorageVolumeV1, PureStorageVolumesV1, QuarantinedDetailsForWorkload, QueryDatastoreFreespaceThresholds, Recoveries, RecoveryPlansBasicInfo, RecoverySpecs, Regions, RehydratedLocationsOnCdm, RemediationTypes, RemovedNodeDetails, ReplicatedObjects, ResetTypeOfRemovalJob, ResourceGroups, ResourceSpecs, RoleTemplates, RscPermsToCdmInfo, RscTagById, RscTagUniqueness, RscTags, RscpUpgradeStatus, RvcDeploymentToolLink, RvcLsOvaDetails, RvcSsOvaDetails, S3TablesIcebergInventoryStats, S3TablesIcebergTable, SaasAppCascadingImpact, SaasAppOrganizations, SaasWorkloadMetadataTypes, SalesforceObjects, ScriptsForManualPermissionValidation, SearchCloudDirectWorkload, SearchFileByPrefix, SecurityFeatureSupportedObjectTypes, SelfServeRollingUpgrade, SensitiveDataSummary, SensitiveFileDetails, ServiceProviderMetadataFields, SigninLogDetails, SigninLogFilterValues, SigninLogs, SnoozedDirectories, SourceRecoverySpecsV2, SqlServerSetupScriptsBulk, SsmDocumentForEc2, SsoGroupAlreadyExists, StaticRoutes, SupportBundle, SupportCase, SupportCaseAttachmentContent, SupportCaseAttachments, SupportCaseComments, SupportCases, SupportPortalRole, SupportUserAccesses, TableFilters, TaggedObjectsByTagId, TaskDetailGroupByList, TaskDetailList, Taskchain, TeamChannelNameAvailable, TopRiskPrincipals, TotpConfigStatus, TprConfiguration, TprPublicConfiguration, TprRequestDetail, TprRequestSummaries, TprRoleEligibility, TprRulesMap, TprStatusForNodeRemoval, TunnelStatus, UnifiedUnregisteredDomainControllers, UniqueVcdCount, UnmanagedObjects, UnmanagedObjectsSupportedTypes, UpgradePathEligibility, UpgradeStatus, UserAccessInsights, UserAccessMetrics, UserActivities, UserAlreadyExists, UserAnalyzerAccess, UserAuditList, UserDetail, UserDevices, UserFile, UserFiles, UserGroups, UserSessionManagementConfig, UserSettings, UsersInCurrentAndDescendantOrganization, UsersOnAccountList, UsersSummary, ValidRegionsForDynamoDbRecovery, ValidateAdForestTransition, ValidateGitHubRepositoryName, ValidateIocEntry, ValidateKmsList, ValidateOrgName, ValidateOutpostAccountNetwork, ValidateRdsExportExocomputePort, ValidateRoleName, ValidateScriptOutputForManualPermissionValidation, VcdOrgs, VcdTopLevelDescendants, VcdVappVms, VcdVapps, VerifyKmsName, VerifyTotp, ViolationsCategorySummary, ViolationsEnvironmentSummary, VirtualMachineFiles, VmRecoveryJobsInfo, VolumeGroupMounts, WorkdayIngestionStatus, WorkloadAlertSetting, WorkloadAnomalies, WorkloadForeverId, WorkloadGroupByAtSpecifiedTime, WorkloadResourceSpecs, WorkloadsProtectionDetails, or WorkloadsRecoveryInfo.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -276,6 +276,34 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the AdForestRestoreChildJobStatuses operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: AdForestRestoreChildJobStatuses
+    /// 
+    /// $query = New-RscQueryMisc -Operation AdForestRestoreChildJobStatuses
+    /// 
+    /// # REQUIRED
+    /// $query.Var.parentForestRestoreTaskchainId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GetAdForestRestoreChildJobStatusesReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the AdGroupMembers operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -378,6 +406,108 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: AdVolumeExportConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the AgentCloudAgents operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: AgentCloudAgents
+    /// 
+    /// $query = New-RscQueryMisc -Operation AgentCloudAgents
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.filter = @{
+    /// 	# OPTIONAL
+    /// 	ids = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	nameSearch = $someString
+    /// 	# OPTIONAL
+    /// 	names = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	statuses = @(
+    /// 		$someAgentCloudAuthorizationStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudAuthorizationStatus]) for enum values.
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AgentCloudAgentConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the AgentCloudTools operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: AgentCloudTools
+    /// 
+    /// $query = New-RscQueryMisc -Operation AgentCloudTools
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.filter = @{
+    /// 	# OPTIONAL
+    /// 	ids = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	nameSearch = $someString
+    /// 	# OPTIONAL
+    /// 	names = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	statuses = @(
+    /// 		$someAgentCloudAuthorizationStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudAuthorizationStatus]) for enum values.
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AgentCloudToolConnection
     /// 
     /// 
     /// 
@@ -1275,6 +1405,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the BrandLogo operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: BrandLogo
+    /// 
+    /// $query = New-RscQueryMisc -Operation BrandLogo
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GetBrandLogoReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the BrowseCalendar operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -1992,6 +2149,144 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: List&lt;CdmOvaDetail&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CdmRbacMigrationStatuses operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: CdmRbacMigrationStatuses
+    /// 
+    /// $query = New-RscQueryMisc -Operation CdmRbacMigrationStatuses
+    /// 
+    /// # REQUIRED
+    /// $query.Var.clusterIds = @(
+    /// 	$someString
+    /// )
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;CdmMigrationStatus&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CdmRolesForMigration operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: CdmRolesForMigration
+    /// 
+    /// $query = New-RscQueryMisc -Operation CdmRolesForMigration
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.clusterId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CdmRoleConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CdmSSOGroupsForMigration operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: CdmSSOGroupsForMigration
+    /// 
+    /// $query = New-RscQueryMisc -Operation CdmSSOGroupsForMigration
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.clusterId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CdmSsoGroupConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CdmUsersForMigration operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: CdmUsersForMigration
+    /// 
+    /// $query = New-RscQueryMisc -Operation CdmUsersForMigration
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.clusterId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CdmUserConnection
     /// 
     /// 
     /// 
@@ -2801,6 +3096,48 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the ComplianceTimeSeries operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: ComplianceTimeSeries
+    /// 
+    /// $query = New-RscQueryMisc -Operation ComplianceTimeSeries
+    /// 
+    /// # REQUIRED
+    /// $query.Var.lookbackPeriod = $someLookbackPeriod # Call [Enum]::GetValues([RubrikSecurityCloud.Types.LookbackPeriod]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.clusterUuid = $someString
+    /// # OPTIONAL
+    /// $query.Var.objectTypes = @(
+    /// 	$someObjectTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ObjectTypeEnum]) for enum values.
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.orgIds = @(
+    /// 	$someString
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.objectIds = @(
+    /// 	$someString
+    /// )
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;DailyComplianceStats&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the ConfigResourceCount operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -3219,6 +3556,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the CsrKeyConfig operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: CsrKeyConfig
+    /// 
+    /// $query = New-RscQueryMisc -Operation CsrKeyConfig
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CsrKeyConfig
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the CurrentIpAddress operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -3507,6 +3871,84 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: DataDiscoveryObjectsCount
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the DataLocationsPerKmipServer operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: DataLocationsPerKmipServer
+    /// 
+    /// $query = New-RscQueryMisc -Operation DataLocationsPerKmipServer
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.kmipServerKeyAssignmentInfoSortBy = $someKmipServerKeyAssignmentInfoSortBy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KmipServerKeyAssignmentInfoSortBy]) for enum values.
+    /// # REQUIRED
+    /// $query.Var.serverAddressArg = $someString
+    /// # OPTIONAL
+    /// $query.Var.entityType = $someKmipProtectedEntityType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KmipProtectedEntityType]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: DataLocationsPerKmipServerConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the DataLocationsPerKmsKeyVault operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: DataLocationsPerKmsKeyVault
+    /// 
+    /// $query = New-RscQueryMisc -Operation DataLocationsPerKmsKeyVault
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.kmsKeyVaultId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: DataLocationsPerKmsKeyVaultConnection
     /// 
     /// 
     /// 
@@ -4165,6 +4607,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the DoesEmailDomainAllowlistEntryExist operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: DoesEmailDomainAllowlistEntryExist
+    /// 
+    /// $query = New-RscQueryMisc -Operation DoesEmailDomainAllowlistEntryExist
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	entryType = $someEmailDomainAllowlistEntryType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.EmailDomainAllowlistEntryType]) for enum values.
+    /// 	# REQUIRED
+    /// 	entryValue = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: DoesEmailDomainAllowlistEntryExistReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the EdgeWindowsToolLink operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -4184,6 +4659,42 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: EdgeWindowsToolLink
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the EffectiveGpo operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: EffectiveGpo
+    /// 
+    /// $query = New-RscQueryMisc -Operation EffectiveGpo
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.userId = $someString
+    /// # OPTIONAL
+    /// $query.Var.computerId = $someString
+    /// # OPTIONAL
+    /// $query.Var.shouldReturnXml = $someBoolean
+    /// # OPTIONAL
+    /// $query.Var.shouldReturnUniformJson = $someBoolean
+    /// # OPTIONAL
+    /// $query.Var.shouldReturnDisplayFieldsOnly = $someBoolean
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: EffectiveGpoReport
     /// 
     /// 
     /// 
@@ -4212,6 +4723,81 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: List&lt;RbacPermission&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the EffectiveSessionTimeouts operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: EffectiveSessionTimeouts
+    /// 
+    /// $query = New-RscQueryMisc -Operation EffectiveSessionTimeouts
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GetEffectiveSessionTimeoutsReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the EmailDomainAllowlistConfig operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: EmailDomainAllowlistConfig
+    /// 
+    /// $query = New-RscQueryMisc -Operation EmailDomainAllowlistConfig
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.filter = @{
+    /// 	# OPTIONAL
+    /// 	entryType = $someEmailDomainAllowlistEntryType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.EmailDomainAllowlistEntryType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	searchText = $someString
+    /// }
+    /// # OPTIONAL
+    /// $query.Var.sortBy = @{
+    /// 	# OPTIONAL
+    /// 	field = $someEmailDomainAllowlistEntriesSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.EmailDomainAllowlistEntriesSortByField]) for enum values.
+    /// 	# OPTIONAL
+    /// 	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: EmailDomainAllowlistEntryConnection
     /// 
     /// 
     /// 
@@ -4389,6 +4975,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: EventSeriesOfWorkloadGroupConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the EventSeriesPermissionInfo operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: EventSeriesPermissionInfo
+    /// 
+    /// $query = New-RscQueryMisc -Operation EventSeriesPermissionInfo
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	activitySeriesId = $someString
+    /// 	# OPTIONAL
+    /// 	clusterUuid = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GetEventSeriesPermissionInfoReply
     /// 
     /// 
     /// 
@@ -4627,6 +5246,34 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: FederatedLoginStatus
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the FetchedCdmRbacConfigSummaryStats operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: FetchedCdmRbacConfigSummaryStats
+    /// 
+    /// $query = New-RscQueryMisc -Operation FetchedCdmRbacConfigSummaryStats
+    /// 
+    /// # REQUIRED
+    /// $query.Var.clusterId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CdmRbacConfigSummaryStats
     /// 
     /// 
     /// 
@@ -5783,6 +6430,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the GetAdForestTransitionAccountSetting operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: GetAdForestTransitionAccountSetting
+    /// 
+    /// $query = New-RscQueryMisc -Operation GetAdForestTransitionAccountSetting
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.Boolean
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the GetAllRolesInOrgList operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -6629,6 +7303,55 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the GlobalObjectLocations operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: GlobalObjectLocations
+    /// 
+    /// $query = New-RscQueryMisc -Operation GlobalObjectLocations
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.reportRoom = $someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.globalObjectLocationsFilters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		field = $someGlobalObjectLocationsFilterField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GlobalObjectLocationsFilterField]) for enum values.
+    /// 		# REQUIRED
+    /// 		values = @(
+    /// 			$someString
+    /// 		)
+    /// }
+    /// )
+    /// # REQUIRED
+    /// $query.Var.shouldIncludePath = $someBoolean
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GlobalObjectLocationConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the GlobalSearchResults operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -6787,6 +7510,80 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the GpoAlertDetails operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: GpoAlertDetails
+    /// 
+    /// $query = New-RscQueryMisc -Operation GpoAlertDetails
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	eventId = $someString
+    /// 	# OPTIONAL
+    /// 	eventTime = $someDateTime
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GpoAlertDetailsReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the GpoSettingsChangeData operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: GpoSettingsChangeData
+    /// 
+    /// $query = New-RscQueryMisc -Operation GpoSettingsChangeData
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	eventId = $someString
+    /// 	# OPTIONAL
+    /// 	eventTime = $someDateTime
+    /// 	# OPTIONAL
+    /// 	shouldReturnXml = $someBoolean
+    /// 	# OPTIONAL
+    /// 	returnUniformJson = $someBoolean
+    /// 	# OPTIONAL
+    /// 	jsonDisplayFieldsOnly = $someBoolean
+    /// 	# OPTIONAL
+    /// 	returnDiffJson = $someBoolean
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GpoSettingsChangeDataRes
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the GroupsInCurrentAndDescendantOrganization operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -6922,6 +7719,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: GuestOsCredentialConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the HasAnyInventoryItems operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: HasAnyInventoryItems
+    /// 
+    /// $query = New-RscQueryMisc -Operation HasAnyInventoryItems
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	objectTypes = @(
+    /// 		$someManagedObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ManagedObjectType]) for enum values.
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.Boolean
     /// 
     /// 
     /// 
@@ -7585,6 +8415,34 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the IsEmailAllowedByDomainAllowlist operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: IsEmailAllowedByDomainAllowlist
+    /// 
+    /// $query = New-RscQueryMisc -Operation IsEmailAllowedByDomainAllowlist
+    /// 
+    /// # REQUIRED
+    /// $query.Var.email = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: IsEmailAllowedByDomainAllowlistReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the IsIdPSetupComplete operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -8234,6 +9092,60 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the KmsInstances operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: KmsInstances
+    /// 
+    /// $query = New-RscQueryMisc -Operation KmsInstances
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.kmsSortBy = $someKmsInstancesSortBy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KmsInstancesSortBy]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.kmsName = $someString
+    /// # OPTIONAL
+    /// $query.Var.kmsTypeFilter = @(
+    /// 	$someKmsType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KmsType]) for enum values.
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.provisioningMethodFilter = @(
+    /// 	$someProvisioningMethod # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ProvisioningMethod]) for enum values.
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.azureRegionFilter = @(
+    /// 	$someAzureCloudAccountRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudAccountRegion]) for enum values.
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.excludeRscConnectivityRestricted = $someBoolean
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: KmsInstanceConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the KnowledgeBaseArticle operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -8620,6 +9532,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the ListNasAutomigrationTasks operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: ListNasAutomigrationTasks
+    /// 
+    /// $query = New-RscQueryMisc -Operation ListNasAutomigrationTasks
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: NasAutomigrationTaskList
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the LockoutConfig operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -8639,6 +9578,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: LockoutConfig
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the MandatoryTotpGracePeriod operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: MandatoryTotpGracePeriod
+    /// 
+    /// $query = New-RscQueryMisc -Operation MandatoryTotpGracePeriod
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: MandatoryTotpGracePeriod
     /// 
     /// 
     /// 
@@ -9426,6 +10392,54 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the NodeKeyRotation operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: NodeKeyRotation
+    /// 
+    /// $query = New-RscQueryMisc -Operation NodeKeyRotation
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// # REQUIRED
+    /// $query.Var.clusterID = $someString
+    /// # OPTIONAL
+    /// $query.Var.nodeID = $someString
+    /// # OPTIONAL
+    /// $query.Var.rotationStates = @(
+    /// 	$someCdmKeyRotationState # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CdmKeyRotationState]) for enum values.
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.nodeSortBy = $someNodeKeyRotationSortBy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.NodeKeyRotationSortBy]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.clusterProductType = $someClusterProductType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ClusterProductType]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: NodeKeyRotationConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the NodeRemovalCancelPermission operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -9848,6 +10862,539 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the OktaApplicationSchemas operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: OktaApplicationSchemas
+    /// 
+    /// $query = New-RscQueryMisc -Operation OktaApplicationSchemas
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # OPTIONAL
+    /// $query.Var.filters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		filterType = @{
+    /// 			# OPTIONAL
+    /// 			searchFilter = @{
+    /// 				# REQUIRED
+    /// 				value = $someString
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			parentTypeFilter = @{
+    /// 				# REQUIRED
+    /// 				values = @(
+    /// 					$someOktaObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaObjectType]) for enum values.
+    /// 				)
+    /// 			}
+    /// 		}
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someOktaApplicationSchemaSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaApplicationSchemaSortByField]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaApplicationSchemaConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OktaAuthenticators operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: OktaAuthenticators
+    /// 
+    /// $query = New-RscQueryMisc -Operation OktaAuthenticators
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # OPTIONAL
+    /// $query.Var.filters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		filterType = @{
+    /// 			# OPTIONAL
+    /// 			searchFilter = @{
+    /// 				# REQUIRED
+    /// 				value = $someString
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			idFilter = @{
+    /// 				# REQUIRED
+    /// 				type = $someOktaAuthenticatorIdFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaAuthenticatorIdFilterType]) for enum values.
+    /// 				# REQUIRED
+    /// 				values = @(
+    /// 					$someString
+    /// 				)
+    /// 			}
+    /// 		}
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someOktaAuthenticatorSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaAuthenticatorSortByField]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaAuthenticatorConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OktaBehaviorDetections operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: OktaBehaviorDetections
+    /// 
+    /// $query = New-RscQueryMisc -Operation OktaBehaviorDetections
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # OPTIONAL
+    /// $query.Var.filters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		filterType = @{
+    /// 			# OPTIONAL
+    /// 			searchFilter = @{
+    /// 				# REQUIRED
+    /// 				value = $someString
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			idFilter = @{
+    /// 				# REQUIRED
+    /// 				type = $someOktaBehaviorDetectionIdFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaBehaviorDetectionIdFilterType]) for enum values.
+    /// 				# REQUIRED
+    /// 				values = @(
+    /// 					$someString
+    /// 				)
+    /// 			}
+    /// 		}
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someOktaBehaviorDetectionSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaBehaviorDetectionSortByField]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaBehaviorDetectionConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OktaConfigurationRules operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: OktaConfigurationRules
+    /// 
+    /// $query = New-RscQueryMisc -Operation OktaConfigurationRules
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	principalId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaConfigurationRules
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OktaConfigurationSettings operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: OktaConfigurationSettings
+    /// 
+    /// $query = New-RscQueryMisc -Operation OktaConfigurationSettings
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	principalId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaConfigurationSettings
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OktaGeneralSecuritySettings operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: OktaGeneralSecuritySettings
+    /// 
+    /// $query = New-RscQueryMisc -Operation OktaGeneralSecuritySettings
+    /// 
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # OPTIONAL
+    /// $query.Var.settingTypes = @(
+    /// 	$someOktaGeneralSecuritySettingType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaGeneralSecuritySettingType]) for enum values.
+    /// )
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaGeneralSecuritySettingsResp
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OktaGroupSchemas operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: OktaGroupSchemas
+    /// 
+    /// $query = New-RscQueryMisc -Operation OktaGroupSchemas
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaGroupSchemaConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OktaIdentityProviders operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: OktaIdentityProviders
+    /// 
+    /// $query = New-RscQueryMisc -Operation OktaIdentityProviders
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # OPTIONAL
+    /// $query.Var.filters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		filterType = @{
+    /// 			# OPTIONAL
+    /// 			searchFilter = @{
+    /// 				# REQUIRED
+    /// 				value = $someString
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			policyRuleIdFilter = @{
+    /// 				# REQUIRED
+    /// 				values = @(
+    /// 					$someString
+    /// 				)
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			authenticatorIdFilter = @{
+    /// 				# REQUIRED
+    /// 				values = @(
+    /// 					$someString
+    /// 				)
+    /// 			}
+    /// 		}
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someOktaIdentityProviderSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaIdentityProviderSortByField]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaIdentityProviderConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OktaIdpRoutingRules operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: OktaIdpRoutingRules
+    /// 
+    /// $query = New-RscQueryMisc -Operation OktaIdpRoutingRules
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # OPTIONAL
+    /// $query.Var.filters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		filterType = @{
+    /// 			# OPTIONAL
+    /// 			identityProviderIdFilter = @{
+    /// 				# REQUIRED
+    /// 				values = @(
+    /// 					$someString
+    /// 				)
+    /// 			}
+    /// 		}
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someOktaIdpRoutingRuleSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaIdpRoutingRuleSortByField]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaIdpRoutingRuleConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OktaSchemaAttributes operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: OktaSchemaAttributes
+    /// 
+    /// $query = New-RscQueryMisc -Operation OktaSchemaAttributes
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # REQUIRED
+    /// $query.Var.schemaId = $someString
+    /// # REQUIRED
+    /// $query.Var.schemaType = $someOktaObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaObjectType]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someOktaSchemaAttributeSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaSchemaAttributeSortByField]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaSchemaAttributeConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OktaUserSchemas operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: OktaUserSchemas
+    /// 
+    /// $query = New-RscQueryMisc -Operation OktaUserSchemas
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # OPTIONAL
+    /// $query.Var.filters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		filterType = @{
+    /// 			# OPTIONAL
+    /// 			searchFilter = @{
+    /// 				# REQUIRED
+    /// 				value = $someString
+    /// 			}
+    /// 		}
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someOktaUserSchemaSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaUserSchemaSortByField]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaUserSchemaConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the Org operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -9984,6 +11531,49 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the OverlapsForOrgAdminPermissions operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: OverlapsForOrgAdminPermissions
+    /// 
+    /// $query = New-RscQueryMisc -Operation OverlapsForOrgAdminPermissions
+    /// 
+    /// # REQUIRED
+    /// $query.Var.objectIdsForHierarchyTypes = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		objectIds = @(
+    /// 			$someString
+    /// 		)
+    /// 		# REQUIRED
+    /// 		snappableType = $someWorkloadLevelHierarchy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.WorkloadLevelHierarchy]) for enum values.
+    /// }
+    /// )
+    /// # REQUIRED
+    /// $query.Var.allowedClusters = @(
+    /// 	$someString
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.targetOrgId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;OrgRuleOverlap&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the OwnersFilterValues operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -10074,6 +11664,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: GetPasskeyInfoReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the PatConfigurations operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: PatConfigurations
+    /// 
+    /// $query = New-RscQueryMisc -Operation PatConfigurations
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: PatConfigurationsReply
     /// 
     /// 
     /// 
@@ -10206,6 +11823,123 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: List&lt;PendingAction&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the PermissionVersionDescriptions operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: PermissionVersionDescriptions
+    /// 
+    /// $query = New-RscQueryMisc -Operation PermissionVersionDescriptions
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	cloudVendor = $someCloudVendor # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudVendor]) for enum values.
+    /// 	# REQUIRED
+    /// 	featurePermissionGroupVersionRanges = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			feature = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+    /// 			# REQUIRED
+    /// 			permissionsGroup = $somePermissionsGroup # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PermissionsGroup]) for enum values.
+    /// 			# REQUIRED
+    /// 			versionStart = $someInt
+    /// 			# REQUIRED
+    /// 			versionEnd = $someInt
+    /// 		}
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: PermissionVersionDescriptions
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the PersonalAccessToken operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: PersonalAccessToken
+    /// 
+    /// $query = New-RscQueryMisc -Operation PersonalAccessToken
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GetPersonalAccessTokenReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the PersonalAccessTokens operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: PersonalAccessTokens
+    /// 
+    /// $query = New-RscQueryMisc -Operation PersonalAccessTokens
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.filter = @{
+    /// 	# OPTIONAL
+    /// 	email = $someString
+    /// }
+    /// # OPTIONAL
+    /// $query.Var.sortBy = @{
+    /// 	# OPTIONAL
+    /// 	field = $somePersonalAccessTokenSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PersonalAccessTokenSortByField]) for enum values.
+    /// 	# OPTIONAL
+    /// 	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: PersonalAccessTokenConnection
     /// 
     /// 
     /// 
@@ -11470,6 +13204,204 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: PostgreSqlDatabaseConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the PowerPlatformApps operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: PowerPlatformApps
+    /// 
+    /// $query = New-RscQueryMisc -Operation PowerPlatformApps
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.orgId = $someString
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someHierarchySortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchySortByField]) for enum values.
+    /// # REQUIRED
+    /// $query.Var.filter = @(
+    /// 	@{
+    /// 		# OPTIONAL
+    /// 		field = $someHierarchyFilterField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchyFilterField]) for enum values.
+    /// 		# OPTIONAL
+    /// 		texts = @(
+    /// 			$someString
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		tagFilterParams = @(
+    /// 			@{
+    /// 				# OPTIONAL
+    /// 				filterType = $someTagFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagFilterType]) for enum values.
+    /// 				# OPTIONAL
+    /// 				tagKey = $someString
+    /// 				# OPTIONAL
+    /// 				tagValue = $someString
+    /// 			}
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		objectTypeFilterParams = @(
+    /// 			$someManagedObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ManagedObjectType]) for enum values.
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		awsNativeProtectionFeatureNames = @(
+    /// 			$someAwsNativeProtectionFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeProtectionFeature]) for enum values.
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		isNegative = $someBoolean
+    /// 		# OPTIONAL
+    /// 		isSlowSearchEnabled = $someBoolean
+    /// 		# OPTIONAL
+    /// 		azureNativeProtectionFeatureNames = @(
+    /// 			$someAzureNativeProtectionFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureNativeProtectionFeature]) for enum values.
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		unmanagedObjectAvailabilityFilter = @(
+    /// 			$someUnmanagedObjectAvailabilityFilter # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UnmanagedObjectAvailabilityFilter]) for enum values.
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		gcpNativeProtectionFeatureNames = @(
+    /// 			$someGcpNativeProtectionFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpNativeProtectionFeature]) for enum values.
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		timeParam = $someDateTime
+    /// 		# OPTIONAL
+    /// 		nativeTagFilterParams = @(
+    /// 			@{
+    /// 				# OPTIONAL
+    /// 				source = $someNativeTagSource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.NativeTagSource]) for enum values.
+    /// 				# OPTIONAL
+    /// 				nativeTagIds = @(
+    /// 					$someString
+    /// 				)
+    /// 			}
+    /// 		)
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: PowerPlatformAppConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the PowerPlatformFlows operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: PowerPlatformFlows
+    /// 
+    /// $query = New-RscQueryMisc -Operation PowerPlatformFlows
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.orgId = $someString
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someHierarchySortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchySortByField]) for enum values.
+    /// # REQUIRED
+    /// $query.Var.filter = @(
+    /// 	@{
+    /// 		# OPTIONAL
+    /// 		field = $someHierarchyFilterField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchyFilterField]) for enum values.
+    /// 		# OPTIONAL
+    /// 		texts = @(
+    /// 			$someString
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		tagFilterParams = @(
+    /// 			@{
+    /// 				# OPTIONAL
+    /// 				filterType = $someTagFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagFilterType]) for enum values.
+    /// 				# OPTIONAL
+    /// 				tagKey = $someString
+    /// 				# OPTIONAL
+    /// 				tagValue = $someString
+    /// 			}
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		objectTypeFilterParams = @(
+    /// 			$someManagedObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ManagedObjectType]) for enum values.
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		awsNativeProtectionFeatureNames = @(
+    /// 			$someAwsNativeProtectionFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeProtectionFeature]) for enum values.
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		isNegative = $someBoolean
+    /// 		# OPTIONAL
+    /// 		isSlowSearchEnabled = $someBoolean
+    /// 		# OPTIONAL
+    /// 		azureNativeProtectionFeatureNames = @(
+    /// 			$someAzureNativeProtectionFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureNativeProtectionFeature]) for enum values.
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		unmanagedObjectAvailabilityFilter = @(
+    /// 			$someUnmanagedObjectAvailabilityFilter # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UnmanagedObjectAvailabilityFilter]) for enum values.
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		gcpNativeProtectionFeatureNames = @(
+    /// 			$someGcpNativeProtectionFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpNativeProtectionFeature]) for enum values.
+    /// 		)
+    /// 		# OPTIONAL
+    /// 		timeParam = $someDateTime
+    /// 		# OPTIONAL
+    /// 		nativeTagFilterParams = @(
+    /// 			@{
+    /// 				# OPTIONAL
+    /// 				source = $someNativeTagSource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.NativeTagSource]) for enum values.
+    /// 				# OPTIONAL
+    /// 				nativeTagIds = @(
+    /// 					$someString
+    /// 				)
+    /// 			}
+    /// 		)
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: PowerPlatformFlowConnection
     /// 
     /// 
     /// 
@@ -13214,6 +15146,44 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the RehydratedLocationsOnCdm operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: RehydratedLocationsOnCdm
+    /// 
+    /// $query = New-RscQueryMisc -Operation RehydratedLocationsOnCdm
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// # REQUIRED
+    /// $query.Var.cdmClusterUUID = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CdmLocationBasicInfoConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the RemediationTypes operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -13284,6 +15254,37 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: RemoveNodeDetailsReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the ReplicatedObjects operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: ReplicatedObjects
+    /// 
+    /// $query = New-RscQueryMisc -Operation ReplicatedObjects
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	cdmObjectId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;ReplicatedObjectInfo&gt;
     /// 
     /// 
     /// 
@@ -13487,6 +15488,124 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the RscTagById operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: RscTagById
+    /// 
+    /// $query = New-RscQueryMisc -Operation RscTagById
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	id = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GetRscTagByIdReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the RscTagUniqueness operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: RscTagUniqueness
+    /// 
+    /// $query = New-RscQueryMisc -Operation RscTagUniqueness
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	name = $someString
+    /// 	# OPTIONAL
+    /// 	key = $someString
+    /// 	# OPTIONAL
+    /// 	value = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: RscTagUniquenessReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the RscTags operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: RscTags
+    /// 
+    /// $query = New-RscQueryMisc -Operation RscTags
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.filters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		field = $someRscTagFilterField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RscTagFilterField]) for enum values.
+    /// 		# REQUIRED
+    /// 		texts = @(
+    /// 			$someString
+    /// 		)
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortBy = @{
+    /// 	# OPTIONAL
+    /// 	field = $someRscTagSortByFieldEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RscTagSortByFieldEnum]) for enum values.
+    /// 	# OPTIONAL
+    /// 	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: RscTagConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the RscpUpgradeStatus operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -13614,6 +15733,36 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: S3TablesIcebergInventoryStatsReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the S3TablesIcebergTable operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: S3TablesIcebergTable
+    /// 
+    /// $query = New-RscQueryMisc -Operation S3TablesIcebergTable
+    /// 
+    /// # REQUIRED
+    /// $query.Var.s3TablesIcebergTableRubrikId = $someString
+    /// # OPTIONAL
+    /// $query.Var.includeSecurityMetadata = $someBoolean
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: S3TablesIcebergTable
     /// 
     /// 
     /// 
@@ -14014,6 +16163,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $query.Var.recoveryTargetFilter = @{
     /// 	# OPTIONAL
     /// 	sourceOrganizationId = $someString
+    /// 	# OPTIONAL
+    /// 	sourceWorkloadId = $someString
     /// }
     /// 
     /// # Execute the query
@@ -14298,36 +16449,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
-    /// Runs the SecurityFeaturesStatuses operation
-    /// of the 'Miscellaneous' API domain.
-    /// <code>
-    /// PS &gt;
-    ///
-    /// 
-    /// # Create an RscQuery object for:
-    /// # API Domain:    Misc
-    /// # API Operation: SecurityFeaturesStatuses
-    /// 
-    /// $query = New-RscQueryMisc -Operation SecurityFeaturesStatuses
-    /// 
-    /// # REQUIRED
-    /// $query.Var.fids = @(
-    /// 	$someString
-    /// )
-    /// 
-    /// # Execute the query
-    /// 
-    /// $result = $query | Invoke-Rsc
-    /// 
-    /// Write-Host $result.GetType().Name # prints: List&lt;SecurityFeaturesStatusEntry&gt;
-    /// 
-    /// 
-    /// 
-    /// </code>
-    ///
-    /// </example>
-    ///
-    /// <example>
     /// Runs the SelfServeRollingUpgrade operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -14440,6 +16561,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: SensitiveFileDetailsReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the ServiceProviderMetadataFields operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: ServiceProviderMetadataFields
+    /// 
+    /// $query = New-RscQueryMisc -Operation ServiceProviderMetadataFields
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GetSpExplicitReply
     /// 
     /// 
     /// 
@@ -15248,6 +17396,60 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: TableFilters
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the TaggedObjectsByTagId operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: TaggedObjectsByTagId
+    /// 
+    /// $query = New-RscQueryMisc -Operation TaggedObjectsByTagId
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.tagId = $someString
+    /// # OPTIONAL
+    /// $query.Var.filters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		field = $someTaggedObjectFilterField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TaggedObjectFilterField]) for enum values.
+    /// 		# REQUIRED
+    /// 		texts = @(
+    /// 			$someString
+    /// 		)
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortBy = @{
+    /// 	# OPTIONAL
+    /// 	field = $someTaggedObjectSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TaggedObjectSortByField]) for enum values.
+    /// 	# OPTIONAL
+    /// 	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: TaggedObjectConnection
     /// 
     /// 
     /// 
@@ -16524,6 +18726,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the UserDevices operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: UserDevices
+    /// 
+    /// $query = New-RscQueryMisc -Operation UserDevices
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;UserDevice&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the UserFile operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -16903,6 +19132,36 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the ValidateGitHubRepositoryName operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: ValidateGitHubRepositoryName
+    /// 
+    /// $query = New-RscQueryMisc -Operation ValidateGitHubRepositoryName
+    /// 
+    /// # REQUIRED
+    /// $query.Var.orgId = $someString
+    /// # REQUIRED
+    /// $query.Var.repositoryName = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ValidateGitHubRepositoryNameReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the ValidateIocEntry operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -16933,6 +19192,88 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: ValidateEntryReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the ValidateKmsList operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: ValidateKmsList
+    /// 
+    /// $query = New-RscQueryMisc -Operation ValidateKmsList
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	kmsDetails = @{
+    /// 		# OPTIONAL
+    /// 		kmsKeyVaultId = $someString
+    /// 		# OPTIONAL
+    /// 		directAzureKeyVault = @{
+    /// 			# REQUIRED
+    /// 			tenantId = $someString
+    /// 			# REQUIRED
+    /// 			vaultUrl = $someString
+    /// 			# REQUIRED
+    /// 			clientId = $someString
+    /// 			# REQUIRED
+    /// 			clientSecret = $someString
+    /// 			# OPTIONAL
+    /// 			isRscConnectivityRestricted = $someBoolean
+    /// 			# OPTIONAL
+    /// 			kmsSubscriptionId = $someString
+    /// 			# OPTIONAL
+    /// 			resourceGroupName = $someString
+    /// 		}
+    /// 		# OPTIONAL
+    /// 		secureAuthAzureKeyVault = @{
+    /// 			# REQUIRED
+    /// 			tenantId = $someString
+    /// 			# REQUIRED
+    /// 			vaultUrl = $someString
+    /// 			# OPTIONAL
+    /// 			isRscConnectivityRestricted = $someBoolean
+    /// 			# OPTIONAL
+    /// 			kmsSubscriptionId = $someString
+    /// 			# OPTIONAL
+    /// 			resourceGroupName = $someString
+    /// 		}
+    /// 		# OPTIONAL
+    /// 		cloudAccountAzureKeyVault = @{
+    /// 			# REQUIRED
+    /// 			cloudAccountId = $someString
+    /// 			# REQUIRED
+    /// 			vaultName = $someString
+    /// 			# OPTIONAL
+    /// 			isRscConnectivityRestricted = $someBoolean
+    /// 		}
+    /// 		# OPTIONAL
+    /// 		gcpKmsCloudAccount = @{
+    /// 			# REQUIRED
+    /// 			cloudAccountId = $someString
+    /// 			# REQUIRED
+    /// 			keyRing = $someString
+    /// 			# REQUIRED
+    /// 			location = $someGcpKmsLocation # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpKmsLocation]) for enum values.
+    /// 		}
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ValidateKmsConnectionReply
     /// 
     /// 
     /// 
@@ -17506,6 +19847,34 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the VerifyKmsName operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: VerifyKmsName
+    /// 
+    /// $query = New-RscQueryMisc -Operation VerifyKmsName
+    /// 
+    /// # REQUIRED
+    /// $query.Var.kmsName = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: KmsNameVerification
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the VerifyTotp operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -17858,6 +20227,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $query.Var.anomalyCategoryFilter = @(
     /// 	$someWorkloadAnomalyCategory # Call [Enum]::GetValues([RubrikSecurityCloud.Types.WorkloadAnomalyCategory]) for enum values.
     /// )
+    /// # OPTIONAL
+    /// $query.Var.skipBlueprintGrouping = $someBoolean
     /// 
     /// # Execute the query
     /// 
@@ -17894,6 +20265,59 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the WorkloadGroupByAtSpecifiedTime operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: WorkloadGroupByAtSpecifiedTime
+    /// 
+    /// $query = New-RscQueryMisc -Operation WorkloadGroupByAtSpecifiedTime
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.filters = @{
+    /// 	# OPTIONAL
+    /// 	clusterUuids = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	isLocal = $someBoolean
+    /// 	# OPTIONAL
+    /// 	locationId = $someString
+    /// 	# OPTIONAL
+    /// 	objectTypes = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	orgIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	shouldIncludeRelics = $someBoolean
+    /// }
+    /// # REQUIRED
+    /// $query.Var.primaryGroupBy = $someWorkloadGroupByEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.WorkloadGroupByEnum]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.secondaryGroupBy = $someWorkloadGroupByEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.WorkloadGroupByEnum]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.specifiedTime = $someDateTime
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: WorkloadGroupByReply
     /// 
     /// 
     /// 
@@ -18027,8 +20451,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             [ValidateSet(
                 "ActiveCustomAnalyzers",
                 "Activities",
+                "AdForestRestoreChildJobStatuses",
                 "AdGroupMembers",
                 "AdVolumeExports",
+                "AgentCloudAgents",
+                "AgentCloudTools",
                 "AgentDeploymentSetting",
                 "AgentDeploymentSettings",
                 "AllowedOrgAdminOperations",
@@ -18051,6 +20478,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "AzureSubnets",
                 "BackupThrottleSettings",
                 "BackupWindowsForObjects",
+                "BrandLogo",
                 "BrowseCalendar",
                 "BrowseContacts",
                 "BrowseFolder",
@@ -18064,6 +20492,10 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "CdmGuestCredentials",
                 "CdmInventorySubHierarchyRoot",
                 "CdmOvaDetails",
+                "CdmRbacMigrationStatuses",
+                "CdmRolesForMigration",
+                "CdmSSOGroupsForMigration",
+                "CdmUsersForMigration",
                 "CdmVersionCheck",
                 "CdpVmsInfos",
                 "CheckCloudComputeConnectivityJobProgress",
@@ -18084,6 +20516,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "CloudDirectSiteSettings",
                 "CloudDirectSites",
                 "CloudDirectSystems",
+                "ComplianceTimeSeries",
                 "ConfigResourceCount",
                 "ConfigResourcePropertyValues",
                 "ConfigResources",
@@ -18094,6 +20527,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "Crawls",
                 "CrossAccountPairs",
                 "CrowdStrikeIngestionStatus",
+                "CsrKeyConfig",
                 "CurrentIpAddress",
                 "CurrentOrg",
                 "CurrentOrgAuthDomainConfig",
@@ -18103,6 +20537,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "DashboardSummary",
                 "DataAccessStats",
                 "DataDiscoveryObjectsCount",
+                "DataLocationsPerKmipServer",
+                "DataLocationsPerKmsKeyVault",
                 "DataPreview",
                 "DataProtectionCoverageSummary",
                 "DatagovSecDesc",
@@ -18123,11 +20559,16 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "DistributionListDigests",
                 "DocumentTypes",
                 "DocumentTypesDetails",
+                "DoesEmailDomainAllowlistEntryExist",
                 "EdgeWindowsToolLink",
+                "EffectiveGpo",
                 "EffectiveRbacPermissions",
+                "EffectiveSessionTimeouts",
+                "EmailDomainAllowlistConfig",
                 "EntityInsights",
                 "EventDigests",
                 "EventSeriesOfWorkloadGroup",
+                "EventSeriesPermissionInfo",
                 "ExocomputeGetSupportedHealthChecks",
                 "ExocomputeHealthChecks",
                 "ExotaskImageBundle",
@@ -18135,6 +20576,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "FailedRestoreItemsInfo",
                 "FailoverGroupWorkloads",
                 "FederatedLoginStatus",
+                "FetchedCdmRbacConfigSummaryStats",
                 "FileActivities",
                 "FileSchemaResults",
                 "FileSummariesCount",
@@ -18155,6 +20597,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "FusionComputeVrm",
                 "FusionComputeVrms",
                 "GeoLocationList",
+                "GetAdForestTransitionAccountSetting",
                 "GetAllRolesInOrgList",
                 "GetCdmReleaseDetailsForVersionFromSupportPortal",
                 "GetCdmReleaseDetailsFromSupportPortal",
@@ -18177,12 +20620,16 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "GlobalFileSearch",
                 "GlobalLockoutConfig",
                 "GlobalMfaSetting",
+                "GlobalObjectLocations",
                 "GlobalSearchResults",
                 "GlueIcebergInventoryStats",
                 "GlueIcebergTable",
+                "GpoAlertDetails",
+                "GpoSettingsChangeData",
                 "GroupsInCurrentAndDescendantOrganization",
                 "GuestCredentials",
                 "GuestCredentialsV2",
+                "HasAnyInventoryItems",
                 "HasIdpConfigured",
                 "HelpContentSnippets",
                 "HierarchyObject",
@@ -18200,6 +20647,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "IpWhitelistSettings",
                 "IsAppAccessGraphReady",
                 "IsCloudDirectSharePathValid",
+                "IsEmailAllowedByDomainAllowlist",
                 "IsIdPSetupComplete",
                 "IsIdentitySecurityRoleAssignmentComplete",
                 "IsIpmiEnabled",
@@ -18213,6 +20661,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "Issues",
                 "IssuesJobIds",
                 "JobInfo",
+                "KmsInstances",
                 "KnowledgeBaseArticle",
                 "LacpConfigurations",
                 "LambdaSettings",
@@ -18223,7 +20672,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "ListAllUploadRecords",
                 "ListDataAccessIdentities",
                 "ListLinkedEntitiesForGpo",
+                "ListNasAutomigrationTasks",
                 "LockoutConfig",
+                "MandatoryTotpGracePeriod",
                 "MfaSetting",
                 "MicrosoftGroups",
                 "MicrosoftSites",
@@ -18238,6 +20689,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "NetworkThrottle",
                 "NfAnomalyResults",
                 "NfAnomalyResultsGrouped",
+                "NodeKeyRotation",
                 "NodeRemovalCancelPermission",
                 "NodeToReplace",
                 "NodeTunnelStatuses",
@@ -18248,16 +20700,32 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "ObjectTagValues",
                 "ObjectTypeAccessSummary",
                 "ObjectsAlreadyAssignedToOrgs",
+                "OktaApplicationSchemas",
+                "OktaAuthenticators",
+                "OktaBehaviorDetections",
+                "OktaConfigurationRules",
+                "OktaConfigurationSettings",
+                "OktaGeneralSecuritySettings",
+                "OktaGroupSchemas",
+                "OktaIdentityProviders",
+                "OktaIdpRoutingRules",
+                "OktaSchemaAttributes",
+                "OktaUserSchemas",
                 "Org",
                 "Orgs",
                 "OrgsByIds",
                 "OrgsForPrincipal",
+                "OverlapsForOrgAdminPermissions",
                 "OwnersFilterValues",
                 "PasskeyConfig",
                 "PasskeyInfo",
+                "PatConfigurations",
                 "PausedObjects",
                 "PendingAction",
                 "PendingActions",
+                "PermissionVersionDescriptions",
+                "PersonalAccessToken",
+                "PersonalAccessTokens",
                 "PhoenixRolloutProgress",
                 "PipelineHealthForTimeRange",
                 "PolarisInventorySubHierarchyRoot",
@@ -18273,6 +20741,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "PolicyViolationsByResource",
                 "PostgreSQLDatabase",
                 "PostgreSQLDatabases",
+                "PowerPlatformApps",
+                "PowerPlatformFlows",
                 "PrechecksStatus",
                 "PrechecksStatusWithNextJobInfo",
                 "PrincipalApiPermissions",
@@ -18306,18 +20776,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "RecoveryPlansBasicInfo",
                 "RecoverySpecs",
                 "Regions",
+                "RehydratedLocationsOnCdm",
                 "RemediationTypes",
                 "RemovedNodeDetails",
+                "ReplicatedObjects",
                 "ResetTypeOfRemovalJob",
                 "ResourceGroups",
                 "ResourceSpecs",
                 "RoleTemplates",
                 "RscPermsToCdmInfo",
+                "RscTagById",
+                "RscTagUniqueness",
+                "RscTags",
                 "RscpUpgradeStatus",
                 "RvcDeploymentToolLink",
                 "RvcLsOvaDetails",
                 "RvcSsOvaDetails",
                 "S3TablesIcebergInventoryStats",
+                "S3TablesIcebergTable",
                 "SaasAppCascadingImpact",
                 "SaasAppOrganizations",
                 "SaasWorkloadMetadataTypes",
@@ -18326,10 +20802,10 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "SearchCloudDirectWorkload",
                 "SearchFileByPrefix",
                 "SecurityFeatureSupportedObjectTypes",
-                "SecurityFeaturesStatuses",
                 "SelfServeRollingUpgrade",
                 "SensitiveDataSummary",
                 "SensitiveFileDetails",
+                "ServiceProviderMetadataFields",
                 "SigninLogDetails",
                 "SigninLogFilterValues",
                 "SigninLogs",
@@ -18348,6 +20824,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "SupportPortalRole",
                 "SupportUserAccesses",
                 "TableFilters",
+                "TaggedObjectsByTagId",
                 "TaskDetailGroupByList",
                 "TaskDetailList",
                 "Taskchain",
@@ -18375,6 +20852,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "UserAnalyzerAccess",
                 "UserAuditList",
                 "UserDetail",
+                "UserDevices",
                 "UserFile",
                 "UserFiles",
                 "UserGroups",
@@ -18385,7 +20863,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "UsersSummary",
                 "ValidRegionsForDynamoDbRecovery",
                 "ValidateAdForestTransition",
+                "ValidateGitHubRepositoryName",
                 "ValidateIocEntry",
+                "ValidateKmsList",
                 "ValidateOrgName",
                 "ValidateOutpostAccountNetwork",
                 "ValidateRdsExportExocomputePort",
@@ -18395,6 +20875,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "VcdTopLevelDescendants",
                 "VcdVappVms",
                 "VcdVapps",
+                "VerifyKmsName",
                 "VerifyTotp",
                 "ViolationsCategorySummary",
                 "ViolationsEnvironmentSummary",
@@ -18405,6 +20886,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "WorkloadAlertSetting",
                 "WorkloadAnomalies",
                 "WorkloadForeverId",
+                "WorkloadGroupByAtSpecifiedTime",
                 "WorkloadResourceSpecs",
                 "WorkloadsProtectionDetails",
                 "WorkloadsRecoveryInfo",
@@ -18429,11 +20911,20 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "Activities":
                         this.ProcessRecord_Activities();
                         break;
+                    case "AdForestRestoreChildJobStatuses":
+                        this.ProcessRecord_AdForestRestoreChildJobStatuses();
+                        break;
                     case "AdGroupMembers":
                         this.ProcessRecord_AdGroupMembers();
                         break;
                     case "AdVolumeExports":
                         this.ProcessRecord_AdVolumeExports();
+                        break;
+                    case "AgentCloudAgents":
+                        this.ProcessRecord_AgentCloudAgents();
+                        break;
+                    case "AgentCloudTools":
+                        this.ProcessRecord_AgentCloudTools();
                         break;
                     case "AgentDeploymentSetting":
                         this.ProcessRecord_AgentDeploymentSetting();
@@ -18501,6 +20992,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "BackupWindowsForObjects":
                         this.ProcessRecord_BackupWindowsForObjects();
                         break;
+                    case "BrandLogo":
+                        this.ProcessRecord_BrandLogo();
+                        break;
                     case "BrowseCalendar":
                         this.ProcessRecord_BrowseCalendar();
                         break;
@@ -18539,6 +21033,18 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "CdmOvaDetails":
                         this.ProcessRecord_CdmOvaDetails();
+                        break;
+                    case "CdmRbacMigrationStatuses":
+                        this.ProcessRecord_CdmRbacMigrationStatuses();
+                        break;
+                    case "CdmRolesForMigration":
+                        this.ProcessRecord_CdmRolesForMigration();
+                        break;
+                    case "CdmSSOGroupsForMigration":
+                        this.ProcessRecord_CdmSSOGroupsForMigration();
+                        break;
+                    case "CdmUsersForMigration":
+                        this.ProcessRecord_CdmUsersForMigration();
                         break;
                     case "CdmVersionCheck":
                         this.ProcessRecord_CdmVersionCheck();
@@ -18600,6 +21106,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "CloudDirectSystems":
                         this.ProcessRecord_CloudDirectSystems();
                         break;
+                    case "ComplianceTimeSeries":
+                        this.ProcessRecord_ComplianceTimeSeries();
+                        break;
                     case "ConfigResourceCount":
                         this.ProcessRecord_ConfigResourceCount();
                         break;
@@ -18630,6 +21139,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "CrowdStrikeIngestionStatus":
                         this.ProcessRecord_CrowdStrikeIngestionStatus();
                         break;
+                    case "CsrKeyConfig":
+                        this.ProcessRecord_CsrKeyConfig();
+                        break;
                     case "CurrentIpAddress":
                         this.ProcessRecord_CurrentIpAddress();
                         break;
@@ -18656,6 +21168,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "DataDiscoveryObjectsCount":
                         this.ProcessRecord_DataDiscoveryObjectsCount();
+                        break;
+                    case "DataLocationsPerKmipServer":
+                        this.ProcessRecord_DataLocationsPerKmipServer();
+                        break;
+                    case "DataLocationsPerKmsKeyVault":
+                        this.ProcessRecord_DataLocationsPerKmsKeyVault();
                         break;
                     case "DataPreview":
                         this.ProcessRecord_DataPreview();
@@ -18717,11 +21235,23 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "DocumentTypesDetails":
                         this.ProcessRecord_DocumentTypesDetails();
                         break;
+                    case "DoesEmailDomainAllowlistEntryExist":
+                        this.ProcessRecord_DoesEmailDomainAllowlistEntryExist();
+                        break;
                     case "EdgeWindowsToolLink":
                         this.ProcessRecord_EdgeWindowsToolLink();
                         break;
+                    case "EffectiveGpo":
+                        this.ProcessRecord_EffectiveGpo();
+                        break;
                     case "EffectiveRbacPermissions":
                         this.ProcessRecord_EffectiveRbacPermissions();
+                        break;
+                    case "EffectiveSessionTimeouts":
+                        this.ProcessRecord_EffectiveSessionTimeouts();
+                        break;
+                    case "EmailDomainAllowlistConfig":
+                        this.ProcessRecord_EmailDomainAllowlistConfig();
                         break;
                     case "EntityInsights":
                         this.ProcessRecord_EntityInsights();
@@ -18731,6 +21261,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "EventSeriesOfWorkloadGroup":
                         this.ProcessRecord_EventSeriesOfWorkloadGroup();
+                        break;
+                    case "EventSeriesPermissionInfo":
+                        this.ProcessRecord_EventSeriesPermissionInfo();
                         break;
                     case "ExocomputeGetSupportedHealthChecks":
                         this.ProcessRecord_ExocomputeGetSupportedHealthChecks();
@@ -18752,6 +21285,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "FederatedLoginStatus":
                         this.ProcessRecord_FederatedLoginStatus();
+                        break;
+                    case "FetchedCdmRbacConfigSummaryStats":
+                        this.ProcessRecord_FetchedCdmRbacConfigSummaryStats();
                         break;
                     case "FileActivities":
                         this.ProcessRecord_FileActivities();
@@ -18812,6 +21348,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "GeoLocationList":
                         this.ProcessRecord_GeoLocationList();
+                        break;
+                    case "GetAdForestTransitionAccountSetting":
+                        this.ProcessRecord_GetAdForestTransitionAccountSetting();
                         break;
                     case "GetAllRolesInOrgList":
                         this.ProcessRecord_GetAllRolesInOrgList();
@@ -18879,6 +21418,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "GlobalMfaSetting":
                         this.ProcessRecord_GlobalMfaSetting();
                         break;
+                    case "GlobalObjectLocations":
+                        this.ProcessRecord_GlobalObjectLocations();
+                        break;
                     case "GlobalSearchResults":
                         this.ProcessRecord_GlobalSearchResults();
                         break;
@@ -18888,6 +21430,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "GlueIcebergTable":
                         this.ProcessRecord_GlueIcebergTable();
                         break;
+                    case "GpoAlertDetails":
+                        this.ProcessRecord_GpoAlertDetails();
+                        break;
+                    case "GpoSettingsChangeData":
+                        this.ProcessRecord_GpoSettingsChangeData();
+                        break;
                     case "GroupsInCurrentAndDescendantOrganization":
                         this.ProcessRecord_GroupsInCurrentAndDescendantOrganization();
                         break;
@@ -18896,6 +21444,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "GuestCredentialsV2":
                         this.ProcessRecord_GuestCredentialsV2();
+                        break;
+                    case "HasAnyInventoryItems":
+                        this.ProcessRecord_HasAnyInventoryItems();
                         break;
                     case "HasIdpConfigured":
                         this.ProcessRecord_HasIdpConfigured();
@@ -18948,6 +21499,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "IsCloudDirectSharePathValid":
                         this.ProcessRecord_IsCloudDirectSharePathValid();
                         break;
+                    case "IsEmailAllowedByDomainAllowlist":
+                        this.ProcessRecord_IsEmailAllowedByDomainAllowlist();
+                        break;
                     case "IsIdPSetupComplete":
                         this.ProcessRecord_IsIdPSetupComplete();
                         break;
@@ -18987,6 +21541,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "JobInfo":
                         this.ProcessRecord_JobInfo();
                         break;
+                    case "KmsInstances":
+                        this.ProcessRecord_KmsInstances();
+                        break;
                     case "KnowledgeBaseArticle":
                         this.ProcessRecord_KnowledgeBaseArticle();
                         break;
@@ -19017,8 +21574,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "ListLinkedEntitiesForGpo":
                         this.ProcessRecord_ListLinkedEntitiesForGpo();
                         break;
+                    case "ListNasAutomigrationTasks":
+                        this.ProcessRecord_ListNasAutomigrationTasks();
+                        break;
                     case "LockoutConfig":
                         this.ProcessRecord_LockoutConfig();
+                        break;
+                    case "MandatoryTotpGracePeriod":
+                        this.ProcessRecord_MandatoryTotpGracePeriod();
                         break;
                     case "MfaSetting":
                         this.ProcessRecord_MfaSetting();
@@ -19062,6 +21625,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "NfAnomalyResultsGrouped":
                         this.ProcessRecord_NfAnomalyResultsGrouped();
                         break;
+                    case "NodeKeyRotation":
+                        this.ProcessRecord_NodeKeyRotation();
+                        break;
                     case "NodeRemovalCancelPermission":
                         this.ProcessRecord_NodeRemovalCancelPermission();
                         break;
@@ -19092,6 +21658,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "ObjectsAlreadyAssignedToOrgs":
                         this.ProcessRecord_ObjectsAlreadyAssignedToOrgs();
                         break;
+                    case "OktaApplicationSchemas":
+                        this.ProcessRecord_OktaApplicationSchemas();
+                        break;
+                    case "OktaAuthenticators":
+                        this.ProcessRecord_OktaAuthenticators();
+                        break;
+                    case "OktaBehaviorDetections":
+                        this.ProcessRecord_OktaBehaviorDetections();
+                        break;
+                    case "OktaConfigurationRules":
+                        this.ProcessRecord_OktaConfigurationRules();
+                        break;
+                    case "OktaConfigurationSettings":
+                        this.ProcessRecord_OktaConfigurationSettings();
+                        break;
+                    case "OktaGeneralSecuritySettings":
+                        this.ProcessRecord_OktaGeneralSecuritySettings();
+                        break;
+                    case "OktaGroupSchemas":
+                        this.ProcessRecord_OktaGroupSchemas();
+                        break;
+                    case "OktaIdentityProviders":
+                        this.ProcessRecord_OktaIdentityProviders();
+                        break;
+                    case "OktaIdpRoutingRules":
+                        this.ProcessRecord_OktaIdpRoutingRules();
+                        break;
+                    case "OktaSchemaAttributes":
+                        this.ProcessRecord_OktaSchemaAttributes();
+                        break;
+                    case "OktaUserSchemas":
+                        this.ProcessRecord_OktaUserSchemas();
+                        break;
                     case "Org":
                         this.ProcessRecord_Org();
                         break;
@@ -19104,6 +21703,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "OrgsForPrincipal":
                         this.ProcessRecord_OrgsForPrincipal();
                         break;
+                    case "OverlapsForOrgAdminPermissions":
+                        this.ProcessRecord_OverlapsForOrgAdminPermissions();
+                        break;
                     case "OwnersFilterValues":
                         this.ProcessRecord_OwnersFilterValues();
                         break;
@@ -19113,6 +21715,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "PasskeyInfo":
                         this.ProcessRecord_PasskeyInfo();
                         break;
+                    case "PatConfigurations":
+                        this.ProcessRecord_PatConfigurations();
+                        break;
                     case "PausedObjects":
                         this.ProcessRecord_PausedObjects();
                         break;
@@ -19121,6 +21726,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "PendingActions":
                         this.ProcessRecord_PendingActions();
+                        break;
+                    case "PermissionVersionDescriptions":
+                        this.ProcessRecord_PermissionVersionDescriptions();
+                        break;
+                    case "PersonalAccessToken":
+                        this.ProcessRecord_PersonalAccessToken();
+                        break;
+                    case "PersonalAccessTokens":
+                        this.ProcessRecord_PersonalAccessTokens();
                         break;
                     case "PhoenixRolloutProgress":
                         this.ProcessRecord_PhoenixRolloutProgress();
@@ -19166,6 +21780,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "PostgreSQLDatabases":
                         this.ProcessRecord_PostgreSQLDatabases();
+                        break;
+                    case "PowerPlatformApps":
+                        this.ProcessRecord_PowerPlatformApps();
+                        break;
+                    case "PowerPlatformFlows":
+                        this.ProcessRecord_PowerPlatformFlows();
                         break;
                     case "PrechecksStatus":
                         this.ProcessRecord_PrechecksStatus();
@@ -19266,11 +21886,17 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "Regions":
                         this.ProcessRecord_Regions();
                         break;
+                    case "RehydratedLocationsOnCdm":
+                        this.ProcessRecord_RehydratedLocationsOnCdm();
+                        break;
                     case "RemediationTypes":
                         this.ProcessRecord_RemediationTypes();
                         break;
                     case "RemovedNodeDetails":
                         this.ProcessRecord_RemovedNodeDetails();
+                        break;
+                    case "ReplicatedObjects":
+                        this.ProcessRecord_ReplicatedObjects();
                         break;
                     case "ResetTypeOfRemovalJob":
                         this.ProcessRecord_ResetTypeOfRemovalJob();
@@ -19287,6 +21913,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "RscPermsToCdmInfo":
                         this.ProcessRecord_RscPermsToCdmInfo();
                         break;
+                    case "RscTagById":
+                        this.ProcessRecord_RscTagById();
+                        break;
+                    case "RscTagUniqueness":
+                        this.ProcessRecord_RscTagUniqueness();
+                        break;
+                    case "RscTags":
+                        this.ProcessRecord_RscTags();
+                        break;
                     case "RscpUpgradeStatus":
                         this.ProcessRecord_RscpUpgradeStatus();
                         break;
@@ -19301,6 +21936,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "S3TablesIcebergInventoryStats":
                         this.ProcessRecord_S3TablesIcebergInventoryStats();
+                        break;
+                    case "S3TablesIcebergTable":
+                        this.ProcessRecord_S3TablesIcebergTable();
                         break;
                     case "SaasAppCascadingImpact":
                         this.ProcessRecord_SaasAppCascadingImpact();
@@ -19326,9 +21964,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "SecurityFeatureSupportedObjectTypes":
                         this.ProcessRecord_SecurityFeatureSupportedObjectTypes();
                         break;
-                    case "SecurityFeaturesStatuses":
-                        this.ProcessRecord_SecurityFeaturesStatuses();
-                        break;
                     case "SelfServeRollingUpgrade":
                         this.ProcessRecord_SelfServeRollingUpgrade();
                         break;
@@ -19337,6 +21972,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "SensitiveFileDetails":
                         this.ProcessRecord_SensitiveFileDetails();
+                        break;
+                    case "ServiceProviderMetadataFields":
+                        this.ProcessRecord_ServiceProviderMetadataFields();
                         break;
                     case "SigninLogDetails":
                         this.ProcessRecord_SigninLogDetails();
@@ -19391,6 +22029,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "TableFilters":
                         this.ProcessRecord_TableFilters();
+                        break;
+                    case "TaggedObjectsByTagId":
+                        this.ProcessRecord_TaggedObjectsByTagId();
                         break;
                     case "TaskDetailGroupByList":
                         this.ProcessRecord_TaskDetailGroupByList();
@@ -19473,6 +22114,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "UserDetail":
                         this.ProcessRecord_UserDetail();
                         break;
+                    case "UserDevices":
+                        this.ProcessRecord_UserDevices();
+                        break;
                     case "UserFile":
                         this.ProcessRecord_UserFile();
                         break;
@@ -19503,8 +22147,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "ValidateAdForestTransition":
                         this.ProcessRecord_ValidateAdForestTransition();
                         break;
+                    case "ValidateGitHubRepositoryName":
+                        this.ProcessRecord_ValidateGitHubRepositoryName();
+                        break;
                     case "ValidateIocEntry":
                         this.ProcessRecord_ValidateIocEntry();
+                        break;
+                    case "ValidateKmsList":
+                        this.ProcessRecord_ValidateKmsList();
                         break;
                     case "ValidateOrgName":
                         this.ProcessRecord_ValidateOrgName();
@@ -19532,6 +22182,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "VcdVapps":
                         this.ProcessRecord_VcdVapps();
+                        break;
+                    case "VerifyKmsName":
+                        this.ProcessRecord_VerifyKmsName();
                         break;
                     case "VerifyTotp":
                         this.ProcessRecord_VerifyTotp();
@@ -19562,6 +22215,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "WorkloadForeverId":
                         this.ProcessRecord_WorkloadForeverId();
+                        break;
+                    case "WorkloadGroupByAtSpecifiedTime":
+                        this.ProcessRecord_WorkloadGroupByAtSpecifiedTime();
                         break;
                     case "WorkloadResourceSpecs":
                         this.ProcessRecord_WorkloadResourceSpecs();
@@ -19601,6 +22257,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // adForestRestoreChildJobStatuses.
+        internal void ProcessRecord_AdForestRestoreChildJobStatuses()
+        {
+            this._logger.name += " -AdForestRestoreChildJobStatuses";
+            // Create new graphql operation adForestRestoreChildJobStatuses
+            InitQueryAdForestRestoreChildJobStatuses();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // adGroupMembers.
         internal void ProcessRecord_AdGroupMembers()
         {
@@ -19616,6 +22281,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -AdVolumeExports";
             // Create new graphql operation adVolumeExports
             InitQueryAdVolumeExports();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // agentCloudAgents.
+        internal void ProcessRecord_AgentCloudAgents()
+        {
+            this._logger.name += " -AgentCloudAgents";
+            // Create new graphql operation agentCloudAgents
+            InitQueryAgentCloudAgents();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // agentCloudTools.
+        internal void ProcessRecord_AgentCloudTools()
+        {
+            this._logger.name += " -AgentCloudTools";
+            // Create new graphql operation agentCloudTools
+            InitQueryAgentCloudTools();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -19817,6 +22500,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // brandLogo.
+        internal void ProcessRecord_BrandLogo()
+        {
+            this._logger.name += " -BrandLogo";
+            // Create new graphql operation brandLogo
+            InitQueryBrandLogo();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // browseCalendar.
         internal void ProcessRecord_BrowseCalendar()
         {
@@ -19931,6 +22623,42 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -CdmOvaDetails";
             // Create new graphql operation allCdmOvaDetails
             InitQueryAllCdmOvaDetails();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // cdmRbacMigrationStatuses.
+        internal void ProcessRecord_CdmRbacMigrationStatuses()
+        {
+            this._logger.name += " -CdmRbacMigrationStatuses";
+            // Create new graphql operation cdmRbacMigrationStatuses
+            InitQueryCdmRbacMigrationStatuses();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // cdmRolesForMigration.
+        internal void ProcessRecord_CdmRolesForMigration()
+        {
+            this._logger.name += " -CdmRolesForMigration";
+            // Create new graphql operation cdmRolesForMigration
+            InitQueryCdmRolesForMigration();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // cdmSSOGroupsForMigration.
+        internal void ProcessRecord_CdmSSOGroupsForMigration()
+        {
+            this._logger.name += " -CdmSSOGroupsForMigration";
+            // Create new graphql operation cdmSSOGroupsForMigration
+            InitQueryCdmSsoGroupsForMigration();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // cdmUsersForMigration.
+        internal void ProcessRecord_CdmUsersForMigration()
+        {
+            this._logger.name += " -CdmUsersForMigration";
+            // Create new graphql operation cdmUsersForMigration
+            InitQueryCdmUsersForMigration();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -20114,6 +22842,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // allComplianceTimeSeries.
+        internal void ProcessRecord_ComplianceTimeSeries()
+        {
+            this._logger.name += " -ComplianceTimeSeries";
+            // Create new graphql operation allComplianceTimeSeries
+            InitQueryAllComplianceTimeSeries();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // configResourceCount.
         internal void ProcessRecord_ConfigResourceCount()
         {
@@ -20204,6 +22941,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // csrKeyConfig.
+        internal void ProcessRecord_CsrKeyConfig()
+        {
+            this._logger.name += " -CsrKeyConfig";
+            // Create new graphql operation csrKeyConfig
+            InitQueryCsrKeyConfig();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // currentIpAddress.
         internal void ProcessRecord_CurrentIpAddress()
         {
@@ -20282,6 +23028,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -DataDiscoveryObjectsCount";
             // Create new graphql operation dataDiscoveryObjectsCount
             InitQueryDataDiscoveryObjectsCount();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // dataLocationsPerKmipServer.
+        internal void ProcessRecord_DataLocationsPerKmipServer()
+        {
+            this._logger.name += " -DataLocationsPerKmipServer";
+            // Create new graphql operation dataLocationsPerKmipServer
+            InitQueryDataLocationsPerKmipServer();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // dataLocationsPerKmsKeyVault.
+        internal void ProcessRecord_DataLocationsPerKmsKeyVault()
+        {
+            this._logger.name += " -DataLocationsPerKmsKeyVault";
+            // Create new graphql operation dataLocationsPerKmsKeyVault
+            InitQueryDataLocationsPerKmsKeyVault();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -20465,6 +23229,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // doesEmailDomainAllowlistEntryExist.
+        internal void ProcessRecord_DoesEmailDomainAllowlistEntryExist()
+        {
+            this._logger.name += " -DoesEmailDomainAllowlistEntryExist";
+            // Create new graphql operation doesEmailDomainAllowlistEntryExist
+            InitQueryDoesEmailDomainAllowlistEntryExist();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // edgeWindowsToolLink.
         internal void ProcessRecord_EdgeWindowsToolLink()
         {
@@ -20474,12 +23247,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // effectiveGpo.
+        internal void ProcessRecord_EffectiveGpo()
+        {
+            this._logger.name += " -EffectiveGpo";
+            // Create new graphql operation effectiveGpo
+            InitQueryEffectiveGpo();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // allEffectiveRbacPermissions.
         internal void ProcessRecord_EffectiveRbacPermissions()
         {
             this._logger.name += " -EffectiveRbacPermissions";
             // Create new graphql operation allEffectiveRbacPermissions
             InitQueryAllEffectiveRbacPermissions();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // effectiveSessionTimeouts.
+        internal void ProcessRecord_EffectiveSessionTimeouts()
+        {
+            this._logger.name += " -EffectiveSessionTimeouts";
+            // Create new graphql operation effectiveSessionTimeouts
+            InitQueryEffectiveSessionTimeouts();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // emailDomainAllowlistConfig.
+        internal void ProcessRecord_EmailDomainAllowlistConfig()
+        {
+            this._logger.name += " -EmailDomainAllowlistConfig";
+            // Create new graphql operation emailDomainAllowlistConfig
+            InitQueryEmailDomainAllowlistConfig();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -20507,6 +23307,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -EventSeriesOfWorkloadGroup";
             // Create new graphql operation eventSeriesOfWorkloadGroup
             InitQueryEventSeriesOfWorkloadGroup();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // eventSeriesPermissionInfo.
+        internal void ProcessRecord_EventSeriesPermissionInfo()
+        {
+            this._logger.name += " -EventSeriesPermissionInfo";
+            // Create new graphql operation eventSeriesPermissionInfo
+            InitQueryEventSeriesPermissionInfo();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -20570,6 +23379,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -FederatedLoginStatus";
             // Create new graphql operation federatedLoginStatus
             InitQueryFederatedLoginStatus();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // fetchedCdmRbacConfigSummaryStats.
+        internal void ProcessRecord_FetchedCdmRbacConfigSummaryStats()
+        {
+            this._logger.name += " -FetchedCdmRbacConfigSummaryStats";
+            // Create new graphql operation fetchedCdmRbacConfigSummaryStats
+            InitQueryFetchedCdmRbacConfigSummaryStats();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -20750,6 +23568,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -GeoLocationList";
             // Create new graphql operation geoLocationList
             InitQueryGeoLocationList();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // getAdForestTransitionAccountSetting.
+        internal void ProcessRecord_GetAdForestTransitionAccountSetting()
+        {
+            this._logger.name += " -GetAdForestTransitionAccountSetting";
+            // Create new graphql operation getAdForestTransitionAccountSetting
+            InitQueryGetAdForestTransitionAccountSetting();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -20951,6 +23778,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // globalObjectLocations.
+        internal void ProcessRecord_GlobalObjectLocations()
+        {
+            this._logger.name += " -GlobalObjectLocations";
+            // Create new graphql operation globalObjectLocations
+            InitQueryGlobalObjectLocations();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // globalSearchResults.
         internal void ProcessRecord_GlobalSearchResults()
         {
@@ -20978,6 +23814,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // gpoAlertDetails.
+        internal void ProcessRecord_GpoAlertDetails()
+        {
+            this._logger.name += " -GpoAlertDetails";
+            // Create new graphql operation gpoAlertDetails
+            InitQueryGpoAlertDetails();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // gpoSettingsChangeData.
+        internal void ProcessRecord_GpoSettingsChangeData()
+        {
+            this._logger.name += " -GpoSettingsChangeData";
+            // Create new graphql operation gpoSettingsChangeData
+            InitQueryGpoSettingsChangeData();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // groupsInCurrentAndDescendantOrganization.
         internal void ProcessRecord_GroupsInCurrentAndDescendantOrganization()
         {
@@ -21002,6 +23856,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -GuestCredentialsV2";
             // Create new graphql operation guestCredentialsV2
             InitQueryGuestCredentialsV2();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // hasAnyInventoryItems.
+        internal void ProcessRecord_HasAnyInventoryItems()
+        {
+            this._logger.name += " -HasAnyInventoryItems";
+            // Create new graphql operation hasAnyInventoryItems
+            InitQueryHasAnyInventoryItems();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -21158,6 +24021,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // isEmailAllowedByDomainAllowlist.
+        internal void ProcessRecord_IsEmailAllowedByDomainAllowlist()
+        {
+            this._logger.name += " -IsEmailAllowedByDomainAllowlist";
+            // Create new graphql operation isEmailAllowedByDomainAllowlist
+            InitQueryIsEmailAllowedByDomainAllowlist();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // isIdPSetupComplete.
         internal void ProcessRecord_IsIdPSetupComplete()
         {
@@ -21275,6 +24147,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // kmsInstances.
+        internal void ProcessRecord_KmsInstances()
+        {
+            this._logger.name += " -KmsInstances";
+            // Create new graphql operation kmsInstances
+            InitQueryKmsInstances();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // knowledgeBaseArticle.
         internal void ProcessRecord_KnowledgeBaseArticle()
         {
@@ -21365,12 +24246,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // listNasAutomigrationTasks.
+        internal void ProcessRecord_ListNasAutomigrationTasks()
+        {
+            this._logger.name += " -ListNasAutomigrationTasks";
+            // Create new graphql operation listNasAutomigrationTasks
+            InitQueryListNasAutomigrationTasks();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // lockoutConfig.
         internal void ProcessRecord_LockoutConfig()
         {
             this._logger.name += " -LockoutConfig";
             // Create new graphql operation lockoutConfig
             InitQueryLockoutConfig();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // mandatoryTotpGracePeriod.
+        internal void ProcessRecord_MandatoryTotpGracePeriod()
+        {
+            this._logger.name += " -MandatoryTotpGracePeriod";
+            // Create new graphql operation mandatoryTotpGracePeriod
+            InitQueryMandatoryTotpGracePeriod();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -21500,6 +24399,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // nodeKeyRotation.
+        internal void ProcessRecord_NodeKeyRotation()
+        {
+            this._logger.name += " -NodeKeyRotation";
+            // Create new graphql operation nodeKeyRotation
+            InitQueryNodeKeyRotation();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // nodeRemovalCancelPermission.
         internal void ProcessRecord_NodeRemovalCancelPermission()
         {
@@ -21590,6 +24498,105 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // oktaApplicationSchemas.
+        internal void ProcessRecord_OktaApplicationSchemas()
+        {
+            this._logger.name += " -OktaApplicationSchemas";
+            // Create new graphql operation oktaApplicationSchemas
+            InitQueryOktaApplicationSchemas();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // oktaAuthenticators.
+        internal void ProcessRecord_OktaAuthenticators()
+        {
+            this._logger.name += " -OktaAuthenticators";
+            // Create new graphql operation oktaAuthenticators
+            InitQueryOktaAuthenticators();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // oktaBehaviorDetections.
+        internal void ProcessRecord_OktaBehaviorDetections()
+        {
+            this._logger.name += " -OktaBehaviorDetections";
+            // Create new graphql operation oktaBehaviorDetections
+            InitQueryOktaBehaviorDetections();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // oktaConfigurationRules.
+        internal void ProcessRecord_OktaConfigurationRules()
+        {
+            this._logger.name += " -OktaConfigurationRules";
+            // Create new graphql operation oktaConfigurationRules
+            InitQueryOktaConfigurationRules();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // oktaConfigurationSettings.
+        internal void ProcessRecord_OktaConfigurationSettings()
+        {
+            this._logger.name += " -OktaConfigurationSettings";
+            // Create new graphql operation oktaConfigurationSettings
+            InitQueryOktaConfigurationSettings();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // oktaGeneralSecuritySettings.
+        internal void ProcessRecord_OktaGeneralSecuritySettings()
+        {
+            this._logger.name += " -OktaGeneralSecuritySettings";
+            // Create new graphql operation oktaGeneralSecuritySettings
+            InitQueryOktaGeneralSecuritySettings();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // oktaGroupSchemas.
+        internal void ProcessRecord_OktaGroupSchemas()
+        {
+            this._logger.name += " -OktaGroupSchemas";
+            // Create new graphql operation oktaGroupSchemas
+            InitQueryOktaGroupSchemas();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // oktaIdentityProviders.
+        internal void ProcessRecord_OktaIdentityProviders()
+        {
+            this._logger.name += " -OktaIdentityProviders";
+            // Create new graphql operation oktaIdentityProviders
+            InitQueryOktaIdentityProviders();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // oktaIdpRoutingRules.
+        internal void ProcessRecord_OktaIdpRoutingRules()
+        {
+            this._logger.name += " -OktaIdpRoutingRules";
+            // Create new graphql operation oktaIdpRoutingRules
+            InitQueryOktaIdpRoutingRules();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // oktaSchemaAttributes.
+        internal void ProcessRecord_OktaSchemaAttributes()
+        {
+            this._logger.name += " -OktaSchemaAttributes";
+            // Create new graphql operation oktaSchemaAttributes
+            InitQueryOktaSchemaAttributes();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // oktaUserSchemas.
+        internal void ProcessRecord_OktaUserSchemas()
+        {
+            this._logger.name += " -OktaUserSchemas";
+            // Create new graphql operation oktaUserSchemas
+            InitQueryOktaUserSchemas();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // org.
         internal void ProcessRecord_Org()
         {
@@ -21626,6 +24633,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // allOverlapsForOrgAdminPermissions.
+        internal void ProcessRecord_OverlapsForOrgAdminPermissions()
+        {
+            this._logger.name += " -OverlapsForOrgAdminPermissions";
+            // Create new graphql operation allOverlapsForOrgAdminPermissions
+            InitQueryAllOverlapsForOrgAdminPermissions();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // ownersFilterValues.
         internal void ProcessRecord_OwnersFilterValues()
         {
@@ -21653,6 +24669,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // patConfigurations.
+        internal void ProcessRecord_PatConfigurations()
+        {
+            this._logger.name += " -PatConfigurations";
+            // Create new graphql operation patConfigurations
+            InitQueryPatConfigurations();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // pausedObjects.
         internal void ProcessRecord_PausedObjects()
         {
@@ -21677,6 +24702,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -PendingActions";
             // Create new graphql operation allPendingActions
             InitQueryAllPendingActions();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // permissionVersionDescriptions.
+        internal void ProcessRecord_PermissionVersionDescriptions()
+        {
+            this._logger.name += " -PermissionVersionDescriptions";
+            // Create new graphql operation permissionVersionDescriptions
+            InitQueryPermissionVersionDescriptions();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // personalAccessToken.
+        internal void ProcessRecord_PersonalAccessToken()
+        {
+            this._logger.name += " -PersonalAccessToken";
+            // Create new graphql operation personalAccessToken
+            InitQueryPersonalAccessToken();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // personalAccessTokens.
+        internal void ProcessRecord_PersonalAccessTokens()
+        {
+            this._logger.name += " -PersonalAccessTokens";
+            // Create new graphql operation personalAccessTokens
+            InitQueryPersonalAccessTokens();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -21812,6 +24864,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -PostgreSQLDatabases";
             // Create new graphql operation postgreSQLDatabases
             InitQueryPostgreSqlDatabases();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // powerPlatformApps.
+        internal void ProcessRecord_PowerPlatformApps()
+        {
+            this._logger.name += " -PowerPlatformApps";
+            // Create new graphql operation powerPlatformApps
+            InitQueryPowerPlatformApps();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // powerPlatformFlows.
+        internal void ProcessRecord_PowerPlatformFlows()
+        {
+            this._logger.name += " -PowerPlatformFlows";
+            // Create new graphql operation powerPlatformFlows
+            InitQueryPowerPlatformFlows();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -22112,6 +25182,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // allRehydratedLocationsOnCdm.
+        internal void ProcessRecord_RehydratedLocationsOnCdm()
+        {
+            this._logger.name += " -RehydratedLocationsOnCdm";
+            // Create new graphql operation allRehydratedLocationsOnCdm
+            InitQueryAllRehydratedLocationsOnCdm();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // allRemediationTypes.
         internal void ProcessRecord_RemediationTypes()
         {
@@ -22127,6 +25206,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -RemovedNodeDetails";
             // Create new graphql operation removedNodeDetails
             InitQueryRemovedNodeDetails();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // replicatedObjects.
+        internal void ProcessRecord_ReplicatedObjects()
+        {
+            this._logger.name += " -ReplicatedObjects";
+            // Create new graphql operation replicatedObjects
+            InitQueryReplicatedObjects();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -22175,6 +25263,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // rscTagById.
+        internal void ProcessRecord_RscTagById()
+        {
+            this._logger.name += " -RscTagById";
+            // Create new graphql operation rscTagById
+            InitQueryRscTagById();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // rscTagUniqueness.
+        internal void ProcessRecord_RscTagUniqueness()
+        {
+            this._logger.name += " -RscTagUniqueness";
+            // Create new graphql operation rscTagUniqueness
+            InitQueryRscTagUniqueness();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // rscTags.
+        internal void ProcessRecord_RscTags()
+        {
+            this._logger.name += " -RscTags";
+            // Create new graphql operation rscTags
+            InitQueryRscTags();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // rscpUpgradeStatus.
         internal void ProcessRecord_RscpUpgradeStatus()
         {
@@ -22217,6 +25332,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -S3TablesIcebergInventoryStats";
             // Create new graphql operation s3TablesIcebergInventoryStats
             InitQueryS3TablesIcebergInventoryStats();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // s3TablesIcebergTable.
+        internal void ProcessRecord_S3TablesIcebergTable()
+        {
+            this._logger.name += " -S3TablesIcebergTable";
+            // Create new graphql operation s3TablesIcebergTable
+            InitQueryS3TablesIcebergTable();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -22292,15 +25416,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
-        // allSecurityFeaturesStatuses.
-        internal void ProcessRecord_SecurityFeaturesStatuses()
-        {
-            this._logger.name += " -SecurityFeaturesStatuses";
-            // Create new graphql operation allSecurityFeaturesStatuses
-            InitQueryAllSecurityFeaturesStatuses();
-        }
-
-        // This parameter set invokes a single graphql operation:
         // selfServeRollingUpgrade.
         internal void ProcessRecord_SelfServeRollingUpgrade()
         {
@@ -22325,6 +25440,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -SensitiveFileDetails";
             // Create new graphql operation sensitiveFileDetails
             InitQuerySensitiveFileDetails();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // serviceProviderMetadataFields.
+        internal void ProcessRecord_ServiceProviderMetadataFields()
+        {
+            this._logger.name += " -ServiceProviderMetadataFields";
+            // Create new graphql operation serviceProviderMetadataFields
+            InitQueryServiceProviderMetadataFields();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -22487,6 +25611,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -TableFilters";
             // Create new graphql operation tableFilters
             InitQueryTableFilters();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // taggedObjectsByTagId.
+        internal void ProcessRecord_TaggedObjectsByTagId()
+        {
+            this._logger.name += " -TaggedObjectsByTagId";
+            // Create new graphql operation taggedObjectsByTagId
+            InitQueryTaggedObjectsByTagId();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -22733,6 +25866,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // allUserDevices.
+        internal void ProcessRecord_UserDevices()
+        {
+            this._logger.name += " -UserDevices";
+            // Create new graphql operation allUserDevices
+            InitQueryAllUserDevices();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // userFile.
         internal void ProcessRecord_UserFile()
         {
@@ -22823,12 +25965,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // validateGitHubRepositoryName.
+        internal void ProcessRecord_ValidateGitHubRepositoryName()
+        {
+            this._logger.name += " -ValidateGitHubRepositoryName";
+            // Create new graphql operation validateGitHubRepositoryName
+            InitQueryValidateGitHubRepositoryName();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // validateIocEntry.
         internal void ProcessRecord_ValidateIocEntry()
         {
             this._logger.name += " -ValidateIocEntry";
             // Create new graphql operation validateIocEntry
             InitQueryValidateIocEntry();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // validateKmsConnection.
+        internal void ProcessRecord_ValidateKmsList()
+        {
+            this._logger.name += " -ValidateKmsList";
+            // Create new graphql operation validateKmsConnection
+            InitQueryValidateKmsConnection();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -22910,6 +26070,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -VcdVapps";
             // Create new graphql operation vcdVapps
             InitQueryVcdVapps();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // verifyKmsName.
+        internal void ProcessRecord_VerifyKmsName()
+        {
+            this._logger.name += " -VerifyKmsName";
+            // Create new graphql operation verifyKmsName
+            InitQueryVerifyKmsName();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -23000,6 +26169,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -WorkloadForeverId";
             // Create new graphql operation workloadForeverId
             InitQueryWorkloadForeverId();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // workloadGroupByAtSpecifiedTime.
+        internal void ProcessRecord_WorkloadGroupByAtSpecifiedTime()
+        {
+            this._logger.name += " -WorkloadGroupByAtSpecifiedTime";
+            // Create new graphql operation workloadGroupByAtSpecifiedTime
+            InitQueryWorkloadGroupByAtSpecifiedTime();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -23238,6 +26416,26 @@ $query.Var.includeRemediationTypes = $someBoolean"
         }
 
         // Create new GraphQL Query:
+        // adForestRestoreChildJobStatuses(parentForestRestoreTaskchainId: UUID!): GetAdForestRestoreChildJobStatusesReply!
+        internal void InitQueryAdForestRestoreChildJobStatuses()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("parentForestRestoreTaskchainId", "UUID!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAdForestRestoreChildJobStatuses",
+                "($parentForestRestoreTaskchainId: UUID!)",
+                "GetAdForestRestoreChildJobStatusesReply",
+                Query.AdForestRestoreChildJobStatuses,
+                Query.AdForestRestoreChildJobStatusesFieldSpec,
+                @"# REQUIRED
+$query.Var.parentForestRestoreTaskchainId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
         // adGroupMembers(
         //     first: Int
         //     after: String
@@ -23351,6 +26549,112 @@ $query.Var.sortBy = @{
 	field = $someAdVolumeExportSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AdVolumeExportSortByField]) for enum values.
 	# OPTIONAL
 	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // agentCloudAgents(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     filter: AgentCloudAgentFilter
+        //   ): AgentCloudAgentConnection!
+        internal void InitQueryAgentCloudAgents()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("filter", "AgentCloudAgentFilter"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAgentCloudAgents",
+                "($first: Int,$after: String,$last: Int,$before: String,$filter: AgentCloudAgentFilter)",
+                "AgentCloudAgentConnection",
+                Query.AgentCloudAgents,
+                Query.AgentCloudAgentsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.filter = @{
+	# OPTIONAL
+	ids = @(
+		$someString
+	)
+	# OPTIONAL
+	nameSearch = $someString
+	# OPTIONAL
+	names = @(
+		$someString
+	)
+	# OPTIONAL
+	statuses = @(
+		$someAgentCloudAuthorizationStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudAuthorizationStatus]) for enum values.
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // agentCloudTools(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     filter: AgentCloudToolFilter
+        //   ): AgentCloudToolConnection!
+        internal void InitQueryAgentCloudTools()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("filter", "AgentCloudToolFilter"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAgentCloudTools",
+                "($first: Int,$after: String,$last: Int,$before: String,$filter: AgentCloudToolFilter)",
+                "AgentCloudToolConnection",
+                Query.AgentCloudTools,
+                Query.AgentCloudToolsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.filter = @{
+	# OPTIONAL
+	ids = @(
+		$someString
+	)
+	# OPTIONAL
+	nameSearch = $someString
+	# OPTIONAL
+	names = @(
+		$someString
+	)
+	# OPTIONAL
+	statuses = @(
+		$someAgentCloudAuthorizationStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudAuthorizationStatus]) for enum values.
+	)
 }"
             );
         }
@@ -24174,6 +27478,24 @@ $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCl
         }
 
         // Create new GraphQL Query:
+        // brandLogo: GetBrandLogoReply!
+        internal void InitQueryBrandLogo()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryBrandLogo",
+                "",
+                "GetBrandLogoReply",
+                Query.BrandLogo,
+                Query.BrandLogoFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Query:
         // browseCalendar(
         //     first: Int
         //     after: String
@@ -24918,6 +28240,142 @@ $query.Var.rootEnum = $someInventorySubHierarchyRootEnum # Call [Enum]::GetValue
         }
 
         // Create new GraphQL Query:
+        // cdmRbacMigrationStatuses(clusterIds: [String!]!): [CdmMigrationStatus!]!
+        internal void InitQueryCdmRbacMigrationStatuses()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("clusterIds", "[String!]!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryCdmRbacMigrationStatuses",
+                "($clusterIds: [String!]!)",
+                "List<CdmMigrationStatus>",
+                Query.CdmRbacMigrationStatuses,
+                Query.CdmRbacMigrationStatusesFieldSpec,
+                @"# REQUIRED
+$query.Var.clusterIds = @(
+	$someString
+)"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // cdmRolesForMigration(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     clusterId: String!
+        //   ): CdmRoleConnection!
+        internal void InitQueryCdmRolesForMigration()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("clusterId", "String!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryCdmRolesForMigration",
+                "($first: Int,$after: String,$last: Int,$before: String,$clusterId: String!)",
+                "CdmRoleConnection",
+                Query.CdmRolesForMigration,
+                Query.CdmRolesForMigrationFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.clusterId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // cdmSSOGroupsForMigration(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     clusterId: String!
+        //   ): CdmSSOGroupConnection!
+        internal void InitQueryCdmSsoGroupsForMigration()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("clusterId", "String!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryCdmSsoGroupsForMigration",
+                "($first: Int,$after: String,$last: Int,$before: String,$clusterId: String!)",
+                "CdmSsoGroupConnection",
+                Query.CdmSsoGroupsForMigration,
+                Query.CdmSsoGroupsForMigrationFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.clusterId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // cdmUsersForMigration(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     clusterId: String!
+        //   ): CdmUserConnection!
+        internal void InitQueryCdmUsersForMigration()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("clusterId", "String!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryCdmUsersForMigration",
+                "($first: Int,$after: String,$last: Int,$before: String,$clusterId: String!)",
+                "CdmUserConnection",
+                Query.CdmUsersForMigration,
+                Query.CdmUsersForMigrationFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.clusterId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
         // cdmVersionCheck(featureToCdmVersion: FeatureCdmVersionInput!): FeatureCdmVersionReply!
         internal void InitQueryCdmVersionCheck()
         {
@@ -25612,6 +29070,50 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Query:
+        // allComplianceTimeSeries(
+        //     lookbackPeriod: LookbackPeriod!
+        //     clusterUuid: UUID
+        //     objectTypes: [ObjectTypeEnum!]
+        //     orgIds: [String!]
+        //     objectIds: [String!]
+        //   ): [DailyComplianceStats!]!
+        internal void InitQueryAllComplianceTimeSeries()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("lookbackPeriod", "LookbackPeriod!"),
+                Tuple.Create("clusterUuid", "UUID"),
+                Tuple.Create("objectTypes", "[ObjectTypeEnum!]"),
+                Tuple.Create("orgIds", "[String!]"),
+                Tuple.Create("objectIds", "[String!]"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllComplianceTimeSeries",
+                "($lookbackPeriod: LookbackPeriod!,$clusterUuid: UUID,$objectTypes: [ObjectTypeEnum!],$orgIds: [String!],$objectIds: [String!])",
+                "List<DailyComplianceStats>",
+                Query.AllComplianceTimeSeries,
+                Query.AllComplianceTimeSeriesFieldSpec,
+                @"# REQUIRED
+$query.Var.lookbackPeriod = $someLookbackPeriod # Call [Enum]::GetValues([RubrikSecurityCloud.Types.LookbackPeriod]) for enum values.
+# OPTIONAL
+$query.Var.clusterUuid = $someString
+# OPTIONAL
+$query.Var.objectTypes = @(
+	$someObjectTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ObjectTypeEnum]) for enum values.
+)
+# OPTIONAL
+$query.Var.orgIds = @(
+	$someString
+)
+# OPTIONAL
+$query.Var.objectIds = @(
+	$someString
+)"
+            );
+        }
+
+        // Create new GraphQL Query:
         // configResourceCount(input: GetConfigResourceCountRequest!): GetConfigResourceCountResponse!
         internal void InitQueryConfigResourceCount()
         {
@@ -26021,6 +29523,24 @@ $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCl
         }
 
         // Create new GraphQL Query:
+        // csrKeyConfig: CsrKeyConfig!
+        internal void InitQueryCsrKeyConfig()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryCsrKeyConfig",
+                "",
+                "CsrKeyConfig",
+                Query.CsrKeyConfig,
+                Query.CsrKeyConfigFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Query:
         // currentIpAddress: String!
         internal void InitQueryCurrentIpAddress()
         {
@@ -26248,6 +29768,94 @@ $query.Var.input = @{
                 Query.DataDiscoveryObjectsCount,
                 Query.DataDiscoveryObjectsCountFieldSpec,
                 @""
+            );
+        }
+
+        // Create new GraphQL Query:
+        // dataLocationsPerKmipServer(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     sortOrder: SortOrder
+        //     kmipServerKeyAssignmentInfoSortBy: KmipServerKeyAssignmentInfoSortBy
+        //     serverAddressArg: String!
+        //     entityType: KmipProtectedEntityType
+        //   ): DataLocationsPerKmipServerConnection!
+        internal void InitQueryDataLocationsPerKmipServer()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("sortOrder", "SortOrder"),
+                Tuple.Create("kmipServerKeyAssignmentInfoSortBy", "KmipServerKeyAssignmentInfoSortBy"),
+                Tuple.Create("serverAddressArg", "String!"),
+                Tuple.Create("entityType", "KmipProtectedEntityType"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryDataLocationsPerKmipServer",
+                "($first: Int,$after: String,$last: Int,$before: String,$sortOrder: SortOrder,$kmipServerKeyAssignmentInfoSortBy: KmipServerKeyAssignmentInfoSortBy,$serverAddressArg: String!,$entityType: KmipProtectedEntityType)",
+                "DataLocationsPerKmipServerConnection",
+                Query.DataLocationsPerKmipServer,
+                Query.DataLocationsPerKmipServerFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+# OPTIONAL
+$query.Var.kmipServerKeyAssignmentInfoSortBy = $someKmipServerKeyAssignmentInfoSortBy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KmipServerKeyAssignmentInfoSortBy]) for enum values.
+# REQUIRED
+$query.Var.serverAddressArg = $someString
+# OPTIONAL
+$query.Var.entityType = $someKmipProtectedEntityType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KmipProtectedEntityType]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // dataLocationsPerKmsKeyVault(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     kmsKeyVaultId: UUID!
+        //   ): DataLocationsPerKmsKeyVaultConnection!
+        internal void InitQueryDataLocationsPerKmsKeyVault()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("kmsKeyVaultId", "UUID!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryDataLocationsPerKmsKeyVault",
+                "($first: Int,$after: String,$last: Int,$before: String,$kmsKeyVaultId: UUID!)",
+                "DataLocationsPerKmsKeyVaultConnection",
+                Query.DataLocationsPerKmsKeyVault,
+                Query.DataLocationsPerKmsKeyVaultFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.kmsKeyVaultId = $someString"
             );
         }
 
@@ -26778,6 +30386,31 @@ $query.Var.statusFilter = $someDocumentTypeStatusFilter # Call [Enum]::GetValues
         }
 
         // Create new GraphQL Query:
+        // doesEmailDomainAllowlistEntryExist(input: DoesEmailDomainAllowlistEntryExistReq!): DoesEmailDomainAllowlistEntryExistReply!
+        internal void InitQueryDoesEmailDomainAllowlistEntryExist()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DoesEmailDomainAllowlistEntryExistReq!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryDoesEmailDomainAllowlistEntryExist",
+                "($input: DoesEmailDomainAllowlistEntryExistReq!)",
+                "DoesEmailDomainAllowlistEntryExistReply",
+                Query.DoesEmailDomainAllowlistEntryExist,
+                Query.DoesEmailDomainAllowlistEntryExistFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	entryType = $someEmailDomainAllowlistEntryType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.EmailDomainAllowlistEntryType]) for enum values.
+	# REQUIRED
+	entryValue = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
         // edgeWindowsToolLink: EdgeWindowsToolLink!
         internal void InitQueryEdgeWindowsToolLink()
         {
@@ -26792,6 +30425,44 @@ $query.Var.statusFilter = $someDocumentTypeStatusFilter # Call [Enum]::GetValues
                 Query.EdgeWindowsToolLink,
                 Query.EdgeWindowsToolLinkFieldSpec,
                 @""
+            );
+        }
+
+        // Create new GraphQL Query:
+        // effectiveGpo(
+        //     userId: String
+        //     computerId: String
+        //     shouldReturnXml: Boolean
+        //     shouldReturnUniformJson: Boolean
+        //     shouldReturnDisplayFieldsOnly: Boolean
+        //   ): EffectiveGpoReport!
+        internal void InitQueryEffectiveGpo()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("userId", "String"),
+                Tuple.Create("computerId", "String"),
+                Tuple.Create("shouldReturnXml", "Boolean"),
+                Tuple.Create("shouldReturnUniformJson", "Boolean"),
+                Tuple.Create("shouldReturnDisplayFieldsOnly", "Boolean"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryEffectiveGpo",
+                "($userId: String,$computerId: String,$shouldReturnXml: Boolean,$shouldReturnUniformJson: Boolean,$shouldReturnDisplayFieldsOnly: Boolean)",
+                "EffectiveGpoReport",
+                Query.EffectiveGpo,
+                Query.EffectiveGpoFieldSpec,
+                @"# OPTIONAL
+$query.Var.userId = $someString
+# OPTIONAL
+$query.Var.computerId = $someString
+# OPTIONAL
+$query.Var.shouldReturnXml = $someBoolean
+# OPTIONAL
+$query.Var.shouldReturnUniformJson = $someBoolean
+# OPTIONAL
+$query.Var.shouldReturnDisplayFieldsOnly = $someBoolean"
             );
         }
 
@@ -26812,6 +30483,76 @@ $query.Var.statusFilter = $someDocumentTypeStatusFilter # Call [Enum]::GetValues
                 Query.AllEffectiveRbacPermissionsFieldSpec,
                 @"# REQUIRED
 $query.Var.roleId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // effectiveSessionTimeouts: GetEffectiveSessionTimeoutsReply!
+        internal void InitQueryEffectiveSessionTimeouts()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryEffectiveSessionTimeouts",
+                "",
+                "GetEffectiveSessionTimeoutsReply",
+                Query.EffectiveSessionTimeouts,
+                Query.EffectiveSessionTimeoutsFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Query:
+        // emailDomainAllowlistConfig(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     filter: EmailDomainAllowlistEntriesFilter
+        //     sortBy: EmailDomainAllowlistEntriesSortByParam
+        //   ): EmailDomainAllowlistEntryConnection!
+        internal void InitQueryEmailDomainAllowlistConfig()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("filter", "EmailDomainAllowlistEntriesFilter"),
+                Tuple.Create("sortBy", "EmailDomainAllowlistEntriesSortByParam"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryEmailDomainAllowlistConfig",
+                "($first: Int,$after: String,$last: Int,$before: String,$filter: EmailDomainAllowlistEntriesFilter,$sortBy: EmailDomainAllowlistEntriesSortByParam)",
+                "EmailDomainAllowlistEntryConnection",
+                Query.EmailDomainAllowlistConfig,
+                Query.EmailDomainAllowlistConfigFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.filter = @{
+	# OPTIONAL
+	entryType = $someEmailDomainAllowlistEntryType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.EmailDomainAllowlistEntryType]) for enum values.
+	# OPTIONAL
+	searchText = $someString
+}
+# OPTIONAL
+$query.Var.sortBy = @{
+	# OPTIONAL
+	field = $someEmailDomainAllowlistEntriesSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.EmailDomainAllowlistEntriesSortByField]) for enum values.
+	# OPTIONAL
+	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+}"
             );
         }
 
@@ -26993,6 +30734,31 @@ $query.Var.filters = @{
 $query.Var.sortByField = $someActivitySeriesSortField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivitySeriesSortField]) for enum values.
 # OPTIONAL
 $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // eventSeriesPermissionInfo(input: ActivitySeriesInput!): GetEventSeriesPermissionInfoReply!
+        internal void InitQueryEventSeriesPermissionInfo()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "ActivitySeriesInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryEventSeriesPermissionInfo",
+                "($input: ActivitySeriesInput!)",
+                "GetEventSeriesPermissionInfoReply",
+                Query.EventSeriesPermissionInfo,
+                Query.EventSeriesPermissionInfoFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	activitySeriesId = $someString
+	# OPTIONAL
+	clusterUuid = $someString
+}"
             );
         }
 
@@ -27186,6 +30952,26 @@ $query.Var.filter = @{
                 Query.FederatedLoginStatus,
                 Query.FederatedLoginStatusFieldSpec,
                 @""
+            );
+        }
+
+        // Create new GraphQL Query:
+        // fetchedCdmRbacConfigSummaryStats(clusterId: String!): CdmRbacConfigSummaryStats!
+        internal void InitQueryFetchedCdmRbacConfigSummaryStats()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("clusterId", "String!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryFetchedCdmRbacConfigSummaryStats",
+                "($clusterId: String!)",
+                "CdmRbacConfigSummaryStats",
+                Query.FetchedCdmRbacConfigSummaryStats,
+                Query.FetchedCdmRbacConfigSummaryStatsFieldSpec,
+                @"# REQUIRED
+$query.Var.clusterId = $someString"
             );
         }
 
@@ -28337,6 +32123,24 @@ $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCl
         }
 
         // Create new GraphQL Query:
+        // getAdForestTransitionAccountSetting: Boolean!
+        internal void InitQueryGetAdForestTransitionAccountSetting()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGetAdForestTransitionAccountSetting",
+                "",
+                "System.Boolean",
+                Query.GetAdForestTransitionAccountSetting,
+                Query.GetAdForestTransitionAccountSettingFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Query:
         // getAllRolesInOrgConnection(
         //     first: Int
         //     after: String
@@ -29101,6 +32905,61 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Query:
+        // globalObjectLocations(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     reportRoom: ReportRoomType! = REPORT_ROOM_NONE
+        //     globalObjectLocationsFilters: [GlobalObjectLocationsFilterInput!]
+        //     shouldIncludePath: Boolean! = false
+        //   ): GlobalObjectLocationConnection!
+        internal void InitQueryGlobalObjectLocations()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("reportRoom", "ReportRoomType!"),
+                Tuple.Create("globalObjectLocationsFilters", "[GlobalObjectLocationsFilterInput!]"),
+                Tuple.Create("shouldIncludePath", "Boolean!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGlobalObjectLocations",
+                "($first: Int,$after: String,$last: Int,$before: String,$reportRoom: ReportRoomType!,$globalObjectLocationsFilters: [GlobalObjectLocationsFilterInput!],$shouldIncludePath: Boolean!)",
+                "GlobalObjectLocationConnection",
+                Query.GlobalObjectLocations,
+                Query.GlobalObjectLocationsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.reportRoom = $someReportRoomType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportRoomType]) for enum values.
+# OPTIONAL
+$query.Var.globalObjectLocationsFilters = @(
+	@{
+		# REQUIRED
+		field = $someGlobalObjectLocationsFilterField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GlobalObjectLocationsFilterField]) for enum values.
+		# REQUIRED
+		values = @(
+			$someString
+		)
+}
+)
+# REQUIRED
+$query.Var.shouldIncludePath = $someBoolean"
+            );
+        }
+
+        // Create new GraphQL Query:
         // globalSearchResults(
         //     first: Int
         //     after: String
@@ -29251,6 +33110,64 @@ $query.Var.includeSecurityMetadata = $someBoolean"
         }
 
         // Create new GraphQL Query:
+        // gpoAlertDetails(input: GpoAlertDetailsReq!): GpoAlertDetailsReply!
+        internal void InitQueryGpoAlertDetails()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GpoAlertDetailsReq!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGpoAlertDetails",
+                "($input: GpoAlertDetailsReq!)",
+                "GpoAlertDetailsReply",
+                Query.GpoAlertDetails,
+                Query.GpoAlertDetailsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	eventId = $someString
+	# OPTIONAL
+	eventTime = $someDateTime
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // gpoSettingsChangeData(input: GpoSettingsChangeDataReq!): GpoSettingsChangeDataRes!
+        internal void InitQueryGpoSettingsChangeData()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GpoSettingsChangeDataReq!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGpoSettingsChangeData",
+                "($input: GpoSettingsChangeDataReq!)",
+                "GpoSettingsChangeDataRes",
+                Query.GpoSettingsChangeData,
+                Query.GpoSettingsChangeDataFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	eventId = $someString
+	# OPTIONAL
+	eventTime = $someDateTime
+	# OPTIONAL
+	shouldReturnXml = $someBoolean
+	# OPTIONAL
+	returnUniformJson = $someBoolean
+	# OPTIONAL
+	jsonDisplayFieldsOnly = $someBoolean
+	# OPTIONAL
+	returnDiffJson = $someBoolean
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
         // groupsInCurrentAndDescendantOrganization(
         //     first: Int
         //     after: String
@@ -29391,6 +33308,31 @@ $query.Var.sortBy = @{
 	field = $someGuestOsCredentialSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GuestOsCredentialSortByField]) for enum values.
 	# OPTIONAL
 	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // hasAnyInventoryItems(input: IsAuthorizedOnDescendantsRequest!): Boolean!
+        internal void InitQueryHasAnyInventoryItems()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "IsAuthorizedOnDescendantsRequest!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryHasAnyInventoryItems",
+                "($input: IsAuthorizedOnDescendantsRequest!)",
+                "System.Boolean",
+                Query.HasAnyInventoryItems,
+                Query.HasAnyInventoryItemsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	objectTypes = @(
+		$someManagedObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ManagedObjectType]) for enum values.
+	)
 }"
             );
         }
@@ -29963,6 +33905,26 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Query:
+        // isEmailAllowedByDomainAllowlist(email: String!): IsEmailAllowedByDomainAllowlistReply!
+        internal void InitQueryIsEmailAllowedByDomainAllowlist()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("email", "String!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryIsEmailAllowedByDomainAllowlist",
+                "($email: String!)",
+                "IsEmailAllowedByDomainAllowlistReply",
+                Query.IsEmailAllowedByDomainAllowlist,
+                Query.IsEmailAllowedByDomainAllowlistFieldSpec,
+                @"# REQUIRED
+$query.Var.email = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
         // isIdPSetupComplete(objectTypes: [ManagedObjectType!]): Boolean!
         internal void InitQueryIsIdPsetupComplete()
         {
@@ -30518,6 +34480,74 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Query:
+        // kmsInstances(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     sortOrder: SortOrder
+        //     kmsSortBy: KmsInstancesSortBy
+        //     kmsName: String
+        //     kmsTypeFilter: [KmsType!]
+        //     provisioningMethodFilter: [ProvisioningMethod!]
+        //     azureRegionFilter: [AzureCloudAccountRegion!]
+        //     excludeRscConnectivityRestricted: Boolean
+        //   ): KmsInstanceConnection!
+        internal void InitQueryKmsInstances()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("sortOrder", "SortOrder"),
+                Tuple.Create("kmsSortBy", "KmsInstancesSortBy"),
+                Tuple.Create("kmsName", "String"),
+                Tuple.Create("kmsTypeFilter", "[KmsType!]"),
+                Tuple.Create("provisioningMethodFilter", "[ProvisioningMethod!]"),
+                Tuple.Create("azureRegionFilter", "[AzureCloudAccountRegion!]"),
+                Tuple.Create("excludeRscConnectivityRestricted", "Boolean"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryKmsInstances",
+                "($first: Int,$after: String,$last: Int,$before: String,$sortOrder: SortOrder,$kmsSortBy: KmsInstancesSortBy,$kmsName: String,$kmsTypeFilter: [KmsType!],$provisioningMethodFilter: [ProvisioningMethod!],$azureRegionFilter: [AzureCloudAccountRegion!],$excludeRscConnectivityRestricted: Boolean)",
+                "KmsInstanceConnection",
+                Query.KmsInstances,
+                Query.KmsInstancesFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+# OPTIONAL
+$query.Var.kmsSortBy = $someKmsInstancesSortBy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KmsInstancesSortBy]) for enum values.
+# OPTIONAL
+$query.Var.kmsName = $someString
+# OPTIONAL
+$query.Var.kmsTypeFilter = @(
+	$someKmsType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KmsType]) for enum values.
+)
+# OPTIONAL
+$query.Var.provisioningMethodFilter = @(
+	$someProvisioningMethod # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ProvisioningMethod]) for enum values.
+)
+# OPTIONAL
+$query.Var.azureRegionFilter = @(
+	$someAzureCloudAccountRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudAccountRegion]) for enum values.
+)
+# OPTIONAL
+$query.Var.excludeRscConnectivityRestricted = $someBoolean"
+            );
+        }
+
+        // Create new GraphQL Query:
         // knowledgeBaseArticle(id: String!): KnowledgeBaseArticle!
         internal void InitQueryKnowledgeBaseArticle()
         {
@@ -30863,6 +34893,24 @@ $query.Var.gpoId = $someString"
         }
 
         // Create new GraphQL Query:
+        // listNasAutomigrationTasks: NasAutomigrationTaskList!
+        internal void InitQueryListNasAutomigrationTasks()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryListNasAutomigrationTasks",
+                "",
+                "NasAutomigrationTaskList",
+                Query.ListNasAutomigrationTasks,
+                Query.ListNasAutomigrationTasksFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Query:
         // lockoutConfig: LockoutConfig!
         internal void InitQueryLockoutConfig()
         {
@@ -30876,6 +34924,24 @@ $query.Var.gpoId = $someString"
                 "LockoutConfig",
                 Query.LockoutConfig,
                 Query.LockoutConfigFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Query:
+        // mandatoryTotpGracePeriod: mandatoryTotpGracePeriod!
+        internal void InitQueryMandatoryTotpGracePeriod()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryMandatoryTotpGracePeriod",
+                "",
+                "MandatoryTotpGracePeriod",
+                Query.MandatoryTotpGracePeriod,
+                Query.MandatoryTotpGracePeriodFieldSpec,
                 @""
             );
         }
@@ -31667,6 +35733,66 @@ $query.Var.timezoneOffset = $someSingle"
         }
 
         // Create new GraphQL Query:
+        // nodeKeyRotation(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     sortOrder: SortOrder
+        //     clusterID: UUID!
+        //     nodeID: String
+        //     rotationStates: [CdmKeyRotationState!]
+        //     nodeSortBy: NodeKeyRotationSortBy
+        //     clusterProductType: ClusterProductType
+        //   ): NodeKeyRotationConnection!
+        internal void InitQueryNodeKeyRotation()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("sortOrder", "SortOrder"),
+                Tuple.Create("clusterID", "UUID!"),
+                Tuple.Create("nodeID", "String"),
+                Tuple.Create("rotationStates", "[CdmKeyRotationState!]"),
+                Tuple.Create("nodeSortBy", "NodeKeyRotationSortBy"),
+                Tuple.Create("clusterProductType", "ClusterProductType"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryNodeKeyRotation",
+                "($first: Int,$after: String,$last: Int,$before: String,$sortOrder: SortOrder,$clusterID: UUID!,$nodeID: String,$rotationStates: [CdmKeyRotationState!],$nodeSortBy: NodeKeyRotationSortBy,$clusterProductType: ClusterProductType)",
+                "NodeKeyRotationConnection",
+                Query.NodeKeyRotation,
+                Query.NodeKeyRotationFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+# REQUIRED
+$query.Var.clusterID = $someString
+# OPTIONAL
+$query.Var.nodeID = $someString
+# OPTIONAL
+$query.Var.rotationStates = @(
+	$someCdmKeyRotationState # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CdmKeyRotationState]) for enum values.
+)
+# OPTIONAL
+$query.Var.nodeSortBy = $someNodeKeyRotationSortBy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.NodeKeyRotationSortBy]) for enum values.
+# OPTIONAL
+$query.Var.clusterProductType = $someClusterProductType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ClusterProductType]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
         // nodeRemovalCancelPermission(input: NodeRemovalCancelPermissionInput!): NodeRemovalCancelPermissionReply!
         internal void InitQueryNodeRemovalCancelPermission()
         {
@@ -32062,6 +36188,576 @@ $query.Var.targetOrgId = $someString"
         }
 
         // Create new GraphQL Query:
+        // oktaApplicationSchemas(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     snapshotId: UUID!
+        //     filters: [OktaApplicationSchemaFilter!]
+        //     sortBy: OktaApplicationSchemaSortByField
+        //     sortOrder: SortOrder
+        //   ): OktaApplicationSchemaConnection!
+        internal void InitQueryOktaApplicationSchemas()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("filters", "[OktaApplicationSchemaFilter!]"),
+                Tuple.Create("sortBy", "OktaApplicationSchemaSortByField"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaApplicationSchemas",
+                "($first: Int,$after: String,$last: Int,$before: String,$snapshotId: UUID!,$filters: [OktaApplicationSchemaFilter!],$sortBy: OktaApplicationSchemaSortByField,$sortOrder: SortOrder)",
+                "OktaApplicationSchemaConnection",
+                Query.OktaApplicationSchemas,
+                Query.OktaApplicationSchemasFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.snapshotId = $someString
+# OPTIONAL
+$query.Var.filters = @(
+	@{
+		# REQUIRED
+		filterType = @{
+			# OPTIONAL
+			searchFilter = @{
+				# REQUIRED
+				value = $someString
+			}
+			# OPTIONAL
+			parentTypeFilter = @{
+				# REQUIRED
+				values = @(
+					$someOktaObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaObjectType]) for enum values.
+				)
+			}
+		}
+}
+)
+# OPTIONAL
+$query.Var.sortBy = $someOktaApplicationSchemaSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaApplicationSchemaSortByField]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // oktaAuthenticators(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     snapshotId: UUID!
+        //     filters: [OktaAuthenticatorFilter!]
+        //     sortBy: OktaAuthenticatorSortByField
+        //     sortOrder: SortOrder
+        //   ): OktaAuthenticatorConnection!
+        internal void InitQueryOktaAuthenticators()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("filters", "[OktaAuthenticatorFilter!]"),
+                Tuple.Create("sortBy", "OktaAuthenticatorSortByField"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaAuthenticators",
+                "($first: Int,$after: String,$last: Int,$before: String,$snapshotId: UUID!,$filters: [OktaAuthenticatorFilter!],$sortBy: OktaAuthenticatorSortByField,$sortOrder: SortOrder)",
+                "OktaAuthenticatorConnection",
+                Query.OktaAuthenticators,
+                Query.OktaAuthenticatorsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.snapshotId = $someString
+# OPTIONAL
+$query.Var.filters = @(
+	@{
+		# REQUIRED
+		filterType = @{
+			# OPTIONAL
+			searchFilter = @{
+				# REQUIRED
+				value = $someString
+			}
+			# OPTIONAL
+			idFilter = @{
+				# REQUIRED
+				type = $someOktaAuthenticatorIdFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaAuthenticatorIdFilterType]) for enum values.
+				# REQUIRED
+				values = @(
+					$someString
+				)
+			}
+		}
+}
+)
+# OPTIONAL
+$query.Var.sortBy = $someOktaAuthenticatorSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaAuthenticatorSortByField]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // oktaBehaviorDetections(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     snapshotId: UUID!
+        //     filters: [OktaBehaviorDetectionFilter!]
+        //     sortBy: OktaBehaviorDetectionSortByField
+        //     sortOrder: SortOrder
+        //   ): OktaBehaviorDetectionConnection!
+        internal void InitQueryOktaBehaviorDetections()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("filters", "[OktaBehaviorDetectionFilter!]"),
+                Tuple.Create("sortBy", "OktaBehaviorDetectionSortByField"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaBehaviorDetections",
+                "($first: Int,$after: String,$last: Int,$before: String,$snapshotId: UUID!,$filters: [OktaBehaviorDetectionFilter!],$sortBy: OktaBehaviorDetectionSortByField,$sortOrder: SortOrder)",
+                "OktaBehaviorDetectionConnection",
+                Query.OktaBehaviorDetections,
+                Query.OktaBehaviorDetectionsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.snapshotId = $someString
+# OPTIONAL
+$query.Var.filters = @(
+	@{
+		# REQUIRED
+		filterType = @{
+			# OPTIONAL
+			searchFilter = @{
+				# REQUIRED
+				value = $someString
+			}
+			# OPTIONAL
+			idFilter = @{
+				# REQUIRED
+				type = $someOktaBehaviorDetectionIdFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaBehaviorDetectionIdFilterType]) for enum values.
+				# REQUIRED
+				values = @(
+					$someString
+				)
+			}
+		}
+}
+)
+# OPTIONAL
+$query.Var.sortBy = $someOktaBehaviorDetectionSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaBehaviorDetectionSortByField]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // oktaConfigurationRules(input: OktaConfigurationRulesInput!): OktaConfigurationRules!
+        internal void InitQueryOktaConfigurationRules()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "OktaConfigurationRulesInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaConfigurationRules",
+                "($input: OktaConfigurationRulesInput!)",
+                "OktaConfigurationRules",
+                Query.OktaConfigurationRules,
+                Query.OktaConfigurationRulesFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	principalId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // oktaConfigurationSettings(input: OktaConfigurationSettingsInput!): OktaConfigurationSettings!
+        internal void InitQueryOktaConfigurationSettings()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "OktaConfigurationSettingsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaConfigurationSettings",
+                "($input: OktaConfigurationSettingsInput!)",
+                "OktaConfigurationSettings",
+                Query.OktaConfigurationSettings,
+                Query.OktaConfigurationSettingsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	principalId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // oktaGeneralSecuritySettings(snapshotId: UUID!, settingTypes: [OktaGeneralSecuritySettingType!]): OktaGeneralSecuritySettingsResp!
+        internal void InitQueryOktaGeneralSecuritySettings()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("settingTypes", "[OktaGeneralSecuritySettingType!]"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaGeneralSecuritySettings",
+                "($snapshotId: UUID!,$settingTypes: [OktaGeneralSecuritySettingType!])",
+                "OktaGeneralSecuritySettingsResp",
+                Query.OktaGeneralSecuritySettings,
+                Query.OktaGeneralSecuritySettingsFieldSpec,
+                @"# REQUIRED
+$query.Var.snapshotId = $someString
+# OPTIONAL
+$query.Var.settingTypes = @(
+	$someOktaGeneralSecuritySettingType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaGeneralSecuritySettingType]) for enum values.
+)"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // oktaGroupSchemas(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     snapshotId: UUID!
+        //   ): OktaGroupSchemaConnection!
+        internal void InitQueryOktaGroupSchemas()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("snapshotId", "UUID!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaGroupSchemas",
+                "($first: Int,$after: String,$last: Int,$before: String,$snapshotId: UUID!)",
+                "OktaGroupSchemaConnection",
+                Query.OktaGroupSchemas,
+                Query.OktaGroupSchemasFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.snapshotId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // oktaIdentityProviders(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     snapshotId: UUID!
+        //     filters: [OktaIdentityProviderFilter!]
+        //     sortBy: OktaIdentityProviderSortByField
+        //     sortOrder: SortOrder
+        //   ): OktaIdentityProviderConnection!
+        internal void InitQueryOktaIdentityProviders()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("filters", "[OktaIdentityProviderFilter!]"),
+                Tuple.Create("sortBy", "OktaIdentityProviderSortByField"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaIdentityProviders",
+                "($first: Int,$after: String,$last: Int,$before: String,$snapshotId: UUID!,$filters: [OktaIdentityProviderFilter!],$sortBy: OktaIdentityProviderSortByField,$sortOrder: SortOrder)",
+                "OktaIdentityProviderConnection",
+                Query.OktaIdentityProviders,
+                Query.OktaIdentityProvidersFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.snapshotId = $someString
+# OPTIONAL
+$query.Var.filters = @(
+	@{
+		# REQUIRED
+		filterType = @{
+			# OPTIONAL
+			searchFilter = @{
+				# REQUIRED
+				value = $someString
+			}
+			# OPTIONAL
+			policyRuleIdFilter = @{
+				# REQUIRED
+				values = @(
+					$someString
+				)
+			}
+			# OPTIONAL
+			authenticatorIdFilter = @{
+				# REQUIRED
+				values = @(
+					$someString
+				)
+			}
+		}
+}
+)
+# OPTIONAL
+$query.Var.sortBy = $someOktaIdentityProviderSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaIdentityProviderSortByField]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // oktaIdpRoutingRules(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     snapshotId: UUID!
+        //     filters: [OktaIdpRoutingRuleFilter!]
+        //     sortBy: OktaIdpRoutingRuleSortByField
+        //     sortOrder: SortOrder
+        //   ): OktaIdpRoutingRuleConnection!
+        internal void InitQueryOktaIdpRoutingRules()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("filters", "[OktaIdpRoutingRuleFilter!]"),
+                Tuple.Create("sortBy", "OktaIdpRoutingRuleSortByField"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaIdpRoutingRules",
+                "($first: Int,$after: String,$last: Int,$before: String,$snapshotId: UUID!,$filters: [OktaIdpRoutingRuleFilter!],$sortBy: OktaIdpRoutingRuleSortByField,$sortOrder: SortOrder)",
+                "OktaIdpRoutingRuleConnection",
+                Query.OktaIdpRoutingRules,
+                Query.OktaIdpRoutingRulesFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.snapshotId = $someString
+# OPTIONAL
+$query.Var.filters = @(
+	@{
+		# REQUIRED
+		filterType = @{
+			# OPTIONAL
+			identityProviderIdFilter = @{
+				# REQUIRED
+				values = @(
+					$someString
+				)
+			}
+		}
+}
+)
+# OPTIONAL
+$query.Var.sortBy = $someOktaIdpRoutingRuleSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaIdpRoutingRuleSortByField]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // oktaSchemaAttributes(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     snapshotId: UUID!
+        //     schemaId: String!
+        //     schemaType: OktaObjectType!
+        //     sortBy: OktaSchemaAttributeSortByField
+        //     sortOrder: SortOrder
+        //   ): OktaSchemaAttributeConnection!
+        internal void InitQueryOktaSchemaAttributes()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("schemaId", "String!"),
+                Tuple.Create("schemaType", "OktaObjectType!"),
+                Tuple.Create("sortBy", "OktaSchemaAttributeSortByField"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaSchemaAttributes",
+                "($first: Int,$after: String,$last: Int,$before: String,$snapshotId: UUID!,$schemaId: String!,$schemaType: OktaObjectType!,$sortBy: OktaSchemaAttributeSortByField,$sortOrder: SortOrder)",
+                "OktaSchemaAttributeConnection",
+                Query.OktaSchemaAttributes,
+                Query.OktaSchemaAttributesFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.snapshotId = $someString
+# REQUIRED
+$query.Var.schemaId = $someString
+# REQUIRED
+$query.Var.schemaType = $someOktaObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaObjectType]) for enum values.
+# OPTIONAL
+$query.Var.sortBy = $someOktaSchemaAttributeSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaSchemaAttributeSortByField]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // oktaUserSchemas(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     snapshotId: UUID!
+        //     filters: [OktaUserSchemaFilter!]
+        //     sortBy: OktaUserSchemaSortByField
+        //     sortOrder: SortOrder
+        //   ): OktaUserSchemaConnection!
+        internal void InitQueryOktaUserSchemas()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("filters", "[OktaUserSchemaFilter!]"),
+                Tuple.Create("sortBy", "OktaUserSchemaSortByField"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaUserSchemas",
+                "($first: Int,$after: String,$last: Int,$before: String,$snapshotId: UUID!,$filters: [OktaUserSchemaFilter!],$sortBy: OktaUserSchemaSortByField,$sortOrder: SortOrder)",
+                "OktaUserSchemaConnection",
+                Query.OktaUserSchemas,
+                Query.OktaUserSchemasFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.snapshotId = $someString
+# OPTIONAL
+$query.Var.filters = @(
+	@{
+		# REQUIRED
+		filterType = @{
+			# OPTIONAL
+			searchFilter = @{
+				# REQUIRED
+				value = $someString
+			}
+		}
+}
+)
+# OPTIONAL
+$query.Var.sortBy = $someOktaUserSchemaSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaUserSchemaSortByField]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
         // org(orgId: String!): Org!
         internal void InitQueryOrg()
         {
@@ -32188,6 +36884,43 @@ $query.Var.orgSearchFilter = $someString"
         }
 
         // Create new GraphQL Query:
+        // allOverlapsForOrgAdminPermissions(objectIdsForHierarchyTypes: [ObjectIdsForHierarchyTypeInput!]!, allowedClusters: [String!]!, targetOrgId: String): [OrgRuleOverlap!]!
+        internal void InitQueryAllOverlapsForOrgAdminPermissions()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("objectIdsForHierarchyTypes", "[ObjectIdsForHierarchyTypeInput!]!"),
+                Tuple.Create("allowedClusters", "[String!]!"),
+                Tuple.Create("targetOrgId", "String"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllOverlapsForOrgAdminPermissions",
+                "($objectIdsForHierarchyTypes: [ObjectIdsForHierarchyTypeInput!]!,$allowedClusters: [String!]!,$targetOrgId: String)",
+                "List<OrgRuleOverlap>",
+                Query.AllOverlapsForOrgAdminPermissions,
+                Query.AllOverlapsForOrgAdminPermissionsFieldSpec,
+                @"# REQUIRED
+$query.Var.objectIdsForHierarchyTypes = @(
+	@{
+		# REQUIRED
+		objectIds = @(
+			$someString
+		)
+		# REQUIRED
+		snappableType = $someWorkloadLevelHierarchy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.WorkloadLevelHierarchy]) for enum values.
+}
+)
+# REQUIRED
+$query.Var.allowedClusters = @(
+	$someString
+)
+# OPTIONAL
+$query.Var.targetOrgId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
         // ownersFilterValues(input: GetOwnersFilterValuesInput!): GetOwnersFilterValuesReply!
         internal void InitQueryOwnersFilterValues()
         {
@@ -32255,6 +36988,24 @@ $query.Var.input = @{
                 "GetPasskeyInfoReply",
                 Query.PasskeyInfo,
                 Query.PasskeyInfoFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Query:
+        // patConfigurations: PatConfigurationsReply!
+        internal void InitQueryPatConfigurations()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryPatConfigurations",
+                "",
+                "PatConfigurationsReply",
+                Query.PatConfigurations,
+                Query.PatConfigurationsFieldSpec,
                 @""
             );
         }
@@ -32392,6 +37143,110 @@ $query.Var.sortedOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurity
 $query.Var.historyOnly = $someBoolean
 # OPTIONAL
 $query.Var.limit = $someInt64"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // permissionVersionDescriptions(input: PermissionVersionDescriptionsInput!): PermissionVersionDescriptions!
+        internal void InitQueryPermissionVersionDescriptions()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "PermissionVersionDescriptionsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryPermissionVersionDescriptions",
+                "($input: PermissionVersionDescriptionsInput!)",
+                "PermissionVersionDescriptions",
+                Query.PermissionVersionDescriptions,
+                Query.PermissionVersionDescriptionsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	cloudVendor = $someCloudVendor # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudVendor]) for enum values.
+	# REQUIRED
+	featurePermissionGroupVersionRanges = @(
+		@{
+			# REQUIRED
+			feature = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+			# REQUIRED
+			permissionsGroup = $somePermissionsGroup # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PermissionsGroup]) for enum values.
+			# REQUIRED
+			versionStart = $someInt
+			# REQUIRED
+			versionEnd = $someInt
+		}
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // personalAccessToken: GetPersonalAccessTokenReply!
+        internal void InitQueryPersonalAccessToken()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryPersonalAccessToken",
+                "",
+                "GetPersonalAccessTokenReply",
+                Query.PersonalAccessToken,
+                Query.PersonalAccessTokenFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Query:
+        // personalAccessTokens(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     filter: PersonalAccessTokenFilter
+        //     sortBy: PersonalAccessTokenSortByParam
+        //   ): PersonalAccessTokenConnection!
+        internal void InitQueryPersonalAccessTokens()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("filter", "PersonalAccessTokenFilter"),
+                Tuple.Create("sortBy", "PersonalAccessTokenSortByParam"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryPersonalAccessTokens",
+                "($first: Int,$after: String,$last: Int,$before: String,$filter: PersonalAccessTokenFilter,$sortBy: PersonalAccessTokenSortByParam)",
+                "PersonalAccessTokenConnection",
+                Query.PersonalAccessTokens,
+                Query.PersonalAccessTokensFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.filter = @{
+	# OPTIONAL
+	email = $someString
+}
+# OPTIONAL
+$query.Var.sortBy = @{
+	# OPTIONAL
+	field = $somePersonalAccessTokenSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PersonalAccessTokenSortByField]) for enum values.
+	# OPTIONAL
+	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+}"
             );
         }
 
@@ -33820,6 +38675,220 @@ $query.Var.filter = @(
 		)
 }
 )"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // powerPlatformApps(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     orgId: UUID!
+        //     sortBy: HierarchySortByField
+        //     filter: [Filter!]! = []
+        //     sortOrder: SortOrder
+        //   ): PowerPlatformAppConnection!
+        internal void InitQueryPowerPlatformApps()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("orgId", "UUID!"),
+                Tuple.Create("sortBy", "HierarchySortByField"),
+                Tuple.Create("filter", "[Filter!]!"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryPowerPlatformApps",
+                "($first: Int,$after: String,$last: Int,$before: String,$orgId: UUID!,$sortBy: HierarchySortByField,$filter: [Filter!]!,$sortOrder: SortOrder)",
+                "PowerPlatformAppConnection",
+                Query.PowerPlatformApps,
+                Query.PowerPlatformAppsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.orgId = $someString
+# OPTIONAL
+$query.Var.sortBy = $someHierarchySortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchySortByField]) for enum values.
+# REQUIRED
+$query.Var.filter = @(
+	@{
+		# OPTIONAL
+		field = $someHierarchyFilterField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchyFilterField]) for enum values.
+		# OPTIONAL
+		texts = @(
+			$someString
+		)
+		# OPTIONAL
+		tagFilterParams = @(
+			@{
+				# OPTIONAL
+				filterType = $someTagFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagFilterType]) for enum values.
+				# OPTIONAL
+				tagKey = $someString
+				# OPTIONAL
+				tagValue = $someString
+			}
+		)
+		# OPTIONAL
+		objectTypeFilterParams = @(
+			$someManagedObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ManagedObjectType]) for enum values.
+		)
+		# OPTIONAL
+		awsNativeProtectionFeatureNames = @(
+			$someAwsNativeProtectionFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeProtectionFeature]) for enum values.
+		)
+		# OPTIONAL
+		isNegative = $someBoolean
+		# OPTIONAL
+		isSlowSearchEnabled = $someBoolean
+		# OPTIONAL
+		azureNativeProtectionFeatureNames = @(
+			$someAzureNativeProtectionFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureNativeProtectionFeature]) for enum values.
+		)
+		# OPTIONAL
+		unmanagedObjectAvailabilityFilter = @(
+			$someUnmanagedObjectAvailabilityFilter # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UnmanagedObjectAvailabilityFilter]) for enum values.
+		)
+		# OPTIONAL
+		gcpNativeProtectionFeatureNames = @(
+			$someGcpNativeProtectionFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpNativeProtectionFeature]) for enum values.
+		)
+		# OPTIONAL
+		timeParam = $someDateTime
+		# OPTIONAL
+		nativeTagFilterParams = @(
+			@{
+				# OPTIONAL
+				source = $someNativeTagSource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.NativeTagSource]) for enum values.
+				# OPTIONAL
+				nativeTagIds = @(
+					$someString
+				)
+			}
+		)
+}
+)
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // powerPlatformFlows(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     orgId: UUID!
+        //     sortBy: HierarchySortByField
+        //     filter: [Filter!]! = []
+        //     sortOrder: SortOrder
+        //   ): PowerPlatformFlowConnection!
+        internal void InitQueryPowerPlatformFlows()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("orgId", "UUID!"),
+                Tuple.Create("sortBy", "HierarchySortByField"),
+                Tuple.Create("filter", "[Filter!]!"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryPowerPlatformFlows",
+                "($first: Int,$after: String,$last: Int,$before: String,$orgId: UUID!,$sortBy: HierarchySortByField,$filter: [Filter!]!,$sortOrder: SortOrder)",
+                "PowerPlatformFlowConnection",
+                Query.PowerPlatformFlows,
+                Query.PowerPlatformFlowsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.orgId = $someString
+# OPTIONAL
+$query.Var.sortBy = $someHierarchySortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchySortByField]) for enum values.
+# REQUIRED
+$query.Var.filter = @(
+	@{
+		# OPTIONAL
+		field = $someHierarchyFilterField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchyFilterField]) for enum values.
+		# OPTIONAL
+		texts = @(
+			$someString
+		)
+		# OPTIONAL
+		tagFilterParams = @(
+			@{
+				# OPTIONAL
+				filterType = $someTagFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagFilterType]) for enum values.
+				# OPTIONAL
+				tagKey = $someString
+				# OPTIONAL
+				tagValue = $someString
+			}
+		)
+		# OPTIONAL
+		objectTypeFilterParams = @(
+			$someManagedObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ManagedObjectType]) for enum values.
+		)
+		# OPTIONAL
+		awsNativeProtectionFeatureNames = @(
+			$someAwsNativeProtectionFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeProtectionFeature]) for enum values.
+		)
+		# OPTIONAL
+		isNegative = $someBoolean
+		# OPTIONAL
+		isSlowSearchEnabled = $someBoolean
+		# OPTIONAL
+		azureNativeProtectionFeatureNames = @(
+			$someAzureNativeProtectionFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureNativeProtectionFeature]) for enum values.
+		)
+		# OPTIONAL
+		unmanagedObjectAvailabilityFilter = @(
+			$someUnmanagedObjectAvailabilityFilter # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UnmanagedObjectAvailabilityFilter]) for enum values.
+		)
+		# OPTIONAL
+		gcpNativeProtectionFeatureNames = @(
+			$someGcpNativeProtectionFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpNativeProtectionFeature]) for enum values.
+		)
+		# OPTIONAL
+		timeParam = $someDateTime
+		# OPTIONAL
+		nativeTagFilterParams = @(
+			@{
+				# OPTIONAL
+				source = $someNativeTagSource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.NativeTagSource]) for enum values.
+				# OPTIONAL
+				nativeTagIds = @(
+					$someString
+				)
+			}
+		)
+}
+)
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
             );
         }
 
@@ -35515,6 +40584,48 @@ $query.Var.searchText = $someString"
         }
 
         // Create new GraphQL Query:
+        // allRehydratedLocationsOnCdm(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     sortOrder: SortOrder
+        //     cdmClusterUUID: UUID!
+        //   ): CdmLocationBasicInfoConnection!
+        internal void InitQueryAllRehydratedLocationsOnCdm()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("sortOrder", "SortOrder"),
+                Tuple.Create("cdmClusterUUID", "UUID!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllRehydratedLocationsOnCdm",
+                "($first: Int,$after: String,$last: Int,$before: String,$sortOrder: SortOrder,$cdmClusterUUID: UUID!)",
+                "CdmLocationBasicInfoConnection",
+                Query.AllRehydratedLocationsOnCdm,
+                Query.AllRehydratedLocationsOnCdmFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+# REQUIRED
+$query.Var.cdmClusterUUID = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
         // allRemediationTypes(
         //     violationId: String
         //     targets: RemediationTargetsInput
@@ -35582,6 +40693,29 @@ $query.Var.input = @{
 	nodeNames = @(
 		$someString
 	)
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // replicatedObjects(input: GetReplicatedObjectsRequest!): [ReplicatedObjectInfo!]!
+        internal void InitQueryReplicatedObjects()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GetReplicatedObjectsRequest!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryReplicatedObjects",
+                "($input: GetReplicatedObjectsRequest!)",
+                "List<ReplicatedObjectInfo>",
+                Query.ReplicatedObjects,
+                Query.ReplicatedObjectsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	cdmObjectId = $someString
 }"
             );
         }
@@ -35766,6 +40900,112 @@ $query.Var.before = $someString"
         }
 
         // Create new GraphQL Query:
+        // rscTagById(input: GetRscTagByIdReq!): GetRscTagByIdReply!
+        internal void InitQueryRscTagById()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GetRscTagByIdReq!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryRscTagById",
+                "($input: GetRscTagByIdReq!)",
+                "GetRscTagByIdReply",
+                Query.RscTagById,
+                Query.RscTagByIdFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	id = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // rscTagUniqueness(input: RscTagUniquenessInput!): RscTagUniquenessReply!
+        internal void InitQueryRscTagUniqueness()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "RscTagUniquenessInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryRscTagUniqueness",
+                "($input: RscTagUniquenessInput!)",
+                "RscTagUniquenessReply",
+                Query.RscTagUniqueness,
+                Query.RscTagUniquenessFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	name = $someString
+	# OPTIONAL
+	key = $someString
+	# OPTIONAL
+	value = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // rscTags(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     filters: [TagFilter!]
+        //     sortBy: RscTagSortByParam
+        //   ): RscTagConnection!
+        internal void InitQueryRscTags()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("filters", "[TagFilter!]"),
+                Tuple.Create("sortBy", "RscTagSortByParam"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryRscTags",
+                "($first: Int,$after: String,$last: Int,$before: String,$filters: [TagFilter!],$sortBy: RscTagSortByParam)",
+                "RscTagConnection",
+                Query.RscTags,
+                Query.RscTagsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.filters = @(
+	@{
+		# REQUIRED
+		field = $someRscTagFilterField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RscTagFilterField]) for enum values.
+		# REQUIRED
+		texts = @(
+			$someString
+		)
+}
+)
+# OPTIONAL
+$query.Var.sortBy = @{
+	# OPTIONAL
+	field = $someRscTagSortByFieldEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RscTagSortByFieldEnum]) for enum values.
+	# OPTIONAL
+	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
         // rscpUpgradeStatus: RscpUpgradeStatus!
         internal void InitQueryRscpUpgradeStatus()
         {
@@ -35852,6 +41092,29 @@ $query.Var.before = $someString"
                 Query.S3TablesIcebergInventoryStats,
                 Query.S3TablesIcebergInventoryStatsFieldSpec,
                 @""
+            );
+        }
+
+        // Create new GraphQL Query:
+        // s3TablesIcebergTable(s3TablesIcebergTableRubrikId: UUID!, includeSecurityMetadata: Boolean): S3TablesIcebergTable!
+        internal void InitQueryS3TablesIcebergTable()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("s3TablesIcebergTableRubrikId", "UUID!"),
+                Tuple.Create("includeSecurityMetadata", "Boolean"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryS3TablesIcebergTable",
+                "($s3TablesIcebergTableRubrikId: UUID!,$includeSecurityMetadata: Boolean)",
+                "S3TablesIcebergTable",
+                Query.S3TablesIcebergTable,
+                Query.S3TablesIcebergTableFieldSpec,
+                @"# REQUIRED
+$query.Var.s3TablesIcebergTableRubrikId = $someString
+# OPTIONAL
+$query.Var.includeSecurityMetadata = $someBoolean"
             );
         }
 
@@ -36268,6 +41531,8 @@ $query.Var.typeFilter = @(
 $query.Var.recoveryTargetFilter = @{
 	# OPTIONAL
 	sourceOrganizationId = $someString
+	# OPTIONAL
+	sourceWorkloadId = $someString
 }"
             );
         }
@@ -36534,28 +41799,6 @@ $query.Var.product = $someDtaProduct # Call [Enum]::GetValues([RubrikSecurityClo
         }
 
         // Create new GraphQL Query:
-        // allSecurityFeaturesStatuses(fids: [UUID!]!): [SecurityFeaturesStatusEntry!]!
-        internal void InitQueryAllSecurityFeaturesStatuses()
-        {
-            Tuple<string, string>[] argDefs = {
-                Tuple.Create("fids", "[UUID!]!"),
-            };
-            Initialize(
-                argDefs,
-                "query",
-                "QueryAllSecurityFeaturesStatuses",
-                "($fids: [UUID!]!)",
-                "List<SecurityFeaturesStatusEntry>",
-                Query.AllSecurityFeaturesStatuses,
-                Query.AllSecurityFeaturesStatusesFieldSpec,
-                @"# REQUIRED
-$query.Var.fids = @(
-	$someString
-)"
-            );
-        }
-
-        // Create new GraphQL Query:
         // selfServeRollingUpgrade: GetSelfServeRollingUpgradeReply!
         internal void InitQuerySelfServeRollingUpgrade()
         {
@@ -36647,6 +41890,24 @@ $query.Var.input = @{
 	# REQUIRED
 	filePath = $someString
 }"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // serviceProviderMetadataFields: GetSPExplicitReply!
+        internal void InitQueryServiceProviderMetadataFields()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryServiceProviderMetadataFields",
+                "",
+                "GetSpExplicitReply",
+                Query.ServiceProviderMetadataFields,
+                Query.ServiceProviderMetadataFieldsFieldSpec,
+                @""
             );
         }
 
@@ -37376,6 +42637,66 @@ $query.Var.filters = @(
                 Query.TableFilters,
                 Query.TableFiltersFieldSpec,
                 @""
+            );
+        }
+
+        // Create new GraphQL Query:
+        // taggedObjectsByTagId(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     tagId: UUID!
+        //     filters: [TaggedObjectFilter!]
+        //     sortBy: TaggedObjectSortByParam
+        //   ): TaggedObjectConnection!
+        internal void InitQueryTaggedObjectsByTagId()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("tagId", "UUID!"),
+                Tuple.Create("filters", "[TaggedObjectFilter!]"),
+                Tuple.Create("sortBy", "TaggedObjectSortByParam"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryTaggedObjectsByTagId",
+                "($first: Int,$after: String,$last: Int,$before: String,$tagId: UUID!,$filters: [TaggedObjectFilter!],$sortBy: TaggedObjectSortByParam)",
+                "TaggedObjectConnection",
+                Query.TaggedObjectsByTagId,
+                Query.TaggedObjectsByTagIdFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.tagId = $someString
+# OPTIONAL
+$query.Var.filters = @(
+	@{
+		# REQUIRED
+		field = $someTaggedObjectFilterField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TaggedObjectFilterField]) for enum values.
+		# REQUIRED
+		texts = @(
+			$someString
+		)
+}
+)
+# OPTIONAL
+$query.Var.sortBy = @{
+	# OPTIONAL
+	field = $someTaggedObjectSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TaggedObjectSortByField]) for enum values.
+	# OPTIONAL
+	sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+}"
             );
         }
 
@@ -38570,6 +43891,24 @@ $query.Var.timezone = $someString"
         }
 
         // Create new GraphQL Query:
+        // allUserDevices: [UserDevice!]!
+        internal void InitQueryAllUserDevices()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAllUserDevices",
+                "",
+                "List<UserDevice>",
+                Query.AllUserDevices,
+                Query.AllUserDevicesFieldSpec,
+                @""
+            );
+        }
+
+        // Create new GraphQL Query:
         // userFile(externalId: String!): CustomerFacingFile!
         internal void InitQueryUserFile()
         {
@@ -38926,6 +44265,29 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Query:
+        // validateGitHubRepositoryName(orgId: UUID!, repositoryName: String!): ValidateGitHubRepositoryNameReply!
+        internal void InitQueryValidateGitHubRepositoryName()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("orgId", "UUID!"),
+                Tuple.Create("repositoryName", "String!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryValidateGitHubRepositoryName",
+                "($orgId: UUID!,$repositoryName: String!)",
+                "ValidateGitHubRepositoryNameReply",
+                Query.ValidateGitHubRepositoryName,
+                Query.ValidateGitHubRepositoryNameFieldSpec,
+                @"# REQUIRED
+$query.Var.orgId = $someString
+# REQUIRED
+$query.Var.repositoryName = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
         // validateIocEntry(input: ValidateIocEntryInput!): ValidateEntryReply!
         internal void InitQueryValidateIocEntry()
         {
@@ -38950,6 +44312,80 @@ $query.Var.input = @{
 	iocDetail = @{
 		# REQUIRED
 		yaraVersion = $someYaraVersion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.YaraVersion]) for enum values.
+	}
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // validateKmsConnection(input: ValidateKmsConnectionReq!): ValidateKmsConnectionReply!
+        internal void InitQueryValidateKmsConnection()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "ValidateKmsConnectionReq!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryValidateKmsConnection",
+                "($input: ValidateKmsConnectionReq!)",
+                "ValidateKmsConnectionReply",
+                Query.ValidateKmsConnection,
+                Query.ValidateKmsConnectionFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	kmsDetails = @{
+		# OPTIONAL
+		kmsKeyVaultId = $someString
+		# OPTIONAL
+		directAzureKeyVault = @{
+			# REQUIRED
+			tenantId = $someString
+			# REQUIRED
+			vaultUrl = $someString
+			# REQUIRED
+			clientId = $someString
+			# REQUIRED
+			clientSecret = $someString
+			# OPTIONAL
+			isRscConnectivityRestricted = $someBoolean
+			# OPTIONAL
+			kmsSubscriptionId = $someString
+			# OPTIONAL
+			resourceGroupName = $someString
+		}
+		# OPTIONAL
+		secureAuthAzureKeyVault = @{
+			# REQUIRED
+			tenantId = $someString
+			# REQUIRED
+			vaultUrl = $someString
+			# OPTIONAL
+			isRscConnectivityRestricted = $someBoolean
+			# OPTIONAL
+			kmsSubscriptionId = $someString
+			# OPTIONAL
+			resourceGroupName = $someString
+		}
+		# OPTIONAL
+		cloudAccountAzureKeyVault = @{
+			# REQUIRED
+			cloudAccountId = $someString
+			# REQUIRED
+			vaultName = $someString
+			# OPTIONAL
+			isRscConnectivityRestricted = $someBoolean
+		}
+		# OPTIONAL
+		gcpKmsCloudAccount = @{
+			# REQUIRED
+			cloudAccountId = $someString
+			# REQUIRED
+			keyRing = $someString
+			# REQUIRED
+			location = $someGcpKmsLocation # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpKmsLocation]) for enum values.
+		}
 	}
 }"
             );
@@ -39507,6 +44943,26 @@ $query.Var.filter = @(
         }
 
         // Create new GraphQL Query:
+        // verifyKmsName(kmsName: String!): KmsNameVerification!
+        internal void InitQueryVerifyKmsName()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("kmsName", "String!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryVerifyKmsName",
+                "($kmsName: String!)",
+                "KmsNameVerification",
+                Query.VerifyKmsName,
+                Query.VerifyKmsNameFieldSpec,
+                @"# REQUIRED
+$query.Var.kmsName = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
         // verifyTotp(input: VerifyTotpInput!): VerifyTotpReply!
         internal void InitQueryVerifyTotp()
         {
@@ -39763,6 +45219,7 @@ $query.Var.workloadId = $someString"
         //     resolutionStatusFilter: [ResolutionStatus!]
         //     riskLevelTypesFilter: [RiskLevelType!]
         //     anomalyCategoryFilter: [WorkloadAnomalyCategory!]
+        //     skipBlueprintGrouping: Boolean
         //   ): WorkloadAnomalyConnection!
         internal void InitQueryWorkloadAnomalies()
         {
@@ -39788,12 +45245,13 @@ $query.Var.workloadId = $someString"
                 Tuple.Create("resolutionStatusFilter", "[ResolutionStatus!]"),
                 Tuple.Create("riskLevelTypesFilter", "[RiskLevelType!]"),
                 Tuple.Create("anomalyCategoryFilter", "[WorkloadAnomalyCategory!]"),
+                Tuple.Create("skipBlueprintGrouping", "Boolean"),
             };
             Initialize(
                 argDefs,
                 "query",
                 "QueryWorkloadAnomalies",
-                "($first: Int,$after: String,$last: Int,$before: String,$beginTime: DateTime!,$endTime: DateTime,$workloadNameSearch: String,$objectTypeFilter: [String!],$clusterUuidFilter: [String!],$slaFidFilter: [String!],$encryptionFilter: [EncryptionLevel!],$severityFilter: [ActivitySeverityEnum!],$analyzerGroupFilter: [String!],$sortBy: WorkloadAnomaliesSortBy,$sortOrder: SortOrder,$orderParentsFirst: Boolean,$blueprintRecoveryTypes: [BlueprintRecoveryType!],$locationsFilter: [String!],$resolutionStatusFilter: [ResolutionStatus!],$riskLevelTypesFilter: [RiskLevelType!],$anomalyCategoryFilter: [WorkloadAnomalyCategory!])",
+                "($first: Int,$after: String,$last: Int,$before: String,$beginTime: DateTime!,$endTime: DateTime,$workloadNameSearch: String,$objectTypeFilter: [String!],$clusterUuidFilter: [String!],$slaFidFilter: [String!],$encryptionFilter: [EncryptionLevel!],$severityFilter: [ActivitySeverityEnum!],$analyzerGroupFilter: [String!],$sortBy: WorkloadAnomaliesSortBy,$sortOrder: SortOrder,$orderParentsFirst: Boolean,$blueprintRecoveryTypes: [BlueprintRecoveryType!],$locationsFilter: [String!],$resolutionStatusFilter: [ResolutionStatus!],$riskLevelTypesFilter: [RiskLevelType!],$anomalyCategoryFilter: [WorkloadAnomalyCategory!],$skipBlueprintGrouping: Boolean)",
                 "WorkloadAnomalyConnection",
                 Query.WorkloadAnomalies,
                 Query.WorkloadAnomaliesFieldSpec,
@@ -39860,7 +45318,9 @@ $query.Var.riskLevelTypesFilter = @(
 # OPTIONAL
 $query.Var.anomalyCategoryFilter = @(
 	$someWorkloadAnomalyCategory # Call [Enum]::GetValues([RubrikSecurityCloud.Types.WorkloadAnomalyCategory]) for enum values.
-)"
+)
+# OPTIONAL
+$query.Var.skipBlueprintGrouping = $someBoolean"
             );
         }
 
@@ -39884,6 +45344,59 @@ $query.Var.anomalyCategoryFilter = @(
 $query.Var.clusterUuid = $someString
 # REQUIRED
 $query.Var.managedId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // workloadGroupByAtSpecifiedTime(
+        //     filters: WorkloadFilter
+        //     primaryGroupBy: WorkloadGroupByEnum!
+        //     secondaryGroupBy: WorkloadGroupByEnum
+        //     specifiedTime: DateTime
+        //   ): WorkloadGroupByReply!
+        internal void InitQueryWorkloadGroupByAtSpecifiedTime()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("filters", "WorkloadFilter"),
+                Tuple.Create("primaryGroupBy", "WorkloadGroupByEnum!"),
+                Tuple.Create("secondaryGroupBy", "WorkloadGroupByEnum"),
+                Tuple.Create("specifiedTime", "DateTime"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryWorkloadGroupByAtSpecifiedTime",
+                "($filters: WorkloadFilter,$primaryGroupBy: WorkloadGroupByEnum!,$secondaryGroupBy: WorkloadGroupByEnum,$specifiedTime: DateTime)",
+                "WorkloadGroupByReply",
+                Query.WorkloadGroupByAtSpecifiedTime,
+                Query.WorkloadGroupByAtSpecifiedTimeFieldSpec,
+                @"# OPTIONAL
+$query.Var.filters = @{
+	# OPTIONAL
+	clusterUuids = @(
+		$someString
+	)
+	# OPTIONAL
+	isLocal = $someBoolean
+	# OPTIONAL
+	locationId = $someString
+	# OPTIONAL
+	objectTypes = @(
+		$someString
+	)
+	# OPTIONAL
+	orgIds = @(
+		$someString
+	)
+	# OPTIONAL
+	shouldIncludeRelics = $someBoolean
+}
+# REQUIRED
+$query.Var.primaryGroupBy = $someWorkloadGroupByEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.WorkloadGroupByEnum]) for enum values.
+# OPTIONAL
+$query.Var.secondaryGroupBy = $someWorkloadGroupByEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.WorkloadGroupByEnum]) for enum values.
+# OPTIONAL
+$query.Var.specifiedTime = $someDateTime"
             );
         }
 

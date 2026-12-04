@@ -45,8 +45,12 @@ Represents a GCP project.
   - Number of Cloud SQL instances in the GCP project.
 - bigQueryDatasetCount: System.Int32
   - Number of BigQuery datasets in the GCP project.
+- gcsBucketCount: System.Int32
+  - Number of GCS buckets in the GCP project.
 - enabledFeatures: list of CloudAccountEnabledFeatures
   - List of protection features enabled for the GCP project.
+- spannerDatabaseCount: System.Int32
+  - Number of Cloud Spanner databases in the GCP project.
 - authorizedOperations: list of PolarisObjectAuthorizedOperationsEnums
   - The authorized operations on the object.
 - logicalChildConnection: GcpNativeProjectLogicalChildTypeConnection

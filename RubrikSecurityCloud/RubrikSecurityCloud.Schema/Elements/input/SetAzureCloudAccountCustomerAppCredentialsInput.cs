@@ -19,6 +19,16 @@ namespace RubrikSecurityCloud.Types
     {
         #region members
 
+        //      C# -> System.String? AppTenantId
+        // GraphQL -> appTenantId: String (scalar)
+        [JsonProperty("appTenantId")]
+        public System.String? AppTenantId { get; set; }
+
+        //      C# -> System.String? AppName
+        // GraphQL -> appName: String (scalar)
+        [JsonProperty("appName")]
+        public System.String? AppName { get; set; }
+
         //      C# -> System.String? AppId
         // GraphQL -> appId: String! (scalar)
         [Required]
@@ -33,27 +43,10 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("appSecretKey")]
         public System.String? AppSecretKey { get; set; }
 
-        //      C# -> System.String? AppTenantId
-        // GraphQL -> appTenantId: String (scalar)
-        [JsonProperty("appTenantId")]
-        public System.String? AppTenantId { get; set; }
-
-        //      C# -> System.String? AppName
-        // GraphQL -> appName: String (scalar)
-        [JsonProperty("appName")]
-        public System.String? AppName { get; set; }
-
         //      C# -> System.String? TenantDomainName
         // GraphQL -> tenantDomainName: String (scalar)
         [JsonProperty("tenantDomainName")]
         public System.String? TenantDomainName { get; set; }
-
-        //      C# -> System.Boolean? ShouldReplace
-        // GraphQL -> shouldReplace: Boolean! (scalar)
-        [Required]
-        [JsonRequired]
-        [JsonProperty("shouldReplace")]
-        public System.Boolean? ShouldReplace { get; set; }
 
         //      C# -> AzureCloudType? AzureCloudType
         // GraphQL -> azureCloudType: AzureCloudType! (enum)
@@ -61,6 +54,13 @@ namespace RubrikSecurityCloud.Types
         [JsonRequired]
         [JsonProperty("azureCloudType")]
         public AzureCloudType? AzureCloudType { get; set; }
+
+        //      C# -> System.Boolean? ShouldReplace
+        // GraphQL -> shouldReplace: Boolean! (scalar)
+        [Required]
+        [JsonRequired]
+        [JsonProperty("shouldReplace")]
+        public System.Boolean? ShouldReplace { get; set; }
 
 
         #endregion

@@ -36,6 +36,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("objectType")]
         public HierarchyObjectTypeEnum? ObjectType { get; set; }
 
+        //      C# -> HostOsType? OsType
+        // GraphQL -> osType: HostOsType (enum)
+        [JsonProperty("osType")]
+        public HostOsType? OsType { get; set; }
+
         //      C# -> SlaAssignmentTypeEnum? SlaAssignment
         // GraphQL -> slaAssignment: SlaAssignmentTypeEnum! (enum)
         [JsonProperty("slaAssignment")]
@@ -151,6 +156,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("futureLegalHoldInfo")]
         public FutureLegalHoldInfo? FutureLegalHoldInfo { get; set; }
 
+        //      C# -> List<OracleHost>? Hosts
+        // GraphQL -> hosts: [OracleHost!]! (type)
+        [JsonProperty("hosts")]
+        public List<OracleHost>? Hosts { get; set; }
+
         //      C# -> LatestUserNote? LatestUserNote
         // GraphQL -> latestUserNote: LatestUserNote (type)
         [JsonProperty("latestUserNote")]
@@ -195,6 +205,11 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> snapshotDistribution: SnapshotDistribution! (type)
         [JsonProperty("snapshotDistribution")]
         public SnapshotDistribution? SnapshotDistribution { get; set; }
+
+        //      C# -> HostConnectionStatus? Status
+        // GraphQL -> status: HostConnectionStatus (type)
+        [JsonProperty("status")]
+        public HostConnectionStatus? Status { get; set; }
 
         [JsonProperty("vars")]
         public InlineVars Vars { get; set; }
@@ -247,6 +262,7 @@ namespace RubrikSecurityCloud.Types
         List<Operation>? AuthorizedOperations = null,
         PendingObjectPauseAssignmentStatus? CdmPendingObjectPauseAssignment = null,
         HierarchyObjectTypeEnum? ObjectType = null,
+        HostOsType? OsType = null,
         SlaAssignmentTypeEnum? SlaAssignment = null,
         SlaDomain? ConfiguredSlaDomain = null,
         SlaDomain? EffectiveRetentionSlaDomain = null,
@@ -270,6 +286,7 @@ namespace RubrikSecurityCloud.Types
         OracleFailoverClusterDescendantTypeConnection? DescendantConnection = null,
         PathNode? EffectiveSlaSourceObject = null,
         FutureLegalHoldInfo? FutureLegalHoldInfo = null,
+        List<OracleHost>? Hosts = null,
         LatestUserNote? LatestUserNote = null,
         List<PathNode>? LogicalPath = null,
         ObjectBackupWindowStatus? ObjectBackupWindow = null,
@@ -278,7 +295,8 @@ namespace RubrikSecurityCloud.Types
         List<PathNode>? PhysicalPath = null,
         DataLocation? PrimaryClusterLocation = null,
         SecurityMetadata? SecurityMetadata = null,
-        SnapshotDistribution? SnapshotDistribution = null
+        SnapshotDistribution? SnapshotDistribution = null,
+        HostConnectionStatus? Status = null
     ) 
     {
         if ( AuthorizedOperations != null ) {
@@ -289,6 +307,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( ObjectType != null ) {
             this.ObjectType = ObjectType;
+        }
+        if ( OsType != null ) {
+            this.OsType = OsType;
         }
         if ( SlaAssignment != null ) {
             this.SlaAssignment = SlaAssignment;
@@ -359,6 +380,9 @@ namespace RubrikSecurityCloud.Types
         if ( FutureLegalHoldInfo != null ) {
             this.FutureLegalHoldInfo = FutureLegalHoldInfo;
         }
+        if ( Hosts != null ) {
+            this.Hosts = Hosts;
+        }
         if ( LatestUserNote != null ) {
             this.LatestUserNote = LatestUserNote;
         }
@@ -385,6 +409,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( SnapshotDistribution != null ) {
             this.SnapshotDistribution = SnapshotDistribution;
+        }
+        if ( Status != null ) {
+            this.Status = Status;
         }
         return this;
     }
@@ -425,6 +452,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "objectType\n" ;
             } else {
                 s += ind + "objectType\n" ;
+            }
+        }
+        //      C# -> HostOsType? OsType
+        // GraphQL -> osType: HostOsType (enum)
+        if (this.OsType != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "osType\n" ;
+            } else {
+                s += ind + "osType\n" ;
             }
         }
         //      C# -> SlaAssignmentTypeEnum? SlaAssignment
@@ -675,6 +711,18 @@ namespace RubrikSecurityCloud.Types
                 }
             }
         }
+        //      C# -> List<OracleHost>? Hosts
+        // GraphQL -> hosts: [OracleHost!]! (type)
+        if (this.Hosts != null) {
+            var fspec = this.Hosts.AsFieldSpec(conf.Child("hosts"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "hosts" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
         //      C# -> LatestUserNote? LatestUserNote
         // GraphQL -> latestUserNote: LatestUserNote (type)
         if (this.LatestUserNote != null) {
@@ -783,6 +831,18 @@ namespace RubrikSecurityCloud.Types
                 }
             }
         }
+        //      C# -> HostConnectionStatus? Status
+        // GraphQL -> status: HostConnectionStatus (type)
+        if (this.Status != null) {
+            var fspec = this.Status.AsFieldSpec(conf.Child("status"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "status" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
         return s;
     }
 
@@ -840,6 +900,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.ObjectType != null && ec.Excludes("objectType",true))
         {
             this.ObjectType = null;
+        }
+        //      C# -> HostOsType? OsType
+        // GraphQL -> osType: HostOsType (enum)
+        if (ec.Includes("osType",true))
+        {
+            if(this.OsType == null) {
+
+                this.OsType = new HostOsType();
+
+            } else {
+
+
+            }
+        }
+        else if (this.OsType != null && ec.Excludes("osType",true))
+        {
+            this.OsType = null;
         }
         //      C# -> SlaAssignmentTypeEnum? SlaAssignment
         // GraphQL -> slaAssignment: SlaAssignmentTypeEnum! (enum)
@@ -1276,6 +1353,25 @@ namespace RubrikSecurityCloud.Types
         {
             this.FutureLegalHoldInfo = null;
         }
+        //      C# -> List<OracleHost>? Hosts
+        // GraphQL -> hosts: [OracleHost!]! (type)
+        if (ec.Includes("hosts",false))
+        {
+            if(this.Hosts == null) {
+
+                this.Hosts = new List<OracleHost>();
+                this.Hosts.ApplyExploratoryFieldSpec(ec.NewChild("hosts"));
+
+            } else {
+
+                this.Hosts.ApplyExploratoryFieldSpec(ec.NewChild("hosts"));
+
+            }
+        }
+        else if (this.Hosts != null && ec.Excludes("hosts",false))
+        {
+            this.Hosts = null;
+        }
         //      C# -> LatestUserNote? LatestUserNote
         // GraphQL -> latestUserNote: LatestUserNote (type)
         if (ec.Includes("latestUserNote",false))
@@ -1446,6 +1542,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.SnapshotDistribution != null && ec.Excludes("snapshotDistribution",false))
         {
             this.SnapshotDistribution = null;
+        }
+        //      C# -> HostConnectionStatus? Status
+        // GraphQL -> status: HostConnectionStatus (type)
+        if (ec.Includes("status",false))
+        {
+            if(this.Status == null) {
+
+                this.Status = new HostConnectionStatus();
+                this.Status.ApplyExploratoryFieldSpec(ec.NewChild("status"));
+
+            } else {
+
+                this.Status.ApplyExploratoryFieldSpec(ec.NewChild("status"));
+
+            }
+        }
+        else if (this.Status != null && ec.Excludes("status",false))
+        {
+            this.Status = null;
         }
     }
 

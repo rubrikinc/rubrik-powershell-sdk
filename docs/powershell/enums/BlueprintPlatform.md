@@ -1,6 +1,14 @@
 ### BlueprintPlatform
-- UNKNOWN_PLATFORM
-- AWS
-- VSPHERE
-- NUTANIX
-- AZURE
++
++
+
+- UNKNOWN_PLATFORM - +
++
+- AWS - +
++
+- VSPHERE - +
++
+- NUTANIX - +
++
+- AZURE - +
++

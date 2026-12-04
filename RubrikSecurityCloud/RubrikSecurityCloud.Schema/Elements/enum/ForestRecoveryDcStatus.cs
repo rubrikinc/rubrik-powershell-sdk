@@ -1,0 +1,69 @@
+// ForestRecoveryDcStatus.cs
+//
+// This generated file is part of the Rubrik PowerShell SDK.
+// Manual changes to this file may be lost.
+
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.ComponentModel.DataAnnotations;
+using Newtonsoft.Json;
+using System.Runtime.Serialization;
+
+namespace RubrikSecurityCloud.Types
+{
+    public enum ForestRecoveryDcStatus
+    {
+        [EnumMember(Value = "UNKNOWN")]
+        UNKNOWN,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_CANCELED")]
+        FOREST_RECOVERY_DC_STATUS_CANCELED,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_COMPLETED")]
+        FOREST_RECOVERY_DC_STATUS_COMPLETED,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_FAILED")]
+        FOREST_RECOVERY_DC_STATUS_FAILED,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_IN_PROGRESS")]
+        FOREST_RECOVERY_DC_STATUS_IN_PROGRESS,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_QUEUED")]
+        FOREST_RECOVERY_DC_STATUS_QUEUED,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_QUEUED_AFTER_ALL_DCS_HEALTH_CHECKS")]
+        FOREST_RECOVERY_DC_STATUS_QUEUED_AFTER_ALL_DCS_HEALTH_CHECKS,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_QUEUED_AFTER_ALL_DCS_IN_DSRM_MODE")]
+        FOREST_RECOVERY_DC_STATUS_QUEUED_AFTER_ALL_DCS_IN_DSRM_MODE,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_QUEUED_AFTER_ALL_DCS_RECOVERY")]
+        FOREST_RECOVERY_DC_STATUS_QUEUED_AFTER_ALL_DCS_RECOVERY,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_QUEUED_AFTER_OTHER_DCS_RECOVERY")]
+        FOREST_RECOVERY_DC_STATUS_QUEUED_AFTER_OTHER_DCS_RECOVERY,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_QUEUED_AFTER_ROOT_DCS_HEALTH_CHECKS")]
+        FOREST_RECOVERY_DC_STATUS_QUEUED_AFTER_ROOT_DCS_HEALTH_CHECKS,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_QUEUED_AFTER_ROOT_DC_RECOVERY")]
+        FOREST_RECOVERY_DC_STATUS_QUEUED_AFTER_ROOT_DC_RECOVERY,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_RESOLVE_NOW_TO_RESUME")]
+        FOREST_RECOVERY_DC_STATUS_RESOLVE_NOW_TO_RESUME,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_RETRYING_HEALTH_CHECK")]
+        FOREST_RECOVERY_DC_STATUS_RETRYING_HEALTH_CHECK,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_UNABLE_TO_UPDATE_STATUS")]
+        FOREST_RECOVERY_DC_STATUS_UNABLE_TO_UPDATE_STATUS,
+
+        [EnumMember(Value = "FOREST_RECOVERY_DC_STATUS_WAITING_ON_RSC_TO_START")]
+        FOREST_RECOVERY_DC_STATUS_WAITING_ON_RSC_TO_START
+
+
+    } // enum ForestRecoveryDcStatus
+
+} // namespace RubrikSecurityCloud.Types

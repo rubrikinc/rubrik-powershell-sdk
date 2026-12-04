@@ -1,6 +1,8 @@
 ### VolumeGroupSubObject
 A volume captured in a volume group snapshot.
 
+- volumeId: System.String
+  - ID of the volume.
 - mountPointsOpt: list of System.Strings
   - Mount point for the volume.
 - capacityInBytes: System.Int64
@@ -9,5 +11,3 @@ A volume captured in a volume group snapshot.
   - File system type of the volume.
 - fileSizeInBytes: System.Int64
   - File size of the volume in bytes.
-- volumeId: System.String
-  - ID of the volume.

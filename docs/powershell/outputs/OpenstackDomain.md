@@ -22,6 +22,8 @@ within an environment.
   - True if this object is a replica, its current cluster differs from its
 source (primary) cluster. False if the object resides on its source
 cluster. Null when the source cluster is unknown.
+- proxyVmPolicy: OpenstackProxyVmPolicy
+  - The proxy virtual machine policy assigned directly to this object. Null when it has none of its own.
 - descendantConnection: OpenstackDomainDescendantTypeConnection
   - List of descendants.
 - logicalChildConnection: OpenstackDomainLogicalChildTypeConnection

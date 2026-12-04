@@ -21,7 +21,7 @@ Get the time series of total outgoing bandwidth from the replication clusters.
 - There is a single argument of type ReplicationBandwidthOutgoingInput.
 - Returns InternalReplicationBandwidthOutgoingResponse.
 ### pairs
-List of all replication pair Rubrik clusters.
+Lists replication pairs, each a source Rubrik cluster and the target cluster it replicates to.
 
 - There are 7 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -33,7 +33,7 @@ List of all replication pair Rubrik clusters.
     - filter - ReplicationPairsQueryFilter: Filter for replication pairs query.
 - Returns ReplicationPairConnection.
 ### validsources
-Lists all valid replication source clusters.
+Lists Rubrik clusters that can be chosen as replication sources, local or cross-account.
 
 - There are 7 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -45,7 +45,7 @@ Lists all valid replication source clusters.
     - isCrossAccount - System.Boolean: Specification for Rubrik clusters to be retrieved - local or cross-account.
 - Returns ValidReplicationSourceConnection.
 ### validtargets
-Lists all valid replication target clusters.
+Lists Rubrik clusters that can be chosen as replication targets.
 
 - There are 8 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -54,6 +54,6 @@ Lists all valid replication target clusters.
     - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
     - sortBy - ListValidReplicationTargetsSortByField: Field to sort by for valid replication targets.
     - sortOrder - SortOrder: Sort order.
-    - isCrossAccount - System.Boolean: Deprecated. Use ListValidReplicationTargetFilter instead.
+    - isCrossAccount - System.Boolean: Deprecated; use validReplicationTargetFilter instead.
     - validReplicationTargetFilter - ListValidReplicationTargetFilter: Filter to retrieve valid replication targets.
 - Returns ValidReplicationTargetConnection.

@@ -21,6 +21,12 @@ Specific information for AWS EC2 snapshot created on Polaris.
 + rubrik/aws/ec2/manager/resources_metadata.go#EC2Metadata); the
 + iam_instance_profile_arn value is extracted by the
 + CUSTOM_FIELD_TRANSFORM_EC2_METADATA_TO_IAM_INSTANCE_PROFILE_ARN transform.
+- recoverableVolumes: list of AwsNativeEc2InstanceSnapshotRecoverableVolumes
+  - Volumes captured in this snapshot that can be recovered. The volume native
+ID is the source volume at backup time; it may no longer exist or be
+attached.
+- isVolumeSelectionSupported: System.Boolean
+  - Whether a recovery from this snapshot accepts a volume selection.
 - devicePathToVolumeSnapshotIdMap: DevicePathToVolumeSnapshotIdMap
   - List of key-value pairs that map device path to volume snapshot.
 - snapshotId: System.String

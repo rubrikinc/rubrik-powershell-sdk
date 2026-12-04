@@ -25,7 +25,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// <summary>
     /// Create a new RscQuery object for any of the 28
     /// operations in the 'Report Download' API domain:
-    /// ActiveDirectorySnapshotFromLocation, AnomalyDetailsCsv, AuditLogCsvAsync, CdmTprConfigurationAsync, ExchangeSnapshot, ExchangeSnapshotV2, FilesFromFusionComputeSnapshot, FilesetSnapshot, FilesetSnapshotFromLocation, FromArchiveV2, FusionComputeSnapshotFromLocation, ObjectFilesCsv, ObjectsListCsv, OpenstackSnapshotFromLocation, PureStorageProtectionGroupSnapshotFromLocation, ReportCsvAsync, ReportPdfAsync, ResultsCsv, SalesforceArchivedRecords, SalesforcePermissions, SapHanaSnapshot, SapHanaSnapshotFromLocation, SapHanaSnapshotsForPointInTimeRecovery, SnapshotResultsCsv, ThreatHuntCsv, ThreatHuntV2ResultsCsv, VolumeGroupSnapshotFiles, or VolumeGroupSnapshotFromLocation.
+    /// ActiveDirectorySnapshotFromLocation, AnomalyDetailsCsv, CdmTprConfigurationAsync, ExchangeSnapshot, ExchangeSnapshotV2, File, FilesFromFusionComputeSnapshot, FilesetSnapshot, FilesetSnapshotFromLocation, FromArchiveV2, FusionComputeSnapshotFromLocation, ObjectFilesCsv, ObjectsListCsv, OpenstackSnapshotFromLocation, PureStorageProtectionGroupSnapshotFromLocation, ReportCsvAsync, ReportPdfAsync, ResultsCsv, SalesforceArchivedRecords, SalesforcePermissions, SapHanaSnapshot, SapHanaSnapshotFromLocation, SapHanaSnapshotsForPointInTimeRecovery, SnapshotResultsCsv, ThreatHuntCsv, ThreatHuntV2ResultsCsv, VolumeGroupSnapshotFiles, or VolumeGroupSnapshotFromLocation.
     /// </summary>
     /// <description>
     /// New-RscMutationDownload creates a new
@@ -39,7 +39,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// in the 'Report Download' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: ActiveDirectorySnapshotFromLocation, AnomalyDetailsCsv, AuditLogCsvAsync, CdmTprConfigurationAsync, ExchangeSnapshot, ExchangeSnapshotV2, FilesFromFusionComputeSnapshot, FilesetSnapshot, FilesetSnapshotFromLocation, FromArchiveV2, FusionComputeSnapshotFromLocation, ObjectFilesCsv, ObjectsListCsv, OpenstackSnapshotFromLocation, PureStorageProtectionGroupSnapshotFromLocation, ReportCsvAsync, ReportPdfAsync, ResultsCsv, SalesforceArchivedRecords, SalesforcePermissions, SapHanaSnapshot, SapHanaSnapshotFromLocation, SapHanaSnapshotsForPointInTimeRecovery, SnapshotResultsCsv, ThreatHuntCsv, ThreatHuntV2ResultsCsv, VolumeGroupSnapshotFiles, or VolumeGroupSnapshotFromLocation.
+    /// one of: ActiveDirectorySnapshotFromLocation, AnomalyDetailsCsv, CdmTprConfigurationAsync, ExchangeSnapshot, ExchangeSnapshotV2, File, FilesFromFusionComputeSnapshot, FilesetSnapshot, FilesetSnapshotFromLocation, FromArchiveV2, FusionComputeSnapshotFromLocation, ObjectFilesCsv, ObjectsListCsv, OpenstackSnapshotFromLocation, PureStorageProtectionGroupSnapshotFromLocation, ReportCsvAsync, ReportPdfAsync, ResultsCsv, SalesforceArchivedRecords, SalesforcePermissions, SapHanaSnapshot, SapHanaSnapshotFromLocation, SapHanaSnapshotsForPointInTimeRecovery, SnapshotResultsCsv, ThreatHuntCsv, ThreatHuntV2ResultsCsv, VolumeGroupSnapshotFiles, or VolumeGroupSnapshotFromLocation.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -152,167 +152,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
-    /// Runs the AuditLogCsvAsync operation
-    /// of the 'Report Download' API domain.
-    /// <code>
-    /// PS &gt;
-    ///
-    /// 
-    /// # Create an RscQuery object for:
-    /// # API Domain:    Download
-    /// # API Operation: AuditLogCsvAsync
-    /// 
-    /// $query = New-RscMutationDownload -Operation AuditLogCsvAsync
-    /// 
-    /// # REQUIRED
-    /// $query.Var.input = @{
-    /// 	# REQUIRED
-    /// 	filters = @{
-    /// 		# OPTIONAL
-    /// 		activityObjectType = @(
-    /// 			$someActivityObjectTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivityObjectTypeEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		objectType = @(
-    /// 			$someObjectTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ObjectTypeEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		excludedObjectTypes = @(
-    /// 			$someObjectTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ObjectTypeEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		lastActivityStatus = @(
-    /// 			$someActivityStatusEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivityStatusEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		lastActivityType = @(
-    /// 			$someActivityTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivityTypeEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		slaDomainId = @(
-    /// 			$someString
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		clusterType = @(
-    /// 			$someClusterTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ClusterTypeEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		clusterId = @(
-    /// 			$someString
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		timeRange = @{
-    /// 			# OPTIONAL
-    /// 			absoluteTimeRange = @{
-    /// 				# REQUIRED
-    /// 				start = $someDateTime
-    /// 				# REQUIRED
-    /// 				end = $someDateTime
-    /// 			}
-    /// 			# OPTIONAL
-    /// 			relativeTimeRange = @{
-    /// 				# REQUIRED
-    /// 				unit = $someTimeUnitEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TimeUnitEnum]) for enum values.
-    /// 				# REQUIRED
-    /// 				magnitude = $someInt
-    /// 			}
-    /// 		}
-    /// 		# OPTIONAL
-    /// 		slaTimeRange = $someSlaComplianceTimeRange # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SlaComplianceTimeRange]) for enum values.
-    /// 		# OPTIONAL
-    /// 		orgId = @(
-    /// 			$someString
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		managedId = @(
-    /// 			$someString
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		isAnomaly = $someBoolean
-    /// 		# OPTIONAL
-    /// 		searchTerm = $someString
-    /// 		# OPTIONAL
-    /// 		complianceStatus = @(
-    /// 			$someComplianceStatusEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ComplianceStatusEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		protectionStatus = @(
-    /// 			$someProtectionStatusEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ProtectionStatusEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		failoverStatus = @(
-    /// 			$someFailoverStatusEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FailoverStatusEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		failoverType = $someFailoverTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FailoverTypeEnum]) for enum values.
-    /// 		# OPTIONAL
-    /// 		source = @(
-    /// 			$someString
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		targetSite = @(
-    /// 			$someString
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		userAuditObjectType = @(
-    /// 			$someUserAuditObjectTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UserAuditObjectTypeEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		userAuditType = @(
-    /// 			$someUserAuditTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UserAuditTypeEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		userAuditStatus = @(
-    /// 			$someUserAuditStatusEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UserAuditStatusEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		replicationSource = @(
-    /// 			$someString
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		clusterLocation = @(
-    /// 			$someString
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		taskCategory = @(
-    /// 			$someString
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		taskStatus = @(
-    /// 			$someString
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		taskType = @(
-    /// 			$someString
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		policyId = @(
-    /// 			$someString
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		sonarObjectTypes = @(
-    /// 			$someHierarchyObjectTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchyObjectTypeEnum]) for enum values.
-    /// 		)
-    /// 		# OPTIONAL
-    /// 		shouldApplyWhitelists = $someBoolean
-    /// 		# OPTIONAL
-    /// 		date = $someDateTime
-    /// 	}
-    /// }
-    /// 
-    /// # Execute the query
-    /// 
-    /// $result = $query | Invoke-Rsc
-    /// 
-    /// Write-Host $result.GetType().Name # prints: AsyncDownloadReply
-    /// 
-    /// 
-    /// 
-    /// </code>
-    ///
-    /// </example>
-    ///
-    /// <example>
     /// Runs the CdmTprConfigurationAsync operation
     /// of the 'Report Download' API domain.
     /// <code>
@@ -407,6 +246,147 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: AsyncRequestStatus
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the File operation
+    /// of the 'Report Download' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Download
+    /// # API Operation: File
+    /// 
+    /// $query = New-RscMutationDownload -Operation File
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	fileType = $someFileTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FileTypeEnum]) for enum values.
+    /// 	# REQUIRED
+    /// 	reportId = $someInt64
+    /// 	# OPTIONAL
+    /// 	timezone = $someString
+    /// 	# OPTIONAL
+    /// 	config = @{
+    /// 		# OPTIONAL
+    /// 		ngAlphaConfig = @{
+    /// 			# REQUIRED
+    /// 			name = $someString
+    /// 			# REQUIRED
+    /// 			dataViewType = $someDataViewTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DataViewTypeEnum]) for enum values.
+    /// 			# REQUIRED
+    /// 			columns = @(
+    /// 				$someString
+    /// 			)
+    /// 			# REQUIRED
+    /// 			groupBy = @{
+    /// 				# REQUIRED
+    /// 				groupById = $someString
+    /// 				# REQUIRED
+    /// 				aggregations = @(
+    /// 					$someString
+    /// 				)
+    /// 			}
+    /// 			# REQUIRED
+    /// 			aggregations = @(
+    /// 				$someString
+    /// 			)
+    /// 			# REQUIRED
+    /// 			filters = @(
+    /// 				@{
+    /// 					# REQUIRED
+    /// 					name = $someString
+    /// 					# OPTIONAL
+    /// 					values = @(
+    /// 						$someString
+    /// 					)
+    /// 					# OPTIONAL
+    /// 					operator = $someFilterOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FilterOperator]) for enum values.
+    /// 				}
+    /// 			)
+    /// 			# REQUIRED
+    /// 			sortBy = $someString
+    /// 			# OPTIONAL
+    /// 			sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 		}
+    /// 		# OPTIONAL
+    /// 		ngConfig = @{
+    /// 			# REQUIRED
+    /// 			name = $someString
+    /// 			# REQUIRED
+    /// 			reportViewType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+    /// 			# REQUIRED
+    /// 			charts = @(
+    /// 				$someChartViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartViewType]) for enum values.
+    /// 			)
+    /// 			# OPTIONAL
+    /// 			chartConfigs = @(
+    /// 				@{
+    /// 					# REQUIRED
+    /// 					reportType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+    /// 					# REQUIRED
+    /// 					attributes = @(
+    /// 						$someReportAttribute # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportAttribute]) for enum values.
+    /// 					)
+    /// 					# REQUIRED
+    /// 					measures = @(
+    /// 						$someReportMeasure # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportMeasure]) for enum values.
+    /// 					)
+    /// 					# REQUIRED
+    /// 					chartType = $someChartType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartType]) for enum values.
+    /// 					# OPTIONAL
+    /// 					gridPosition = @{
+    /// 						# REQUIRED
+    /// 						x = $someInt
+    /// 						# REQUIRED
+    /// 						y = $someInt
+    /// 						# REQUIRED
+    /// 						w = $someInt
+    /// 						# REQUIRED
+    /// 						h = $someInt
+    /// 					}
+    /// 					# OPTIONAL
+    /// 					sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 				}
+    /// 			)
+    /// 			# REQUIRED
+    /// 			table = $someTableViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TableViewType]) for enum values.
+    /// 			# REQUIRED
+    /// 			filters = @(
+    /// 				@{
+    /// 					# REQUIRED
+    /// 					name = $someString
+    /// 					# OPTIONAL
+    /// 					values = @(
+    /// 						$someString
+    /// 					)
+    /// 					# OPTIONAL
+    /// 					operator = $someFilterOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FilterOperator]) for enum values.
+    /// 				}
+    /// 			)
+    /// 			# REQUIRED
+    /// 			sortBy = $someString
+    /// 			# OPTIONAL
+    /// 			sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 		}
+    /// 		# REQUIRED
+    /// 		reportVersion = $someReportVersionType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportVersionType]) for enum values.
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AsyncDownloadReply
     /// 
     /// 
     /// 
@@ -1792,10 +1772,10 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             [ValidateSet(
                 "ActiveDirectorySnapshotFromLocation",
                 "AnomalyDetailsCsv",
-                "AuditLogCsvAsync",
                 "CdmTprConfigurationAsync",
                 "ExchangeSnapshot",
                 "ExchangeSnapshotV2",
+                "File",
                 "FilesFromFusionComputeSnapshot",
                 "FilesetSnapshot",
                 "FilesetSnapshotFromLocation",
@@ -1839,9 +1819,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "AnomalyDetailsCsv":
                         this.ProcessRecord_AnomalyDetailsCsv();
                         break;
-                    case "AuditLogCsvAsync":
-                        this.ProcessRecord_AuditLogCsvAsync();
-                        break;
                     case "CdmTprConfigurationAsync":
                         this.ProcessRecord_CdmTprConfigurationAsync();
                         break;
@@ -1850,6 +1827,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "ExchangeSnapshotV2":
                         this.ProcessRecord_ExchangeSnapshotV2();
+                        break;
+                    case "File":
+                        this.ProcessRecord_File();
                         break;
                     case "FilesFromFusionComputeSnapshot":
                         this.ProcessRecord_FilesFromFusionComputeSnapshot();
@@ -1946,15 +1926,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
-        // downloadAuditLogCsvAsync.
-        internal void ProcessRecord_AuditLogCsvAsync()
-        {
-            this._logger.name += " -AuditLogCsvAsync";
-            // Create new graphql operation downloadAuditLogCsvAsync
-            InitMutationDownloadAuditLogCsvAsync();
-        }
-
-        // This parameter set invokes a single graphql operation:
         // downloadCdmTprConfigurationAsync.
         internal void ProcessRecord_CdmTprConfigurationAsync()
         {
@@ -1979,6 +1950,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -ExchangeSnapshotV2";
             // Create new graphql operation downloadExchangeSnapshotV2
             InitMutationDownloadExchangeSnapshotV2();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // downloadFile.
+        internal void ProcessRecord_File()
+        {
+            this._logger.name += " -File";
+            // Create new graphql operation downloadFile
+            InitMutationDownloadFile();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -2240,159 +2220,6 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
-        // downloadAuditLogCsvAsync(input: DownloadAuditLogCsvAsyncInput!): AsyncDownloadReply!
-        internal void InitMutationDownloadAuditLogCsvAsync()
-        {
-            Tuple<string, string>[] argDefs = {
-                Tuple.Create("input", "DownloadAuditLogCsvAsyncInput!"),
-            };
-            Initialize(
-                argDefs,
-                "mutation",
-                "MutationDownloadAuditLogCsvAsync",
-                "($input: DownloadAuditLogCsvAsyncInput!)",
-                "AsyncDownloadReply",
-                Mutation.DownloadAuditLogCsvAsync,
-                Mutation.DownloadAuditLogCsvAsyncFieldSpec,
-                @"# REQUIRED
-$query.Var.input = @{
-	# REQUIRED
-	filters = @{
-		# OPTIONAL
-		activityObjectType = @(
-			$someActivityObjectTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivityObjectTypeEnum]) for enum values.
-		)
-		# OPTIONAL
-		objectType = @(
-			$someObjectTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ObjectTypeEnum]) for enum values.
-		)
-		# OPTIONAL
-		excludedObjectTypes = @(
-			$someObjectTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ObjectTypeEnum]) for enum values.
-		)
-		# OPTIONAL
-		lastActivityStatus = @(
-			$someActivityStatusEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivityStatusEnum]) for enum values.
-		)
-		# OPTIONAL
-		lastActivityType = @(
-			$someActivityTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ActivityTypeEnum]) for enum values.
-		)
-		# OPTIONAL
-		slaDomainId = @(
-			$someString
-		)
-		# OPTIONAL
-		clusterType = @(
-			$someClusterTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ClusterTypeEnum]) for enum values.
-		)
-		# OPTIONAL
-		clusterId = @(
-			$someString
-		)
-		# OPTIONAL
-		timeRange = @{
-			# OPTIONAL
-			absoluteTimeRange = @{
-				# REQUIRED
-				start = $someDateTime
-				# REQUIRED
-				end = $someDateTime
-			}
-			# OPTIONAL
-			relativeTimeRange = @{
-				# REQUIRED
-				unit = $someTimeUnitEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TimeUnitEnum]) for enum values.
-				# REQUIRED
-				magnitude = $someInt
-			}
-		}
-		# OPTIONAL
-		slaTimeRange = $someSlaComplianceTimeRange # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SlaComplianceTimeRange]) for enum values.
-		# OPTIONAL
-		orgId = @(
-			$someString
-		)
-		# OPTIONAL
-		managedId = @(
-			$someString
-		)
-		# OPTIONAL
-		isAnomaly = $someBoolean
-		# OPTIONAL
-		searchTerm = $someString
-		# OPTIONAL
-		complianceStatus = @(
-			$someComplianceStatusEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ComplianceStatusEnum]) for enum values.
-		)
-		# OPTIONAL
-		protectionStatus = @(
-			$someProtectionStatusEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ProtectionStatusEnum]) for enum values.
-		)
-		# OPTIONAL
-		failoverStatus = @(
-			$someFailoverStatusEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FailoverStatusEnum]) for enum values.
-		)
-		# OPTIONAL
-		failoverType = $someFailoverTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FailoverTypeEnum]) for enum values.
-		# OPTIONAL
-		source = @(
-			$someString
-		)
-		# OPTIONAL
-		targetSite = @(
-			$someString
-		)
-		# OPTIONAL
-		userAuditObjectType = @(
-			$someUserAuditObjectTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UserAuditObjectTypeEnum]) for enum values.
-		)
-		# OPTIONAL
-		userAuditType = @(
-			$someUserAuditTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UserAuditTypeEnum]) for enum values.
-		)
-		# OPTIONAL
-		userAuditStatus = @(
-			$someUserAuditStatusEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UserAuditStatusEnum]) for enum values.
-		)
-		# OPTIONAL
-		replicationSource = @(
-			$someString
-		)
-		# OPTIONAL
-		clusterLocation = @(
-			$someString
-		)
-		# OPTIONAL
-		taskCategory = @(
-			$someString
-		)
-		# OPTIONAL
-		taskStatus = @(
-			$someString
-		)
-		# OPTIONAL
-		taskType = @(
-			$someString
-		)
-		# OPTIONAL
-		policyId = @(
-			$someString
-		)
-		# OPTIONAL
-		sonarObjectTypes = @(
-			$someHierarchyObjectTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchyObjectTypeEnum]) for enum values.
-		)
-		# OPTIONAL
-		shouldApplyWhitelists = $someBoolean
-		# OPTIONAL
-		date = $someDateTime
-	}
-}"
-            );
-        }
-
-        // Create new GraphQL Mutation:
         // downloadCdmTprConfigurationAsync: DownloadCdmTprConfigAsyncReply!
         internal void InitMutationDownloadCdmTprConfigurationAsync()
         {
@@ -2465,6 +2292,139 @@ $query.Var.input = @{
 	}
 	# REQUIRED
 	locationId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // downloadFile(input: DownloadReportFileInput!): AsyncDownloadReply!
+        internal void InitMutationDownloadFile()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DownloadReportFileInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDownloadFile",
+                "($input: DownloadReportFileInput!)",
+                "AsyncDownloadReply",
+                Mutation.DownloadFile,
+                Mutation.DownloadFileFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	fileType = $someFileTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FileTypeEnum]) for enum values.
+	# REQUIRED
+	reportId = $someInt64
+	# OPTIONAL
+	timezone = $someString
+	# OPTIONAL
+	config = @{
+		# OPTIONAL
+		ngAlphaConfig = @{
+			# REQUIRED
+			name = $someString
+			# REQUIRED
+			dataViewType = $someDataViewTypeEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.DataViewTypeEnum]) for enum values.
+			# REQUIRED
+			columns = @(
+				$someString
+			)
+			# REQUIRED
+			groupBy = @{
+				# REQUIRED
+				groupById = $someString
+				# REQUIRED
+				aggregations = @(
+					$someString
+				)
+			}
+			# REQUIRED
+			aggregations = @(
+				$someString
+			)
+			# REQUIRED
+			filters = @(
+				@{
+					# REQUIRED
+					name = $someString
+					# OPTIONAL
+					values = @(
+						$someString
+					)
+					# OPTIONAL
+					operator = $someFilterOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FilterOperator]) for enum values.
+				}
+			)
+			# REQUIRED
+			sortBy = $someString
+			# OPTIONAL
+			sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+		}
+		# OPTIONAL
+		ngConfig = @{
+			# REQUIRED
+			name = $someString
+			# REQUIRED
+			reportViewType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+			# REQUIRED
+			charts = @(
+				$someChartViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartViewType]) for enum values.
+			)
+			# OPTIONAL
+			chartConfigs = @(
+				@{
+					# REQUIRED
+					reportType = $somePolarisReportViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PolarisReportViewType]) for enum values.
+					# REQUIRED
+					attributes = @(
+						$someReportAttribute # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportAttribute]) for enum values.
+					)
+					# REQUIRED
+					measures = @(
+						$someReportMeasure # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportMeasure]) for enum values.
+					)
+					# REQUIRED
+					chartType = $someChartType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ChartType]) for enum values.
+					# OPTIONAL
+					gridPosition = @{
+						# REQUIRED
+						x = $someInt
+						# REQUIRED
+						y = $someInt
+						# REQUIRED
+						w = $someInt
+						# REQUIRED
+						h = $someInt
+					}
+					# OPTIONAL
+					sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+				}
+			)
+			# REQUIRED
+			table = $someTableViewType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TableViewType]) for enum values.
+			# REQUIRED
+			filters = @(
+				@{
+					# REQUIRED
+					name = $someString
+					# OPTIONAL
+					values = @(
+						$someString
+					)
+					# OPTIONAL
+					operator = $someFilterOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.FilterOperator]) for enum values.
+				}
+			)
+			# REQUIRED
+			sortBy = $someString
+			# OPTIONAL
+			sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+		}
+		# REQUIRED
+		reportVersion = $someReportVersionType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ReportVersionType]) for enum values.
+	}
 }"
             );
         }

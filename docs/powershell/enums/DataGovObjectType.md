@@ -96,3 +96,10 @@ value and is added for maintaining backward compatability.
 - FUSION_COMPUTE_CLUSTER - Represents the FusionCompute cluster.
 - FUSION_COMPUTE_HOST - Represents the FusionCompute host.
 - FUSION_COMPUTE_ROOT - Represents the FusionCompute root.
+- HPE_VME_VIRTUAL_MACHINE - Represents the HPE Virtual Machine Essentials virtual machine.
+- HPE_VME_MANAGER - Represents the HPE Virtual Machine Essentials manager.
+- HPE_VME_GROUP - Represents the HPE Virtual Machine Essentials group.
+- HPE_VME_CLOUD - Represents the HPE Virtual Machine Essentials cloud.
+- HPE_VME_CLUSTER - Represents the HPE Virtual Machine Essentials cluster.
+- HPE_VME_HOST - Represents the HPE Virtual Machine Essentials host.
+- HPE_VME_ROOT - Represents the HPE Virtual Machine Essentials root.

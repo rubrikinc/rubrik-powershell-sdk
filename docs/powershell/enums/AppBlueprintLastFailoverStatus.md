@@ -1,4 +1,10 @@
 ### AppBlueprintLastFailoverStatus
-- NotExist
-- Failed
-- Succeeded
++
++
+
+- NotExist - +
++
+- Failed - +
++
+- Succeeded - +
++

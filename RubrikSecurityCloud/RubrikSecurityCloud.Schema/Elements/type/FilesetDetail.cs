@@ -75,6 +75,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("filesetUpdate")]
         public FilesetUpdate? FilesetUpdate { get; set; }
 
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        [JsonProperty("slaProtection")]
+        public SlaProtection? SlaProtection { get; set; }
+
         //      C# -> List<FilesetSnapshotSummary>? Snapshots
         // GraphQL -> snapshots: [FilesetSnapshotSummary!]! (type)
         [JsonProperty("snapshots")]
@@ -101,6 +106,7 @@ namespace RubrikSecurityCloud.Types
         System.Int32? SnapshotCount = null,
         FilesetSummary? FilesetSummary = null,
         FilesetUpdate? FilesetUpdate = null,
+        SlaProtection? SlaProtection = null,
         List<FilesetSnapshotSummary>? Snapshots = null
     ) 
     {
@@ -136,6 +142,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( FilesetUpdate != null ) {
             this.FilesetUpdate = FilesetUpdate;
+        }
+        if ( SlaProtection != null ) {
+            this.SlaProtection = SlaProtection;
         }
         if ( Snapshots != null ) {
             this.Snapshots = Snapshots;
@@ -256,6 +265,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "filesetUpdate" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        if (this.SlaProtection != null) {
+            var fspec = this.SlaProtection.AsFieldSpec(conf.Child("slaProtection"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "slaProtection" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -468,6 +489,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.FilesetUpdate != null && ec.Excludes("filesetUpdate",false))
         {
             this.FilesetUpdate = null;
+        }
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        if (ec.Includes("slaProtection",false))
+        {
+            if(this.SlaProtection == null) {
+
+                this.SlaProtection = new SlaProtection();
+                this.SlaProtection.ApplyExploratoryFieldSpec(ec.NewChild("slaProtection"));
+
+            } else {
+
+                this.SlaProtection.ApplyExploratoryFieldSpec(ec.NewChild("slaProtection"));
+
+            }
+        }
+        else if (this.SlaProtection != null && ec.Excludes("slaProtection",false))
+        {
+            this.SlaProtection = null;
         }
         //      C# -> List<FilesetSnapshotSummary>? Snapshots
         // GraphQL -> snapshots: [FilesetSnapshotSummary!]! (type)

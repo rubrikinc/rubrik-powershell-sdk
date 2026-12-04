@@ -24,21 +24,6 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("tenantDomainName")]
         public System.String? TenantDomainName { get; set; }
 
-        //      C# -> System.Boolean? IsEntraIdInitiatedOnboarding
-        // GraphQL -> isEntraIdInitiatedOnboarding: Boolean (scalar)
-        [JsonProperty("isEntraIdInitiatedOnboarding")]
-        public System.Boolean? IsEntraIdInitiatedOnboarding { get; set; }
-
-        //      C# -> System.Boolean? ShouldEnsureDefaultApp
-        // GraphQL -> shouldEnsureDefaultApp: Boolean (scalar)
-        [JsonProperty("shouldEnsureDefaultApp")]
-        public System.Boolean? ShouldEnsureDefaultApp { get; set; }
-
-        //      C# -> System.String? WorkloadId
-        // GraphQL -> workloadId: UUID (scalar)
-        [JsonProperty("workloadId")]
-        public System.String? WorkloadId { get; set; }
-
         //      C# -> AzureCloudType? AzureCloudType
         // GraphQL -> azureCloudType: AzureCloudType (enum)
         [JsonProperty("azureCloudType")]
@@ -49,10 +34,25 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("azureRubrikAppUseCase")]
         public AzureRubrikAppUseCase? AzureRubrikAppUseCase { get; set; }
 
+        //      C# -> System.Boolean? ShouldEnsureDefaultApp
+        // GraphQL -> shouldEnsureDefaultApp: Boolean (scalar)
+        [JsonProperty("shouldEnsureDefaultApp")]
+        public System.Boolean? ShouldEnsureDefaultApp { get; set; }
+
+        //      C# -> System.Boolean? IsEntraIdInitiatedOnboarding
+        // GraphQL -> isEntraIdInitiatedOnboarding: Boolean (scalar)
+        [JsonProperty("isEntraIdInitiatedOnboarding")]
+        public System.Boolean? IsEntraIdInitiatedOnboarding { get; set; }
+
         //      C# -> AzureOauthResource? Resource
         // GraphQL -> resource: AzureOauthResource (enum)
         [JsonProperty("resource")]
         public AzureOauthResource? Resource { get; set; }
+
+        //      C# -> System.String? WorkloadId
+        // GraphQL -> workloadId: UUID (scalar)
+        [JsonProperty("workloadId")]
+        public System.String? WorkloadId { get; set; }
 
 
         #endregion

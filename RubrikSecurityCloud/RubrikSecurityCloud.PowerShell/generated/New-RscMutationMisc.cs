@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 276
+    /// Create a new RscQuery object for any of the 314
     /// operations in the 'Miscellaneous' API domain:
-    /// ActivateDataCategory, ActivateDataType, ActivateDocumentAttribute, AddAdGroupsToHierarchy, AddCloudDirectGenericS3TenantCredentials, AddCloudDirectKerberosCredential, AddCloudDirectSharesToSystem, AddCloudDirectSystem, AddConfiguredGroupToHierarchy, AddCustomIntelFeed, AddIdentityProvider, AddInventoryWorkloads, AddIpWhitelistEntries, AddMysqlInstance, AddRoleAssignments, AddSupportCaseComment, AddVlan, AddVmAppConsistentSpecs, AirGapStatus, AirUpdateMcpGateway, ApproveTprRequest, ArchiveCrawl, AssignCloudDirectCopySchedule, AssignVmName, BackupDevOpsRepository, BatchDeassignRoleFromUserGroups, BatchQuarantineOperations, BatchTriggerExocomputeHealthCheck, BulkCreateFusionComputeVmBackup, BulkCreateNasFilesets, BulkObjectPause, BulkUpdateNasNamespaces, BulkUpdateSupportTunnel, BulkUpdateSystemConfig, CancelDownloadPackage, CancelScheduledUpgrade, CancelTaskchain, CancelTprRequest, ChangeCurrentUserPassword, ChangePassword, CleanupRecoveries, CloseSupportCase, CloudDirectAddSubdirBackup, CloudDirectSetKerberosEnforceConfig, CloudDirectSetWanThrottleSettings, CloudDirectSystemDelete, CloudDirectSystemRescan, CloudDirectValidateSubdir, CompleteGitHubAppInstallation, CompleteGitHubAppRegistration, CompleteUploadSession, ConfirmPartUpload, CreateAutomatedRestoreMysqldbInstance, CreateCloudDirectCopySchedule, CreateCustomAnalyzer, CreateCustomDataType, CreateDistributionListDigestBatch, CreateEventDigestBatch, CreateFusionComputeMount, CreateFusionComputeVmBackup, CreateGuestCredential, CreateLegalHold, CreateOnDemandGlueIcebergTableBackup, CreateOnDemandS3TablesIcebergTableBackup, CreateOnDemandVolumeGroupBackup, CreateRecoveryPlanV2, CreateRecoveryScheduleV2, CreateRecoverySpecs, CreateSsoUsers, CreateSupportCase, CreateVappsInstantRecovery, CreateViolationRemediation, CreateVrm, DeactivateCustomAnalyzer, DeactivateDataType, DeactivateDocumentAttribute, DeleteAdGroupsFromHierarchy, DeleteCephSetting, DeleteCloudDirectCopySchedule, DeleteCloudDirectGenericS3TenantCredential, DeleteCloudDirectKerberosCredential, DeleteDistributionListDigestBatch, DeleteEventDigest, DeleteFusionComputeMount, DeleteFusionComputeVrm, DeleteGuestCredentialById, DeleteIdentityProviderById, DeleteIntelFeed, DeleteIpWhitelistEntries, DeleteMvcProfiles, DeleteMysqlInstance, DeleteMysqldbInstanceLiveMount, DeleteRecoveryPlansV2, DeleteRecoveryScheduleV2, DeleteVolumeGroupMount, DenyTprRequests, DeregisterPrivateContainerRegistry, DisableSupportUserAccess, DisableTprOrg, DissolveLegalHold, EnableAutomaticFmdUpload, EnableDisableAppConsistency, EnableSupportUserAccess, EnableTprOrg, EscalateSupportCaseWithComment, ExcludeVmDisks, ExecuteTprRequests, ExpireSnoozedDirectories, ExportPermissions, ExportPrincipalsSummary, GenerateCdmTotpSecret, GenerateConfigProtectionRestoreForm, GeneratePresignedUrlForDownload, GeneratePresignedUrlForPartUpload, GenerateSupportBundle, GetDownloadUrl, HideRevealNasNamespaces, InitializeUploadSession, InstallIoFilter, InviteSsoGroup, LinuxRbsBulkInstall, ListCidrsForComputeSetting, LockCyberRecovery, LockUsersByAdmin, LogoutFromRubrikSupportPortal, MakePrimary, ManageProtectionForLinkedObjects, MigrateFusionComputeMount, MigrateVmDataStore, ModifyDistributionListDigestBatch, ModifyEventDigestBatch, ModifyIdentityProvider, ModifyIpmi, MountDisk, NotificationForGetLicense, PatchFusionComputeVm, PatchMysqlInstance, PitRestoreMysqlInstance, ProvisionCloudDirectCloudVm, RecoverCloudDirectMultiPaths, RecoverCloudDirectNasShare, RecoverCloudDirectPath, RecoverDevOpsRepository, RefreshDevOpsOrganizations, RefreshDomain, RefreshFusionComputeVrm, RefreshGlobalManagerConnectivityStatus, RefreshMysqlInstance, RegisterProductInterest, RemoveDisk, RemoveInventoryWorkloads, RemoveNodeForReplacement, RemovePrivateEndpointList, RemoveProxyConfig, RemoveUploadRecord, RemoveVlans, ReopenSupportCase, ReseedLogShippingSecondary, ResetAllOrgUsersPasswords, ResetUsersPasswordsWithUserIds, ResizeDisk, ResolveAnomaly, ResolveVolumeGroupsConflict, ResumeRecovery, RetryBackup, RetryDownloadPackageJob, RevokeAllOrgRoles, RunCustomAnalyzer, ScheduleUpgradeBatchJob, SetAnalyzerRisks, SetBundleApprovalStatus, SetCephSettings, SetCloudDirectNamespaceOverride, SetCloudDirectShareExclusions, SetCloudDirectSystemOverride, SetCoordinatorLabels, SetCustomerTags, SetDatastoreFreespaceThresholds, SetIpWhitelistEnabled, SetIpWhitelistSetting, SetIsIdentitySecurityRoleAssignmentComplete, SetMfaSetting, SetObjectBackupWindows, SetPrivateContainerRegistry, SetSelfServeRollingUpgrade, SetTotpConfig, SetUpgradeType, SetUserLevelTotpEnforcement, SetUserSessionManagementConfig, SetWorkloadAlertSetting, SetupCdmTotp, SetupDisk, StartCrawl, StartDownloadPackageBatchJob, StartExportRdsInstanceJob, StartGitHubAppSetup, StartInPlaceDataMasking, StartPeriodicUpgradePrechecksOnDemandJob, StartRecovery, StartRscpPackageDownload, StartRscpUpgrade, StartSalesforceObjectsUnarchive, StartSalesforcePermissionAssessment, StartUpgradeBatchJob, StartVolumeGroupMount, StopJobInstance, StopJobInstanceFromEventSeries, SubmitTprRequest, SupportPortalLogin, SwitchProductToOnboardingMode, TriggerBliMigration, TriggerCloudComputeConnectivityCheck, TriggerExocomputeHealthCheck, UnassignCloudDirectCopySchedule, UninstallGitHubApp, UninstallIoFilter, UnlockUsersByAdmin, UnmountDisk, UpdateAccountOwner, UpdateAdGroup, UpdateAgentDeploymentSetting, UpdateAgentDeploymentSettingInBatch, UpdateAgentDeploymentSettingInBatchNew, UpdateAuthDomainUsersHiddenStatus, UpdateBackupThrottleSetting, UpdateBackupTriggerForWorkloads, UpdateBadDiskLedStatus, UpdateCdmUser, UpdateCloudDirectCopySchedule, UpdateCloudDirectKerberosCredential, UpdateConfiguredGroup, UpdateCustomAnalyzer, UpdateCustomDataType, UpdateCustomIntelFeed, UpdateCustomerAppPermissions, UpdateDistributionListDigest, UpdateDnsServersAndSearchDomains, UpdateDocumentType, UpdateEventDigest, UpdateFeed, UpdateFloatingIps, UpdateFusionComputeMount, UpdateFusionComputeUnmountTime, UpdateFusionComputeVrm, UpdateGuestCredential, UpdateImageClassificationConfig, UpdateInsightState, UpdateIocStatus, UpdateIpWhitelist, UpdateIpWhitelistEntry, UpdateLambdaSettings, UpdateLockoutConfig, UpdateManagedIdentities, UpdateManagedIdentitiesAsync, UpdateNetworkThrottle, UpdatePredefinedDataType, UpdateProxmoxEnvironment, UpdateProxyConfig, UpdatePureStorageProtectionGroup, UpdatePureStorageProtectionGroupVolumeExclusions, UpdateRecoveryPlanV2, UpdateRecoveryScheduleV2, UpdateRoleAssignments, UpdateSupportCase, UpdateSupportUserAccess, UpdateTprConfiguration, UpdateTunnelStatus, UpdateVlan, UpdateVolumeGroup, UpdateWhitelistedAnalyzers, UpgradeIoFilter, UpgradeToRsc, ValidateAndSaveCustomerKmsInfo, VmMakePrimary, WarmSearchCache, or WindowsRbsBulkInstall.
+    /// ActivateDataCategory, ActivateDataType, ActivateDocumentAttribute, AddAdGroupsToHierarchy, AddCloudDirectGenericS3TenantCredentials, AddCloudDirectKerberosCredential, AddCloudDirectSharesToSystem, AddCloudDirectSystem, AddConfiguredGroupToHierarchy, AddCustomIntelFeed, AddEmailDomainAllowlistEntries, AddIdentityProvider, AddInventoryWorkloads, AddIpWhitelistEntries, AddMysqlInstance, AddRoleAssignments, AddSupportCaseComment, AddVlan, AddVmAppConsistentSpecs, AirGapStatus, AirUpdateMcpGateway, ApproveTprRequest, ArchiveCrawl, AssignCloudDirectCopySchedule, AssignObjectsToTag, AssignObjectsToTags, AssignVmName, BackupDevOpsRepository, BatchDeassignRoleFromUserGroups, BatchQuarantineOperations, BatchRefreshDomains, BatchTriggerExocomputeHealthCheck, BulkAddKmipServer, BulkCreateFusionComputeVmBackup, BulkCreateNasFilesets, BulkObjectPause, BulkUpdateNasNamespaces, BulkUpdateSupportTunnel, BulkUpdateSystemConfig, CancelDownloadPackage, CancelScheduledUpgrade, CancelTaskchain, CancelTprRequest, ChangeCurrentUserPassword, ChangePassword, CleanupRecoveries, CloseSupportCase, CloudDirectAddSubdirBackup, CloudDirectSetKerberosEnforceConfig, CloudDirectSetWanThrottleSettings, CloudDirectSystemDelete, CloudDirectSystemRescan, CloudDirectValidateSubdir, CompleteGitHubAppInstallation, CompleteGitHubAppRegistration, CompleteUploadSession, ConfigureLogExport, ConfirmPartUpload, CreateAutomatedRestoreMysqldbInstance, CreateCloudDirectCopySchedule, CreateCustomAnalyzer, CreateCustomDataType, CreateDistributionListDigestBatch, CreateEventDigestBatch, CreateFusionComputeMount, CreateFusionComputeVmBackup, CreateGuestCredential, CreateLegalHold, CreateOnDemandGlueIcebergTableBackup, CreateOnDemandS3TablesIcebergTableBackup, CreateOnDemandVolumeGroupBackup, CreatePasskey, CreateRecoveryPlanV2, CreateRecoveryScheduleV2, CreateRecoverySpecs, CreateRscTag, CreateS3Bucket, CreateSsoUsers, CreateSupportCase, CreateVappsInstantRecovery, CreateViolationRemediation, CreateVrm, DeactivateCustomAnalyzer, DeactivateDataType, DeactivateDocumentAttribute, DeactivateOthersPat, DeactivateOwnPat, DeleteAdGroupsFromHierarchy, DeleteBrandLogo, DeleteCephSetting, DeleteCloudDirectCopySchedule, DeleteCloudDirectGenericS3TenantCredential, DeleteCloudDirectKerberosCredential, DeleteDistributionListDigestBatch, DeleteEventDigest, DeleteFusionComputeMount, DeleteFusionComputeVrm, DeleteGuestCredentialById, DeleteIdentityProviderById, DeleteIntelFeed, DeleteIpWhitelistEntries, DeleteKmipServer, DeleteKmsInstance, DeleteMvcProfiles, DeleteMysqlInstance, DeleteMysqldbInstanceLiveMount, DeletePasskey, DeleteRecoveryPlansV2, DeleteRecoveryScheduleV2, DeleteRscTag, DeleteUserDevice, DeleteVolumeGroupMount, DenyTprRequests, DeregisterPrivateContainerRegistry, DisableEmailDomainAllowlist, DisableSupportUserAccess, DisableTprOrg, DissolveLegalHold, EditPasskey, EditUserDevice, EnableAutomaticFmdUpload, EnableDisableAppConsistency, EnableEmailDomainAllowlist, EnableSupportUserAccess, EnableTprOrg, EscalateSupportCaseWithComment, ExcludeVmDisks, ExecuteTprRequests, ExpireSnoozedDirectories, ExportPermissions, ExportPrincipalsSummary, GenerateCdmTotpSecret, GenerateConfigProtectionRestoreForm, GeneratePresignedUrlForDownload, GeneratePresignedUrlForPartUpload, GenerateSupportBundle, GetDownloadUrl, HideRevealNasNamespaces, InitializeUploadSession, InstallIoFilter, InviteSsoGroup, LinuxRbsBulkInstall, LockCyberRecovery, LockUsersByAdmin, LogoutFromRubrikSupportPortal, MakePrimary, ManageProtectionForLinkedObjects, MigrateFusionComputeMount, MigrateVmDataStore, ModifyDistributionListDigestBatch, ModifyEventDigestBatch, ModifyIdentityProvider, ModifyIpmi, MountDisk, NotificationForGetLicense, PatchFusionComputeVm, PatchMysqlInstance, PitRestoreMysqlInstance, ProvisionCloudDirectCloudVm, ProvisionCloudDirectContainer, RecoverCloudDirectMultiPaths, RecoverCloudDirectNasShare, RecoverCloudDirectPath, RecoverDevOpsRepository, RefreshDevOpsOrganizations, RefreshDomain, RefreshFusionComputeVrm, RefreshGlobalManagerConnectivityStatus, RefreshMysqlInstance, RegisterProductInterest, RemoveDisk, RemoveEmailDomainAllowlistEntries, RemoveInventoryWorkloads, RemoveNodeForReplacement, RemovePrivateEndpointList, RemoveProxyConfig, RemoveUploadRecord, RemoveVlans, ReopenSupportCase, ReseedLogShippingSecondary, ResetAllOrgUsersPasswords, ResetPasskeys, ResetUsersPasswordsWithUserIds, ResizeDisk, ResolveAnomaly, ResolveVolumeGroupsConflict, ResumeRecovery, RetryBackup, RetryDownloadPackageJob, RevokeAllOrgRoles, RunCustomAnalyzer, ScheduleBulkCertRotation, ScheduleUpgradeBatchJob, SetAdForestTransitionAccountSetting, SetAnalyzerRisks, SetBrandLogo, SetBundleApprovalStatus, SetCephSettings, SetCloudDirectNamespaceOverride, SetCloudDirectShareExclusions, SetCloudDirectSystemOverride, SetCoordinatorLabels, SetCustomerTags, SetDatastoreFreespaceThresholds, SetFederatedLoginStatus, SetIpWhitelistEnabled, SetIpWhitelistSetting, SetIsIdentitySecurityRoleAssignmentComplete, SetMfaSetting, SetObjectBackupWindows, SetObjectsTagsAssignment, SetPasskeyConfig, SetPrivateContainerRegistry, SetSelfServeRollingUpgrade, SetTempServiceProvider, SetTotpConfig, SetUpgradeType, SetUserLevelTotpEnforcement, SetUserSessionManagementConfig, SetUserSetting, SetWorkloadAlertSetting, SetupCdmTotp, SetupDisk, StartCrawl, StartDownloadPackageBatchJob, StartExportRdsInstanceJob, StartFetchCdmRbacConfigJob, StartGitHubAppSetup, StartInPlaceDataMasking, StartMigrateCdmRbacConfigJob, StartPeriodicUpgradePrechecksOnDemandJob, StartRecovery, StartRscpPackageDownload, StartRscpUpgrade, StartSalesforceObjectsUnarchive, StartSalesforcePermissionAssessment, StartUpgradeBatchJob, StartVolumeGroupMount, StopJobInstanceFromEventSeries, SubmitTprRequest, SupportPortalLogin, SwitchProductToOnboardingMode, TriggerBliMigration, TriggerCloudComputeConnectivityCheck, TriggerExocomputeHealthCheck, UnassignCloudDirectCopySchedule, UnassignObjectsFromTag, UninstallGitHubApp, UninstallIoFilter, UnlockUsersByAdmin, UnmountDisk, UpdateAccountOwner, UpdateAdGroup, UpdateAgentDeploymentSetting, UpdateAgentDeploymentSettingInBatch, UpdateAgentDeploymentSettingInBatchNew, UpdateAuthDomainUsersHiddenStatus, UpdateBackupThrottleSetting, UpdateBackupTriggerForWorkloads, UpdateBadDiskLedStatus, UpdateCdmUser, UpdateCloudDirectCopySchedule, UpdateCloudDirectKerberosCredential, UpdateConfiguredGroup, UpdateCustomAnalyzer, UpdateCustomDataType, UpdateCustomIntelFeed, UpdateCustomerAppPermissions, UpdateDistributionListDigest, UpdateDnsServersAndSearchDomains, UpdateDocumentType, UpdateEmailDomainAllowlistEntry, UpdateEventDigest, UpdateFeed, UpdateFloatingIps, UpdateFusionComputeMount, UpdateFusionComputeUnmountTime, UpdateFusionComputeVrm, UpdateGuestCredential, UpdateImageClassificationConfig, UpdateInsightState, UpdateIocStatus, UpdateIpWhitelist, UpdateIpWhitelistEntry, UpdateKmipServer, UpdateLambdaSettings, UpdateLockoutConfig, UpdateManagedIdentitiesAsync, UpdateManualKmsMapping, UpdateNetworkThrottle, UpdatePatConfigurations, UpdatePredefinedDataType, UpdateProxmoxEnvironment, UpdateProxyConfig, UpdatePureStorageProtectionGroup, UpdatePureStorageProtectionGroupVolumeExclusions, UpdateReaderLocationMasterKeyWithOwnerLocationKey, UpdateRecoveryPlanV2, UpdateRecoveryScheduleV2, UpdateRoleAssignments, UpdateRscTag, UpdateSupportCase, UpdateSupportUserAccess, UpdateTprConfiguration, UpdateTunnelStatus, UpdateVlan, UpdateVolumeGroup, UpdateWhitelistedAnalyzers, UpgradeIoFilter, UpgradeToRsc, ValidateAndSaveCustomerKmsInfo, VmMakePrimary, WarmSearchCache, or WindowsRbsBulkInstall.
     /// </summary>
     /// <description>
     /// New-RscMutationMisc creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 276 operations
+    /// There are 314 operations
     /// in the 'Miscellaneous' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: ActivateDataCategory, ActivateDataType, ActivateDocumentAttribute, AddAdGroupsToHierarchy, AddCloudDirectGenericS3TenantCredentials, AddCloudDirectKerberosCredential, AddCloudDirectSharesToSystem, AddCloudDirectSystem, AddConfiguredGroupToHierarchy, AddCustomIntelFeed, AddIdentityProvider, AddInventoryWorkloads, AddIpWhitelistEntries, AddMysqlInstance, AddRoleAssignments, AddSupportCaseComment, AddVlan, AddVmAppConsistentSpecs, AirGapStatus, AirUpdateMcpGateway, ApproveTprRequest, ArchiveCrawl, AssignCloudDirectCopySchedule, AssignVmName, BackupDevOpsRepository, BatchDeassignRoleFromUserGroups, BatchQuarantineOperations, BatchTriggerExocomputeHealthCheck, BulkCreateFusionComputeVmBackup, BulkCreateNasFilesets, BulkObjectPause, BulkUpdateNasNamespaces, BulkUpdateSupportTunnel, BulkUpdateSystemConfig, CancelDownloadPackage, CancelScheduledUpgrade, CancelTaskchain, CancelTprRequest, ChangeCurrentUserPassword, ChangePassword, CleanupRecoveries, CloseSupportCase, CloudDirectAddSubdirBackup, CloudDirectSetKerberosEnforceConfig, CloudDirectSetWanThrottleSettings, CloudDirectSystemDelete, CloudDirectSystemRescan, CloudDirectValidateSubdir, CompleteGitHubAppInstallation, CompleteGitHubAppRegistration, CompleteUploadSession, ConfirmPartUpload, CreateAutomatedRestoreMysqldbInstance, CreateCloudDirectCopySchedule, CreateCustomAnalyzer, CreateCustomDataType, CreateDistributionListDigestBatch, CreateEventDigestBatch, CreateFusionComputeMount, CreateFusionComputeVmBackup, CreateGuestCredential, CreateLegalHold, CreateOnDemandGlueIcebergTableBackup, CreateOnDemandS3TablesIcebergTableBackup, CreateOnDemandVolumeGroupBackup, CreateRecoveryPlanV2, CreateRecoveryScheduleV2, CreateRecoverySpecs, CreateSsoUsers, CreateSupportCase, CreateVappsInstantRecovery, CreateViolationRemediation, CreateVrm, DeactivateCustomAnalyzer, DeactivateDataType, DeactivateDocumentAttribute, DeleteAdGroupsFromHierarchy, DeleteCephSetting, DeleteCloudDirectCopySchedule, DeleteCloudDirectGenericS3TenantCredential, DeleteCloudDirectKerberosCredential, DeleteDistributionListDigestBatch, DeleteEventDigest, DeleteFusionComputeMount, DeleteFusionComputeVrm, DeleteGuestCredentialById, DeleteIdentityProviderById, DeleteIntelFeed, DeleteIpWhitelistEntries, DeleteMvcProfiles, DeleteMysqlInstance, DeleteMysqldbInstanceLiveMount, DeleteRecoveryPlansV2, DeleteRecoveryScheduleV2, DeleteVolumeGroupMount, DenyTprRequests, DeregisterPrivateContainerRegistry, DisableSupportUserAccess, DisableTprOrg, DissolveLegalHold, EnableAutomaticFmdUpload, EnableDisableAppConsistency, EnableSupportUserAccess, EnableTprOrg, EscalateSupportCaseWithComment, ExcludeVmDisks, ExecuteTprRequests, ExpireSnoozedDirectories, ExportPermissions, ExportPrincipalsSummary, GenerateCdmTotpSecret, GenerateConfigProtectionRestoreForm, GeneratePresignedUrlForDownload, GeneratePresignedUrlForPartUpload, GenerateSupportBundle, GetDownloadUrl, HideRevealNasNamespaces, InitializeUploadSession, InstallIoFilter, InviteSsoGroup, LinuxRbsBulkInstall, ListCidrsForComputeSetting, LockCyberRecovery, LockUsersByAdmin, LogoutFromRubrikSupportPortal, MakePrimary, ManageProtectionForLinkedObjects, MigrateFusionComputeMount, MigrateVmDataStore, ModifyDistributionListDigestBatch, ModifyEventDigestBatch, ModifyIdentityProvider, ModifyIpmi, MountDisk, NotificationForGetLicense, PatchFusionComputeVm, PatchMysqlInstance, PitRestoreMysqlInstance, ProvisionCloudDirectCloudVm, RecoverCloudDirectMultiPaths, RecoverCloudDirectNasShare, RecoverCloudDirectPath, RecoverDevOpsRepository, RefreshDevOpsOrganizations, RefreshDomain, RefreshFusionComputeVrm, RefreshGlobalManagerConnectivityStatus, RefreshMysqlInstance, RegisterProductInterest, RemoveDisk, RemoveInventoryWorkloads, RemoveNodeForReplacement, RemovePrivateEndpointList, RemoveProxyConfig, RemoveUploadRecord, RemoveVlans, ReopenSupportCase, ReseedLogShippingSecondary, ResetAllOrgUsersPasswords, ResetUsersPasswordsWithUserIds, ResizeDisk, ResolveAnomaly, ResolveVolumeGroupsConflict, ResumeRecovery, RetryBackup, RetryDownloadPackageJob, RevokeAllOrgRoles, RunCustomAnalyzer, ScheduleUpgradeBatchJob, SetAnalyzerRisks, SetBundleApprovalStatus, SetCephSettings, SetCloudDirectNamespaceOverride, SetCloudDirectShareExclusions, SetCloudDirectSystemOverride, SetCoordinatorLabels, SetCustomerTags, SetDatastoreFreespaceThresholds, SetIpWhitelistEnabled, SetIpWhitelistSetting, SetIsIdentitySecurityRoleAssignmentComplete, SetMfaSetting, SetObjectBackupWindows, SetPrivateContainerRegistry, SetSelfServeRollingUpgrade, SetTotpConfig, SetUpgradeType, SetUserLevelTotpEnforcement, SetUserSessionManagementConfig, SetWorkloadAlertSetting, SetupCdmTotp, SetupDisk, StartCrawl, StartDownloadPackageBatchJob, StartExportRdsInstanceJob, StartGitHubAppSetup, StartInPlaceDataMasking, StartPeriodicUpgradePrechecksOnDemandJob, StartRecovery, StartRscpPackageDownload, StartRscpUpgrade, StartSalesforceObjectsUnarchive, StartSalesforcePermissionAssessment, StartUpgradeBatchJob, StartVolumeGroupMount, StopJobInstance, StopJobInstanceFromEventSeries, SubmitTprRequest, SupportPortalLogin, SwitchProductToOnboardingMode, TriggerBliMigration, TriggerCloudComputeConnectivityCheck, TriggerExocomputeHealthCheck, UnassignCloudDirectCopySchedule, UninstallGitHubApp, UninstallIoFilter, UnlockUsersByAdmin, UnmountDisk, UpdateAccountOwner, UpdateAdGroup, UpdateAgentDeploymentSetting, UpdateAgentDeploymentSettingInBatch, UpdateAgentDeploymentSettingInBatchNew, UpdateAuthDomainUsersHiddenStatus, UpdateBackupThrottleSetting, UpdateBackupTriggerForWorkloads, UpdateBadDiskLedStatus, UpdateCdmUser, UpdateCloudDirectCopySchedule, UpdateCloudDirectKerberosCredential, UpdateConfiguredGroup, UpdateCustomAnalyzer, UpdateCustomDataType, UpdateCustomIntelFeed, UpdateCustomerAppPermissions, UpdateDistributionListDigest, UpdateDnsServersAndSearchDomains, UpdateDocumentType, UpdateEventDigest, UpdateFeed, UpdateFloatingIps, UpdateFusionComputeMount, UpdateFusionComputeUnmountTime, UpdateFusionComputeVrm, UpdateGuestCredential, UpdateImageClassificationConfig, UpdateInsightState, UpdateIocStatus, UpdateIpWhitelist, UpdateIpWhitelistEntry, UpdateLambdaSettings, UpdateLockoutConfig, UpdateManagedIdentities, UpdateManagedIdentitiesAsync, UpdateNetworkThrottle, UpdatePredefinedDataType, UpdateProxmoxEnvironment, UpdateProxyConfig, UpdatePureStorageProtectionGroup, UpdatePureStorageProtectionGroupVolumeExclusions, UpdateRecoveryPlanV2, UpdateRecoveryScheduleV2, UpdateRoleAssignments, UpdateSupportCase, UpdateSupportUserAccess, UpdateTprConfiguration, UpdateTunnelStatus, UpdateVlan, UpdateVolumeGroup, UpdateWhitelistedAnalyzers, UpgradeIoFilter, UpgradeToRsc, ValidateAndSaveCustomerKmsInfo, VmMakePrimary, WarmSearchCache, or WindowsRbsBulkInstall.
+    /// one of: ActivateDataCategory, ActivateDataType, ActivateDocumentAttribute, AddAdGroupsToHierarchy, AddCloudDirectGenericS3TenantCredentials, AddCloudDirectKerberosCredential, AddCloudDirectSharesToSystem, AddCloudDirectSystem, AddConfiguredGroupToHierarchy, AddCustomIntelFeed, AddEmailDomainAllowlistEntries, AddIdentityProvider, AddInventoryWorkloads, AddIpWhitelistEntries, AddMysqlInstance, AddRoleAssignments, AddSupportCaseComment, AddVlan, AddVmAppConsistentSpecs, AirGapStatus, AirUpdateMcpGateway, ApproveTprRequest, ArchiveCrawl, AssignCloudDirectCopySchedule, AssignObjectsToTag, AssignObjectsToTags, AssignVmName, BackupDevOpsRepository, BatchDeassignRoleFromUserGroups, BatchQuarantineOperations, BatchRefreshDomains, BatchTriggerExocomputeHealthCheck, BulkAddKmipServer, BulkCreateFusionComputeVmBackup, BulkCreateNasFilesets, BulkObjectPause, BulkUpdateNasNamespaces, BulkUpdateSupportTunnel, BulkUpdateSystemConfig, CancelDownloadPackage, CancelScheduledUpgrade, CancelTaskchain, CancelTprRequest, ChangeCurrentUserPassword, ChangePassword, CleanupRecoveries, CloseSupportCase, CloudDirectAddSubdirBackup, CloudDirectSetKerberosEnforceConfig, CloudDirectSetWanThrottleSettings, CloudDirectSystemDelete, CloudDirectSystemRescan, CloudDirectValidateSubdir, CompleteGitHubAppInstallation, CompleteGitHubAppRegistration, CompleteUploadSession, ConfigureLogExport, ConfirmPartUpload, CreateAutomatedRestoreMysqldbInstance, CreateCloudDirectCopySchedule, CreateCustomAnalyzer, CreateCustomDataType, CreateDistributionListDigestBatch, CreateEventDigestBatch, CreateFusionComputeMount, CreateFusionComputeVmBackup, CreateGuestCredential, CreateLegalHold, CreateOnDemandGlueIcebergTableBackup, CreateOnDemandS3TablesIcebergTableBackup, CreateOnDemandVolumeGroupBackup, CreatePasskey, CreateRecoveryPlanV2, CreateRecoveryScheduleV2, CreateRecoverySpecs, CreateRscTag, CreateS3Bucket, CreateSsoUsers, CreateSupportCase, CreateVappsInstantRecovery, CreateViolationRemediation, CreateVrm, DeactivateCustomAnalyzer, DeactivateDataType, DeactivateDocumentAttribute, DeactivateOthersPat, DeactivateOwnPat, DeleteAdGroupsFromHierarchy, DeleteBrandLogo, DeleteCephSetting, DeleteCloudDirectCopySchedule, DeleteCloudDirectGenericS3TenantCredential, DeleteCloudDirectKerberosCredential, DeleteDistributionListDigestBatch, DeleteEventDigest, DeleteFusionComputeMount, DeleteFusionComputeVrm, DeleteGuestCredentialById, DeleteIdentityProviderById, DeleteIntelFeed, DeleteIpWhitelistEntries, DeleteKmipServer, DeleteKmsInstance, DeleteMvcProfiles, DeleteMysqlInstance, DeleteMysqldbInstanceLiveMount, DeletePasskey, DeleteRecoveryPlansV2, DeleteRecoveryScheduleV2, DeleteRscTag, DeleteUserDevice, DeleteVolumeGroupMount, DenyTprRequests, DeregisterPrivateContainerRegistry, DisableEmailDomainAllowlist, DisableSupportUserAccess, DisableTprOrg, DissolveLegalHold, EditPasskey, EditUserDevice, EnableAutomaticFmdUpload, EnableDisableAppConsistency, EnableEmailDomainAllowlist, EnableSupportUserAccess, EnableTprOrg, EscalateSupportCaseWithComment, ExcludeVmDisks, ExecuteTprRequests, ExpireSnoozedDirectories, ExportPermissions, ExportPrincipalsSummary, GenerateCdmTotpSecret, GenerateConfigProtectionRestoreForm, GeneratePresignedUrlForDownload, GeneratePresignedUrlForPartUpload, GenerateSupportBundle, GetDownloadUrl, HideRevealNasNamespaces, InitializeUploadSession, InstallIoFilter, InviteSsoGroup, LinuxRbsBulkInstall, LockCyberRecovery, LockUsersByAdmin, LogoutFromRubrikSupportPortal, MakePrimary, ManageProtectionForLinkedObjects, MigrateFusionComputeMount, MigrateVmDataStore, ModifyDistributionListDigestBatch, ModifyEventDigestBatch, ModifyIdentityProvider, ModifyIpmi, MountDisk, NotificationForGetLicense, PatchFusionComputeVm, PatchMysqlInstance, PitRestoreMysqlInstance, ProvisionCloudDirectCloudVm, ProvisionCloudDirectContainer, RecoverCloudDirectMultiPaths, RecoverCloudDirectNasShare, RecoverCloudDirectPath, RecoverDevOpsRepository, RefreshDevOpsOrganizations, RefreshDomain, RefreshFusionComputeVrm, RefreshGlobalManagerConnectivityStatus, RefreshMysqlInstance, RegisterProductInterest, RemoveDisk, RemoveEmailDomainAllowlistEntries, RemoveInventoryWorkloads, RemoveNodeForReplacement, RemovePrivateEndpointList, RemoveProxyConfig, RemoveUploadRecord, RemoveVlans, ReopenSupportCase, ReseedLogShippingSecondary, ResetAllOrgUsersPasswords, ResetPasskeys, ResetUsersPasswordsWithUserIds, ResizeDisk, ResolveAnomaly, ResolveVolumeGroupsConflict, ResumeRecovery, RetryBackup, RetryDownloadPackageJob, RevokeAllOrgRoles, RunCustomAnalyzer, ScheduleBulkCertRotation, ScheduleUpgradeBatchJob, SetAdForestTransitionAccountSetting, SetAnalyzerRisks, SetBrandLogo, SetBundleApprovalStatus, SetCephSettings, SetCloudDirectNamespaceOverride, SetCloudDirectShareExclusions, SetCloudDirectSystemOverride, SetCoordinatorLabels, SetCustomerTags, SetDatastoreFreespaceThresholds, SetFederatedLoginStatus, SetIpWhitelistEnabled, SetIpWhitelistSetting, SetIsIdentitySecurityRoleAssignmentComplete, SetMfaSetting, SetObjectBackupWindows, SetObjectsTagsAssignment, SetPasskeyConfig, SetPrivateContainerRegistry, SetSelfServeRollingUpgrade, SetTempServiceProvider, SetTotpConfig, SetUpgradeType, SetUserLevelTotpEnforcement, SetUserSessionManagementConfig, SetUserSetting, SetWorkloadAlertSetting, SetupCdmTotp, SetupDisk, StartCrawl, StartDownloadPackageBatchJob, StartExportRdsInstanceJob, StartFetchCdmRbacConfigJob, StartGitHubAppSetup, StartInPlaceDataMasking, StartMigrateCdmRbacConfigJob, StartPeriodicUpgradePrechecksOnDemandJob, StartRecovery, StartRscpPackageDownload, StartRscpUpgrade, StartSalesforceObjectsUnarchive, StartSalesforcePermissionAssessment, StartUpgradeBatchJob, StartVolumeGroupMount, StopJobInstanceFromEventSeries, SubmitTprRequest, SupportPortalLogin, SwitchProductToOnboardingMode, TriggerBliMigration, TriggerCloudComputeConnectivityCheck, TriggerExocomputeHealthCheck, UnassignCloudDirectCopySchedule, UnassignObjectsFromTag, UninstallGitHubApp, UninstallIoFilter, UnlockUsersByAdmin, UnmountDisk, UpdateAccountOwner, UpdateAdGroup, UpdateAgentDeploymentSetting, UpdateAgentDeploymentSettingInBatch, UpdateAgentDeploymentSettingInBatchNew, UpdateAuthDomainUsersHiddenStatus, UpdateBackupThrottleSetting, UpdateBackupTriggerForWorkloads, UpdateBadDiskLedStatus, UpdateCdmUser, UpdateCloudDirectCopySchedule, UpdateCloudDirectKerberosCredential, UpdateConfiguredGroup, UpdateCustomAnalyzer, UpdateCustomDataType, UpdateCustomIntelFeed, UpdateCustomerAppPermissions, UpdateDistributionListDigest, UpdateDnsServersAndSearchDomains, UpdateDocumentType, UpdateEmailDomainAllowlistEntry, UpdateEventDigest, UpdateFeed, UpdateFloatingIps, UpdateFusionComputeMount, UpdateFusionComputeUnmountTime, UpdateFusionComputeVrm, UpdateGuestCredential, UpdateImageClassificationConfig, UpdateInsightState, UpdateIocStatus, UpdateIpWhitelist, UpdateIpWhitelistEntry, UpdateKmipServer, UpdateLambdaSettings, UpdateLockoutConfig, UpdateManagedIdentitiesAsync, UpdateManualKmsMapping, UpdateNetworkThrottle, UpdatePatConfigurations, UpdatePredefinedDataType, UpdateProxmoxEnvironment, UpdateProxyConfig, UpdatePureStorageProtectionGroup, UpdatePureStorageProtectionGroupVolumeExclusions, UpdateReaderLocationMasterKeyWithOwnerLocationKey, UpdateRecoveryPlanV2, UpdateRecoveryScheduleV2, UpdateRoleAssignments, UpdateRscTag, UpdateSupportCase, UpdateSupportUserAccess, UpdateTprConfiguration, UpdateTunnelStatus, UpdateVlan, UpdateVolumeGroup, UpdateWhitelistedAnalyzers, UpgradeIoFilter, UpgradeToRsc, ValidateAndSaveCustomerKmsInfo, VmMakePrimary, WarmSearchCache, or WindowsRbsBulkInstall.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -529,6 +529,41 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: AddCustomIntelFeedReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the AddEmailDomainAllowlistEntries operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: AddEmailDomainAllowlistEntries
+    /// 
+    /// $query = New-RscMutationMisc -Operation AddEmailDomainAllowlistEntries
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	entryType = $someEmailDomainAllowlistEntryType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.EmailDomainAllowlistEntryType]) for enum values.
+    /// 	# REQUIRED
+    /// 	entryValues = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -1135,6 +1170,78 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the AssignObjectsToTag operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: AssignObjectsToTag
+    /// 
+    /// $query = New-RscMutationMisc -Operation AssignObjectsToTag
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	tagId = $someString
+    /// 	# REQUIRED
+    /// 	objectIds = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the AssignObjectsToTags operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: AssignObjectsToTags
+    /// 
+    /// $query = New-RscMutationMisc -Operation AssignObjectsToTags
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	tagIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# REQUIRED
+    /// 	objectIds = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the AssignVmName operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -1311,6 +1418,36 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the BatchRefreshDomains operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: BatchRefreshDomains
+    /// 
+    /// $query = New-RscMutationMisc -Operation BatchRefreshDomains
+    /// 
+    /// # REQUIRED
+    /// $query.Var.domainFids = @(
+    /// 	$someString
+    /// )
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: BatchAsyncRequestStatus
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the BatchTriggerExocomputeHealthCheck operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -1367,6 +1504,56 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: BatchTriggerExocomputeHealthCheckReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the BulkAddKmipServer operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: BulkAddKmipServer
+    /// 
+    /// $query = New-RscMutationMisc -Operation BulkAddKmipServer
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	serverAddress = $someString
+    /// 	# REQUIRED
+    /// 	port = $someInt
+    /// 	# REQUIRED
+    /// 	polarisCertId = $someInt
+    /// 	# REQUIRED
+    /// 	clusterIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	polarisCertFid = $someString
+    /// 	# OPTIONAL
+    /// 	entities = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			entityId = $someString
+    /// 			# REQUIRED
+    /// 			entityType = $someKmipProtectedEntityType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KmipProtectedEntityType]) for enum values.
+    /// 		}
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: BulkAddKmipServerReply
     /// 
     /// 
     /// 
@@ -2270,6 +2457,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the ConfigureLogExport operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: ConfigureLogExport
+    /// 
+    /// $query = New-RscMutationMisc -Operation ConfigureLogExport
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	id = $someString
+    /// 	# REQUIRED
+    /// 	shouldEnableLogExport = $someBoolean
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AsyncRequestStatus
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the ConfirmPartUpload operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -3125,6 +3345,55 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: AsyncRequestStatus
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CreatePasskey operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: CreatePasskey
+    /// 
+    /// $query = New-RscMutationMisc -Operation CreatePasskey
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	credentialId = $someString
+    /// 	# REQUIRED
+    /// 	publicKey = $someString
+    /// 	# OPTIONAL
+    /// 	additionalConfig = $someString
+    /// 	# REQUIRED
+    /// 	clientData = $someString
+    /// 	# REQUIRED
+    /// 	authData = $someString
+    /// 	# REQUIRED
+    /// 	keyType = $someKeyTypeEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KeyTypeEnumType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	os = $someString
+    /// 	# OPTIONAL
+    /// 	browser = $someString
+    /// 	# REQUIRED
+    /// 	passkeyName = $someString
+    /// 	# OPTIONAL
+    /// 	isPasswordless = $someBoolean
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CreatePasskeyReply
     /// 
     /// 
     /// 
@@ -4343,6 +4612,111 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the CreateRscTag operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: CreateRscTag
+    /// 
+    /// $query = New-RscMutationMisc -Operation CreateRscTag
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	name = $someString
+    /// 	# OPTIONAL
+    /// 	description = $someString
+    /// 	# REQUIRED
+    /// 	tagRules = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			logicalOperatorType = $someLogicalOperatorType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.LogicalOperatorType]) for enum values.
+    /// 			# REQUIRED
+    /// 			predicates = @(
+    /// 				@{
+    /// 					# REQUIRED
+    /// 					predicateType = $somePredicateType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PredicateType]) for enum values.
+    /// 					# REQUIRED
+    /// 					predicateValue = $someString
+    /// 					# OPTIONAL
+    /// 					nativeTagSource = $someNativeTagSource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.NativeTagSource]) for enum values.
+    /// 				}
+    /// 			)
+    /// 		}
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	key = $someString
+    /// 	# OPTIONAL
+    /// 	value = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CreateRscTagReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CreateS3Bucket operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: CreateS3Bucket
+    /// 
+    /// $query = New-RscMutationMisc -Operation CreateS3Bucket
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	awsNativeAccountId = $someString
+    /// 	# REQUIRED
+    /// 	bucketName = $someString
+    /// 	# REQUIRED
+    /// 	bucketOwnershipControl = $someBucketOwnershipControls # Call [Enum]::GetValues([RubrikSecurityCloud.Types.BucketOwnershipControls]) for enum values.
+    /// 	# REQUIRED
+    /// 	region = $someString
+    /// 	# REQUIRED
+    /// 	regionEnum = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
+    /// 	# REQUIRED
+    /// 	tags = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			tagKey = $someString
+    /// 			# REQUIRED
+    /// 			tagValue = $someString
+    /// 		}
+    /// 	)
+    /// 	# REQUIRED
+    /// 	versioningEnabled = $someBoolean
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CreateS3BucketReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the CreateSsoUsers operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -4781,6 +5155,70 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the DeactivateOthersPat operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: DeactivateOthersPat
+    /// 
+    /// $query = New-RscMutationMisc -Operation DeactivateOthersPat
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	patIds = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the DeactivateOwnPat operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: DeactivateOwnPat
+    /// 
+    /// $query = New-RscMutationMisc -Operation DeactivateOwnPat
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	patId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the DeleteAdGroupsFromHierarchy operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -4808,6 +5246,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: RequestStatus
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the DeleteBrandLogo operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: DeleteBrandLogo
+    /// 
+    /// $query = New-RscMutationMisc -Operation DeleteBrandLogo
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -5213,6 +5678,81 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the DeleteKmipServer operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: DeleteKmipServer
+    /// 
+    /// $query = New-RscMutationMisc -Operation DeleteKmipServer
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	serverAddress = $someString
+    /// 	# REQUIRED
+    /// 	clusterIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	entities = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			entityId = $someString
+    /// 			# REQUIRED
+    /// 			entityType = $someKmipProtectedEntityType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KmipProtectedEntityType]) for enum values.
+    /// 		}
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: DeleteKmipServerReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the DeleteKmsInstance operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: DeleteKmsInstance
+    /// 
+    /// $query = New-RscMutationMisc -Operation DeleteKmsInstance
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	kmsKeyVaultId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the DeleteMvcProfiles operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -5312,6 +5852,37 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the DeletePasskey operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: DeletePasskey
+    /// 
+    /// $query = New-RscMutationMisc -Operation DeletePasskey
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	credentialId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: DeletePasskeyReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the DeleteRecoveryPlansV2 operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -5361,6 +5932,68 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $query.Var.input = @{
     /// 	# REQUIRED
     /// 	recoveryPlanId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the DeleteRscTag operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: DeleteRscTag
+    /// 
+    /// $query = New-RscMutationMisc -Operation DeleteRscTag
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	id = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the DeleteUserDevice operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: DeleteUserDevice
+    /// 
+    /// $query = New-RscMutationMisc -Operation DeleteUserDevice
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	deviceId = $someString
     /// }
     /// 
     /// # Execute the query
@@ -5459,6 +6092,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 	# REQUIRED
     /// 	exocomputeAccountId = $someString
     /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the DisableEmailDomainAllowlist operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: DisableEmailDomainAllowlist
+    /// 
+    /// $query = New-RscMutationMisc -Operation DisableEmailDomainAllowlist
+    /// 
+    /// # No variables for this query.
     /// 
     /// # Execute the query
     /// 
@@ -5572,6 +6232,72 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the EditPasskey operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: EditPasskey
+    /// 
+    /// $query = New-RscMutationMisc -Operation EditPasskey
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	credentialId = $someString
+    /// 	# REQUIRED
+    /// 	passkeyNewName = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: EditPasskeyReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the EditUserDevice operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: EditUserDevice
+    /// 
+    /// $query = New-RscMutationMisc -Operation EditUserDevice
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	deviceId = $someString
+    /// 	# REQUIRED
+    /// 	deviceNewName = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the EnableAutomaticFmdUpload operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -5634,6 +6360,33 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: EnableDisableAppConsistencyReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the EnableEmailDomainAllowlist operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: EnableEmailDomainAllowlist
+    /// 
+    /// $query = New-RscMutationMisc -Operation EnableEmailDomainAllowlist
+    /// 
+    /// # No variables for this query.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -6346,39 +7099,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: LinuxRbsBulkInstallReply
-    /// 
-    /// 
-    /// 
-    /// </code>
-    ///
-    /// </example>
-    ///
-    /// <example>
-    /// Runs the ListCidrsForComputeSetting operation
-    /// of the 'Miscellaneous' API domain.
-    /// <code>
-    /// PS &gt;
-    ///
-    /// 
-    /// # Create an RscQuery object for:
-    /// # API Domain:    Misc
-    /// # API Operation: ListCidrsForComputeSetting
-    /// 
-    /// $query = New-RscMutationMisc -Operation ListCidrsForComputeSetting
-    /// 
-    /// # REQUIRED
-    /// $query.Var.input = @{
-    /// 	# OPTIONAL
-    /// 	clusterIds = @(
-    /// 		$someString
-    /// 	)
-    /// }
-    /// 
-    /// # Execute the query
-    /// 
-    /// $result = $query | Invoke-Rsc
-    /// 
-    /// Write-Host $result.GetType().Name # prints: ListCidrsForComputeSettingReply
     /// 
     /// 
     /// 
@@ -7282,6 +8002,37 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the ProvisionCloudDirectContainer operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: ProvisionCloudDirectContainer
+    /// 
+    /// $query = New-RscMutationMisc -Operation ProvisionCloudDirectContainer
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	clusterUuid = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ProvisionCloudDirectContainerReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the RecoverCloudDirectMultiPaths operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -7688,6 +8439,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the RemoveEmailDomainAllowlistEntries operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: RemoveEmailDomainAllowlistEntries
+    /// 
+    /// $query = New-RscMutationMisc -Operation RemoveEmailDomainAllowlistEntries
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	entryIds = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the RemoveInventoryWorkloads operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -8004,6 +8788,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the ResetPasskeys operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: ResetPasskeys
+    /// 
+    /// $query = New-RscMutationMisc -Operation ResetPasskeys
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	userIds = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ResetPasskeysReply
     /// 
     /// 
     /// 
@@ -8332,6 +9149,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the ScheduleBulkCertRotation operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: ScheduleBulkCertRotation
+    /// 
+    /// $query = New-RscMutationMisc -Operation ScheduleBulkCertRotation
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	certificateFids = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the ScheduleUpgradeBatchJob operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -8372,6 +9222,34 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the SetAdForestTransitionAccountSetting operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: SetAdForestTransitionAccountSetting
+    /// 
+    /// $query = New-RscMutationMisc -Operation SetAdForestTransitionAccountSetting
+    /// 
+    /// # REQUIRED
+    /// $query.Var.astValue = $someBoolean
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the SetAnalyzerRisks operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -8402,6 +9280,45 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: SetAnalyzerRisksReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the SetBrandLogo operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: SetBrandLogo
+    /// 
+    /// $query = New-RscMutationMisc -Operation SetBrandLogo
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	imageBase64 = $someString
+    /// 	# OPTIONAL
+    /// 	fileName = $someString
+    /// 	# OPTIONAL
+    /// 	fileSizeBytes = $someInt
+    /// 	# OPTIONAL
+    /// 	isUrlEnabled = $someBoolean
+    /// 	# OPTIONAL
+    /// 	url = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: SetBrandLogoReply
     /// 
     /// 
     /// 
@@ -8789,6 +9706,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the SetFederatedLoginStatus operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: SetFederatedLoginStatus
+    /// 
+    /// $query = New-RscMutationMisc -Operation SetFederatedLoginStatus
+    /// 
+    /// # REQUIRED
+    /// $query.Var.federatedLoginStatusArg = @{
+    /// 	# REQUIRED
+    /// 	enabled = $someBoolean
+    /// 	# OPTIONAL
+    /// 	inventoryCardEnabled = $someBoolean
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.Boolean
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the SetIpWhitelistEnabled operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -8991,6 +9941,87 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the SetObjectsTagsAssignment operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: SetObjectsTagsAssignment
+    /// 
+    /// $query = New-RscMutationMisc -Operation SetObjectsTagsAssignment
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	objectIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# REQUIRED
+    /// 	tagIds = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the SetPasskeyConfig operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: SetPasskeyConfig
+    /// 
+    /// $query = New-RscMutationMisc -Operation SetPasskeyConfig
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	passkeyConfig = @{
+    /// 		# REQUIRED
+    /// 		passkeysAllowed = $someBoolean
+    /// 		# REQUIRED
+    /// 		roamingPasskeyAllowed = $someBoolean
+    /// 		# REQUIRED
+    /// 		platformPasskeyAllowed = $someBoolean
+    /// 		# REQUIRED
+    /// 		maxPasskeysAllowed = $someInt
+    /// 		# OPTIONAL
+    /// 		passwordlessLoginAllowed = $someBoolean
+    /// 	}
+    /// 	# REQUIRED
+    /// 	deletePasskeys = $someBoolean
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: SetPasskeyConfigReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the SetPrivateContainerRegistry operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -9066,6 +10097,43 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: SetSelfServeRollingUpgradeReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the SetTempServiceProvider operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: SetTempServiceProvider
+    /// 
+    /// $query = New-RscMutationMisc -Operation SetTempServiceProvider
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	signingCertificateFid = $someString
+    /// 	# OPTIONAL
+    /// 	encryptionCertificateFid = $someString
+    /// 	# OPTIONAL
+    /// 	useDefaultSigningCert = $someBoolean
+    /// 	# OPTIONAL
+    /// 	useDefaultEncryptionCert = $someBoolean
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -9210,6 +10278,41 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: SetUserSessionManagementConfigReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the SetUserSetting operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: SetUserSetting
+    /// 
+    /// $query = New-RscMutationMisc -Operation SetUserSetting
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.userSetting = @{
+    /// 	# OPTIONAL
+    /// 	setting = $someString
+    /// 	# OPTIONAL
+    /// 	value = $someString
+    /// }
+    /// # REQUIRED
+    /// $query.Var.isOrgSpecificSetting = $someBoolean
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: UserSetting
     /// 
     /// 
     /// 
@@ -9589,6 +10692,37 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the StartFetchCdmRbacConfigJob operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: StartFetchCdmRbacConfigJob
+    /// 
+    /// $query = New-RscMutationMisc -Operation StartFetchCdmRbacConfigJob
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	clusterId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the StartGitHubAppSetup operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -9688,6 +10822,37 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: StartInPlaceDataMaskingReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the StartMigrateCdmRbacConfigJob operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: StartMigrateCdmRbacConfigJob
+    /// 
+    /// $query = New-RscMutationMisc -Operation StartMigrateCdmRbacConfigJob
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	clusterId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -10608,39 +11773,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
-    /// Runs the StopJobInstance operation
-    /// of the 'Miscellaneous' API domain.
-    /// <code>
-    /// PS &gt;
-    ///
-    /// 
-    /// # Create an RscQuery object for:
-    /// # API Domain:    Misc
-    /// # API Operation: StopJobInstance
-    /// 
-    /// $query = New-RscMutationMisc -Operation StopJobInstance
-    /// 
-    /// # REQUIRED
-    /// $query.Var.input = @{
-    /// 	# OPTIONAL
-    /// 	jobInstanceId = $someString
-    /// 	# OPTIONAL
-    /// 	eventSeriesId = $someString
-    /// }
-    /// 
-    /// # Execute the query
-    /// 
-    /// $result = $query | Invoke-Rsc
-    /// 
-    /// Write-Host $result.GetType().Name # prints: StopJobInstanceReply
-    /// 
-    /// 
-    /// 
-    /// </code>
-    ///
-    /// </example>
-    ///
-    /// <example>
     /// Runs the StopJobInstanceFromEventSeries operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -10937,6 +12069,41 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: UnassignCloudDirectCopyScheduleReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the UnassignObjectsFromTag operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: UnassignObjectsFromTag
+    /// 
+    /// $query = New-RscMutationMisc -Operation UnassignObjectsFromTag
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	tagId = $someString
+    /// 	# REQUIRED
+    /// 	objectIds = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -12089,6 +13256,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the UpdateEmailDomainAllowlistEntry operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: UpdateEmailDomainAllowlistEntry
+    /// 
+    /// $query = New-RscMutationMisc -Operation UpdateEmailDomainAllowlistEntry
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	entryId = $someString
+    /// 	# REQUIRED
+    /// 	entryValue = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the UpdateEventDigest operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -12609,6 +13809,56 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the UpdateKmipServer operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: UpdateKmipServer
+    /// 
+    /// $query = New-RscMutationMisc -Operation UpdateKmipServer
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	serverAddress = $someString
+    /// 	# REQUIRED
+    /// 	port = $someInt
+    /// 	# REQUIRED
+    /// 	polarisCertId = $someInt
+    /// 	# REQUIRED
+    /// 	clusterIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	polarisCertFid = $someString
+    /// 	# OPTIONAL
+    /// 	entities = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			entityId = $someString
+    /// 			# REQUIRED
+    /// 			entityType = $someKmipProtectedEntityType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KmipProtectedEntityType]) for enum values.
+    /// 		}
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: UpdateKmipServerReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the UpdateLambdaSettings operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -12697,48 +13947,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
-    /// Runs the UpdateManagedIdentities operation
-    /// of the 'Miscellaneous' API domain.
-    /// <code>
-    /// PS &gt;
-    ///
-    /// 
-    /// # Create an RscQuery object for:
-    /// # API Domain:    Misc
-    /// # API Operation: UpdateManagedIdentities
-    /// 
-    /// $query = New-RscMutationMisc -Operation UpdateManagedIdentities
-    /// 
-    /// # REQUIRED
-    /// $query.Var.input = @{
-    /// 	# REQUIRED
-    /// 	cloudAccountId = $someString
-    /// 	# REQUIRED
-    /// 	clusterUuid = $someString
-    /// 	# OPTIONAL
-    /// 	managedIdentity = @{
-    /// 		# OPTIONAL
-    /// 		name = $someString
-    /// 		# OPTIONAL
-    /// 		clientId = $someString
-    /// 		# OPTIONAL
-    /// 		resourceGroup = $someString
-    /// 	}
-    /// }
-    /// 
-    /// # Execute the query
-    /// 
-    /// $result = $query | Invoke-Rsc
-    /// 
-    /// Write-Host $result.GetType().Name # prints: UpdateManagedIdentitiesReply
-    /// 
-    /// 
-    /// 
-    /// </code>
-    ///
-    /// </example>
-    ///
-    /// <example>
     /// Runs the UpdateManagedIdentitiesAsync operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -12773,6 +13981,44 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: CcProvisionJobReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the UpdateManualKmsMapping operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: UpdateManualKmsMapping
+    /// 
+    /// $query = New-RscMutationMisc -Operation UpdateManualKmsMapping
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	accounts = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			applicationCloudAccountId = $someString
+    /// 			# OPTIONAL
+    /// 			gatewayKmsKeyArn = $someString
+    /// 		}
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: UpdateManualKmsMappingReply
     /// 
     /// 
     /// 
@@ -12832,6 +14078,41 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: UpdateNetworkThrottleReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the UpdatePatConfigurations operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: UpdatePatConfigurations
+    /// 
+    /// $query = New-RscMutationMisc -Operation UpdatePatConfigurations
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	concurrentSessionLimit = $someInt
+    /// 	# REQUIRED
+    /// 	inactivityTimeoutDays = $someInt
+    /// 	# REQUIRED
+    /// 	maxSessionTtl = $someInt
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -13030,6 +14311,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: UpdatePureStorageProtectionGroupVolumeExclusionsReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the UpdateReaderLocationMasterKeyWithOwnerLocationKey operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: UpdateReaderLocationMasterKeyWithOwnerLocationKey
+    /// 
+    /// $query = New-RscMutationMisc -Operation UpdateReaderLocationMasterKeyWithOwnerLocationKey
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	locationId = $someString
+    /// 	# REQUIRED
+    /// 	ownerLocationId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -13723,6 +15037,45 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the UpdateRscTag operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: UpdateRscTag
+    /// 
+    /// $query = New-RscMutationMisc -Operation UpdateRscTag
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	id = $someString
+    /// 	# OPTIONAL
+    /// 	name = $someString
+    /// 	# OPTIONAL
+    /// 	description = $someString
+    /// 	# OPTIONAL
+    /// 	key = $someString
+    /// 	# OPTIONAL
+    /// 	value = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the UpdateSupportCase operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -14268,6 +15621,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "AddCloudDirectSystem",
                 "AddConfiguredGroupToHierarchy",
                 "AddCustomIntelFeed",
+                "AddEmailDomainAllowlistEntries",
                 "AddIdentityProvider",
                 "AddInventoryWorkloads",
                 "AddIpWhitelistEntries",
@@ -14281,11 +15635,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "ApproveTprRequest",
                 "ArchiveCrawl",
                 "AssignCloudDirectCopySchedule",
+                "AssignObjectsToTag",
+                "AssignObjectsToTags",
                 "AssignVmName",
                 "BackupDevOpsRepository",
                 "BatchDeassignRoleFromUserGroups",
                 "BatchQuarantineOperations",
+                "BatchRefreshDomains",
                 "BatchTriggerExocomputeHealthCheck",
+                "BulkAddKmipServer",
                 "BulkCreateFusionComputeVmBackup",
                 "BulkCreateNasFilesets",
                 "BulkObjectPause",
@@ -14309,6 +15667,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "CompleteGitHubAppInstallation",
                 "CompleteGitHubAppRegistration",
                 "CompleteUploadSession",
+                "ConfigureLogExport",
                 "ConfirmPartUpload",
                 "CreateAutomatedRestoreMysqldbInstance",
                 "CreateCloudDirectCopySchedule",
@@ -14323,9 +15682,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "CreateOnDemandGlueIcebergTableBackup",
                 "CreateOnDemandS3TablesIcebergTableBackup",
                 "CreateOnDemandVolumeGroupBackup",
+                "CreatePasskey",
                 "CreateRecoveryPlanV2",
                 "CreateRecoveryScheduleV2",
                 "CreateRecoverySpecs",
+                "CreateRscTag",
+                "CreateS3Bucket",
                 "CreateSsoUsers",
                 "CreateSupportCase",
                 "CreateVappsInstantRecovery",
@@ -14334,7 +15696,10 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "DeactivateCustomAnalyzer",
                 "DeactivateDataType",
                 "DeactivateDocumentAttribute",
+                "DeactivateOthersPat",
+                "DeactivateOwnPat",
                 "DeleteAdGroupsFromHierarchy",
+                "DeleteBrandLogo",
                 "DeleteCephSetting",
                 "DeleteCloudDirectCopySchedule",
                 "DeleteCloudDirectGenericS3TenantCredential",
@@ -14347,19 +15712,28 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "DeleteIdentityProviderById",
                 "DeleteIntelFeed",
                 "DeleteIpWhitelistEntries",
+                "DeleteKmipServer",
+                "DeleteKmsInstance",
                 "DeleteMvcProfiles",
                 "DeleteMysqlInstance",
                 "DeleteMysqldbInstanceLiveMount",
+                "DeletePasskey",
                 "DeleteRecoveryPlansV2",
                 "DeleteRecoveryScheduleV2",
+                "DeleteRscTag",
+                "DeleteUserDevice",
                 "DeleteVolumeGroupMount",
                 "DenyTprRequests",
                 "DeregisterPrivateContainerRegistry",
+                "DisableEmailDomainAllowlist",
                 "DisableSupportUserAccess",
                 "DisableTprOrg",
                 "DissolveLegalHold",
+                "EditPasskey",
+                "EditUserDevice",
                 "EnableAutomaticFmdUpload",
                 "EnableDisableAppConsistency",
+                "EnableEmailDomainAllowlist",
                 "EnableSupportUserAccess",
                 "EnableTprOrg",
                 "EscalateSupportCaseWithComment",
@@ -14379,7 +15753,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "InstallIoFilter",
                 "InviteSsoGroup",
                 "LinuxRbsBulkInstall",
-                "ListCidrsForComputeSetting",
                 "LockCyberRecovery",
                 "LockUsersByAdmin",
                 "LogoutFromRubrikSupportPortal",
@@ -14397,6 +15770,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "PatchMysqlInstance",
                 "PitRestoreMysqlInstance",
                 "ProvisionCloudDirectCloudVm",
+                "ProvisionCloudDirectContainer",
                 "RecoverCloudDirectMultiPaths",
                 "RecoverCloudDirectNasShare",
                 "RecoverCloudDirectPath",
@@ -14408,6 +15782,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "RefreshMysqlInstance",
                 "RegisterProductInterest",
                 "RemoveDisk",
+                "RemoveEmailDomainAllowlistEntries",
                 "RemoveInventoryWorkloads",
                 "RemoveNodeForReplacement",
                 "RemovePrivateEndpointList",
@@ -14417,6 +15792,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "ReopenSupportCase",
                 "ReseedLogShippingSecondary",
                 "ResetAllOrgUsersPasswords",
+                "ResetPasskeys",
                 "ResetUsersPasswordsWithUserIds",
                 "ResizeDisk",
                 "ResolveAnomaly",
@@ -14426,8 +15802,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "RetryDownloadPackageJob",
                 "RevokeAllOrgRoles",
                 "RunCustomAnalyzer",
+                "ScheduleBulkCertRotation",
                 "ScheduleUpgradeBatchJob",
+                "SetAdForestTransitionAccountSetting",
                 "SetAnalyzerRisks",
+                "SetBrandLogo",
                 "SetBundleApprovalStatus",
                 "SetCephSettings",
                 "SetCloudDirectNamespaceOverride",
@@ -14436,25 +15815,32 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "SetCoordinatorLabels",
                 "SetCustomerTags",
                 "SetDatastoreFreespaceThresholds",
+                "SetFederatedLoginStatus",
                 "SetIpWhitelistEnabled",
                 "SetIpWhitelistSetting",
                 "SetIsIdentitySecurityRoleAssignmentComplete",
                 "SetMfaSetting",
                 "SetObjectBackupWindows",
+                "SetObjectsTagsAssignment",
+                "SetPasskeyConfig",
                 "SetPrivateContainerRegistry",
                 "SetSelfServeRollingUpgrade",
+                "SetTempServiceProvider",
                 "SetTotpConfig",
                 "SetUpgradeType",
                 "SetUserLevelTotpEnforcement",
                 "SetUserSessionManagementConfig",
+                "SetUserSetting",
                 "SetWorkloadAlertSetting",
                 "SetupCdmTotp",
                 "SetupDisk",
                 "StartCrawl",
                 "StartDownloadPackageBatchJob",
                 "StartExportRdsInstanceJob",
+                "StartFetchCdmRbacConfigJob",
                 "StartGitHubAppSetup",
                 "StartInPlaceDataMasking",
+                "StartMigrateCdmRbacConfigJob",
                 "StartPeriodicUpgradePrechecksOnDemandJob",
                 "StartRecovery",
                 "StartRscpPackageDownload",
@@ -14463,7 +15849,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "StartSalesforcePermissionAssessment",
                 "StartUpgradeBatchJob",
                 "StartVolumeGroupMount",
-                "StopJobInstance",
                 "StopJobInstanceFromEventSeries",
                 "SubmitTprRequest",
                 "SupportPortalLogin",
@@ -14472,6 +15857,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "TriggerCloudComputeConnectivityCheck",
                 "TriggerExocomputeHealthCheck",
                 "UnassignCloudDirectCopySchedule",
+                "UnassignObjectsFromTag",
                 "UninstallGitHubApp",
                 "UninstallIoFilter",
                 "UnlockUsersByAdmin",
@@ -14496,6 +15882,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "UpdateDistributionListDigest",
                 "UpdateDnsServersAndSearchDomains",
                 "UpdateDocumentType",
+                "UpdateEmailDomainAllowlistEntry",
                 "UpdateEventDigest",
                 "UpdateFeed",
                 "UpdateFloatingIps",
@@ -14508,19 +15895,23 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "UpdateIocStatus",
                 "UpdateIpWhitelist",
                 "UpdateIpWhitelistEntry",
+                "UpdateKmipServer",
                 "UpdateLambdaSettings",
                 "UpdateLockoutConfig",
-                "UpdateManagedIdentities",
                 "UpdateManagedIdentitiesAsync",
+                "UpdateManualKmsMapping",
                 "UpdateNetworkThrottle",
+                "UpdatePatConfigurations",
                 "UpdatePredefinedDataType",
                 "UpdateProxmoxEnvironment",
                 "UpdateProxyConfig",
                 "UpdatePureStorageProtectionGroup",
                 "UpdatePureStorageProtectionGroupVolumeExclusions",
+                "UpdateReaderLocationMasterKeyWithOwnerLocationKey",
                 "UpdateRecoveryPlanV2",
                 "UpdateRecoveryScheduleV2",
                 "UpdateRoleAssignments",
+                "UpdateRscTag",
                 "UpdateSupportCase",
                 "UpdateSupportUserAccess",
                 "UpdateTprConfiguration",
@@ -14579,6 +15970,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "AddCustomIntelFeed":
                         this.ProcessRecord_AddCustomIntelFeed();
                         break;
+                    case "AddEmailDomainAllowlistEntries":
+                        this.ProcessRecord_AddEmailDomainAllowlistEntries();
+                        break;
                     case "AddIdentityProvider":
                         this.ProcessRecord_AddIdentityProvider();
                         break;
@@ -14618,6 +16012,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "AssignCloudDirectCopySchedule":
                         this.ProcessRecord_AssignCloudDirectCopySchedule();
                         break;
+                    case "AssignObjectsToTag":
+                        this.ProcessRecord_AssignObjectsToTag();
+                        break;
+                    case "AssignObjectsToTags":
+                        this.ProcessRecord_AssignObjectsToTags();
+                        break;
                     case "AssignVmName":
                         this.ProcessRecord_AssignVmName();
                         break;
@@ -14630,8 +16030,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "BatchQuarantineOperations":
                         this.ProcessRecord_BatchQuarantineOperations();
                         break;
+                    case "BatchRefreshDomains":
+                        this.ProcessRecord_BatchRefreshDomains();
+                        break;
                     case "BatchTriggerExocomputeHealthCheck":
                         this.ProcessRecord_BatchTriggerExocomputeHealthCheck();
+                        break;
+                    case "BulkAddKmipServer":
+                        this.ProcessRecord_BulkAddKmipServer();
                         break;
                     case "BulkCreateFusionComputeVmBackup":
                         this.ProcessRecord_BulkCreateFusionComputeVmBackup();
@@ -14702,6 +16108,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "CompleteUploadSession":
                         this.ProcessRecord_CompleteUploadSession();
                         break;
+                    case "ConfigureLogExport":
+                        this.ProcessRecord_ConfigureLogExport();
+                        break;
                     case "ConfirmPartUpload":
                         this.ProcessRecord_ConfirmPartUpload();
                         break;
@@ -14744,6 +16153,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "CreateOnDemandVolumeGroupBackup":
                         this.ProcessRecord_CreateOnDemandVolumeGroupBackup();
                         break;
+                    case "CreatePasskey":
+                        this.ProcessRecord_CreatePasskey();
+                        break;
                     case "CreateRecoveryPlanV2":
                         this.ProcessRecord_CreateRecoveryPlanV2();
                         break;
@@ -14752,6 +16164,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "CreateRecoverySpecs":
                         this.ProcessRecord_CreateRecoverySpecs();
+                        break;
+                    case "CreateRscTag":
+                        this.ProcessRecord_CreateRscTag();
+                        break;
+                    case "CreateS3Bucket":
+                        this.ProcessRecord_CreateS3Bucket();
                         break;
                     case "CreateSsoUsers":
                         this.ProcessRecord_CreateSsoUsers();
@@ -14777,8 +16195,17 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "DeactivateDocumentAttribute":
                         this.ProcessRecord_DeactivateDocumentAttribute();
                         break;
+                    case "DeactivateOthersPat":
+                        this.ProcessRecord_DeactivateOthersPat();
+                        break;
+                    case "DeactivateOwnPat":
+                        this.ProcessRecord_DeactivateOwnPat();
+                        break;
                     case "DeleteAdGroupsFromHierarchy":
                         this.ProcessRecord_DeleteAdGroupsFromHierarchy();
+                        break;
+                    case "DeleteBrandLogo":
+                        this.ProcessRecord_DeleteBrandLogo();
                         break;
                     case "DeleteCephSetting":
                         this.ProcessRecord_DeleteCephSetting();
@@ -14816,6 +16243,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "DeleteIpWhitelistEntries":
                         this.ProcessRecord_DeleteIpWhitelistEntries();
                         break;
+                    case "DeleteKmipServer":
+                        this.ProcessRecord_DeleteKmipServer();
+                        break;
+                    case "DeleteKmsInstance":
+                        this.ProcessRecord_DeleteKmsInstance();
+                        break;
                     case "DeleteMvcProfiles":
                         this.ProcessRecord_DeleteMvcProfiles();
                         break;
@@ -14825,11 +16258,20 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "DeleteMysqldbInstanceLiveMount":
                         this.ProcessRecord_DeleteMysqldbInstanceLiveMount();
                         break;
+                    case "DeletePasskey":
+                        this.ProcessRecord_DeletePasskey();
+                        break;
                     case "DeleteRecoveryPlansV2":
                         this.ProcessRecord_DeleteRecoveryPlansV2();
                         break;
                     case "DeleteRecoveryScheduleV2":
                         this.ProcessRecord_DeleteRecoveryScheduleV2();
+                        break;
+                    case "DeleteRscTag":
+                        this.ProcessRecord_DeleteRscTag();
+                        break;
+                    case "DeleteUserDevice":
+                        this.ProcessRecord_DeleteUserDevice();
                         break;
                     case "DeleteVolumeGroupMount":
                         this.ProcessRecord_DeleteVolumeGroupMount();
@@ -14840,6 +16282,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "DeregisterPrivateContainerRegistry":
                         this.ProcessRecord_DeregisterPrivateContainerRegistry();
                         break;
+                    case "DisableEmailDomainAllowlist":
+                        this.ProcessRecord_DisableEmailDomainAllowlist();
+                        break;
                     case "DisableSupportUserAccess":
                         this.ProcessRecord_DisableSupportUserAccess();
                         break;
@@ -14849,11 +16294,20 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "DissolveLegalHold":
                         this.ProcessRecord_DissolveLegalHold();
                         break;
+                    case "EditPasskey":
+                        this.ProcessRecord_EditPasskey();
+                        break;
+                    case "EditUserDevice":
+                        this.ProcessRecord_EditUserDevice();
+                        break;
                     case "EnableAutomaticFmdUpload":
                         this.ProcessRecord_EnableAutomaticFmdUpload();
                         break;
                     case "EnableDisableAppConsistency":
                         this.ProcessRecord_EnableDisableAppConsistency();
+                        break;
+                    case "EnableEmailDomainAllowlist":
+                        this.ProcessRecord_EnableEmailDomainAllowlist();
                         break;
                     case "EnableSupportUserAccess":
                         this.ProcessRecord_EnableSupportUserAccess();
@@ -14912,9 +16366,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "LinuxRbsBulkInstall":
                         this.ProcessRecord_LinuxRbsBulkInstall();
                         break;
-                    case "ListCidrsForComputeSetting":
-                        this.ProcessRecord_ListCidrsForComputeSetting();
-                        break;
                     case "LockCyberRecovery":
                         this.ProcessRecord_LockCyberRecovery();
                         break;
@@ -14966,6 +16417,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "ProvisionCloudDirectCloudVm":
                         this.ProcessRecord_ProvisionCloudDirectCloudVm();
                         break;
+                    case "ProvisionCloudDirectContainer":
+                        this.ProcessRecord_ProvisionCloudDirectContainer();
+                        break;
                     case "RecoverCloudDirectMultiPaths":
                         this.ProcessRecord_RecoverCloudDirectMultiPaths();
                         break;
@@ -14999,6 +16453,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "RemoveDisk":
                         this.ProcessRecord_RemoveDisk();
                         break;
+                    case "RemoveEmailDomainAllowlistEntries":
+                        this.ProcessRecord_RemoveEmailDomainAllowlistEntries();
+                        break;
                     case "RemoveInventoryWorkloads":
                         this.ProcessRecord_RemoveInventoryWorkloads();
                         break;
@@ -15025,6 +16482,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "ResetAllOrgUsersPasswords":
                         this.ProcessRecord_ResetAllOrgUsersPasswords();
+                        break;
+                    case "ResetPasskeys":
+                        this.ProcessRecord_ResetPasskeys();
                         break;
                     case "ResetUsersPasswordsWithUserIds":
                         this.ProcessRecord_ResetUsersPasswordsWithUserIds();
@@ -15053,11 +16513,20 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "RunCustomAnalyzer":
                         this.ProcessRecord_RunCustomAnalyzer();
                         break;
+                    case "ScheduleBulkCertRotation":
+                        this.ProcessRecord_ScheduleBulkCertRotation();
+                        break;
                     case "ScheduleUpgradeBatchJob":
                         this.ProcessRecord_ScheduleUpgradeBatchJob();
                         break;
+                    case "SetAdForestTransitionAccountSetting":
+                        this.ProcessRecord_SetAdForestTransitionAccountSetting();
+                        break;
                     case "SetAnalyzerRisks":
                         this.ProcessRecord_SetAnalyzerRisks();
+                        break;
+                    case "SetBrandLogo":
+                        this.ProcessRecord_SetBrandLogo();
                         break;
                     case "SetBundleApprovalStatus":
                         this.ProcessRecord_SetBundleApprovalStatus();
@@ -15083,6 +16552,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "SetDatastoreFreespaceThresholds":
                         this.ProcessRecord_SetDatastoreFreespaceThresholds();
                         break;
+                    case "SetFederatedLoginStatus":
+                        this.ProcessRecord_SetFederatedLoginStatus();
+                        break;
                     case "SetIpWhitelistEnabled":
                         this.ProcessRecord_SetIpWhitelistEnabled();
                         break;
@@ -15098,11 +16570,20 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "SetObjectBackupWindows":
                         this.ProcessRecord_SetObjectBackupWindows();
                         break;
+                    case "SetObjectsTagsAssignment":
+                        this.ProcessRecord_SetObjectsTagsAssignment();
+                        break;
+                    case "SetPasskeyConfig":
+                        this.ProcessRecord_SetPasskeyConfig();
+                        break;
                     case "SetPrivateContainerRegistry":
                         this.ProcessRecord_SetPrivateContainerRegistry();
                         break;
                     case "SetSelfServeRollingUpgrade":
                         this.ProcessRecord_SetSelfServeRollingUpgrade();
+                        break;
+                    case "SetTempServiceProvider":
+                        this.ProcessRecord_SetTempServiceProvider();
                         break;
                     case "SetTotpConfig":
                         this.ProcessRecord_SetTotpConfig();
@@ -15115,6 +16596,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "SetUserSessionManagementConfig":
                         this.ProcessRecord_SetUserSessionManagementConfig();
+                        break;
+                    case "SetUserSetting":
+                        this.ProcessRecord_SetUserSetting();
                         break;
                     case "SetWorkloadAlertSetting":
                         this.ProcessRecord_SetWorkloadAlertSetting();
@@ -15134,11 +16618,17 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "StartExportRdsInstanceJob":
                         this.ProcessRecord_StartExportRdsInstanceJob();
                         break;
+                    case "StartFetchCdmRbacConfigJob":
+                        this.ProcessRecord_StartFetchCdmRbacConfigJob();
+                        break;
                     case "StartGitHubAppSetup":
                         this.ProcessRecord_StartGitHubAppSetup();
                         break;
                     case "StartInPlaceDataMasking":
                         this.ProcessRecord_StartInPlaceDataMasking();
+                        break;
+                    case "StartMigrateCdmRbacConfigJob":
+                        this.ProcessRecord_StartMigrateCdmRbacConfigJob();
                         break;
                     case "StartPeriodicUpgradePrechecksOnDemandJob":
                         this.ProcessRecord_StartPeriodicUpgradePrechecksOnDemandJob();
@@ -15164,9 +16654,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "StartVolumeGroupMount":
                         this.ProcessRecord_StartVolumeGroupMount();
                         break;
-                    case "StopJobInstance":
-                        this.ProcessRecord_StopJobInstance();
-                        break;
                     case "StopJobInstanceFromEventSeries":
                         this.ProcessRecord_StopJobInstanceFromEventSeries();
                         break;
@@ -15190,6 +16677,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "UnassignCloudDirectCopySchedule":
                         this.ProcessRecord_UnassignCloudDirectCopySchedule();
+                        break;
+                    case "UnassignObjectsFromTag":
+                        this.ProcessRecord_UnassignObjectsFromTag();
                         break;
                     case "UninstallGitHubApp":
                         this.ProcessRecord_UninstallGitHubApp();
@@ -15263,6 +16753,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "UpdateDocumentType":
                         this.ProcessRecord_UpdateDocumentType();
                         break;
+                    case "UpdateEmailDomainAllowlistEntry":
+                        this.ProcessRecord_UpdateEmailDomainAllowlistEntry();
+                        break;
                     case "UpdateEventDigest":
                         this.ProcessRecord_UpdateEventDigest();
                         break;
@@ -15299,20 +16792,26 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "UpdateIpWhitelistEntry":
                         this.ProcessRecord_UpdateIpWhitelistEntry();
                         break;
+                    case "UpdateKmipServer":
+                        this.ProcessRecord_UpdateKmipServer();
+                        break;
                     case "UpdateLambdaSettings":
                         this.ProcessRecord_UpdateLambdaSettings();
                         break;
                     case "UpdateLockoutConfig":
                         this.ProcessRecord_UpdateLockoutConfig();
                         break;
-                    case "UpdateManagedIdentities":
-                        this.ProcessRecord_UpdateManagedIdentities();
-                        break;
                     case "UpdateManagedIdentitiesAsync":
                         this.ProcessRecord_UpdateManagedIdentitiesAsync();
                         break;
+                    case "UpdateManualKmsMapping":
+                        this.ProcessRecord_UpdateManualKmsMapping();
+                        break;
                     case "UpdateNetworkThrottle":
                         this.ProcessRecord_UpdateNetworkThrottle();
+                        break;
+                    case "UpdatePatConfigurations":
+                        this.ProcessRecord_UpdatePatConfigurations();
                         break;
                     case "UpdatePredefinedDataType":
                         this.ProcessRecord_UpdatePredefinedDataType();
@@ -15329,6 +16828,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "UpdatePureStorageProtectionGroupVolumeExclusions":
                         this.ProcessRecord_UpdatePureStorageProtectionGroupVolumeExclusions();
                         break;
+                    case "UpdateReaderLocationMasterKeyWithOwnerLocationKey":
+                        this.ProcessRecord_UpdateReaderLocationMasterKeyWithOwnerLocationKey();
+                        break;
                     case "UpdateRecoveryPlanV2":
                         this.ProcessRecord_UpdateRecoveryPlanV2();
                         break;
@@ -15337,6 +16839,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "UpdateRoleAssignments":
                         this.ProcessRecord_UpdateRoleAssignments();
+                        break;
+                    case "UpdateRscTag":
+                        this.ProcessRecord_UpdateRscTag();
                         break;
                     case "UpdateSupportCase":
                         this.ProcessRecord_UpdateSupportCase();
@@ -15478,6 +16983,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // addEmailDomainAllowlistEntries.
+        internal void ProcessRecord_AddEmailDomainAllowlistEntries()
+        {
+            this._logger.name += " -AddEmailDomainAllowlistEntries";
+            // Create new graphql operation addEmailDomainAllowlistEntries
+            InitMutationAddEmailDomainAllowlistEntries();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // addIdentityProvider.
         internal void ProcessRecord_AddIdentityProvider()
         {
@@ -15595,6 +17109,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // assignObjectsToTag.
+        internal void ProcessRecord_AssignObjectsToTag()
+        {
+            this._logger.name += " -AssignObjectsToTag";
+            // Create new graphql operation assignObjectsToTag
+            InitMutationAssignObjectsToTag();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // assignObjectsToTags.
+        internal void ProcessRecord_AssignObjectsToTags()
+        {
+            this._logger.name += " -AssignObjectsToTags";
+            // Create new graphql operation assignObjectsToTags
+            InitMutationAssignObjectsToTags();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // assignVmName.
         internal void ProcessRecord_AssignVmName()
         {
@@ -15631,12 +17163,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // batchRefreshDomains.
+        internal void ProcessRecord_BatchRefreshDomains()
+        {
+            this._logger.name += " -BatchRefreshDomains";
+            // Create new graphql operation batchRefreshDomains
+            InitMutationBatchRefreshDomains();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // batchTriggerExocomputeHealthCheck.
         internal void ProcessRecord_BatchTriggerExocomputeHealthCheck()
         {
             this._logger.name += " -BatchTriggerExocomputeHealthCheck";
             // Create new graphql operation batchTriggerExocomputeHealthCheck
             InitMutationBatchTriggerExocomputeHealthCheck();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // bulkAddKmipServer.
+        internal void ProcessRecord_BulkAddKmipServer()
+        {
+            this._logger.name += " -BulkAddKmipServer";
+            // Create new graphql operation bulkAddKmipServer
+            InitMutationBulkAddKmipServer();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -15847,6 +17397,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // configureLogExport.
+        internal void ProcessRecord_ConfigureLogExport()
+        {
+            this._logger.name += " -ConfigureLogExport";
+            // Create new graphql operation configureLogExport
+            InitMutationConfigureLogExport();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // confirmPartUpload.
         internal void ProcessRecord_ConfirmPartUpload()
         {
@@ -15973,6 +17532,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // createPasskey.
+        internal void ProcessRecord_CreatePasskey()
+        {
+            this._logger.name += " -CreatePasskey";
+            // Create new graphql operation createPasskey
+            InitMutationCreatePasskey();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // createRecoveryPlanV2.
         internal void ProcessRecord_CreateRecoveryPlanV2()
         {
@@ -15997,6 +17565,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -CreateRecoverySpecs";
             // Create new graphql operation createRecoverySpecs
             InitMutationCreateRecoverySpecs();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // createRscTag.
+        internal void ProcessRecord_CreateRscTag()
+        {
+            this._logger.name += " -CreateRscTag";
+            // Create new graphql operation createRscTag
+            InitMutationCreateRscTag();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // createS3Bucket.
+        internal void ProcessRecord_CreateS3Bucket()
+        {
+            this._logger.name += " -CreateS3Bucket";
+            // Create new graphql operation createS3Bucket
+            InitMutationCreateS3Bucket();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -16072,12 +17658,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // deactivateOthersPat.
+        internal void ProcessRecord_DeactivateOthersPat()
+        {
+            this._logger.name += " -DeactivateOthersPat";
+            // Create new graphql operation deactivateOthersPat
+            InitMutationDeactivateOthersPat();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // deactivateOwnPat.
+        internal void ProcessRecord_DeactivateOwnPat()
+        {
+            this._logger.name += " -DeactivateOwnPat";
+            // Create new graphql operation deactivateOwnPat
+            InitMutationDeactivateOwnPat();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // deleteAdGroupsFromHierarchy.
         internal void ProcessRecord_DeleteAdGroupsFromHierarchy()
         {
             this._logger.name += " -DeleteAdGroupsFromHierarchy";
             // Create new graphql operation deleteAdGroupsFromHierarchy
             InitMutationDeleteAdGroupsFromHierarchy();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // deleteBrandLogo.
+        internal void ProcessRecord_DeleteBrandLogo()
+        {
+            this._logger.name += " -DeleteBrandLogo";
+            // Create new graphql operation deleteBrandLogo
+            InitMutationDeleteBrandLogo();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -16189,6 +17802,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // deleteKmipServer.
+        internal void ProcessRecord_DeleteKmipServer()
+        {
+            this._logger.name += " -DeleteKmipServer";
+            // Create new graphql operation deleteKmipServer
+            InitMutationDeleteKmipServer();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // deleteKmsInstance.
+        internal void ProcessRecord_DeleteKmsInstance()
+        {
+            this._logger.name += " -DeleteKmsInstance";
+            // Create new graphql operation deleteKmsInstance
+            InitMutationDeleteKmsInstance();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // deleteMvcProfiles.
         internal void ProcessRecord_DeleteMvcProfiles()
         {
@@ -16216,6 +17847,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // deletePasskey.
+        internal void ProcessRecord_DeletePasskey()
+        {
+            this._logger.name += " -DeletePasskey";
+            // Create new graphql operation deletePasskey
+            InitMutationDeletePasskey();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // deleteRecoveryPlansV2.
         internal void ProcessRecord_DeleteRecoveryPlansV2()
         {
@@ -16231,6 +17871,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -DeleteRecoveryScheduleV2";
             // Create new graphql operation deleteRecoveryScheduleV2
             InitMutationDeleteRecoveryScheduleV2();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // deleteRscTag.
+        internal void ProcessRecord_DeleteRscTag()
+        {
+            this._logger.name += " -DeleteRscTag";
+            // Create new graphql operation deleteRscTag
+            InitMutationDeleteRscTag();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // deleteUserDevice.
+        internal void ProcessRecord_DeleteUserDevice()
+        {
+            this._logger.name += " -DeleteUserDevice";
+            // Create new graphql operation deleteUserDevice
+            InitMutationDeleteUserDevice();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -16261,6 +17919,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // disableEmailDomainAllowlist.
+        internal void ProcessRecord_DisableEmailDomainAllowlist()
+        {
+            this._logger.name += " -DisableEmailDomainAllowlist";
+            // Create new graphql operation disableEmailDomainAllowlist
+            InitMutationDisableEmailDomainAllowlist();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // disableSupportUserAccess.
         internal void ProcessRecord_DisableSupportUserAccess()
         {
@@ -16288,6 +17955,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // editPasskey.
+        internal void ProcessRecord_EditPasskey()
+        {
+            this._logger.name += " -EditPasskey";
+            // Create new graphql operation editPasskey
+            InitMutationEditPasskey();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // editUserDevice.
+        internal void ProcessRecord_EditUserDevice()
+        {
+            this._logger.name += " -EditUserDevice";
+            // Create new graphql operation editUserDevice
+            InitMutationEditUserDevice();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // enableAutomaticFmdUpload.
         internal void ProcessRecord_EnableAutomaticFmdUpload()
         {
@@ -16303,6 +17988,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -EnableDisableAppConsistency";
             // Create new graphql operation enableDisableAppConsistency
             InitMutationEnableDisableAppConsistency();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // enableEmailDomainAllowlist.
+        internal void ProcessRecord_EnableEmailDomainAllowlist()
+        {
+            this._logger.name += " -EnableEmailDomainAllowlist";
+            // Create new graphql operation enableEmailDomainAllowlist
+            InitMutationEnableEmailDomainAllowlist();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -16477,15 +18171,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
-        // listCidrsForComputeSetting.
-        internal void ProcessRecord_ListCidrsForComputeSetting()
-        {
-            this._logger.name += " -ListCidrsForComputeSetting";
-            // Create new graphql operation listCidrsForComputeSetting
-            InitMutationListCidrsForComputeSetting();
-        }
-
-        // This parameter set invokes a single graphql operation:
         // lockCyberRecovery.
         internal void ProcessRecord_LockCyberRecovery()
         {
@@ -16639,6 +18324,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // provisionCloudDirectContainer.
+        internal void ProcessRecord_ProvisionCloudDirectContainer()
+        {
+            this._logger.name += " -ProvisionCloudDirectContainer";
+            // Create new graphql operation provisionCloudDirectContainer
+            InitMutationProvisionCloudDirectContainer();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // recoverCloudDirectMultiPaths.
         internal void ProcessRecord_RecoverCloudDirectMultiPaths()
         {
@@ -16738,6 +18432,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // removeEmailDomainAllowlistEntries.
+        internal void ProcessRecord_RemoveEmailDomainAllowlistEntries()
+        {
+            this._logger.name += " -RemoveEmailDomainAllowlistEntries";
+            // Create new graphql operation removeEmailDomainAllowlistEntries
+            InitMutationRemoveEmailDomainAllowlistEntries();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // removeInventoryWorkloads.
         internal void ProcessRecord_RemoveInventoryWorkloads()
         {
@@ -16816,6 +18519,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -ResetAllOrgUsersPasswords";
             // Create new graphql operation resetAllOrgUsersPasswords
             InitMutationResetAllOrgUsersPasswords();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // resetPasskeys.
+        internal void ProcessRecord_ResetPasskeys()
+        {
+            this._logger.name += " -ResetPasskeys";
+            // Create new graphql operation resetPasskeys
+            InitMutationResetPasskeys();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -16900,6 +18612,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // scheduleBulkCertRotation.
+        internal void ProcessRecord_ScheduleBulkCertRotation()
+        {
+            this._logger.name += " -ScheduleBulkCertRotation";
+            // Create new graphql operation scheduleBulkCertRotation
+            InitMutationScheduleBulkCertRotation();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // scheduleUpgradeBatchJob.
         internal void ProcessRecord_ScheduleUpgradeBatchJob()
         {
@@ -16909,12 +18630,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // setAdForestTransitionAccountSetting.
+        internal void ProcessRecord_SetAdForestTransitionAccountSetting()
+        {
+            this._logger.name += " -SetAdForestTransitionAccountSetting";
+            // Create new graphql operation setAdForestTransitionAccountSetting
+            InitMutationSetAdForestTransitionAccountSetting();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // setAnalyzerRisks.
         internal void ProcessRecord_SetAnalyzerRisks()
         {
             this._logger.name += " -SetAnalyzerRisks";
             // Create new graphql operation setAnalyzerRisks
             InitMutationSetAnalyzerRisks();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // setBrandLogo.
+        internal void ProcessRecord_SetBrandLogo()
+        {
+            this._logger.name += " -SetBrandLogo";
+            // Create new graphql operation setBrandLogo
+            InitMutationSetBrandLogo();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -16990,6 +18729,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // setFederatedLoginStatus.
+        internal void ProcessRecord_SetFederatedLoginStatus()
+        {
+            this._logger.name += " -SetFederatedLoginStatus";
+            // Create new graphql operation setFederatedLoginStatus
+            InitMutationSetFederatedLoginStatus();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // setIpWhitelistEnabled.
         internal void ProcessRecord_SetIpWhitelistEnabled()
         {
@@ -17035,6 +18783,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // setObjectsTagsAssignment.
+        internal void ProcessRecord_SetObjectsTagsAssignment()
+        {
+            this._logger.name += " -SetObjectsTagsAssignment";
+            // Create new graphql operation setObjectsTagsAssignment
+            InitMutationSetObjectsTagsAssignment();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // setPasskeyConfig.
+        internal void ProcessRecord_SetPasskeyConfig()
+        {
+            this._logger.name += " -SetPasskeyConfig";
+            // Create new graphql operation setPasskeyConfig
+            InitMutationSetPasskeyConfig();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // setPrivateContainerRegistry.
         internal void ProcessRecord_SetPrivateContainerRegistry()
         {
@@ -17050,6 +18816,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -SetSelfServeRollingUpgrade";
             // Create new graphql operation setSelfServeRollingUpgrade
             InitMutationSetSelfServeRollingUpgrade();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // setTempServiceProvider.
+        internal void ProcessRecord_SetTempServiceProvider()
+        {
+            this._logger.name += " -SetTempServiceProvider";
+            // Create new graphql operation setTempServiceProvider
+            InitMutationSetTempServiceProvider();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -17086,6 +18861,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -SetUserSessionManagementConfig";
             // Create new graphql operation setUserSessionManagementConfig
             InitMutationSetUserSessionManagementConfig();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // setUserSetting.
+        internal void ProcessRecord_SetUserSetting()
+        {
+            this._logger.name += " -SetUserSetting";
+            // Create new graphql operation setUserSetting
+            InitMutationSetUserSetting();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -17143,6 +18927,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // startFetchCdmRbacConfigJob.
+        internal void ProcessRecord_StartFetchCdmRbacConfigJob()
+        {
+            this._logger.name += " -StartFetchCdmRbacConfigJob";
+            // Create new graphql operation startFetchCdmRbacConfigJob
+            InitMutationStartFetchCdmRbacConfigJob();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // startGitHubAppSetup.
         internal void ProcessRecord_StartGitHubAppSetup()
         {
@@ -17158,6 +18951,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -StartInPlaceDataMasking";
             // Create new graphql operation startInPlaceDataMasking
             InitMutationStartInPlaceDataMasking();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // startMigrateCdmRbacConfigJob.
+        internal void ProcessRecord_StartMigrateCdmRbacConfigJob()
+        {
+            this._logger.name += " -StartMigrateCdmRbacConfigJob";
+            // Create new graphql operation startMigrateCdmRbacConfigJob
+            InitMutationStartMigrateCdmRbacConfigJob();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -17233,15 +19035,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
-        // stopJobInstance.
-        internal void ProcessRecord_StopJobInstance()
-        {
-            this._logger.name += " -StopJobInstance";
-            // Create new graphql operation stopJobInstance
-            InitMutationStopJobInstance();
-        }
-
-        // This parameter set invokes a single graphql operation:
         // stopJobInstanceFromEventSeries.
         internal void ProcessRecord_StopJobInstanceFromEventSeries()
         {
@@ -17311,6 +19104,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -UnassignCloudDirectCopySchedule";
             // Create new graphql operation unassignCloudDirectCopySchedule
             InitMutationUnassignCloudDirectCopySchedule();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // unassignObjectsFromTag.
+        internal void ProcessRecord_UnassignObjectsFromTag()
+        {
+            this._logger.name += " -UnassignObjectsFromTag";
+            // Create new graphql operation unassignObjectsFromTag
+            InitMutationUnassignObjectsFromTag();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -17530,6 +19332,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // updateEmailDomainAllowlistEntry.
+        internal void ProcessRecord_UpdateEmailDomainAllowlistEntry()
+        {
+            this._logger.name += " -UpdateEmailDomainAllowlistEntry";
+            // Create new graphql operation updateEmailDomainAllowlistEntry
+            InitMutationUpdateEmailDomainAllowlistEntry();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // updateEventDigest.
         internal void ProcessRecord_UpdateEventDigest()
         {
@@ -17638,6 +19449,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // updateKmipServer.
+        internal void ProcessRecord_UpdateKmipServer()
+        {
+            this._logger.name += " -UpdateKmipServer";
+            // Create new graphql operation updateKmipServer
+            InitMutationUpdateKmipServer();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // updateLambdaSettings.
         internal void ProcessRecord_UpdateLambdaSettings()
         {
@@ -17656,15 +19476,6 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
-        // updateManagedIdentities.
-        internal void ProcessRecord_UpdateManagedIdentities()
-        {
-            this._logger.name += " -UpdateManagedIdentities";
-            // Create new graphql operation updateManagedIdentities
-            InitMutationUpdateManagedIdentities();
-        }
-
-        // This parameter set invokes a single graphql operation:
         // updateManagedIdentitiesAsync.
         internal void ProcessRecord_UpdateManagedIdentitiesAsync()
         {
@@ -17674,12 +19485,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // updateManualKmsMapping.
+        internal void ProcessRecord_UpdateManualKmsMapping()
+        {
+            this._logger.name += " -UpdateManualKmsMapping";
+            // Create new graphql operation updateManualKmsMapping
+            InitMutationUpdateManualKmsMapping();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // updateNetworkThrottle.
         internal void ProcessRecord_UpdateNetworkThrottle()
         {
             this._logger.name += " -UpdateNetworkThrottle";
             // Create new graphql operation updateNetworkThrottle
             InitMutationUpdateNetworkThrottle();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // updatePatConfigurations.
+        internal void ProcessRecord_UpdatePatConfigurations()
+        {
+            this._logger.name += " -UpdatePatConfigurations";
+            // Create new graphql operation updatePatConfigurations
+            InitMutationUpdatePatConfigurations();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -17728,6 +19557,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // updateReaderLocationMasterKeyWithOwnerLocationKey.
+        internal void ProcessRecord_UpdateReaderLocationMasterKeyWithOwnerLocationKey()
+        {
+            this._logger.name += " -UpdateReaderLocationMasterKeyWithOwnerLocationKey";
+            // Create new graphql operation updateReaderLocationMasterKeyWithOwnerLocationKey
+            InitMutationUpdateReaderLocationMasterKeyWithOwnerLocationKey();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // updateRecoveryPlanV2.
         internal void ProcessRecord_UpdateRecoveryPlanV2()
         {
@@ -17752,6 +19590,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -UpdateRoleAssignments";
             // Create new graphql operation updateRoleAssignments
             InitMutationUpdateRoleAssignments();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // updateRscTag.
+        internal void ProcessRecord_UpdateRscTag()
+        {
+            this._logger.name += " -UpdateRscTag";
+            // Create new graphql operation updateRscTag
+            InitMutationUpdateRscTag();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -18253,6 +20100,33 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // addEmailDomainAllowlistEntries(input: AddEmailDomainAllowlistEntriesInput!): Void
+        internal void InitMutationAddEmailDomainAllowlistEntries()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "AddEmailDomainAllowlistEntriesInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationAddEmailDomainAllowlistEntries",
+                "($input: AddEmailDomainAllowlistEntriesInput!)",
+                "System.String",
+                Mutation.AddEmailDomainAllowlistEntries,
+                Mutation.AddEmailDomainAllowlistEntriesFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	entryType = $someEmailDomainAllowlistEntryType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.EmailDomainAllowlistEntryType]) for enum values.
+	# REQUIRED
+	entryValues = @(
+		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // addIdentityProvider(input: AddIdentityProviderInput!): AddIdentityProviderReply!
         internal void InitMutationAddIdentityProvider()
         {
@@ -18749,6 +20623,62 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // assignObjectsToTag(input: AssignObjectsToTagInput!): Void
+        internal void InitMutationAssignObjectsToTag()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "AssignObjectsToTagInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationAssignObjectsToTag",
+                "($input: AssignObjectsToTagInput!)",
+                "System.String",
+                Mutation.AssignObjectsToTag,
+                Mutation.AssignObjectsToTagFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	tagId = $someString
+	# REQUIRED
+	objectIds = @(
+		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // assignObjectsToTags(input: AssignObjectsToTagsInput!): Void
+        internal void InitMutationAssignObjectsToTags()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "AssignObjectsToTagsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationAssignObjectsToTags",
+                "($input: AssignObjectsToTagsInput!)",
+                "System.String",
+                Mutation.AssignObjectsToTags,
+                Mutation.AssignObjectsToTagsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	tagIds = @(
+		$someString
+	)
+	# REQUIRED
+	objectIds = @(
+		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // assignVmName(input: AssignVmNameInput!): Void
         internal void InitMutationAssignVmName()
         {
@@ -18893,6 +20823,28 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // batchRefreshDomains(domainFids: [String!]!): BatchAsyncRequestStatus!
+        internal void InitMutationBatchRefreshDomains()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("domainFids", "[String!]!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationBatchRefreshDomains",
+                "($domainFids: [String!]!)",
+                "BatchAsyncRequestStatus",
+                Mutation.BatchRefreshDomains,
+                Mutation.BatchRefreshDomainsFieldSpec,
+                @"# REQUIRED
+$query.Var.domainFids = @(
+	$someString
+)"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // batchTriggerExocomputeHealthCheck(input: BatchTriggerExocomputeHealthCheckInput!): BatchTriggerExocomputeHealthCheckReply!
         internal void InitMutationBatchTriggerExocomputeHealthCheck()
         {
@@ -18942,6 +20894,48 @@ $query.Var.input = @{
 					$someExoHealthCheckType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ExoHealthCheckType]) for enum values.
 				)
 			}
+		}
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // bulkAddKmipServer(input: BulkAddKmipServerInput!): BulkAddKmipServerReply!
+        internal void InitMutationBulkAddKmipServer()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "BulkAddKmipServerInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationBulkAddKmipServer",
+                "($input: BulkAddKmipServerInput!)",
+                "BulkAddKmipServerReply",
+                Mutation.BulkAddKmipServer,
+                Mutation.BulkAddKmipServerFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	serverAddress = $someString
+	# REQUIRED
+	port = $someInt
+	# REQUIRED
+	polarisCertId = $someInt
+	# REQUIRED
+	clusterIds = @(
+		$someString
+	)
+	# OPTIONAL
+	polarisCertFid = $someString
+	# OPTIONAL
+	entities = @(
+		@{
+			# REQUIRED
+			entityId = $someString
+			# REQUIRED
+			entityType = $someKmipProtectedEntityType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KmipProtectedEntityType]) for enum values.
 		}
 	)
 }"
@@ -19655,6 +21649,31 @@ $query.Var.input = @{
 	)
 	# OPTIONAL
 	targetType = $someUpgradeTargetType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.UpgradeTargetType]) for enum values.
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // configureLogExport(input: ConfigureLogExportInput!): AsyncRequestStatus!
+        internal void InitMutationConfigureLogExport()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "ConfigureLogExportInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationConfigureLogExport",
+                "($input: ConfigureLogExportInput!)",
+                "AsyncRequestStatus",
+                Mutation.ConfigureLogExport,
+                Mutation.ConfigureLogExportFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	id = $someString
+	# REQUIRED
+	shouldEnableLogExport = $someBoolean
 }"
             );
         }
@@ -20406,6 +22425,47 @@ $query.Var.input = @{
 	id = $someString
 	# OPTIONAL
 	userNote = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // createPasskey(input: CreatePasskeyInput!): CreatePasskeyReply!
+        internal void InitMutationCreatePasskey()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "CreatePasskeyInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationCreatePasskey",
+                "($input: CreatePasskeyInput!)",
+                "CreatePasskeyReply",
+                Mutation.CreatePasskey,
+                Mutation.CreatePasskeyFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	credentialId = $someString
+	# REQUIRED
+	publicKey = $someString
+	# OPTIONAL
+	additionalConfig = $someString
+	# REQUIRED
+	clientData = $someString
+	# REQUIRED
+	authData = $someString
+	# REQUIRED
+	keyType = $someKeyTypeEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KeyTypeEnumType]) for enum values.
+	# OPTIONAL
+	os = $someString
+	# OPTIONAL
+	browser = $someString
+	# REQUIRED
+	passkeyName = $someString
+	# OPTIONAL
+	isPasswordless = $someBoolean
 }"
             );
         }
@@ -21597,6 +23657,95 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // createRscTag(input: CreateRscTagInput!): CreateRscTagReply!
+        internal void InitMutationCreateRscTag()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "CreateRscTagInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationCreateRscTag",
+                "($input: CreateRscTagInput!)",
+                "CreateRscTagReply",
+                Mutation.CreateRscTag,
+                Mutation.CreateRscTagFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	name = $someString
+	# OPTIONAL
+	description = $someString
+	# REQUIRED
+	tagRules = @(
+		@{
+			# REQUIRED
+			logicalOperatorType = $someLogicalOperatorType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.LogicalOperatorType]) for enum values.
+			# REQUIRED
+			predicates = @(
+				@{
+					# REQUIRED
+					predicateType = $somePredicateType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PredicateType]) for enum values.
+					# REQUIRED
+					predicateValue = $someString
+					# OPTIONAL
+					nativeTagSource = $someNativeTagSource # Call [Enum]::GetValues([RubrikSecurityCloud.Types.NativeTagSource]) for enum values.
+				}
+			)
+		}
+	)
+	# OPTIONAL
+	key = $someString
+	# OPTIONAL
+	value = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // createS3Bucket(input: CreateS3BucketInput!): CreateS3BucketReply!
+        internal void InitMutationCreateS3Bucket()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "CreateS3BucketInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationCreateS3Bucket",
+                "($input: CreateS3BucketInput!)",
+                "CreateS3BucketReply",
+                Mutation.CreateS3Bucket,
+                Mutation.CreateS3BucketFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	awsNativeAccountId = $someString
+	# REQUIRED
+	bucketName = $someString
+	# REQUIRED
+	bucketOwnershipControl = $someBucketOwnershipControls # Call [Enum]::GetValues([RubrikSecurityCloud.Types.BucketOwnershipControls]) for enum values.
+	# REQUIRED
+	region = $someString
+	# REQUIRED
+	regionEnum = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
+	# REQUIRED
+	tags = @(
+		@{
+			# REQUIRED
+			tagKey = $someString
+			# REQUIRED
+			tagValue = $someString
+		}
+	)
+	# REQUIRED
+	versioningEnabled = $someBoolean
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // createSsoUsers(input: CreateSsoUsersInput!): CreateSsoUsersReply!
         internal void InitMutationCreateSsoUsers()
         {
@@ -21972,6 +24121,54 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // deactivateOthersPat(input: DeactivateOthersPatInput!): Void
+        internal void InitMutationDeactivateOthersPat()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DeactivateOthersPatInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDeactivateOthersPat",
+                "($input: DeactivateOthersPatInput!)",
+                "System.String",
+                Mutation.DeactivateOthersPat,
+                Mutation.DeactivateOthersPatFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	patIds = @(
+		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // deactivateOwnPat(input: DeactivateOwnPatInput!): Void
+        internal void InitMutationDeactivateOwnPat()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DeactivateOwnPatInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDeactivateOwnPat",
+                "($input: DeactivateOwnPatInput!)",
+                "System.String",
+                Mutation.DeactivateOwnPat,
+                Mutation.DeactivateOwnPatFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	patId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // deleteAdGroupsFromHierarchy(input: DeleteAdGroupsFromHierarchyInput!): RequestStatus!
         internal void InitMutationDeleteAdGroupsFromHierarchy()
         {
@@ -21995,6 +24192,24 @@ $query.Var.input = @{
 		$someString
 	)
 }"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // deleteBrandLogo: Void
+        internal void InitMutationDeleteBrandLogo()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDeleteBrandLogo",
+                "",
+                "System.String",
+                Mutation.DeleteBrandLogo,
+                Mutation.DeleteBrandLogoFieldSpec,
+                @""
             );
         }
 
@@ -22300,6 +24515,65 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // deleteKmipServer(input: DeleteKmipServerInput!): DeleteKmipServerReply!
+        internal void InitMutationDeleteKmipServer()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DeleteKmipServerInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDeleteKmipServer",
+                "($input: DeleteKmipServerInput!)",
+                "DeleteKmipServerReply",
+                Mutation.DeleteKmipServer,
+                Mutation.DeleteKmipServerFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	serverAddress = $someString
+	# REQUIRED
+	clusterIds = @(
+		$someString
+	)
+	# OPTIONAL
+	entities = @(
+		@{
+			# REQUIRED
+			entityId = $someString
+			# REQUIRED
+			entityType = $someKmipProtectedEntityType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KmipProtectedEntityType]) for enum values.
+		}
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // deleteKmsInstance(input: DeleteKmsInstanceInput!): Void
+        internal void InitMutationDeleteKmsInstance()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DeleteKmsInstanceInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDeleteKmsInstance",
+                "($input: DeleteKmsInstanceInput!)",
+                "System.String",
+                Mutation.DeleteKmsInstance,
+                Mutation.DeleteKmsInstanceFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	kmsKeyVaultId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // deleteMvcProfiles(input: DeleteMvcProfilesInput!): Void
         internal void InitMutationDeleteMvcProfiles()
         {
@@ -22375,6 +24649,29 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // deletePasskey(input: DeletePasskeyInput!): DeletePasskeyReply!
+        internal void InitMutationDeletePasskey()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DeletePasskeyInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDeletePasskey",
+                "($input: DeletePasskeyInput!)",
+                "DeletePasskeyReply",
+                Mutation.DeletePasskey,
+                Mutation.DeletePasskeyFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	credentialId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // deleteRecoveryPlansV2(input: DeleteRecoveryPlansV2Input!): DeleteRecoveryPlansV2Reply!
         internal void InitMutationDeleteRecoveryPlansV2()
         {
@@ -22418,6 +24715,52 @@ $query.Var.input = @{
 $query.Var.input = @{
 	# REQUIRED
 	recoveryPlanId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // deleteRscTag(input: DeleteRscTagInput!): Void
+        internal void InitMutationDeleteRscTag()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DeleteRscTagInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDeleteRscTag",
+                "($input: DeleteRscTagInput!)",
+                "System.String",
+                Mutation.DeleteRscTag,
+                Mutation.DeleteRscTagFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	id = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // deleteUserDevice(input: DeleteUserDeviceInput!): Void
+        internal void InitMutationDeleteUserDevice()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DeleteUserDeviceInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDeleteUserDevice",
+                "($input: DeleteUserDeviceInput!)",
+                "System.String",
+                Mutation.DeleteUserDevice,
+                Mutation.DeleteUserDeviceFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	deviceId = $someString
 }"
             );
         }
@@ -22492,6 +24835,24 @@ $query.Var.input = @{
 	# REQUIRED
 	exocomputeAccountId = $someString
 }"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // disableEmailDomainAllowlist: Void
+        internal void InitMutationDisableEmailDomainAllowlist()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDisableEmailDomainAllowlist",
+                "",
+                "System.String",
+                Mutation.DisableEmailDomainAllowlist,
+                Mutation.DisableEmailDomainAllowlistFieldSpec,
+                @""
             );
         }
 
@@ -22571,6 +24932,56 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // editPasskey(input: EditPasskeyInput!): EditPasskeyReply!
+        internal void InitMutationEditPasskey()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "EditPasskeyInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationEditPasskey",
+                "($input: EditPasskeyInput!)",
+                "EditPasskeyReply",
+                Mutation.EditPasskey,
+                Mutation.EditPasskeyFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	credentialId = $someString
+	# REQUIRED
+	passkeyNewName = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // editUserDevice(input: EditUserDeviceInput!): Void
+        internal void InitMutationEditUserDevice()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "EditUserDeviceInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationEditUserDevice",
+                "($input: EditUserDeviceInput!)",
+                "System.String",
+                Mutation.EditUserDevice,
+                Mutation.EditUserDeviceFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	deviceId = $someString
+	# REQUIRED
+	deviceNewName = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // enableAutomaticFmdUpload(input: EnableAutomaticFmdUploadInput!): EnableAutomaticFmdUploadReply!
         internal void InitMutationEnableAutomaticFmdUpload()
         {
@@ -22621,6 +25032,24 @@ $query.Var.input = @{
 	# REQUIRED
 	objectType = $someCloudNativeVmAppConsistentObjectType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudNativeVmAppConsistentObjectType]) for enum values.
 }"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // enableEmailDomainAllowlist: Void
+        internal void InitMutationEnableEmailDomainAllowlist()
+        {
+            Tuple<string, string>[] argDefs = {
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationEnableEmailDomainAllowlist",
+                "",
+                "System.String",
+                Mutation.EnableEmailDomainAllowlist,
+                Mutation.EnableEmailDomainAllowlistFieldSpec,
+                @""
             );
         }
 
@@ -23182,31 +25611,6 @@ $query.Var.input = @{
 			}
 		)
 	}
-}"
-            );
-        }
-
-        // Create new GraphQL Mutation:
-        // listCidrsForComputeSetting(input: ListCidrsForComputeSettingInput!): ListCidrsForComputeSettingReply!
-        internal void InitMutationListCidrsForComputeSetting()
-        {
-            Tuple<string, string>[] argDefs = {
-                Tuple.Create("input", "ListCidrsForComputeSettingInput!"),
-            };
-            Initialize(
-                argDefs,
-                "mutation",
-                "MutationListCidrsForComputeSetting",
-                "($input: ListCidrsForComputeSettingInput!)",
-                "ListCidrsForComputeSettingReply",
-                Mutation.ListCidrsForComputeSetting,
-                Mutation.ListCidrsForComputeSettingFieldSpec,
-                @"# REQUIRED
-$query.Var.input = @{
-	# OPTIONAL
-	clusterIds = @(
-		$someString
-	)
 }"
             );
         }
@@ -23970,6 +26374,29 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // provisionCloudDirectContainer(input: ProvisionCloudDirectContainerInput!): ProvisionCloudDirectContainerReply!
+        internal void InitMutationProvisionCloudDirectContainer()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "ProvisionCloudDirectContainerInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationProvisionCloudDirectContainer",
+                "($input: ProvisionCloudDirectContainerInput!)",
+                "ProvisionCloudDirectContainerReply",
+                Mutation.ProvisionCloudDirectContainer,
+                Mutation.ProvisionCloudDirectContainerFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	clusterUuid = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // recoverCloudDirectMultiPaths(input: RecoverCloudDirectMultiPathsInput!): AsyncRequestStatus!
         internal void InitMutationRecoverCloudDirectMultiPaths()
         {
@@ -24288,6 +26715,31 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // removeEmailDomainAllowlistEntries(input: RemoveEmailDomainAllowlistEntriesInput!): Void
+        internal void InitMutationRemoveEmailDomainAllowlistEntries()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "RemoveEmailDomainAllowlistEntriesInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationRemoveEmailDomainAllowlistEntries",
+                "($input: RemoveEmailDomainAllowlistEntriesInput!)",
+                "System.String",
+                Mutation.RemoveEmailDomainAllowlistEntries,
+                Mutation.RemoveEmailDomainAllowlistEntriesFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	entryIds = @(
+		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // removeInventoryWorkloads(input: RemoveInventoryWorkloadsInput!): Boolean!
         internal void InitMutationRemoveInventoryWorkloads()
         {
@@ -24535,6 +26987,31 @@ $query.Var.input = @{
                 Mutation.ResetAllOrgUsersPasswords,
                 Mutation.ResetAllOrgUsersPasswordsFieldSpec,
                 @""
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // resetPasskeys(input: ResetPasskeysInput!): ResetPasskeysReply!
+        internal void InitMutationResetPasskeys()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "ResetPasskeysInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationResetPasskeys",
+                "($input: ResetPasskeysInput!)",
+                "ResetPasskeysReply",
+                Mutation.ResetPasskeys,
+                Mutation.ResetPasskeysFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	userIds = @(
+		$someString
+	)
+}"
             );
         }
 
@@ -24788,6 +27265,31 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // scheduleBulkCertRotation(input: ScheduleBulkCertRotationInput!): Void
+        internal void InitMutationScheduleBulkCertRotation()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "ScheduleBulkCertRotationInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationScheduleBulkCertRotation",
+                "($input: ScheduleBulkCertRotationInput!)",
+                "System.String",
+                Mutation.ScheduleBulkCertRotation,
+                Mutation.ScheduleBulkCertRotationFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	certificateFids = @(
+		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // scheduleUpgradeBatchJob(
         //     listClusterUuid: [UUID!]!
         //     mode: String!
@@ -24832,6 +27334,26 @@ $query.Var.context_tag = $someString"
         }
 
         // Create new GraphQL Mutation:
+        // setAdForestTransitionAccountSetting(astValue: Boolean!): Void
+        internal void InitMutationSetAdForestTransitionAccountSetting()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("astValue", "Boolean!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationSetAdForestTransitionAccountSetting",
+                "($astValue: Boolean!)",
+                "System.String",
+                Mutation.SetAdForestTransitionAccountSetting,
+                Mutation.SetAdForestTransitionAccountSettingFieldSpec,
+                @"# REQUIRED
+$query.Var.astValue = $someBoolean"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // setAnalyzerRisks(input: SetAnalyzerRisksInput!): SetAnalyzerRisksReply!
         internal void InitMutationSetAnalyzerRisks()
         {
@@ -24857,6 +27379,37 @@ $query.Var.input = @{
 			risk = $someRiskLevelType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RiskLevelType]) for enum values.
 		}
 	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // setBrandLogo(input: SetBrandLogoInput!): SetBrandLogoReply!
+        internal void InitMutationSetBrandLogo()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "SetBrandLogoInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationSetBrandLogo",
+                "($input: SetBrandLogoInput!)",
+                "SetBrandLogoReply",
+                Mutation.SetBrandLogo,
+                Mutation.SetBrandLogoFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	imageBase64 = $someString
+	# OPTIONAL
+	fileName = $someString
+	# OPTIONAL
+	fileSizeBytes = $someInt
+	# OPTIONAL
+	isUrlEnabled = $someBoolean
+	# OPTIONAL
+	url = $someString
 }"
             );
         }
@@ -25177,6 +27730,31 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // setFederatedLoginStatus(federatedLoginStatusArg: FederatedLoginStatusInput!): Boolean!
+        internal void InitMutationSetFederatedLoginStatus()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("federatedLoginStatusArg", "FederatedLoginStatusInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationSetFederatedLoginStatus",
+                "($federatedLoginStatusArg: FederatedLoginStatusInput!)",
+                "System.Boolean",
+                Mutation.SetFederatedLoginStatus,
+                Mutation.SetFederatedLoginStatusFieldSpec,
+                @"# REQUIRED
+$query.Var.federatedLoginStatusArg = @{
+	# REQUIRED
+	enabled = $someBoolean
+	# OPTIONAL
+	inventoryCardEnabled = $someBoolean
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // setIpWhitelistEnabled(enabled: Boolean!): Boolean!
         internal void InitMutationSetIpWhitelistEnabled()
         {
@@ -25339,6 +27917,71 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // setObjectsTagsAssignment(input: SetObjectsTagsAssignmentInput!): Void
+        internal void InitMutationSetObjectsTagsAssignment()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "SetObjectsTagsAssignmentInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationSetObjectsTagsAssignment",
+                "($input: SetObjectsTagsAssignmentInput!)",
+                "System.String",
+                Mutation.SetObjectsTagsAssignment,
+                Mutation.SetObjectsTagsAssignmentFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	objectIds = @(
+		$someString
+	)
+	# REQUIRED
+	tagIds = @(
+		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // setPasskeyConfig(input: SetPasskeyConfigInput!): SetPasskeyConfigReply!
+        internal void InitMutationSetPasskeyConfig()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "SetPasskeyConfigInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationSetPasskeyConfig",
+                "($input: SetPasskeyConfigInput!)",
+                "SetPasskeyConfigReply",
+                Mutation.SetPasskeyConfig,
+                Mutation.SetPasskeyConfigFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	passkeyConfig = @{
+		# REQUIRED
+		passkeysAllowed = $someBoolean
+		# REQUIRED
+		roamingPasskeyAllowed = $someBoolean
+		# REQUIRED
+		platformPasskeyAllowed = $someBoolean
+		# REQUIRED
+		maxPasskeysAllowed = $someInt
+		# OPTIONAL
+		passwordlessLoginAllowed = $someBoolean
+	}
+	# REQUIRED
+	deletePasskeys = $someBoolean
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // setPrivateContainerRegistry(input: SetPrivateContainerRegistryInput!): Void
         internal void InitMutationSetPrivateContainerRegistry()
         {
@@ -25401,6 +28044,35 @@ $query.Var.input = @{
 $query.Var.input = @{
 	# REQUIRED
 	enabled = $someBoolean
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // setTempServiceProvider(input: SetTempServiceProviderInput!): Void
+        internal void InitMutationSetTempServiceProvider()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "SetTempServiceProviderInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationSetTempServiceProvider",
+                "($input: SetTempServiceProviderInput!)",
+                "System.String",
+                Mutation.SetTempServiceProvider,
+                Mutation.SetTempServiceProviderFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	signingCertificateFid = $someString
+	# OPTIONAL
+	encryptionCertificateFid = $someString
+	# OPTIONAL
+	useDefaultSigningCert = $someBoolean
+	# OPTIONAL
+	useDefaultEncryptionCert = $someBoolean
 }"
             );
         }
@@ -25514,6 +28186,34 @@ $query.Var.input = @{
 	# REQUIRED
 	clientSessionTimeoutInSeconds = $someInt64
 }"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // setUserSetting(userSetting: UserSettingInputType, isOrgSpecificSetting: Boolean!): UserSetting!
+        internal void InitMutationSetUserSetting()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("userSetting", "UserSettingInputType"),
+                Tuple.Create("isOrgSpecificSetting", "Boolean!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationSetUserSetting",
+                "($userSetting: UserSettingInputType,$isOrgSpecificSetting: Boolean!)",
+                "UserSetting",
+                Mutation.SetUserSetting,
+                Mutation.SetUserSettingFieldSpec,
+                @"# OPTIONAL
+$query.Var.userSetting = @{
+	# OPTIONAL
+	setting = $someString
+	# OPTIONAL
+	value = $someString
+}
+# REQUIRED
+$query.Var.isOrgSpecificSetting = $someBoolean"
             );
         }
 
@@ -25861,6 +28561,29 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // startFetchCdmRbacConfigJob(input: StartFetchCdmRbacConfigJobInput!): Void
+        internal void InitMutationStartFetchCdmRbacConfigJob()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "StartFetchCdmRbacConfigJobInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationStartFetchCdmRbacConfigJob",
+                "($input: StartFetchCdmRbacConfigJobInput!)",
+                "System.String",
+                Mutation.StartFetchCdmRbacConfigJob,
+                Mutation.StartFetchCdmRbacConfigJobFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	clusterId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // startGitHubAppSetup(input: StartGitHubAppSetupInput!): StartGitHubAppSetupReply!
         internal void InitMutationStartGitHubAppSetup()
         {
@@ -25947,6 +28670,29 @@ $query.Var.input = @{
 	disableAutomations = $someBoolean
 	# OPTIONAL
 	shouldChooseDefaultsOnMetadataMismatch = $someBoolean
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // startMigrateCdmRbacConfigJob(input: StartMigrateCdmRbacConfigJobInput!): Void
+        internal void InitMutationStartMigrateCdmRbacConfigJob()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "StartMigrateCdmRbacConfigJobInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationStartMigrateCdmRbacConfigJob",
+                "($input: StartMigrateCdmRbacConfigJobInput!)",
+                "System.String",
+                Mutation.StartMigrateCdmRbacConfigJob,
+                Mutation.StartMigrateCdmRbacConfigJobFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	clusterId = $someString
 }"
             );
         }
@@ -26810,31 +29556,6 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
-        // stopJobInstance(input: StopJobInstanceInput!): StopJobInstanceReply!
-        internal void InitMutationStopJobInstance()
-        {
-            Tuple<string, string>[] argDefs = {
-                Tuple.Create("input", "StopJobInstanceInput!"),
-            };
-            Initialize(
-                argDefs,
-                "mutation",
-                "MutationStopJobInstance",
-                "($input: StopJobInstanceInput!)",
-                "StopJobInstanceReply",
-                Mutation.StopJobInstance,
-                Mutation.StopJobInstanceFieldSpec,
-                @"# REQUIRED
-$query.Var.input = @{
-	# OPTIONAL
-	jobInstanceId = $someString
-	# OPTIONAL
-	eventSeriesId = $someString
-}"
-            );
-        }
-
-        // Create new GraphQL Mutation:
         // stopJobInstanceFromEventSeries(input: StopJobInstanceFromEventSeriesInput!): Void
         internal void InitMutationStopJobInstanceFromEventSeries()
         {
@@ -27068,6 +29789,33 @@ $query.Var.input = @{
 	scheduleId = $someString
 	# REQUIRED
 	assignmentIds = @(
+		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // unassignObjectsFromTag(input: UnassignObjectsFromTagInput!): Void
+        internal void InitMutationUnassignObjectsFromTag()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UnassignObjectsFromTagInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUnassignObjectsFromTag",
+                "($input: UnassignObjectsFromTagInput!)",
+                "System.String",
+                Mutation.UnassignObjectsFromTag,
+                Mutation.UnassignObjectsFromTagFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	tagId = $someString
+	# REQUIRED
+	objectIds = @(
 		$someString
 	)
 }"
@@ -28027,6 +30775,31 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // updateEmailDomainAllowlistEntry(input: UpdateEmailDomainAllowlistEntryInput!): Void
+        internal void InitMutationUpdateEmailDomainAllowlistEntry()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateEmailDomainAllowlistEntryInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateEmailDomainAllowlistEntry",
+                "($input: UpdateEmailDomainAllowlistEntryInput!)",
+                "System.String",
+                Mutation.UpdateEmailDomainAllowlistEntry,
+                Mutation.UpdateEmailDomainAllowlistEntryFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	entryId = $someString
+	# REQUIRED
+	entryValue = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // updateEventDigest(input: UpdateEventDigestInput!): UpdateEventDigestReply!
         internal void InitMutationUpdateEventDigest()
         {
@@ -28452,6 +31225,48 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // updateKmipServer(input: UpdateKmipServerInput!): UpdateKmipServerReply!
+        internal void InitMutationUpdateKmipServer()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateKmipServerInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateKmipServer",
+                "($input: UpdateKmipServerInput!)",
+                "UpdateKmipServerReply",
+                Mutation.UpdateKmipServer,
+                Mutation.UpdateKmipServerFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	serverAddress = $someString
+	# REQUIRED
+	port = $someInt
+	# REQUIRED
+	polarisCertId = $someInt
+	# REQUIRED
+	clusterIds = @(
+		$someString
+	)
+	# OPTIONAL
+	polarisCertFid = $someString
+	# OPTIONAL
+	entities = @(
+		@{
+			# REQUIRED
+			entityId = $someString
+			# REQUIRED
+			entityType = $someKmipProtectedEntityType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.KmipProtectedEntityType]) for enum values.
+		}
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // updateLambdaSettings(anomalyThreshold: Float, ransomwareThreshold: Float, isAnomalyAlertEnabled: Boolean): LambdaSettings!
         internal void InitMutationUpdateLambdaSettings()
         {
@@ -28526,40 +31341,6 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
-        // updateManagedIdentities(input: UpdateManagedIdentitiesInput!): UpdateManagedIdentitiesReply!
-        internal void InitMutationUpdateManagedIdentities()
-        {
-            Tuple<string, string>[] argDefs = {
-                Tuple.Create("input", "UpdateManagedIdentitiesInput!"),
-            };
-            Initialize(
-                argDefs,
-                "mutation",
-                "MutationUpdateManagedIdentities",
-                "($input: UpdateManagedIdentitiesInput!)",
-                "UpdateManagedIdentitiesReply",
-                Mutation.UpdateManagedIdentities,
-                Mutation.UpdateManagedIdentitiesFieldSpec,
-                @"# REQUIRED
-$query.Var.input = @{
-	# REQUIRED
-	cloudAccountId = $someString
-	# REQUIRED
-	clusterUuid = $someString
-	# OPTIONAL
-	managedIdentity = @{
-		# OPTIONAL
-		name = $someString
-		# OPTIONAL
-		clientId = $someString
-		# OPTIONAL
-		resourceGroup = $someString
-	}
-}"
-            );
-        }
-
-        // Create new GraphQL Mutation:
         // updateManagedIdentitiesAsync(input: UpdateManagedIdentitiesAsyncInput!): CcProvisionJobReply!
         internal void InitMutationUpdateManagedIdentitiesAsync()
         {
@@ -28589,6 +31370,36 @@ $query.Var.input = @{
 		# OPTIONAL
 		resourceGroup = $someString
 	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // updateManualKmsMapping(input: UpdateManualKmsMappingInput!): UpdateManualKmsMappingReply!
+        internal void InitMutationUpdateManualKmsMapping()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateManualKmsMappingInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateManualKmsMapping",
+                "($input: UpdateManualKmsMappingInput!)",
+                "UpdateManualKmsMappingReply",
+                Mutation.UpdateManualKmsMapping,
+                Mutation.UpdateManualKmsMappingFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	accounts = @(
+		@{
+			# REQUIRED
+			applicationCloudAccountId = $someString
+			# OPTIONAL
+			gatewayKmsKeyArn = $someString
+		}
+	)
 }"
             );
         }
@@ -28640,6 +31451,33 @@ $query.Var.input = @{
 	clusterUuid = $someString
 	# REQUIRED
 	id = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // updatePatConfigurations(input: UpdatePatConfigurationsInput!): Void
+        internal void InitMutationUpdatePatConfigurations()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdatePatConfigurationsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdatePatConfigurations",
+                "($input: UpdatePatConfigurationsInput!)",
+                "System.String",
+                Mutation.UpdatePatConfigurations,
+                Mutation.UpdatePatConfigurationsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	concurrentSessionLimit = $someInt
+	# REQUIRED
+	inactivityTimeoutDays = $someInt
+	# REQUIRED
+	maxSessionTtl = $someInt
 }"
             );
         }
@@ -28798,6 +31636,31 @@ $query.Var.input = @{
 			}
 		)
 	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // updateReaderLocationMasterKeyWithOwnerLocationKey(input: UpdateReaderLocationMasterKeyWithOwnerLocationKeyInput!): Void
+        internal void InitMutationUpdateReaderLocationMasterKeyWithOwnerLocationKey()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateReaderLocationMasterKeyWithOwnerLocationKeyInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateReaderLocationMasterKeyWithOwnerLocationKey",
+                "($input: UpdateReaderLocationMasterKeyWithOwnerLocationKeyInput!)",
+                "System.String",
+                Mutation.UpdateReaderLocationMasterKeyWithOwnerLocationKey,
+                Mutation.UpdateReaderLocationMasterKeyWithOwnerLocationKeyFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	locationId = $someString
+	# REQUIRED
+	ownerLocationId = $someString
 }"
             );
         }
@@ -29462,6 +32325,37 @@ $query.Var.groupIds = @(
 $query.Var.roleIds = @(
 	$someString
 )"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // updateRscTag(input: UpdateRscTagInput!): Void
+        internal void InitMutationUpdateRscTag()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateRscTagInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateRscTag",
+                "($input: UpdateRscTagInput!)",
+                "System.String",
+                Mutation.UpdateRscTag,
+                Mutation.UpdateRscTagFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	id = $someString
+	# OPTIONAL
+	name = $someString
+	# OPTIONAL
+	description = $someString
+	# OPTIONAL
+	key = $someString
+	# OPTIONAL
+	value = $someString
+}"
             );
         }
 

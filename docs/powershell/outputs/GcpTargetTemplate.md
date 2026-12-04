@@ -19,6 +19,16 @@ Specific info for GCP Target Template.
   - Cloud Account information of the GCP target.
 - labels: list of TagObjects
   - GCP target bucket labels.
+- customPlacement: GcpCustomPlacement
+  - The two regions of a custom dual-region bucket. Unset otherwise.
+The region field holds the location the pair resolves to.
+- locationType: GcpBucketLocationType
+  - How Google Cloud Storage places the data of the bucket. Unset for the
+source region template type, or a country code region without a custom
+placement.
+- locationId: System.String
+  - The Google Cloud location code of the bucket, for example us-east1,
+eur4 or us. Unset for the source region template type.
 - targetType: TargetType
   - The type of this Target.
 - templateLocationId: System.String

@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 5
+    /// Create a new RscQuery object for any of the 9
     /// operations in the 'Google Cloud Platform Native' API domain:
-    /// ExcludeDisksFromInstanceSnapshot, ExportDisk, ExportGceInstance, RefreshProjects, or RestoreGceInstance.
+    /// ExcludeDisksFromInstanceSnapshot, ExportBigQueryDataset, ExportCloudSqlInstance, ExportDisk, ExportGceInstance, RefreshProjects, RestoreBigQueryDataset, RestoreCloudSqlInstance, or RestoreGceInstance.
     /// </summary>
     /// <description>
     /// New-RscMutationGcpNative creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 5 operations
+    /// There are 9 operations
     /// in the 'Google Cloud Platform Native' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: ExcludeDisksFromInstanceSnapshot, ExportDisk, ExportGceInstance, RefreshProjects, or RestoreGceInstance.
+    /// one of: ExcludeDisksFromInstanceSnapshot, ExportBigQueryDataset, ExportCloudSqlInstance, ExportDisk, ExportGceInstance, RefreshProjects, RestoreBigQueryDataset, RestoreCloudSqlInstance, or RestoreGceInstance.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -109,6 +109,122 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the ExportBigQueryDataset operation
+    /// of the 'Google Cloud Platform Native' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    GcpNative
+    /// # API Operation: ExportBigQueryDataset
+    /// 
+    /// $query = New-RscMutationGcpNative -Operation ExportBigQueryDataset
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	snapshotId = $someString
+    /// 	# REQUIRED
+    /// 	shouldCopyLabels = $someBoolean
+    /// 	# REQUIRED
+    /// 	shouldAddRubrikLabels = $someBoolean
+    /// 	# REQUIRED
+    /// 	targetGcpProjectRubrikId = $someString
+    /// 	# OPTIONAL
+    /// 	targetDatasetName = $someString
+    /// 	# OPTIONAL
+    /// 	targetLocation = $someGcpBigQueryLocation # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpBigQueryLocation]) for enum values.
+    /// 	# OPTIONAL
+    /// 	tablesToBeExported = @(
+    /// 		$someString
+    /// 	)
+    /// 	# REQUIRED
+    /// 	recoveryMode = $someBigQueryRecoveryMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.BigQueryRecoveryMode]) for enum values.
+    /// 	# REQUIRED
+    /// 	sourceBigQueryDatasetRubrikId = $someString
+    /// 	# OPTIONAL
+    /// 	recoveryTime = $someDateTime
+    /// 	# REQUIRED
+    /// 	encryptionKey = @{
+    /// 		# REQUIRED
+    /// 		type = $someGcpRecoveryEncryptionKeyType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpRecoveryEncryptionKeyType]) for enum values.
+    /// 		# OPTIONAL
+    /// 		specificCustomerManagedEncryptionKey = @{
+    /// 			# REQUIRED
+    /// 			key = $someString
+    /// 			# REQUIRED
+    /// 			keyRing = $someString
+    /// 			# REQUIRED
+    /// 			location = $someGcpKmsLocation # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpKmsLocation]) for enum values.
+    /// 			# REQUIRED
+    /// 			projectNativeId = $someString
+    /// 		}
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AsyncJobStatus
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the ExportCloudSqlInstance operation
+    /// of the 'Google Cloud Platform Native' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    GcpNative
+    /// # API Operation: ExportCloudSqlInstance
+    /// 
+    /// $query = New-RscMutationGcpNative -Operation ExportCloudSqlInstance
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	snapshotId = $someString
+    /// 	# REQUIRED
+    /// 	shouldCopyLabels = $someBoolean
+    /// 	# REQUIRED
+    /// 	shouldAddRubrikLabels = $someBoolean
+    /// 	# REQUIRED
+    /// 	targetGcpProjectRubrikId = $someString
+    /// 	# REQUIRED
+    /// 	targetInstanceName = $someString
+    /// 	# REQUIRED
+    /// 	targetRegion = $someGcpCloudAccountRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpCloudAccountRegion]) for enum values.
+    /// 	# OPTIONAL
+    /// 	targetInstanceTier = $someString
+    /// 	# OPTIONAL
+    /// 	targetInstanceStorageSize = $someInt
+    /// 	# OPTIONAL
+    /// 	targetEdition = $someGcpCloudSqlEdition # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpCloudSqlEdition]) for enum values.
+    /// 	# OPTIONAL
+    /// 	targetDatabaseVersion = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AsyncJobStatus
     /// 
     /// 
     /// 
@@ -300,6 +416,86 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the RestoreBigQueryDataset operation
+    /// of the 'Google Cloud Platform Native' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    GcpNative
+    /// # API Operation: RestoreBigQueryDataset
+    /// 
+    /// $query = New-RscMutationGcpNative -Operation RestoreBigQueryDataset
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	snapshotId = $someString
+    /// 	# REQUIRED
+    /// 	shouldRestoreLabels = $someBoolean
+    /// 	# REQUIRED
+    /// 	shouldAddRubrikLabels = $someBoolean
+    /// 	# REQUIRED
+    /// 	tablesToBeRestored = @(
+    /// 		$someString
+    /// 	)
+    /// 	# REQUIRED
+    /// 	recoveryMode = $someBigQueryRecoveryMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.BigQueryRecoveryMode]) for enum values.
+    /// 	# REQUIRED
+    /// 	sourceBigQueryDatasetRubrikId = $someString
+    /// 	# OPTIONAL
+    /// 	recoveryTime = $someDateTime
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AsyncJobStatus
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the RestoreCloudSqlInstance operation
+    /// of the 'Google Cloud Platform Native' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    GcpNative
+    /// # API Operation: RestoreCloudSqlInstance
+    /// 
+    /// $query = New-RscMutationGcpNative -Operation RestoreCloudSqlInstance
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	snapshotId = $someString
+    /// 	# REQUIRED
+    /// 	shouldRestoreLabels = $someBoolean
+    /// 	# REQUIRED
+    /// 	shouldAddRubrikLabels = $someBoolean
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AsyncJobStatus
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the RestoreGceInstance operation
     /// of the 'Google Cloud Platform Native' API domain.
     /// <code>
@@ -359,9 +555,13 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             ValueFromPipeline = true)]
             [ValidateSet(
                 "ExcludeDisksFromInstanceSnapshot",
+                "ExportBigQueryDataset",
+                "ExportCloudSqlInstance",
                 "ExportDisk",
                 "ExportGceInstance",
                 "RefreshProjects",
+                "RestoreBigQueryDataset",
+                "RestoreCloudSqlInstance",
                 "RestoreGceInstance",
                 IgnoreCase = true)]
         public string Operation { get; set; } = "";
@@ -381,6 +581,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "ExcludeDisksFromInstanceSnapshot":
                         this.ProcessRecord_ExcludeDisksFromInstanceSnapshot();
                         break;
+                    case "ExportBigQueryDataset":
+                        this.ProcessRecord_ExportBigQueryDataset();
+                        break;
+                    case "ExportCloudSqlInstance":
+                        this.ProcessRecord_ExportCloudSqlInstance();
+                        break;
                     case "ExportDisk":
                         this.ProcessRecord_ExportDisk();
                         break;
@@ -389,6 +595,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "RefreshProjects":
                         this.ProcessRecord_RefreshProjects();
+                        break;
+                    case "RestoreBigQueryDataset":
+                        this.ProcessRecord_RestoreBigQueryDataset();
+                        break;
+                    case "RestoreCloudSqlInstance":
+                        this.ProcessRecord_RestoreCloudSqlInstance();
                         break;
                     case "RestoreGceInstance":
                         this.ProcessRecord_RestoreGceInstance();
@@ -410,6 +622,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -ExcludeDisksFromInstanceSnapshot";
             // Create new graphql operation gcpNativeExcludeDisksFromInstanceSnapshot
             InitMutationGcpNativeExcludeDisksFromInstanceSnapshot();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // gcpNativeExportBigQueryDataset.
+        internal void ProcessRecord_ExportBigQueryDataset()
+        {
+            this._logger.name += " -ExportBigQueryDataset";
+            // Create new graphql operation gcpNativeExportBigQueryDataset
+            InitMutationGcpNativeExportBigQueryDataset();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // gcpNativeExportCloudSqlInstance.
+        internal void ProcessRecord_ExportCloudSqlInstance()
+        {
+            this._logger.name += " -ExportCloudSqlInstance";
+            // Create new graphql operation gcpNativeExportCloudSqlInstance
+            InitMutationGcpNativeExportCloudSqlInstance();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -437,6 +667,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -RefreshProjects";
             // Create new graphql operation gcpNativeRefreshProjects
             InitMutationGcpNativeRefreshProjects();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // gcpNativeRestoreBigQueryDataset.
+        internal void ProcessRecord_RestoreBigQueryDataset()
+        {
+            this._logger.name += " -RestoreBigQueryDataset";
+            // Create new graphql operation gcpNativeRestoreBigQueryDataset
+            InitMutationGcpNativeRestoreBigQueryDataset();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // gcpNativeRestoreCloudSqlInstance.
+        internal void ProcessRecord_RestoreCloudSqlInstance()
+        {
+            this._logger.name += " -RestoreCloudSqlInstance";
+            // Create new graphql operation gcpNativeRestoreCloudSqlInstance
+            InitMutationGcpNativeRestoreCloudSqlInstance();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -477,6 +725,106 @@ $query.Var.input = @{
 			isExcluded = $someBoolean
 		}
 	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // gcpNativeExportBigQueryDataset(input: GcpNativeExportBigQueryDatasetInput!): AsyncJobStatus!
+        internal void InitMutationGcpNativeExportBigQueryDataset()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GcpNativeExportBigQueryDatasetInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationGcpNativeExportBigQueryDataset",
+                "($input: GcpNativeExportBigQueryDatasetInput!)",
+                "AsyncJobStatus",
+                Mutation.GcpNativeExportBigQueryDataset,
+                Mutation.GcpNativeExportBigQueryDatasetFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	snapshotId = $someString
+	# REQUIRED
+	shouldCopyLabels = $someBoolean
+	# REQUIRED
+	shouldAddRubrikLabels = $someBoolean
+	# REQUIRED
+	targetGcpProjectRubrikId = $someString
+	# OPTIONAL
+	targetDatasetName = $someString
+	# OPTIONAL
+	targetLocation = $someGcpBigQueryLocation # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpBigQueryLocation]) for enum values.
+	# OPTIONAL
+	tablesToBeExported = @(
+		$someString
+	)
+	# REQUIRED
+	recoveryMode = $someBigQueryRecoveryMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.BigQueryRecoveryMode]) for enum values.
+	# REQUIRED
+	sourceBigQueryDatasetRubrikId = $someString
+	# OPTIONAL
+	recoveryTime = $someDateTime
+	# REQUIRED
+	encryptionKey = @{
+		# REQUIRED
+		type = $someGcpRecoveryEncryptionKeyType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpRecoveryEncryptionKeyType]) for enum values.
+		# OPTIONAL
+		specificCustomerManagedEncryptionKey = @{
+			# REQUIRED
+			key = $someString
+			# REQUIRED
+			keyRing = $someString
+			# REQUIRED
+			location = $someGcpKmsLocation # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpKmsLocation]) for enum values.
+			# REQUIRED
+			projectNativeId = $someString
+		}
+	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // gcpNativeExportCloudSqlInstance(input: GcpNativeExportCloudSqlInstanceInput!): AsyncJobStatus!
+        internal void InitMutationGcpNativeExportCloudSqlInstance()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GcpNativeExportCloudSqlInstanceInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationGcpNativeExportCloudSqlInstance",
+                "($input: GcpNativeExportCloudSqlInstanceInput!)",
+                "AsyncJobStatus",
+                Mutation.GcpNativeExportCloudSqlInstance,
+                Mutation.GcpNativeExportCloudSqlInstanceFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	snapshotId = $someString
+	# REQUIRED
+	shouldCopyLabels = $someBoolean
+	# REQUIRED
+	shouldAddRubrikLabels = $someBoolean
+	# REQUIRED
+	targetGcpProjectRubrikId = $someString
+	# REQUIRED
+	targetInstanceName = $someString
+	# REQUIRED
+	targetRegion = $someGcpCloudAccountRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpCloudAccountRegion]) for enum values.
+	# OPTIONAL
+	targetInstanceTier = $someString
+	# OPTIONAL
+	targetInstanceStorageSize = $someInt
+	# OPTIONAL
+	targetEdition = $someGcpCloudSqlEdition # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpCloudSqlEdition]) for enum values.
+	# OPTIONAL
+	targetDatabaseVersion = $someString
 }"
             );
         }
@@ -636,6 +984,70 @@ $query.Var.input = @{
 	projectIds = @(
 		$someString
 	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // gcpNativeRestoreBigQueryDataset(input: GcpNativeRestoreBigQueryDatasetInput!): AsyncJobStatus!
+        internal void InitMutationGcpNativeRestoreBigQueryDataset()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GcpNativeRestoreBigQueryDatasetInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationGcpNativeRestoreBigQueryDataset",
+                "($input: GcpNativeRestoreBigQueryDatasetInput!)",
+                "AsyncJobStatus",
+                Mutation.GcpNativeRestoreBigQueryDataset,
+                Mutation.GcpNativeRestoreBigQueryDatasetFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	snapshotId = $someString
+	# REQUIRED
+	shouldRestoreLabels = $someBoolean
+	# REQUIRED
+	shouldAddRubrikLabels = $someBoolean
+	# REQUIRED
+	tablesToBeRestored = @(
+		$someString
+	)
+	# REQUIRED
+	recoveryMode = $someBigQueryRecoveryMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.BigQueryRecoveryMode]) for enum values.
+	# REQUIRED
+	sourceBigQueryDatasetRubrikId = $someString
+	# OPTIONAL
+	recoveryTime = $someDateTime
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // gcpNativeRestoreCloudSqlInstance(input: GcpNativeRestoreCloudSqlInstanceInput!): AsyncJobStatus!
+        internal void InitMutationGcpNativeRestoreCloudSqlInstance()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GcpNativeRestoreCloudSqlInstanceInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationGcpNativeRestoreCloudSqlInstance",
+                "($input: GcpNativeRestoreCloudSqlInstanceInput!)",
+                "AsyncJobStatus",
+                Mutation.GcpNativeRestoreCloudSqlInstance,
+                Mutation.GcpNativeRestoreCloudSqlInstanceFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	snapshotId = $someString
+	# REQUIRED
+	shouldRestoreLabels = $someBoolean
+	# REQUIRED
+	shouldAddRubrikLabels = $someBoolean
 }"
             );
         }

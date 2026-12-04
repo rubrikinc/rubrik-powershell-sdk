@@ -38,3 +38,5 @@ The username of the SAP HANA system.
 Specifies whether a SAP HANA system is archived.
 - slaAssignable: SlaAssignable
   - Details of the SLA Domain assigned to the SAP HANA system.
+- slaProtection: SlaProtection
+  - How the SAP HANA system is protected, computed by the Rubrik cluster from the SLA Domain assigned to the system. A SAP HANA system has no parent to inherit an SLA Domain from, so the status is NO_SLA when no SLA Domain is assigned. Use this, not configuredSlaDomainId or configuredSlaDomainName, to display the protection of the system.

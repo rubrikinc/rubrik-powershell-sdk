@@ -1,10 +1,7 @@
 # New-RscQueryHost
 ## Subcommands
 ### diagnosis
-Get host availability statuses
-
-Supported in v5.0+
-Retrieve the availability status for each host registered with a specified Rubrik CDM instance.
+Returns the connectivity status between a host and its Rubrik cluster.
 
 - There is a single argument of type System.String.
 - Returns HostDiagnosisSummary.
@@ -80,19 +77,19 @@ Search a host's file or path index.
     - path - System.String: The path query. Either path prefix or filename prefix.
 - Returns SearchResponseListResponse.
 ### share
-Returns information about a host share.
+Returns the details of a host share.
 
 - There is a single argument of type System.String.
 - Returns HostShare.
 ### shares
-Get all host shares.
+Lists the host shares the caller can view.
 
 - There are 7 arguments.
     - first - System.Int32: Returns the first n elements from the list.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
     - last - System.Int32: Returns the last n elements from the list.
     - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
-    - sortBy - HierarchySortByField: Sort hierarchy objects according to the hierarchy field.
+    - sortBy - HierarchySortByField: Field to sort by; results are sorted only when sortOrder is also set.
     - sortOrder - SortOrder: Sorts the order of results.
-    - filter - list of Filters: Hierarchy object filter.
+    - filter - list of Filters: Filters the results by object fields. Supported fields: NAME, NAME_EXACT_MATCH, NAME_PREFIX, IS_RELIC, IS_GHOST, IS_ARCHIVED, CLUSTER_ID, IS_REPLICATED, and HOST_SHARE_MIGRATION_STATUS. Ghost objects and hidden replicas are excluded unless IS_GHOST or IS_REPLICATED is set.
 - Returns HostShareConnection.

@@ -23,3 +23,5 @@ Operating system type of the nodes in the failover cluster.
 SLA Domain assignment for failover cluster.
 - effectiveSlaHolder: EffectiveSlaHolder
 - slaAssignable: SlaAssignable
+- slaProtection: SlaProtection
+  - How the failover cluster is protected, computed by the Rubrik cluster from the SLA Domain assigned to the failover cluster. A failover cluster has no parent to inherit an SLA Domain from. A retention SLA Domain reports DO_NOT_PROTECT. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the failover cluster.

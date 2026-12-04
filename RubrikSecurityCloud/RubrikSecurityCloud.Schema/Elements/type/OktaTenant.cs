@@ -111,6 +111,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("latestApplicationCount")]
         public System.Int64? LatestApplicationCount { get; set; }
 
+        //      C# -> System.Int64? LatestApplicationSchemaCount
+        // GraphQL -> latestApplicationSchemaCount: Long (scalar)
+        [JsonProperty("latestApplicationSchemaCount")]
+        public System.Int64? LatestApplicationSchemaCount { get; set; }
+
         //      C# -> System.Int64? LatestAuthServerCount
         // GraphQL -> latestAuthServerCount: Long (scalar)
         [JsonProperty("latestAuthServerCount")]
@@ -145,6 +150,11 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> latestGroupRuleCount: Long (scalar)
         [JsonProperty("latestGroupRuleCount")]
         public System.Int64? LatestGroupRuleCount { get; set; }
+
+        //      C# -> System.Int64? LatestGroupSchemaCount
+        // GraphQL -> latestGroupSchemaCount: Long (scalar)
+        [JsonProperty("latestGroupSchemaCount")]
+        public System.Int64? LatestGroupSchemaCount { get; set; }
 
         //      C# -> System.Int64? LatestIdentityProviderCount
         // GraphQL -> latestIdentityProviderCount: Long (scalar)
@@ -185,6 +195,11 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> latestUserCount: Long (scalar)
         [JsonProperty("latestUserCount")]
         public System.Int64? LatestUserCount { get; set; }
+
+        //      C# -> System.Int64? LatestUserSchemaCount
+        // GraphQL -> latestUserSchemaCount: Long (scalar)
+        [JsonProperty("latestUserSchemaCount")]
+        public System.Int64? LatestUserSchemaCount { get; set; }
 
         //      C# -> System.Int64? LatestWorkflowCount
         // GraphQL -> latestWorkflowCount: Long (scalar)
@@ -449,6 +464,7 @@ namespace RubrikSecurityCloud.Types
         System.Boolean? IsWorkflowSetUp = null,
         System.Int64? LatestAdminRoleCount = null,
         System.Int64? LatestApplicationCount = null,
+        System.Int64? LatestApplicationSchemaCount = null,
         System.Int64? LatestAuthServerCount = null,
         System.Int64? LatestAuthenticatorCount = null,
         System.Int64? LatestBehaviorDetectionRuleCount = null,
@@ -456,6 +472,7 @@ namespace RubrikSecurityCloud.Types
         System.Int64? LatestEventHookCount = null,
         System.Int64? LatestGroupCount = null,
         System.Int64? LatestGroupRuleCount = null,
+        System.Int64? LatestGroupSchemaCount = null,
         System.Int64? LatestIdentityProviderCount = null,
         System.Int64? LatestInlineHookCount = null,
         System.Int64? LatestNetworkZoneCount = null,
@@ -464,6 +481,7 @@ namespace RubrikSecurityCloud.Types
         System.Int64? LatestResourceSetCount = null,
         System.Int64? LatestUniversalDirectorySchemaCount = null,
         System.Int64? LatestUserCount = null,
+        System.Int64? LatestUserSchemaCount = null,
         System.Int64? LatestWorkflowCount = null,
         System.Int32? LegallyHeldSnapshotCount = null,
         System.String? Name = null,
@@ -547,6 +565,9 @@ namespace RubrikSecurityCloud.Types
         if ( LatestApplicationCount != null ) {
             this.LatestApplicationCount = LatestApplicationCount;
         }
+        if ( LatestApplicationSchemaCount != null ) {
+            this.LatestApplicationSchemaCount = LatestApplicationSchemaCount;
+        }
         if ( LatestAuthServerCount != null ) {
             this.LatestAuthServerCount = LatestAuthServerCount;
         }
@@ -567,6 +588,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( LatestGroupRuleCount != null ) {
             this.LatestGroupRuleCount = LatestGroupRuleCount;
+        }
+        if ( LatestGroupSchemaCount != null ) {
+            this.LatestGroupSchemaCount = LatestGroupSchemaCount;
         }
         if ( LatestIdentityProviderCount != null ) {
             this.LatestIdentityProviderCount = LatestIdentityProviderCount;
@@ -591,6 +615,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( LatestUserCount != null ) {
             this.LatestUserCount = LatestUserCount;
+        }
+        if ( LatestUserSchemaCount != null ) {
+            this.LatestUserSchemaCount = LatestUserSchemaCount;
         }
         if ( LatestWorkflowCount != null ) {
             this.LatestWorkflowCount = LatestWorkflowCount;
@@ -861,6 +888,15 @@ namespace RubrikSecurityCloud.Types
                 s += ind + "latestApplicationCount\n" ;
             }
         }
+        //      C# -> System.Int64? LatestApplicationSchemaCount
+        // GraphQL -> latestApplicationSchemaCount: Long (scalar)
+        if (this.LatestApplicationSchemaCount != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "latestApplicationSchemaCount\n" ;
+            } else {
+                s += ind + "latestApplicationSchemaCount\n" ;
+            }
+        }
         //      C# -> System.Int64? LatestAuthServerCount
         // GraphQL -> latestAuthServerCount: Long (scalar)
         if (this.LatestAuthServerCount != null) {
@@ -922,6 +958,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "latestGroupRuleCount\n" ;
             } else {
                 s += ind + "latestGroupRuleCount\n" ;
+            }
+        }
+        //      C# -> System.Int64? LatestGroupSchemaCount
+        // GraphQL -> latestGroupSchemaCount: Long (scalar)
+        if (this.LatestGroupSchemaCount != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "latestGroupSchemaCount\n" ;
+            } else {
+                s += ind + "latestGroupSchemaCount\n" ;
             }
         }
         //      C# -> System.Int64? LatestIdentityProviderCount
@@ -994,6 +1039,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "latestUserCount\n" ;
             } else {
                 s += ind + "latestUserCount\n" ;
+            }
+        }
+        //      C# -> System.Int64? LatestUserSchemaCount
+        // GraphQL -> latestUserSchemaCount: Long (scalar)
+        if (this.LatestUserSchemaCount != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "latestUserSchemaCount\n" ;
+            } else {
+                s += ind + "latestUserSchemaCount\n" ;
             }
         }
         //      C# -> System.Int64? LatestWorkflowCount
@@ -1630,6 +1684,23 @@ namespace RubrikSecurityCloud.Types
         {
             this.LatestApplicationCount = null;
         }
+        //      C# -> System.Int64? LatestApplicationSchemaCount
+        // GraphQL -> latestApplicationSchemaCount: Long (scalar)
+        if (ec.Includes("latestApplicationSchemaCount",true))
+        {
+            if(this.LatestApplicationSchemaCount == null) {
+
+                this.LatestApplicationSchemaCount = new System.Int64();
+
+            } else {
+
+
+            }
+        }
+        else if (this.LatestApplicationSchemaCount != null && ec.Excludes("latestApplicationSchemaCount",true))
+        {
+            this.LatestApplicationSchemaCount = null;
+        }
         //      C# -> System.Int64? LatestAuthServerCount
         // GraphQL -> latestAuthServerCount: Long (scalar)
         if (ec.Includes("latestAuthServerCount",true))
@@ -1748,6 +1819,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.LatestGroupRuleCount != null && ec.Excludes("latestGroupRuleCount",true))
         {
             this.LatestGroupRuleCount = null;
+        }
+        //      C# -> System.Int64? LatestGroupSchemaCount
+        // GraphQL -> latestGroupSchemaCount: Long (scalar)
+        if (ec.Includes("latestGroupSchemaCount",true))
+        {
+            if(this.LatestGroupSchemaCount == null) {
+
+                this.LatestGroupSchemaCount = new System.Int64();
+
+            } else {
+
+
+            }
+        }
+        else if (this.LatestGroupSchemaCount != null && ec.Excludes("latestGroupSchemaCount",true))
+        {
+            this.LatestGroupSchemaCount = null;
         }
         //      C# -> System.Int64? LatestIdentityProviderCount
         // GraphQL -> latestIdentityProviderCount: Long (scalar)
@@ -1884,6 +1972,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.LatestUserCount != null && ec.Excludes("latestUserCount",true))
         {
             this.LatestUserCount = null;
+        }
+        //      C# -> System.Int64? LatestUserSchemaCount
+        // GraphQL -> latestUserSchemaCount: Long (scalar)
+        if (ec.Includes("latestUserSchemaCount",true))
+        {
+            if(this.LatestUserSchemaCount == null) {
+
+                this.LatestUserSchemaCount = new System.Int64();
+
+            } else {
+
+
+            }
+        }
+        else if (this.LatestUserSchemaCount != null && ec.Excludes("latestUserSchemaCount",true))
+        {
+            this.LatestUserSchemaCount = null;
         }
         //      C# -> System.Int64? LatestWorkflowCount
         // GraphQL -> latestWorkflowCount: Long (scalar)

@@ -45,6 +45,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("pendingSlaDomain")]
         public ManagedObjectPendingSlaInfo? PendingSlaDomain { get; set; }
 
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        [JsonProperty("slaProtection")]
+        public SlaProtection? SlaProtection { get; set; }
+
         //      C# -> VolumeGroupSummary? VolumeGroupSummary
         // GraphQL -> volumeGroupSummary: VolumeGroupSummary (type)
         [JsonProperty("volumeGroupSummary")]
@@ -70,6 +75,7 @@ namespace RubrikSecurityCloud.Types
         BlackoutWindowResponseInfo? BlackoutWindowResponseInfo = null,
         List<HostVolumeSummary>? ExcludedVolumes = null,
         ManagedObjectPendingSlaInfo? PendingSlaDomain = null,
+        SlaProtection? SlaProtection = null,
         VolumeGroupSummary? VolumeGroupSummary = null,
         List<HostVolumeSummary>? Volumes = null
     ) 
@@ -88,6 +94,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( PendingSlaDomain != null ) {
             this.PendingSlaDomain = PendingSlaDomain;
+        }
+        if ( SlaProtection != null ) {
+            this.SlaProtection = SlaProtection;
         }
         if ( VolumeGroupSummary != null ) {
             this.VolumeGroupSummary = VolumeGroupSummary;
@@ -160,6 +169,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "pendingSlaDomain" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        if (this.SlaProtection != null) {
+            var fspec = this.SlaProtection.AsFieldSpec(conf.Child("slaProtection"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "slaProtection" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -284,6 +305,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.PendingSlaDomain != null && ec.Excludes("pendingSlaDomain",false))
         {
             this.PendingSlaDomain = null;
+        }
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        if (ec.Includes("slaProtection",false))
+        {
+            if(this.SlaProtection == null) {
+
+                this.SlaProtection = new SlaProtection();
+                this.SlaProtection.ApplyExploratoryFieldSpec(ec.NewChild("slaProtection"));
+
+            } else {
+
+                this.SlaProtection.ApplyExploratoryFieldSpec(ec.NewChild("slaProtection"));
+
+            }
+        }
+        else if (this.SlaProtection != null && ec.Excludes("slaProtection",false))
+        {
+            this.SlaProtection = null;
         }
         //      C# -> VolumeGroupSummary? VolumeGroupSummary
         // GraphQL -> volumeGroupSummary: VolumeGroupSummary (type)

@@ -16,6 +16,9 @@ Resolvable hostname or IPv4 address of the storage array.
   - Required. Supported in v5.0+
 - username: System.String
   - Required. Supported in v5.0+
+- certificateRequiredDeadline: DateTime
+  - Supported in v9.7
+When operations on a storage array without a trusted certificate will start to fail unless an administrator re-onboards it or supplies its certificate. Absent unless Rubrik has flagged the storage array.
 - isVolumeProtectionEnabled: System.Boolean
   - Supported in v9.6+
 Whether Volume Protection features are enabled for this storage array. Optional for backward compatibility - older clusters omit this field.

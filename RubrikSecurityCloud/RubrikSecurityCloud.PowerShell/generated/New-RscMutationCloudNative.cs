@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 21
+    /// Create a new RscQuery object for any of the 25
     /// operations in the 'Cloud Native' API domain:
-    /// AddSqlServerBackupCredentials, CheckRbaConnectivity, ClearSqlServerBackupCredentials, CreateApplication, CreateLabelRule, CreateTagRule, DeleteApplication, DeleteLabelRule, DeleteTagRule, DownloadFiles, RecoverApplication, RefreshApplication, SetGatewayKmsKeys, SetupSqlServerBackup, StartSnapshotsIndexJob, UpdateApplication, UpdateCustomerSettings, UpdateIndexingStatus, UpdateLabelRule, UpdateRootThreatMonitoringEnablement, or UpdateTagRule.
+    /// AddSqlServerBackupCredentials, CheckRbaConnectivity, ClearSqlServerBackupCredentials, CreateApplication, CreateGcpStorageSetting, CreateLabelRule, CreateRcvGcpStorageSetting, CreateTagRule, DeleteApplication, DeleteLabelRule, DeleteTagRule, DownloadFiles, RecoverApplication, RefreshApplication, SetGatewayKmsKeys, SetupSqlServerBackup, StartSnapshotsIndexJob, UpdateApplication, UpdateCustomerSettings, UpdateGcpStorageSetting, UpdateIndexingStatus, UpdateLabelRule, UpdateRcvGcpStorageSetting, UpdateRootThreatMonitoringEnablement, or UpdateTagRule.
     /// </summary>
     /// <description>
     /// New-RscMutationCloudNative creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 21 operations
+    /// There are 25 operations
     /// in the 'Cloud Native' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AddSqlServerBackupCredentials, CheckRbaConnectivity, ClearSqlServerBackupCredentials, CreateApplication, CreateLabelRule, CreateTagRule, DeleteApplication, DeleteLabelRule, DeleteTagRule, DownloadFiles, RecoverApplication, RefreshApplication, SetGatewayKmsKeys, SetupSqlServerBackup, StartSnapshotsIndexJob, UpdateApplication, UpdateCustomerSettings, UpdateIndexingStatus, UpdateLabelRule, UpdateRootThreatMonitoringEnablement, or UpdateTagRule.
+    /// one of: AddSqlServerBackupCredentials, CheckRbaConnectivity, ClearSqlServerBackupCredentials, CreateApplication, CreateGcpStorageSetting, CreateLabelRule, CreateRcvGcpStorageSetting, CreateTagRule, DeleteApplication, DeleteLabelRule, DeleteTagRule, DownloadFiles, RecoverApplication, RefreshApplication, SetGatewayKmsKeys, SetupSqlServerBackup, StartSnapshotsIndexJob, UpdateApplication, UpdateCustomerSettings, UpdateGcpStorageSetting, UpdateIndexingStatus, UpdateLabelRule, UpdateRcvGcpStorageSetting, UpdateRootThreatMonitoringEnablement, or UpdateTagRule.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -295,6 +295,90 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the CreateGcpStorageSetting operation
+    /// of the 'Cloud Native' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    CloudNative
+    /// # API Operation: CreateGcpStorageSetting
+    /// 
+    /// $query = New-RscMutationCloudNative -Operation CreateGcpStorageSetting
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	name = $someString
+    /// 	# REQUIRED
+    /// 	cloudAccountId = $someString
+    /// 	# REQUIRED
+    /// 	bucketPrefix = $someString
+    /// 	# REQUIRED
+    /// 	storageClass = $someGcpStorageClass # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpStorageClass]) for enum values.
+    /// 	# OPTIONAL
+    /// 	region = $someGcpRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpRegion]) for enum values.
+    /// 	# OPTIONAL
+    /// 	cmkInfo = @(
+    /// 		@{
+    /// 			# OPTIONAL
+    /// 			keyRingName = $someString
+    /// 			# OPTIONAL
+    /// 			keyName = $someString
+    /// 			# OPTIONAL
+    /// 			region = $someGcpRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpRegion]) for enum values.
+    /// 			# OPTIONAL
+    /// 			projectNativeId = $someString
+    /// 		}
+    /// 	)
+    /// 	# REQUIRED
+    /// 	cloudNativeLocTemplateType = $someCloudNativeLocTemplateType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudNativeLocTemplateType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	bucketLabels = @{
+    /// 		# REQUIRED
+    /// 		tagList = @(
+    /// 			@{
+    /// 				# REQUIRED
+    /// 				key = $someString
+    /// 				# REQUIRED
+    /// 				value = $someString
+    /// 			}
+    /// 		)
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	bucketNetworkAccess = $someGcpBucketNetworkAccess # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpBucketNetworkAccess]) for enum values.
+    /// 	# OPTIONAL
+    /// 	gcpKmsKey = @{
+    /// 		# REQUIRED
+    /// 		keyManagerId = $someString
+    /// 		# REQUIRED
+    /// 		keyName = $someString
+    /// 		# REQUIRED
+    /// 		keyVersion = $someString
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	customPlacement = @{
+    /// 		# REQUIRED
+    /// 		location1 = $someGcpRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpRegion]) for enum values.
+    /// 		# REQUIRED
+    /// 		location2 = $someGcpRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpRegion]) for enum values.
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CreateCloudNativeGcpStorageSettingReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the CreateLabelRule operation
     /// of the 'Cloud Native' API domain.
     /// <code>
@@ -366,6 +450,52 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: CreateCloudNativeLabelRuleReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the CreateRcvGcpStorageSetting operation
+    /// of the 'Cloud Native' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    CloudNative
+    /// # API Operation: CreateRcvGcpStorageSetting
+    /// 
+    /// $query = New-RscMutationCloudNative -Operation CreateRcvGcpStorageSetting
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	name = $someString
+    /// 	# REQUIRED
+    /// 	region = $someRcsRegionEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsRegionEnumType]) for enum values.
+    /// 	# REQUIRED
+    /// 	tier = $someRcsTierEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsTierEnumType]) for enum values.
+    /// 	# REQUIRED
+    /// 	cloudNativeLocTemplateType = $someCloudNativeLocTemplateType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudNativeLocTemplateType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	gcpKmsKey = @{
+    /// 		# REQUIRED
+    /// 		keyManagerId = $someString
+    /// 		# REQUIRED
+    /// 		keyName = $someString
+    /// 		# REQUIRED
+    /// 		keyVersion = $someString
+    /// 	}
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: CreateCloudNativeRcvGcpStorageSettingReply
     /// 
     /// 
     /// 
@@ -1071,6 +1201,68 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the UpdateGcpStorageSetting operation
+    /// of the 'Cloud Native' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    CloudNative
+    /// # API Operation: UpdateGcpStorageSetting
+    /// 
+    /// $query = New-RscMutationCloudNative -Operation UpdateGcpStorageSetting
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	id = $someString
+    /// 	# REQUIRED
+    /// 	name = $someString
+    /// 	# REQUIRED
+    /// 	storageClass = $someGcpStorageClass # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpStorageClass]) for enum values.
+    /// 	# REQUIRED
+    /// 	bucketLabels = @{
+    /// 		# REQUIRED
+    /// 		tagList = @(
+    /// 			@{
+    /// 				# REQUIRED
+    /// 				key = $someString
+    /// 				# REQUIRED
+    /// 				value = $someString
+    /// 			}
+    /// 		)
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	cmkInfo = @(
+    /// 		@{
+    /// 			# OPTIONAL
+    /// 			keyRingName = $someString
+    /// 			# OPTIONAL
+    /// 			keyName = $someString
+    /// 			# OPTIONAL
+    /// 			region = $someGcpRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpRegion]) for enum values.
+    /// 			# OPTIONAL
+    /// 			projectNativeId = $someString
+    /// 		}
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	bucketNetworkAccess = $someGcpBucketNetworkAccess # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpBucketNetworkAccess]) for enum values.
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: UpdateCloudNativeGcpStorageSettingReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the UpdateIndexingStatus operation
     /// of the 'Cloud Native' API domain.
     /// <code>
@@ -1152,6 +1344,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the UpdateRcvGcpStorageSetting operation
+    /// of the 'Cloud Native' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    CloudNative
+    /// # API Operation: UpdateRcvGcpStorageSetting
+    /// 
+    /// $query = New-RscMutationCloudNative -Operation UpdateRcvGcpStorageSetting
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	id = $someString
+    /// 	# REQUIRED
+    /// 	name = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: UpdateCloudNativeRcvGcpStorageSettingReply
     /// 
     /// 
     /// 
@@ -1270,7 +1495,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "CheckRbaConnectivity",
                 "ClearSqlServerBackupCredentials",
                 "CreateApplication",
+                "CreateGcpStorageSetting",
                 "CreateLabelRule",
+                "CreateRcvGcpStorageSetting",
                 "CreateTagRule",
                 "DeleteApplication",
                 "DeleteLabelRule",
@@ -1283,8 +1510,10 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "StartSnapshotsIndexJob",
                 "UpdateApplication",
                 "UpdateCustomerSettings",
+                "UpdateGcpStorageSetting",
                 "UpdateIndexingStatus",
                 "UpdateLabelRule",
+                "UpdateRcvGcpStorageSetting",
                 "UpdateRootThreatMonitoringEnablement",
                 "UpdateTagRule",
                 IgnoreCase = true)]
@@ -1314,8 +1543,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "CreateApplication":
                         this.ProcessRecord_CreateApplication();
                         break;
+                    case "CreateGcpStorageSetting":
+                        this.ProcessRecord_CreateGcpStorageSetting();
+                        break;
                     case "CreateLabelRule":
                         this.ProcessRecord_CreateLabelRule();
+                        break;
+                    case "CreateRcvGcpStorageSetting":
+                        this.ProcessRecord_CreateRcvGcpStorageSetting();
                         break;
                     case "CreateTagRule":
                         this.ProcessRecord_CreateTagRule();
@@ -1353,11 +1588,17 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "UpdateCustomerSettings":
                         this.ProcessRecord_UpdateCustomerSettings();
                         break;
+                    case "UpdateGcpStorageSetting":
+                        this.ProcessRecord_UpdateGcpStorageSetting();
+                        break;
                     case "UpdateIndexingStatus":
                         this.ProcessRecord_UpdateIndexingStatus();
                         break;
                     case "UpdateLabelRule":
                         this.ProcessRecord_UpdateLabelRule();
+                        break;
+                    case "UpdateRcvGcpStorageSetting":
+                        this.ProcessRecord_UpdateRcvGcpStorageSetting();
                         break;
                     case "UpdateRootThreatMonitoringEnablement":
                         this.ProcessRecord_UpdateRootThreatMonitoringEnablement();
@@ -1412,12 +1653,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // createCloudNativeGcpStorageSetting.
+        internal void ProcessRecord_CreateGcpStorageSetting()
+        {
+            this._logger.name += " -CreateGcpStorageSetting";
+            // Create new graphql operation createCloudNativeGcpStorageSetting
+            InitMutationCreateCloudNativeGcpStorageSetting();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // createCloudNativeLabelRule.
         internal void ProcessRecord_CreateLabelRule()
         {
             this._logger.name += " -CreateLabelRule";
             // Create new graphql operation createCloudNativeLabelRule
             InitMutationCreateCloudNativeLabelRule();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // createCloudNativeRcvGcpStorageSetting.
+        internal void ProcessRecord_CreateRcvGcpStorageSetting()
+        {
+            this._logger.name += " -CreateRcvGcpStorageSetting";
+            // Create new graphql operation createCloudNativeRcvGcpStorageSetting
+            InitMutationCreateCloudNativeRcvGcpStorageSetting();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1529,6 +1788,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // updateCloudNativeGcpStorageSetting.
+        internal void ProcessRecord_UpdateGcpStorageSetting()
+        {
+            this._logger.name += " -UpdateGcpStorageSetting";
+            // Create new graphql operation updateCloudNativeGcpStorageSetting
+            InitMutationUpdateCloudNativeGcpStorageSetting();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // updateCloudNativeIndexingStatus.
         internal void ProcessRecord_UpdateIndexingStatus()
         {
@@ -1544,6 +1812,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -UpdateLabelRule";
             // Create new graphql operation updateCloudNativeLabelRule
             InitMutationUpdateCloudNativeLabelRule();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // updateCloudNativeRcvGcpStorageSetting.
+        internal void ProcessRecord_UpdateRcvGcpStorageSetting()
+        {
+            this._logger.name += " -UpdateRcvGcpStorageSetting";
+            // Create new graphql operation updateCloudNativeRcvGcpStorageSetting
+            InitMutationUpdateCloudNativeRcvGcpStorageSetting();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1752,6 +2029,82 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // createCloudNativeGcpStorageSetting(input: CreateCloudNativeGcpStorageSettingInput!): CreateCloudNativeGcpStorageSettingReply!
+        internal void InitMutationCreateCloudNativeGcpStorageSetting()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "CreateCloudNativeGcpStorageSettingInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationCreateCloudNativeGcpStorageSetting",
+                "($input: CreateCloudNativeGcpStorageSettingInput!)",
+                "CreateCloudNativeGcpStorageSettingReply",
+                Mutation.CreateCloudNativeGcpStorageSetting,
+                Mutation.CreateCloudNativeGcpStorageSettingFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	name = $someString
+	# REQUIRED
+	cloudAccountId = $someString
+	# REQUIRED
+	bucketPrefix = $someString
+	# REQUIRED
+	storageClass = $someGcpStorageClass # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpStorageClass]) for enum values.
+	# OPTIONAL
+	region = $someGcpRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpRegion]) for enum values.
+	# OPTIONAL
+	cmkInfo = @(
+		@{
+			# OPTIONAL
+			keyRingName = $someString
+			# OPTIONAL
+			keyName = $someString
+			# OPTIONAL
+			region = $someGcpRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpRegion]) for enum values.
+			# OPTIONAL
+			projectNativeId = $someString
+		}
+	)
+	# REQUIRED
+	cloudNativeLocTemplateType = $someCloudNativeLocTemplateType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudNativeLocTemplateType]) for enum values.
+	# OPTIONAL
+	bucketLabels = @{
+		# REQUIRED
+		tagList = @(
+			@{
+				# REQUIRED
+				key = $someString
+				# REQUIRED
+				value = $someString
+			}
+		)
+	}
+	# OPTIONAL
+	bucketNetworkAccess = $someGcpBucketNetworkAccess # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpBucketNetworkAccess]) for enum values.
+	# OPTIONAL
+	gcpKmsKey = @{
+		# REQUIRED
+		keyManagerId = $someString
+		# REQUIRED
+		keyName = $someString
+		# REQUIRED
+		keyVersion = $someString
+	}
+	# OPTIONAL
+	customPlacement = @{
+		# REQUIRED
+		location1 = $someGcpRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpRegion]) for enum values.
+		# REQUIRED
+		location2 = $someGcpRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpRegion]) for enum values.
+	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // createCloudNativeLabelRule(input: CreateCloudNativeLabelRuleInput!): CreateCloudNativeLabelRuleReply!
         internal void InitMutationCreateCloudNativeLabelRule()
         {
@@ -1817,6 +2170,44 @@ $query.Var.input = @{
 				matchAllTagValues = $someBoolean
 			}
 		)
+	}
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // createCloudNativeRcvGcpStorageSetting(input: CreateCloudNativeRcvGcpStorageSettingInput!): CreateCloudNativeRcvGcpStorageSettingReply!
+        internal void InitMutationCreateCloudNativeRcvGcpStorageSetting()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "CreateCloudNativeRcvGcpStorageSettingInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationCreateCloudNativeRcvGcpStorageSetting",
+                "($input: CreateCloudNativeRcvGcpStorageSettingInput!)",
+                "CreateCloudNativeRcvGcpStorageSettingReply",
+                Mutation.CreateCloudNativeRcvGcpStorageSetting,
+                Mutation.CreateCloudNativeRcvGcpStorageSettingFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	name = $someString
+	# REQUIRED
+	region = $someRcsRegionEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsRegionEnumType]) for enum values.
+	# REQUIRED
+	tier = $someRcsTierEnumType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.RcsTierEnumType]) for enum values.
+	# REQUIRED
+	cloudNativeLocTemplateType = $someCloudNativeLocTemplateType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudNativeLocTemplateType]) for enum values.
+	# OPTIONAL
+	gcpKmsKey = @{
+		# REQUIRED
+		keyManagerId = $someString
+		# REQUIRED
+		keyName = $someString
+		# REQUIRED
+		keyVersion = $someString
 	}
 }"
             );
@@ -2424,6 +2815,60 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // updateCloudNativeGcpStorageSetting(input: UpdateCloudNativeGcpStorageSettingInput!): UpdateCloudNativeGcpStorageSettingReply!
+        internal void InitMutationUpdateCloudNativeGcpStorageSetting()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateCloudNativeGcpStorageSettingInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateCloudNativeGcpStorageSetting",
+                "($input: UpdateCloudNativeGcpStorageSettingInput!)",
+                "UpdateCloudNativeGcpStorageSettingReply",
+                Mutation.UpdateCloudNativeGcpStorageSetting,
+                Mutation.UpdateCloudNativeGcpStorageSettingFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	id = $someString
+	# REQUIRED
+	name = $someString
+	# REQUIRED
+	storageClass = $someGcpStorageClass # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpStorageClass]) for enum values.
+	# REQUIRED
+	bucketLabels = @{
+		# REQUIRED
+		tagList = @(
+			@{
+				# REQUIRED
+				key = $someString
+				# REQUIRED
+				value = $someString
+			}
+		)
+	}
+	# OPTIONAL
+	cmkInfo = @(
+		@{
+			# OPTIONAL
+			keyRingName = $someString
+			# OPTIONAL
+			keyName = $someString
+			# OPTIONAL
+			region = $someGcpRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpRegion]) for enum values.
+			# OPTIONAL
+			projectNativeId = $someString
+		}
+	)
+	# OPTIONAL
+	bucketNetworkAccess = $someGcpBucketNetworkAccess # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpBucketNetworkAccess]) for enum values.
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // updateCloudNativeIndexingStatus(input: UpdateCloudNativeIndexingStatusInput!): UpdateCloudNativeIndexingStatusReply!
         internal void InitMutationUpdateCloudNativeIndexingStatus()
         {
@@ -2492,6 +2937,31 @@ $query.Var.input = @{
 	}
 	# OPTIONAL
 	applyToAllCloudAccounts = $someBoolean
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // updateCloudNativeRcvGcpStorageSetting(input: UpdateCloudNativeRcvGcpStorageSettingInput!): UpdateCloudNativeRcvGcpStorageSettingReply!
+        internal void InitMutationUpdateCloudNativeRcvGcpStorageSetting()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateCloudNativeRcvGcpStorageSettingInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateCloudNativeRcvGcpStorageSetting",
+                "($input: UpdateCloudNativeRcvGcpStorageSettingInput!)",
+                "UpdateCloudNativeRcvGcpStorageSettingReply",
+                Mutation.UpdateCloudNativeRcvGcpStorageSetting,
+                Mutation.UpdateCloudNativeRcvGcpStorageSettingFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	id = $someString
+	# REQUIRED
+	name = $someString
 }"
             );
         }

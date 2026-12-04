@@ -31,7 +31,7 @@ namespace RubrikSecurityCloud.Types
         FEDERATED_SINGLE_FACTOR,
 
         [EnumMember(Value = "FIDO2")]
-        FID_O2,
+        FIDO2,
 
         [EnumMember(Value = "HARDWARE_OATH_FEDERATED_SINGLE_FACTOR")]
         HARDWARE_OATH_FEDERATED_SINGLE_FACTOR,

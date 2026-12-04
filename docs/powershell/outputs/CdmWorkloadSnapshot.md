@@ -7,6 +7,8 @@ Snapshot of a Rubrik CDM workload.
   - Date the snapshot will expire.
 - expiryHint: System.Boolean
   - Specifies whether the expiration hint is enabled.
+- workloadId: System.String
+  - ID of the workload to which the snapshot belongs.
 - isCorrupted: System.Boolean
   - Specifies whether the snapshot is corrupted or not.
 - indexingAttempts: System.Int64
@@ -17,12 +19,16 @@ Snapshot of a Rubrik CDM workload.
   - Specifies whether the snapshot can be unindexed.
 - isOnDemandSnapshot: System.Boolean
   - Specifies whether the snapshot is an on-demand snapshot.
+- workloadType: System.String
+  - Type of the workload to which the snapshot belongs.
 - clusterUuid: System.String
   - ID of the Rubrik cluster to which the snapshot belongs.
 - cdmId: System.String
   - Rubrik CDM ID of the snapshot.
 - cdmVersion: System.String
   - Version of the Rubrik cluster to which the snapshot belongs.
+- slaDomain: SlaConfig
+  - SLA Domain of the snapshot.
 - retentionInfo: System.String
   - The information about how long this snapshot will be retained.
 - isDownloadedSnapshot: System.Boolean
@@ -31,12 +37,6 @@ Snapshot of a Rubrik CDM workload.
   - Sub objects for the snapshot.
 - isExpired: System.Boolean
   - Specifies whether the snapshot is expired or not.
-- slaDomain: SlaConfig
-  - SLA Domain of the snapshot.
-- workloadId: System.String
-  - ID of the workload to which the snapshot belongs.
-- workloadType: System.String
-  - Type of the workload to which the snapshot belongs.
 - date: System.String
   - The date the snapshot was taken. This value is formatted as YYYY/MM/DD HH:mm:ss.
 - latestUserNote: LatestUserNote

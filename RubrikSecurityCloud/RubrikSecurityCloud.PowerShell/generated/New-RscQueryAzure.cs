@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 77
+    /// Create a new RscQuery object for any of the 84
     /// operations in the 'Azure' API domain:
-    /// AdDirectories, AdDirectory, AdObjectsByType, ArmTemplatesByFeature, AzureRegions, AzureStorageAccounts, AzureVnets, BlobContainersByStorageAccount, CdmVersions, CheckPersistentStorageSubscriptionCanUnmap, CloudAccountDetailsForFeature, CloudAccountMissingPermissions, CloudAccountPermissionConfig, CloudAccountSubnetsByRegion, CloudAccountSubscriptionWithFeatures, CloudAccountSubscriptionsByFeature, CloudAccountTenant, CloudAccountTenantWithExoConfigs, CloudAccountTenants, ClusterStorageAccountRedundancy, CompareAdObjectAttributes, DevOpsConnectionStatusSummary, DevOpsOrganization, DevOpsOrganizations, DevOpsOrgsInTenant, DevOpsProject, DevOpsProjects, DevOpsRepositories, DevOpsRepository, DiskEncryptionSetsByRegion, DiskEncryptionSetsByRegionFromNativeId, EncryptionKeys, ExocomputeConfigsInAccount, ExocomputeNetworkSetupTemplate, HasRelicAdSnapshot, HostedAzureRegions, IsStorageAccountNameAvailable, KeyVaultsByRegion, ListManagementGroupHierarchy, ListManagementGroups, LocalExportTargetClusters, LocalLogicalNetworks, LocalResourceGroups, ManagedIdentities, MarketplaceTermsInfo, Nsgs, PostgresFlexibleServer, PostgresFlexibleServers, RcvBliMigrationDetails, Regions, RegionsWithAzDetails, ResourceGroups, ResourceGroupsFromAzure, SearchAdSnapshot, SqlDatabase, SqlDatabaseDbPointInTimeRestoreWindowFromAzure, SqlDatabaseServer, SqlDatabaseServerElasticPools, SqlDatabaseServers, SqlDatabases, SqlManagedInstanceDatabase, SqlManagedInstanceDatabases, SqlManagedInstanceDbPointInTimeRestoreWindowFromAzure, SqlManagedInstanceServer, SqlManagedInstanceServers, StorageAccountContainers, StorageAccountExcludedContainers, StorageAccounts, StorageAccountsByRegion, Subnets, SubscriptionWithExocomputeMappings, Subscriptions, SupportedAdRegions, VNets, ValidateBackupLocationUsableForDevOps, ValidateCloudAccountExocomputeConfigurations, or ValidateCreateClusterInput.
+    /// AdDirectories, AdDirectory, AdObjectsByType, ArmTemplatesByFeature, AzureRegions, AzureStorageAccounts, AzureVnets, BlobContainersByStorageAccount, CdmVersions, CheckPersistentStorageSubscriptionCanUnmap, CloudAccountDetailsForFeature, CloudAccountMissingPermissions, CloudAccountPermissionConfig, CloudAccountSubnetsByRegion, CloudAccountSubscriptionWithFeatures, CloudAccountSubscriptionsByFeature, CloudAccountTenant, CloudAccountTenantWithExoConfigs, CloudAccountTenants, ClusterStorageAccountRedundancy, CompareAdObjectAttributes, DevOpsCheckIfAuthenticationMechanismValidForOrg, DevOpsConnectionStatusSummary, DevOpsDevCollabSnapshotsByRepository, DevOpsOrganization, DevOpsOrganizations, DevOpsOrgsInTenant, DevOpsProject, DevOpsProjects, DevOpsRepositories, DevOpsRepository, DiskEncryptionSetsByRegion, DiskEncryptionSetsByRegionFromNativeId, EncryptionKeys, ExocomputeConfigsInAccount, ExocomputeNetworkSetupTemplate, GenerateDevOpsOnboardingScript, HasRelicAdSnapshot, HostedAzureRegions, IsStorageAccountNameAvailable, KeyNamesInKeyVault, KeyVaultsByRegion, KeyVersionsForKeyNameInKeyVault, ListManagementGroupHierarchy, ListManagementGroups, LocalExportTargetClusters, LocalLogicalNetworks, LocalResourceGroups, ManagedIdentities, MarketplaceTermsInfo, Nsgs, PostgresFlexibleServer, PostgresFlexibleServers, RcvBliMigrationDetails, Regions, RegionsWithAzDetails, ResourceGroups, ResourceGroupsFromAzure, SearchAdSnapshot, SqlDatabase, SqlDatabaseDbPointInTimeRestoreWindowFromAzure, SqlDatabaseServer, SqlDatabaseServerElasticPools, SqlDatabaseServers, SqlDatabases, SqlManagedInstanceDatabase, SqlManagedInstanceDatabases, SqlManagedInstanceDbPointInTimeRestoreWindowFromAzure, SqlManagedInstanceServer, SqlManagedInstanceServers, StorageAccountContainers, StorageAccountExcludedContainers, StorageAccounts, StorageAccountsByRegion, Subnets, SubscriptionWithExocomputeMappings, Subscriptions, SupportedAdRegions, VNets, ValidateBackupLocationUsableForDevOps, ValidateCloudAccountExocomputeConfigurations, ValidateCreateClusterInput, ValidateDevOpsProjectName, or ValidateDevOpsRepositoryName.
     /// </summary>
     /// <description>
     /// New-RscQueryAzure creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 77 operations
+    /// There are 84 operations
     /// in the 'Azure' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AdDirectories, AdDirectory, AdObjectsByType, ArmTemplatesByFeature, AzureRegions, AzureStorageAccounts, AzureVnets, BlobContainersByStorageAccount, CdmVersions, CheckPersistentStorageSubscriptionCanUnmap, CloudAccountDetailsForFeature, CloudAccountMissingPermissions, CloudAccountPermissionConfig, CloudAccountSubnetsByRegion, CloudAccountSubscriptionWithFeatures, CloudAccountSubscriptionsByFeature, CloudAccountTenant, CloudAccountTenantWithExoConfigs, CloudAccountTenants, ClusterStorageAccountRedundancy, CompareAdObjectAttributes, DevOpsConnectionStatusSummary, DevOpsOrganization, DevOpsOrganizations, DevOpsOrgsInTenant, DevOpsProject, DevOpsProjects, DevOpsRepositories, DevOpsRepository, DiskEncryptionSetsByRegion, DiskEncryptionSetsByRegionFromNativeId, EncryptionKeys, ExocomputeConfigsInAccount, ExocomputeNetworkSetupTemplate, HasRelicAdSnapshot, HostedAzureRegions, IsStorageAccountNameAvailable, KeyVaultsByRegion, ListManagementGroupHierarchy, ListManagementGroups, LocalExportTargetClusters, LocalLogicalNetworks, LocalResourceGroups, ManagedIdentities, MarketplaceTermsInfo, Nsgs, PostgresFlexibleServer, PostgresFlexibleServers, RcvBliMigrationDetails, Regions, RegionsWithAzDetails, ResourceGroups, ResourceGroupsFromAzure, SearchAdSnapshot, SqlDatabase, SqlDatabaseDbPointInTimeRestoreWindowFromAzure, SqlDatabaseServer, SqlDatabaseServerElasticPools, SqlDatabaseServers, SqlDatabases, SqlManagedInstanceDatabase, SqlManagedInstanceDatabases, SqlManagedInstanceDbPointInTimeRestoreWindowFromAzure, SqlManagedInstanceServer, SqlManagedInstanceServers, StorageAccountContainers, StorageAccountExcludedContainers, StorageAccounts, StorageAccountsByRegion, Subnets, SubscriptionWithExocomputeMappings, Subscriptions, SupportedAdRegions, VNets, ValidateBackupLocationUsableForDevOps, ValidateCloudAccountExocomputeConfigurations, or ValidateCreateClusterInput.
+    /// one of: AdDirectories, AdDirectory, AdObjectsByType, ArmTemplatesByFeature, AzureRegions, AzureStorageAccounts, AzureVnets, BlobContainersByStorageAccount, CdmVersions, CheckPersistentStorageSubscriptionCanUnmap, CloudAccountDetailsForFeature, CloudAccountMissingPermissions, CloudAccountPermissionConfig, CloudAccountSubnetsByRegion, CloudAccountSubscriptionWithFeatures, CloudAccountSubscriptionsByFeature, CloudAccountTenant, CloudAccountTenantWithExoConfigs, CloudAccountTenants, ClusterStorageAccountRedundancy, CompareAdObjectAttributes, DevOpsCheckIfAuthenticationMechanismValidForOrg, DevOpsConnectionStatusSummary, DevOpsDevCollabSnapshotsByRepository, DevOpsOrganization, DevOpsOrganizations, DevOpsOrgsInTenant, DevOpsProject, DevOpsProjects, DevOpsRepositories, DevOpsRepository, DiskEncryptionSetsByRegion, DiskEncryptionSetsByRegionFromNativeId, EncryptionKeys, ExocomputeConfigsInAccount, ExocomputeNetworkSetupTemplate, GenerateDevOpsOnboardingScript, HasRelicAdSnapshot, HostedAzureRegions, IsStorageAccountNameAvailable, KeyNamesInKeyVault, KeyVaultsByRegion, KeyVersionsForKeyNameInKeyVault, ListManagementGroupHierarchy, ListManagementGroups, LocalExportTargetClusters, LocalLogicalNetworks, LocalResourceGroups, ManagedIdentities, MarketplaceTermsInfo, Nsgs, PostgresFlexibleServer, PostgresFlexibleServers, RcvBliMigrationDetails, Regions, RegionsWithAzDetails, ResourceGroups, ResourceGroupsFromAzure, SearchAdSnapshot, SqlDatabase, SqlDatabaseDbPointInTimeRestoreWindowFromAzure, SqlDatabaseServer, SqlDatabaseServerElasticPools, SqlDatabaseServers, SqlDatabases, SqlManagedInstanceDatabase, SqlManagedInstanceDatabases, SqlManagedInstanceDbPointInTimeRestoreWindowFromAzure, SqlManagedInstanceServer, SqlManagedInstanceServers, StorageAccountContainers, StorageAccountExcludedContainers, StorageAccounts, StorageAccountsByRegion, Subnets, SubscriptionWithExocomputeMappings, Subscriptions, SupportedAdRegions, VNets, ValidateBackupLocationUsableForDevOps, ValidateCloudAccountExocomputeConfigurations, ValidateCreateClusterInput, ValidateDevOpsProjectName, or ValidateDevOpsRepositoryName.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -941,6 +941,36 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the DevOpsCheckIfAuthenticationMechanismValidForOrg operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: DevOpsCheckIfAuthenticationMechanismValidForOrg
+    /// 
+    /// $query = New-RscQueryAzure -Operation DevOpsCheckIfAuthenticationMechanismValidForOrg
+    /// 
+    /// # REQUIRED
+    /// $query.Var.tenantId = $someString
+    /// # REQUIRED
+    /// $query.Var.cloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: AzureDevOpsCheckIfAuthenticationMechanismValidForOrgReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the DevOpsConnectionStatusSummary operation
     /// of the 'Azure' API domain.
     /// <code>
@@ -960,6 +990,60 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: AzureDevOpsConnectionStatusSummaryReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the DevOpsDevCollabSnapshotsByRepository operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: DevOpsDevCollabSnapshotsByRepository
+    /// 
+    /// $query = New-RscQueryAzure -Operation DevOpsDevCollabSnapshotsByRepository
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.repositoryId = $someString
+    /// # REQUIRED
+    /// $query.Var.projectId = $someString
+    /// # OPTIONAL
+    /// $query.Var.timeRange = @{
+    /// 	# OPTIONAL
+    /// 	startTime = $someDateTime
+    /// 	# OPTIONAL
+    /// 	endTime = $someDateTime
+    /// }
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someHierarchySortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchySortOrder]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.paginationParam = @{
+    /// 	# OPTIONAL
+    /// 	offset = $someInt
+    /// 	# OPTIONAL
+    /// 	limit = $someInt
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: DevOpsSnapshotConnection
     /// 
     /// 
     /// 
@@ -1549,6 +1633,78 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the GenerateDevOpsOnboardingScript operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: GenerateDevOpsOnboardingScript
+    /// 
+    /// $query = New-RscQueryAzure -Operation GenerateDevOpsOnboardingScript
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	organizationNativeId = $someString
+    /// 	# REQUIRED
+    /// 	tenantId = $someString
+    /// 	# REQUIRED
+    /// 	featuresWithPermissionsGroups = @(
+    /// 		@{
+    /// 			# OPTIONAL
+    /// 			featureType = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+    /// 			# OPTIONAL
+    /// 			permissionsGroups = @(
+    /// 				$somePermissionsGroup # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PermissionsGroup]) for enum values.
+    /// 			)
+    /// 			# OPTIONAL
+    /// 			tagBindings = @(
+    /// 				@{
+    /// 					# OPTIONAL
+    /// 					scopeId = $someString
+    /// 					# OPTIONAL
+    /// 					conditions = @(
+    /// 						@{
+    /// 							# OPTIONAL
+    /// 							keyPrefix = $someTagConditionKeyPrefix # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagConditionKeyPrefix]) for enum values.
+    /// 							# OPTIONAL
+    /// 							key = $someString
+    /// 							# OPTIONAL
+    /// 							operator = $someTagConditionOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagConditionOperator]) for enum values.
+    /// 							# OPTIONAL
+    /// 							values = @(
+    /// 								$someString
+    /// 							)
+    /// 						}
+    /// 					)
+    /// 				}
+    /// 			)
+    /// 		}
+    /// 	)
+    /// 	# REQUIRED
+    /// 	cloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	organizationNativeIds = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GenerateAzureDevOpsOnboardingScriptReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the HasRelicAdSnapshot operation
     /// of the 'Azure' API domain.
     /// <code>
@@ -1637,6 +1793,34 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the KeyNamesInKeyVault operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: KeyNamesInKeyVault
+    /// 
+    /// $query = New-RscQueryAzure -Operation KeyNamesInKeyVault
+    /// 
+    /// # REQUIRED
+    /// $query.Var.kmsKeyVaultId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;System.String&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the KeyVaultsByRegion operation
     /// of the 'Azure' API domain.
     /// <code>
@@ -1664,6 +1848,41 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: List&lt;AzureKeyVault&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the KeyVersionsForKeyNameInKeyVault operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: KeyVersionsForKeyNameInKeyVault
+    /// 
+    /// $query = New-RscQueryAzure -Operation KeyVersionsForKeyNameInKeyVault
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	kmsKeyVaultId = $someString
+    /// 	# REQUIRED
+    /// 	keyName = $someString
+    /// 	# OPTIONAL
+    /// 	locationId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: List&lt;KeyVersionInAzureKeyVault&gt;
     /// 
     /// 
     /// 
@@ -3616,6 +3835,68 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     ///
     /// </example>
     ///
+    /// <example>
+    /// Runs the ValidateDevOpsProjectName operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: ValidateDevOpsProjectName
+    /// 
+    /// $query = New-RscQueryAzure -Operation ValidateDevOpsProjectName
+    /// 
+    /// # REQUIRED
+    /// $query.Var.orgId = $someString
+    /// # REQUIRED
+    /// $query.Var.projectName = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ValidateAzureDevOpsProjectNameReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the ValidateDevOpsRepositoryName operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: ValidateDevOpsRepositoryName
+    /// 
+    /// $query = New-RscQueryAzure -Operation ValidateDevOpsRepositoryName
+    /// 
+    /// # REQUIRED
+    /// $query.Var.orgId = $someString
+    /// # REQUIRED
+    /// $query.Var.projectId = $someString
+    /// # REQUIRED
+    /// $query.Var.repositoryName = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ValidateAzureDevOpsRepositoryNameReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
     [CmdletBinding()]
     [Cmdlet(
         "New",
@@ -3653,7 +3934,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "CloudAccountTenants",
                 "ClusterStorageAccountRedundancy",
                 "CompareAdObjectAttributes",
+                "DevOpsCheckIfAuthenticationMechanismValidForOrg",
                 "DevOpsConnectionStatusSummary",
+                "DevOpsDevCollabSnapshotsByRepository",
                 "DevOpsOrganization",
                 "DevOpsOrganizations",
                 "DevOpsOrgsInTenant",
@@ -3666,10 +3949,13 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "EncryptionKeys",
                 "ExocomputeConfigsInAccount",
                 "ExocomputeNetworkSetupTemplate",
+                "GenerateDevOpsOnboardingScript",
                 "HasRelicAdSnapshot",
                 "HostedAzureRegions",
                 "IsStorageAccountNameAvailable",
+                "KeyNamesInKeyVault",
                 "KeyVaultsByRegion",
+                "KeyVersionsForKeyNameInKeyVault",
                 "ListManagementGroupHierarchy",
                 "ListManagementGroups",
                 "LocalExportTargetClusters",
@@ -3709,6 +3995,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "ValidateBackupLocationUsableForDevOps",
                 "ValidateCloudAccountExocomputeConfigurations",
                 "ValidateCreateClusterInput",
+                "ValidateDevOpsProjectName",
+                "ValidateDevOpsRepositoryName",
                 IgnoreCase = true)]
         public string Operation { get; set; } = "";
 
@@ -3787,8 +4075,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "CompareAdObjectAttributes":
                         this.ProcessRecord_CompareAdObjectAttributes();
                         break;
+                    case "DevOpsCheckIfAuthenticationMechanismValidForOrg":
+                        this.ProcessRecord_DevOpsCheckIfAuthenticationMechanismValidForOrg();
+                        break;
                     case "DevOpsConnectionStatusSummary":
                         this.ProcessRecord_DevOpsConnectionStatusSummary();
+                        break;
+                    case "DevOpsDevCollabSnapshotsByRepository":
+                        this.ProcessRecord_DevOpsDevCollabSnapshotsByRepository();
                         break;
                     case "DevOpsOrganization":
                         this.ProcessRecord_DevOpsOrganization();
@@ -3826,6 +4120,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "ExocomputeNetworkSetupTemplate":
                         this.ProcessRecord_ExocomputeNetworkSetupTemplate();
                         break;
+                    case "GenerateDevOpsOnboardingScript":
+                        this.ProcessRecord_GenerateDevOpsOnboardingScript();
+                        break;
                     case "HasRelicAdSnapshot":
                         this.ProcessRecord_HasRelicAdSnapshot();
                         break;
@@ -3835,8 +4132,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "IsStorageAccountNameAvailable":
                         this.ProcessRecord_IsStorageAccountNameAvailable();
                         break;
+                    case "KeyNamesInKeyVault":
+                        this.ProcessRecord_KeyNamesInKeyVault();
+                        break;
                     case "KeyVaultsByRegion":
                         this.ProcessRecord_KeyVaultsByRegion();
+                        break;
+                    case "KeyVersionsForKeyNameInKeyVault":
+                        this.ProcessRecord_KeyVersionsForKeyNameInKeyVault();
                         break;
                     case "ListManagementGroupHierarchy":
                         this.ProcessRecord_ListManagementGroupHierarchy();
@@ -3954,6 +4257,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "ValidateCreateClusterInput":
                         this.ProcessRecord_ValidateCreateClusterInput();
+                        break;
+                    case "ValidateDevOpsProjectName":
+                        this.ProcessRecord_ValidateDevOpsProjectName();
+                        break;
+                    case "ValidateDevOpsRepositoryName":
+                        this.ProcessRecord_ValidateDevOpsRepositoryName();
                         break;
                     default:
                         throw new Exception("Unknown Operation " + this.GetOp().OpName());
@@ -4155,12 +4464,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // azureDevOpsCheckIfAuthenticationMechanismValidForOrg.
+        internal void ProcessRecord_DevOpsCheckIfAuthenticationMechanismValidForOrg()
+        {
+            this._logger.name += " -DevOpsCheckIfAuthenticationMechanismValidForOrg";
+            // Create new graphql operation azureDevOpsCheckIfAuthenticationMechanismValidForOrg
+            InitQueryAzureDevOpsCheckIfAuthenticationMechanismValidForOrg();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // azureDevOpsConnectionStatusSummary.
         internal void ProcessRecord_DevOpsConnectionStatusSummary()
         {
             this._logger.name += " -DevOpsConnectionStatusSummary";
             // Create new graphql operation azureDevOpsConnectionStatusSummary
             InitQueryAzureDevOpsConnectionStatusSummary();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // azureDevOpsDevCollabSnapshotsByRepository.
+        internal void ProcessRecord_DevOpsDevCollabSnapshotsByRepository()
+        {
+            this._logger.name += " -DevOpsDevCollabSnapshotsByRepository";
+            // Create new graphql operation azureDevOpsDevCollabSnapshotsByRepository
+            InitQueryAzureDevOpsDevCollabSnapshotsByRepository();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -4272,6 +4599,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // generateAzureDevOpsOnboardingScript.
+        internal void ProcessRecord_GenerateDevOpsOnboardingScript()
+        {
+            this._logger.name += " -GenerateDevOpsOnboardingScript";
+            // Create new graphql operation generateAzureDevOpsOnboardingScript
+            InitQueryGenerateAzureDevOpsOnboardingScript();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // hasRelicAzureAdSnapshot.
         internal void ProcessRecord_HasRelicAdSnapshot()
         {
@@ -4299,12 +4635,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // keyNamesInAzureKeyVault.
+        internal void ProcessRecord_KeyNamesInKeyVault()
+        {
+            this._logger.name += " -KeyNamesInKeyVault";
+            // Create new graphql operation keyNamesInAzureKeyVault
+            InitQueryKeyNamesInAzureKeyVault();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // allAzureKeyVaultsByRegion.
         internal void ProcessRecord_KeyVaultsByRegion()
         {
             this._logger.name += " -KeyVaultsByRegion";
             // Create new graphql operation allAzureKeyVaultsByRegion
             InitQueryAllAzureKeyVaultsByRegion();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // keyVersionsForKeyNameInAzureKeyVault.
+        internal void ProcessRecord_KeyVersionsForKeyNameInKeyVault()
+        {
+            this._logger.name += " -KeyVersionsForKeyNameInKeyVault";
+            // Create new graphql operation keyVersionsForKeyNameInAzureKeyVault
+            InitQueryKeyVersionsForKeyNameInAzureKeyVault();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -4656,6 +5010,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -ValidateCreateClusterInput";
             // Create new graphql operation validateCreateAzureClusterInput
             InitQueryValidateCreateAzureClusterInput();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // validateAzureDevOpsProjectName.
+        internal void ProcessRecord_ValidateDevOpsProjectName()
+        {
+            this._logger.name += " -ValidateDevOpsProjectName";
+            // Create new graphql operation validateAzureDevOpsProjectName
+            InitQueryValidateAzureDevOpsProjectName();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // validateAzureDevOpsRepositoryName.
+        internal void ProcessRecord_ValidateDevOpsRepositoryName()
+        {
+            this._logger.name += " -ValidateDevOpsRepositoryName";
+            // Create new graphql operation validateAzureDevOpsRepositoryName
+            InitQueryValidateAzureDevOpsRepositoryName();
         }
 
 
@@ -5440,6 +5812,29 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Query:
+        // azureDevOpsCheckIfAuthenticationMechanismValidForOrg(tenantId: String!, cloudType: AzureCloudType!): AzureDevOpsCheckIfAuthenticationMechanismValidForOrgReply!
+        internal void InitQueryAzureDevOpsCheckIfAuthenticationMechanismValidForOrg()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("tenantId", "String!"),
+                Tuple.Create("cloudType", "AzureCloudType!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAzureDevOpsCheckIfAuthenticationMechanismValidForOrg",
+                "($tenantId: String!,$cloudType: AzureCloudType!)",
+                "AzureDevOpsCheckIfAuthenticationMechanismValidForOrgReply",
+                Query.AzureDevOpsCheckIfAuthenticationMechanismValidForOrg,
+                Query.AzureDevOpsCheckIfAuthenticationMechanismValidForOrgFieldSpec,
+                @"# REQUIRED
+$query.Var.tenantId = $someString
+# REQUIRED
+$query.Var.cloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
         // azureDevOpsConnectionStatusSummary: AzureDevOpsConnectionStatusSummaryReply!
         internal void InitQueryAzureDevOpsConnectionStatusSummary()
         {
@@ -5454,6 +5849,70 @@ $query.Var.input = @{
                 Query.AzureDevOpsConnectionStatusSummary,
                 Query.AzureDevOpsConnectionStatusSummaryFieldSpec,
                 @""
+            );
+        }
+
+        // Create new GraphQL Query:
+        // azureDevOpsDevCollabSnapshotsByRepository(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     repositoryId: UUID!
+        //     projectId: UUID!
+        //     timeRange: DevOpsTimeRangeFilter
+        //     sortOrder: HierarchySortOrder
+        //     paginationParam: Pagination
+        //   ): DevOpsSnapshotConnection!
+        internal void InitQueryAzureDevOpsDevCollabSnapshotsByRepository()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("repositoryId", "UUID!"),
+                Tuple.Create("projectId", "UUID!"),
+                Tuple.Create("timeRange", "DevOpsTimeRangeFilter"),
+                Tuple.Create("sortOrder", "HierarchySortOrder"),
+                Tuple.Create("paginationParam", "Pagination"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryAzureDevOpsDevCollabSnapshotsByRepository",
+                "($first: Int,$after: String,$last: Int,$before: String,$repositoryId: UUID!,$projectId: UUID!,$timeRange: DevOpsTimeRangeFilter,$sortOrder: HierarchySortOrder,$paginationParam: Pagination)",
+                "DevOpsSnapshotConnection",
+                Query.AzureDevOpsDevCollabSnapshotsByRepository,
+                Query.AzureDevOpsDevCollabSnapshotsByRepositoryFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.repositoryId = $someString
+# REQUIRED
+$query.Var.projectId = $someString
+# OPTIONAL
+$query.Var.timeRange = @{
+	# OPTIONAL
+	startTime = $someDateTime
+	# OPTIONAL
+	endTime = $someDateTime
+}
+# OPTIONAL
+$query.Var.sortOrder = $someHierarchySortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.HierarchySortOrder]) for enum values.
+# OPTIONAL
+$query.Var.paginationParam = @{
+	# OPTIONAL
+	offset = $someInt
+	# OPTIONAL
+	limit = $someInt
+}"
             );
         }
 
@@ -6006,6 +6465,70 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Query:
+        // generateAzureDevOpsOnboardingScript(input: GenerateAzureDevOpsOnboardingScriptReq!): GenerateAzureDevOpsOnboardingScriptReply!
+        internal void InitQueryGenerateAzureDevOpsOnboardingScript()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GenerateAzureDevOpsOnboardingScriptReq!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryGenerateAzureDevOpsOnboardingScript",
+                "($input: GenerateAzureDevOpsOnboardingScriptReq!)",
+                "GenerateAzureDevOpsOnboardingScriptReply",
+                Query.GenerateAzureDevOpsOnboardingScript,
+                Query.GenerateAzureDevOpsOnboardingScriptFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	organizationNativeId = $someString
+	# REQUIRED
+	tenantId = $someString
+	# REQUIRED
+	featuresWithPermissionsGroups = @(
+		@{
+			# OPTIONAL
+			featureType = $someCloudAccountFeature # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudAccountFeature]) for enum values.
+			# OPTIONAL
+			permissionsGroups = @(
+				$somePermissionsGroup # Call [Enum]::GetValues([RubrikSecurityCloud.Types.PermissionsGroup]) for enum values.
+			)
+			# OPTIONAL
+			tagBindings = @(
+				@{
+					# OPTIONAL
+					scopeId = $someString
+					# OPTIONAL
+					conditions = @(
+						@{
+							# OPTIONAL
+							keyPrefix = $someTagConditionKeyPrefix # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagConditionKeyPrefix]) for enum values.
+							# OPTIONAL
+							key = $someString
+							# OPTIONAL
+							operator = $someTagConditionOperator # Call [Enum]::GetValues([RubrikSecurityCloud.Types.TagConditionOperator]) for enum values.
+							# OPTIONAL
+							values = @(
+								$someString
+							)
+						}
+					)
+				}
+			)
+		}
+	)
+	# REQUIRED
+	cloudType = $someAzureCloudType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureCloudType]) for enum values.
+	# OPTIONAL
+	organizationNativeIds = @(
+		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
         // hasRelicAzureAdSnapshot(input: HasRelicAzureAdSnapshotInput!): HasRelicAzureAdSnapshotReplyType!
         internal void InitQueryHasRelicAzureAdSnapshot()
         {
@@ -6070,6 +6593,26 @@ $query.Var.storageAccountName = $someString"
         }
 
         // Create new GraphQL Query:
+        // keyNamesInAzureKeyVault(kmsKeyVaultId: UUID!): [String!]!
+        internal void InitQueryKeyNamesInAzureKeyVault()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("kmsKeyVaultId", "UUID!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryKeyNamesInAzureKeyVault",
+                "($kmsKeyVaultId: UUID!)",
+                "List<System.String>",
+                Query.KeyNamesInAzureKeyVault,
+                Query.KeyNamesInAzureKeyVaultFieldSpec,
+                @"# REQUIRED
+$query.Var.kmsKeyVaultId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
         // allAzureKeyVaultsByRegion(azureKeyVaultsInput: AzureKeyVaultsInput!): [AzureKeyVault!]!
         internal void InitQueryAllAzureKeyVaultsByRegion()
         {
@@ -6092,6 +6635,33 @@ $query.Var.azureKeyVaultsInput = @{
 	region = $someAzureRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureRegion]) for enum values.
 	# OPTIONAL
 	userAssignedManagedIdentityPrincipalId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // keyVersionsForKeyNameInAzureKeyVault(input: GetKeyVersionsOfAzureKeyInput!): [KeyVersionInAzureKeyVault!]!
+        internal void InitQueryKeyVersionsForKeyNameInAzureKeyVault()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GetKeyVersionsOfAzureKeyInput!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryKeyVersionsForKeyNameInAzureKeyVault",
+                "($input: GetKeyVersionsOfAzureKeyInput!)",
+                "List<KeyVersionInAzureKeyVault>",
+                Query.KeyVersionsForKeyNameInAzureKeyVault,
+                Query.KeyVersionsForKeyNameInAzureKeyVaultFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	kmsKeyVaultId = $someString
+	# REQUIRED
+	keyName = $someString
+	# OPTIONAL
+	locationId = $someString
 }"
             );
         }
@@ -7964,6 +8534,55 @@ $query.Var.input = @{
 	# OPTIONAL
 	kmsKeyId = $someString
 }"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // validateAzureDevOpsProjectName(orgId: UUID!, projectName: String!): ValidateAzureDevOpsProjectNameReply!
+        internal void InitQueryValidateAzureDevOpsProjectName()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("orgId", "UUID!"),
+                Tuple.Create("projectName", "String!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryValidateAzureDevOpsProjectName",
+                "($orgId: UUID!,$projectName: String!)",
+                "ValidateAzureDevOpsProjectNameReply",
+                Query.ValidateAzureDevOpsProjectName,
+                Query.ValidateAzureDevOpsProjectNameFieldSpec,
+                @"# REQUIRED
+$query.Var.orgId = $someString
+# REQUIRED
+$query.Var.projectName = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // validateAzureDevOpsRepositoryName(orgId: UUID!, projectId: UUID!, repositoryName: String!): ValidateAzureDevOpsRepositoryNameReply!
+        internal void InitQueryValidateAzureDevOpsRepositoryName()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("orgId", "UUID!"),
+                Tuple.Create("projectId", "UUID!"),
+                Tuple.Create("repositoryName", "String!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryValidateAzureDevOpsRepositoryName",
+                "($orgId: UUID!,$projectId: UUID!,$repositoryName: String!)",
+                "ValidateAzureDevOpsRepositoryNameReply",
+                Query.ValidateAzureDevOpsRepositoryName,
+                Query.ValidateAzureDevOpsRepositoryNameFieldSpec,
+                @"# REQUIRED
+$query.Var.orgId = $someString
+# REQUIRED
+$query.Var.projectId = $someString
+# REQUIRED
+$query.Var.repositoryName = $someString"
             );
         }
 

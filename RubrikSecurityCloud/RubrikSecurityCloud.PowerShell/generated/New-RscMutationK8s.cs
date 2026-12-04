@@ -1423,6 +1423,32 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 		newVmName = $someString
     /// 		# REQUIRED
     /// 		targetClusterId = $someString
+    /// 		# OPTIONAL
+    /// 		shouldMigrateImmediately = $someBoolean
+    /// 		# OPTIONAL
+    /// 		storageMigrationConfig = @{
+    /// 			# OPTIONAL
+    /// 			volumeStorageClassMappings = @(
+    /// 				@{
+    /// 					# OPTIONAL
+    /// 					volumeMode = $someK8sVmVolumeToStorageClassVolumeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.K8sVmVolumeToStorageClassVolumeMode]) for enum values.
+    /// 					# REQUIRED
+    /// 					storageClassName = $someString
+    /// 					# OPTIONAL
+    /// 					destinationPvcName = $someString
+    /// 					# OPTIONAL
+    /// 					accessMode = $someK8sVmVolumeToStorageClassAccessMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.K8sVmVolumeToStorageClassAccessMode]) for enum values.
+    /// 					# REQUIRED
+    /// 					sourceVolumeName = $someString
+    /// 				}
+    /// 			)
+    /// 			# OPTIONAL
+    /// 			volumeMode = $someK8sVmStorageMigrationVolumeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.K8sVmStorageMigrationVolumeMode]) for enum values.
+    /// 			# OPTIONAL
+    /// 			storageClassName = $someString
+    /// 			# OPTIONAL
+    /// 			accessMode = $someK8sVmStorageMigrationAccessMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.K8sVmStorageMigrationAccessMode]) for enum values.
+    /// 		}
     /// 		# REQUIRED
     /// 		targetNamespaceId = $someString
     /// 		# OPTIONAL
@@ -3172,6 +3198,32 @@ $query.Var.input = @{
 		newVmName = $someString
 		# REQUIRED
 		targetClusterId = $someString
+		# OPTIONAL
+		shouldMigrateImmediately = $someBoolean
+		# OPTIONAL
+		storageMigrationConfig = @{
+			# OPTIONAL
+			volumeStorageClassMappings = @(
+				@{
+					# OPTIONAL
+					volumeMode = $someK8sVmVolumeToStorageClassVolumeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.K8sVmVolumeToStorageClassVolumeMode]) for enum values.
+					# REQUIRED
+					storageClassName = $someString
+					# OPTIONAL
+					destinationPvcName = $someString
+					# OPTIONAL
+					accessMode = $someK8sVmVolumeToStorageClassAccessMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.K8sVmVolumeToStorageClassAccessMode]) for enum values.
+					# REQUIRED
+					sourceVolumeName = $someString
+				}
+			)
+			# OPTIONAL
+			volumeMode = $someK8sVmStorageMigrationVolumeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.K8sVmStorageMigrationVolumeMode]) for enum values.
+			# OPTIONAL
+			storageClassName = $someString
+			# OPTIONAL
+			accessMode = $someK8sVmStorageMigrationAccessMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.K8sVmStorageMigrationAccessMode]) for enum values.
+		}
 		# REQUIRED
 		targetNamespaceId = $someString
 		# OPTIONAL

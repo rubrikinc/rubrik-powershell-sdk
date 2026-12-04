@@ -96,6 +96,10 @@ been tiered to cold storage.
   - MariaDB instance-specific metadata carrying the snapshot statistics and the full or differential snapshot type. Null if the snapshot is not of a MariaDB instance.
 - irisdbInstanceAppMetadata: IrisdbInstanceAppMetadata
   - IRIS DB instance-specific metadata carrying the snapshot statistics and backup type. Null if the snapshot is not of an IRIS DB instance.
+- mongoDatabaseAppMetadata: MongoDatabaseAppMetadata
+  - Mongo database specific metadata for the snapshot. Null if the snapshot is not of a Mongo database.
+- k8sPostgresDbClusterAppMetadata: K8sPostgresDbClusterAppMetadata
+  - K8s PostgreSQL DB cluster-specific metadata carrying the snapshot statistics and backup type. Null if the snapshot is not of a K8s PostgreSQL DB cluster.
 - k8sAppMetadata: K8sResourceSnapshotMetadata
   - K8S specific metadata for the snapshot.
 - k8sResourceSummary: K8sSnapshotResourceSummary
@@ -110,6 +114,8 @@ been tiered to cold storage.
   - Hyper-V virtual machine-specific metadata. Null if the snapshot is not of a Hyper-V virtual machine.
 - hpeVmeResourceSpec: HpeVmeResourceSpec
   - Sizing and placement of the HPE Virtual Machine Essentials virtual machine when the snapshot was taken. Null if the snapshot is not of an HPE Virtual Machine Essentials virtual machine or carries no resource spec.
+- proxmoxSnapshotNetworkAdapters: ProxmoxSnapshotNetworkAdapters
+  - Network interfaces the cluster recorded when the Proxmox virtual machine snapshot was taken. Null if the snapshot is not of a Proxmox virtual machine or carries no interface record; an empty list means the virtual machine had no network interfaces.
 - mssqlAppMetadata: MssqlAppMetadata
   - Mssql specific metadata for the snapshot.
 - vappAppMetadata: list of VappAppMetadatas

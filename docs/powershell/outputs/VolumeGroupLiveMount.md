@@ -43,3 +43,5 @@ delivered data.
   - Source host of the live mount.
 - authorizedOperations: AuthorizedOperations
   - Operations that the user is authorized to perform.
+- selectedVolumesQuarantineStatus: VolumeGroupLiveMountSelectedVolumesQuarantineStatus
+  - Quarantine status of the volumes the live mount selected.

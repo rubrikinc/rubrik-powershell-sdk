@@ -25,5 +25,8 @@ An activity that occurred on RSC or a Rubrik cluster.
   - Additional information pertaining to this activity.
 - errorInfo: System.String
   - Information about the Rubrik error associated with this activity.
+- templateName: System.String
+  - The name of the template that generated this activity. Empty for older
+activities that were stored without a template name.
 - activitySeries: ActivitySeries
   - The activity series to which this activity belongs.

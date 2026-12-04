@@ -21,6 +21,16 @@ namespace RubrikSecurityCloud.Types
     {
         #region members
 
+        //      C# -> IdpType? ActorIdpType
+        // GraphQL -> actorIdpType: IdpType! (enum)
+        [JsonProperty("actorIdpType")]
+        public IdpType? ActorIdpType { get; set; }
+
+        //      C# -> System.String? ActorDomainFid
+        // GraphQL -> actorDomainFid: String! (scalar)
+        [JsonProperty("actorDomainFid")]
+        public System.String? ActorDomainFid { get; set; }
+
         //      C# -> System.String? ActorEndpointHost
         // GraphQL -> actorEndpointHost: String! (scalar)
         [JsonProperty("actorEndpointHost")]
@@ -96,6 +106,8 @@ namespace RubrikSecurityCloud.Types
     }
 
     public CrowdStrikeAlertViolationDetails Set(
+        IdpType? ActorIdpType = null,
+        System.String? ActorDomainFid = null,
         System.String? ActorEndpointHost = null,
         System.String? ActorEndpointIp = null,
         System.String? ActorIdentityId = null,
@@ -111,6 +123,12 @@ namespace RubrikSecurityCloud.Types
         System.String? TargetIdentityId = null
     ) 
     {
+        if ( ActorIdpType != null ) {
+            this.ActorIdpType = ActorIdpType;
+        }
+        if ( ActorDomainFid != null ) {
+            this.ActorDomainFid = ActorDomainFid;
+        }
         if ( ActorEndpointHost != null ) {
             this.ActorEndpointHost = ActorEndpointHost;
         }
@@ -164,6 +182,24 @@ namespace RubrikSecurityCloud.Types
         }
         string ind = conf.IndentStr();
         string s = "";
+        //      C# -> IdpType? ActorIdpType
+        // GraphQL -> actorIdpType: IdpType! (enum)
+        if (this.ActorIdpType != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "actorIdpType\n" ;
+            } else {
+                s += ind + "actorIdpType\n" ;
+            }
+        }
+        //      C# -> System.String? ActorDomainFid
+        // GraphQL -> actorDomainFid: String! (scalar)
+        if (this.ActorDomainFid != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "actorDomainFid\n" ;
+            } else {
+                s += ind + "actorDomainFid\n" ;
+            }
+        }
         //      C# -> System.String? ActorEndpointHost
         // GraphQL -> actorEndpointHost: String! (scalar)
         if (this.ActorEndpointHost != null) {
@@ -288,6 +324,40 @@ namespace RubrikSecurityCloud.Types
     
     public override void ApplyExploratoryFieldSpec(AutofieldContext ec)
     {
+        //      C# -> IdpType? ActorIdpType
+        // GraphQL -> actorIdpType: IdpType! (enum)
+        if (ec.Includes("actorIdpType",true))
+        {
+            if(this.ActorIdpType == null) {
+
+                this.ActorIdpType = new IdpType();
+
+            } else {
+
+
+            }
+        }
+        else if (this.ActorIdpType != null && ec.Excludes("actorIdpType",true))
+        {
+            this.ActorIdpType = null;
+        }
+        //      C# -> System.String? ActorDomainFid
+        // GraphQL -> actorDomainFid: String! (scalar)
+        if (ec.Includes("actorDomainFid",true))
+        {
+            if(this.ActorDomainFid == null) {
+
+                this.ActorDomainFid = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.ActorDomainFid != null && ec.Excludes("actorDomainFid",true))
+        {
+            this.ActorDomainFid = null;
+        }
         //      C# -> System.String? ActorEndpointHost
         // GraphQL -> actorEndpointHost: String! (scalar)
         if (ec.Includes("actorEndpointHost",true))

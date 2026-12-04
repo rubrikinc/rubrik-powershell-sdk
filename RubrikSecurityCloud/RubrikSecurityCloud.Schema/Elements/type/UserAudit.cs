@@ -80,6 +80,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("orgName")]
         public System.String? OrgName { get; set; }
 
+        //      C# -> System.String? TemplateName
+        // GraphQL -> templateName: String! (scalar)
+        [JsonProperty("templateName")]
+        public System.String? TemplateName { get; set; }
+
         //      C# -> DateTime? Time
         // GraphQL -> time: DateTime! (scalar)
         [JsonProperty("time")]
@@ -122,6 +127,7 @@ namespace RubrikSecurityCloud.Types
         System.String? ObjectName = null,
         System.String? OrgId = null,
         System.String? OrgName = null,
+        System.String? TemplateName = null,
         DateTime? Time = null,
         System.String? UserName = null,
         System.String? UserNote = null,
@@ -163,6 +169,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( OrgName != null ) {
             this.OrgName = OrgName;
+        }
+        if ( TemplateName != null ) {
+            this.TemplateName = TemplateName;
         }
         if ( Time != null ) {
             this.Time = Time;
@@ -296,6 +305,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "orgName\n" ;
             } else {
                 s += ind + "orgName\n" ;
+            }
+        }
+        //      C# -> System.String? TemplateName
+        // GraphQL -> templateName: String! (scalar)
+        if (this.TemplateName != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "templateName\n" ;
+            } else {
+                s += ind + "templateName\n" ;
             }
         }
         //      C# -> DateTime? Time
@@ -547,6 +565,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.OrgName != null && ec.Excludes("orgName",true))
         {
             this.OrgName = null;
+        }
+        //      C# -> System.String? TemplateName
+        // GraphQL -> templateName: String! (scalar)
+        if (ec.Includes("templateName",true))
+        {
+            if(this.TemplateName == null) {
+
+                this.TemplateName = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.TemplateName != null && ec.Excludes("templateName",true))
+        {
+            this.TemplateName = null;
         }
         //      C# -> DateTime? Time
         // GraphQL -> time: DateTime! (scalar)

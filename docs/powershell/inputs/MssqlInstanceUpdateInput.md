@@ -8,6 +8,7 @@ In Rubrik cluster versions 9.0 and later, use 'MssqlSlaRelatedProperties' instea
 - mssqlSlaRelatedProperties: MssqlSlaRelatedPropertiesInput
   - Supported in Rubrik cluster versions 9.0 and later. Non-SLA-Domain properties of a SQL Server database.
 - mssqlSlaPatchProperties: MssqlSlaPatchPropertiesInput
-  - Supported in Rubrik cluster versions 5.2 and later. SLA Domain properties of a SQL Server database. In Rubrik cluster versions 9.0 and later, use 'MssqlSlaRelatedProperties' instead.
+  - Supported in Rubrik cluster versions 5.2 and later. SLA Domain properties of a SQL Server database.
+In Rubrik cluster versions 9.0 and later, use 'MssqlSlaRelatedProperties' instead.
 - configuredSlaDomainId: System.String
   - ID of the SLA Domain assigned to the SQL Server instance.

@@ -31,6 +31,9 @@ cluster. Null when the source cluster is unknown.
   - Number of seconds between two log backups. When the value is set to 0, log backups are not enabled. When the value is set to -1, the default log backup frequency of the Rubrik cluster is used. When the value is set to -2, the log backup frequency is derived from the SLA Domain.
 - logBackupRetentionInHours: System.Int32
   - Number of hours to retain a log backup. When the value is set to -1, the Rubrik cluster retains the log backup until the database snapshots that precede the log backup have expired. When the value is set to -2, the default log backup retention of the Rubrik cluster is used. When the value is set to -3, the log backup retention is derived from the SLA Domain.
+- listeners: list of MssqlAvailabilityGroupListeners
+  - Listeners of the availability group. Empty when the AG has no listener or
+the CDM cluster does not report listeners.
 - descendantConnection: MssqlAvailabilityGroupDescendantTypeConnection
   - List of descendants.
 - instances: list of MssqlInstances

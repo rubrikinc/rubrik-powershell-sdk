@@ -27,3 +27,6 @@ Script to run before backup of this Fileset starts.
   - Supported in v5.0+
 - filesetSummary: FilesetSummary
 - filesetUpdate: FilesetUpdate
+- slaProtection: SlaProtection
+  - Supported in v9.7
+How the fileset is protected, computed by the Rubrik cluster from the effective SLA Domain of the fileset. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the fileset.

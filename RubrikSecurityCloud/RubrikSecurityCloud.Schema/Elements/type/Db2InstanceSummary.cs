@@ -105,6 +105,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("username")]
         public System.String? Username { get; set; }
 
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        [JsonProperty("slaProtection")]
+        public SlaProtection? SlaProtection { get; set; }
+
 
         #endregion
 
@@ -131,7 +136,8 @@ namespace RubrikSecurityCloud.Types
         System.String? SlaDomainId = null,
         System.String? SlaType = null,
         System.String? StatusMessage = null,
-        System.String? Username = null
+        System.String? Username = null,
+        SlaProtection? SlaProtection = null
     ) 
     {
         if ( InstanceType != null ) {
@@ -184,6 +190,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( Username != null ) {
             this.Username = Username;
+        }
+        if ( SlaProtection != null ) {
+            this.SlaProtection = SlaProtection;
         }
         return this;
     }
@@ -350,6 +359,18 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "username\n" ;
             } else {
                 s += ind + "username\n" ;
+            }
+        }
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        if (this.SlaProtection != null) {
+            var fspec = this.SlaProtection.AsFieldSpec(conf.Child("slaProtection"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "slaProtection" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
             }
         }
         return s;
@@ -647,6 +668,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.Username != null && ec.Excludes("username",true))
         {
             this.Username = null;
+        }
+        //      C# -> SlaProtection? SlaProtection
+        // GraphQL -> slaProtection: SlaProtection (type)
+        if (ec.Includes("slaProtection",false))
+        {
+            if(this.SlaProtection == null) {
+
+                this.SlaProtection = new SlaProtection();
+                this.SlaProtection.ApplyExploratoryFieldSpec(ec.NewChild("slaProtection"));
+
+            } else {
+
+                this.SlaProtection.ApplyExploratoryFieldSpec(ec.NewChild("slaProtection"));
+
+            }
+        }
+        else if (this.SlaProtection != null && ec.Excludes("slaProtection",false))
+        {
+            this.SlaProtection = null;
         }
     }
 

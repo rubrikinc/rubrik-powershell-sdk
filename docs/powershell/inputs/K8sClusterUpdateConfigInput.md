@@ -40,7 +40,7 @@ The client secret for the service account.
 The namespace to which the network attachment definition object belongs.
 - maxConcurrentAgents: System.Int32
   - Supported in v9.6+
-Maximum number of kupr backup agents allowed to run concurrently against this Kubernetes cluster. Set to 0 to disable the concurrent-agent throttle. Omit to leave the current setting unchanged.
+Maximum number of kupr backup agents allowed to run concurrently against this Kubernetes cluster. A positive value is required for the batched PVC workflow. Set to 0 to disable the batched PVC workflow. This field then sets no limit on agents, but other throttle configs may still apply. Omit to leave the current setting unchanged.
 - accessToken: System.String
   - Supported in v9.1+
 The access token for the service account.
@@ -57,6 +57,6 @@ The cloud account for the Rubrik cluster to establish a connection with the EKS 
 The client ID for the service account.
 - pvcGroupingStrategy: System.String
   - Supported in v9.6+
-PVC grouping strategy used for multi-agent backup. Determines how PVCs are partitioned across kupr backup agents. One of: node_affinity, count, none. Omit to leave unchanged.
+PVC grouping strategy used for multi-agent backup. Determines how PVCs are partitioned across kupr backup agents. One of: node_affinity, count. Omit to leave unchanged.
 - loadBalancerAnnotations: ClusterUpdateLoadBalancerAnnotationInput
   - Annotations to set on the load balancer Service for the Kubernetes cluster. Only used when transport is loadbalancer. When non-empty, this list replaces the current custom annotations entirely. Omitting the field or sending an empty list leaves the current annotations unchanged. Removing all custom annotations is not supported through this API.

@@ -11,6 +11,8 @@ AWS native EC2 instance recovery specification.
   - Script to run on the recovered virtual machine after reboot.
 - recoveryPointOpt: System.Int64
   - Recovery point of the workload.
+- snapshotType: SnapshotType
+  - Which type of snapshot used to recover the EC2 instance from. This is only used in INSTANCE Spec for a recovery.
 - instanceType: System.String
   - Instance type to use for the recovered EC2 instance.
 - subnetNativeId: System.String
@@ -25,5 +27,3 @@ AWS native EC2 instance recovery specification.
   - Security group native IDs to use for the recovered EC2 instance.
 - vpcNativeId: System.String
   - VPC native ID for the recovered EC2 instance.
-- snapshotType: SnapshotType
-  - Which type of snapshot used to recover the EC2 instance from. This is only used in INSTANCE Spec for a recovery.

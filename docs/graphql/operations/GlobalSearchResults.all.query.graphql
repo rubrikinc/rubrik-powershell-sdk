@@ -144,14 +144,14 @@ fragment GlobalSearchResultsFragment on HierarchyObjectConnection {
           id
           gcpZone: zone
           gcpRegion: region
-          gcpNativeProject {
+          gcpProject {
             name
           }
         }
         ... on GcpNativeGceInstance {
           id
           gcpZone: zone
-          gcpNativeProject {
+          gcpProject {
             name
           }
         }

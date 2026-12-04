@@ -416,6 +416,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 			}
     /// 		)
     /// 	}
+    /// 	# OPTIONAL
+    /// 	shouldDeleteOriginalVolumes = $someBoolean
+    /// 	# OPTIONAL
+    /// 	originalVolumesDeletionDelayHours = $someInt
+    /// 	# OPTIONAL
+    /// 	recoveryVolumeIds = @(
+    /// 		$someString
+    /// 	)
     /// }
     /// 
     /// # Execute the query
@@ -862,6 +870,14 @@ $query.Var.input = @{
 			}
 		)
 	}
+	# OPTIONAL
+	shouldDeleteOriginalVolumes = $someBoolean
+	# OPTIONAL
+	originalVolumesDeletionDelayHours = $someInt
+	# OPTIONAL
+	recoveryVolumeIds = @(
+		$someString
+	)
 }"
             );
         }

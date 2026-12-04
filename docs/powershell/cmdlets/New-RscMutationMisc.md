@@ -52,6 +52,12 @@ Add custom intel feed.
 
 - There is a single argument of type AddCustomIntelFeedInput.
 - Returns AddCustomIntelFeedReply.
+### addemaildomainallowlistentries
+Adds email domains or email addresses to the sign-up allowlist. The whole batch fails if any value is
+invalid or already listed.
+
+- There is a single argument of type AddEmailDomainAllowlistEntriesInput.
+- Returns System.String.
 ### addidentityprovider
 Add a new identity provider.
 
@@ -95,12 +101,13 @@ Add VLAN to Rubrik cluster.
 - There is a single argument of type AddVlanInput.
 - Returns ResponseSuccess.
 ### addvmappconsistentspecs
-Add Vm App consistent specs info
+Saves the application-consistency settings for Azure virtual machines,
+used to take application-consistent snapshots.
 
 - There is a single argument of type AddVmAppConsistentSpecsInput.
 - Returns AddVmAppConsistentSpecsReply.
 ### airgapstatus
-Update the air-gap status of the Rubrik cluster.
+Sets whether a Rubrik cluster is marked as air-gapped. Despite its noun name, this is a mutation that updates the status.
 
 - There is a single argument of type AirGapStatusInput.
 - Returns System.String.
@@ -126,6 +133,16 @@ existing copy schedule. The result reports the outcome for each share.
 
 - There is a single argument of type AssignCloudDirectCopyScheduleInput.
 - Returns AssignCloudDirectCopyScheduleReply.
+### assignobjectstotag
+Assign objects to a tag.
+
+- There is a single argument of type AssignObjectsToTagInput.
+- Returns System.String.
+### assignobjectstotags
+Assign objects to multiple tags.
+
+- There is a single argument of type AssignObjectsToTagsInput.
+- Returns System.String.
 ### assignvmname
 AssignVmName assigns a user-defined display name to an NCD virtual machine
 device. Names must be unique within a cluster. Duplicate names within the
@@ -149,11 +166,24 @@ Quarantines or releases from quarantine at workload and file version.
 
 - There is a single argument of type BatchQuarantineOperationsInput.
 - Returns System.String.
+### batchrefreshdomains
+Starts on-demand refresh jobs for the given Active Directory domains; track it with
+activeDirectoryAsyncRequestStatus for each returned request.
+
+- There is a single argument of type list of System.Strings.
+- Returns BatchAsyncRequestStatus.
 ### batchtriggerexocomputehealthcheck
 Initiates an on-demand Exocompute health check for a batch of exocompute configurations across regions.
 
 - There is a single argument of type BatchTriggerExocomputeHealthCheckInput.
 - Returns BatchTriggerExocomputeHealthCheckReply.
+### bulkaddkmipserver
+Adds a KMIP (Key Management Interoperability Protocol) server to the given Rubrik clusters.
+Returns succeeded=true once the change is accepted, not when it is applied on every
+cluster.
+
+- There is a single argument of type BulkAddKmipServerInput.
+- Returns BulkAddKmipServerReply.
 ### bulkcreatefusioncomputevmbackup
 Initiate on-demand backups for multiple FusionCompute virtual machines in
 a single request. Fans out to the per-virtual-machine CDM REST endpoint
@@ -166,10 +196,7 @@ for per-virtual-machine failures.
 - There is a single argument of type BulkCreateFusionComputeVmBackupInput.
 - Returns BatchAsyncRequestStatus.
 ### bulkcreatenasfilesets
-Create filesets in bulk for NAS shares
-
-Supported in v7.0+
-Create primary filesets for a list of NAS shares.
+Creates filesets for a list of NAS shares from one fileset template.
 
 - There is a single argument of type BulkCreateNasFilesetsInput.
 - Returns BulkCreateNasFilesetsReply.
@@ -192,10 +219,7 @@ Updates the support tunnel status for multiple Rubrik clusters in bulk.
 - There is a single argument of type BulkUpdateSupportTunnelInput.
 - Returns BulkUpdateSupportTunnelReply.
 ### bulkupdatesystemconfig
-Bulk update system config params
-
-Supported in v9.5+
-Updates configs for multiple SAP HANA systems.
+Turns on or off a forced full backup after a primary (master) host failover for several SAP HANA systems, on Rubrik cluster version 9.5 or later. Runs synchronously: the returned status and result are final and there is no job to track with jobInfo.
 
 - There is a single argument of type BulkUpdateSapHanaSystemConfigInput.
 - Returns AsyncRequestStatus.
@@ -225,12 +249,14 @@ Change the password for the current user.
 - There is a single argument of type ChangeCurrentUserPasswordInput.
 - Returns System.String.
 ### changepassword
-Changes a users password without using email.
+Changes a user's password without sending an email.
 
 - There is a single argument of type ChangePasswordInput.
 - Returns System.Boolean.
 ### cleanuprecoveries
-Cleans up recoveries by scheduling a clean up job for each recovery.
+Schedules a cleanup job for each given recovery and reports, per
+recovery, whether it was scheduled. Follow each cleanup with recoveries
+until its status is CLEANUP_SUCCEEDED or CLEANUP_FAILED.
 
 - There is a single argument of type CleanupRecoveriesInput.
 - Returns CleanupRecoveriesReply.
@@ -297,6 +323,11 @@ Complete the upload session with Minio.
 
 - There is a single argument of type CompleteUploadSessionInput.
 - Returns CompleteUploadSessionReply.
+### configurelogexport
+Enables log export (log streaming) on an SLA Managed Volume and returns the status of the asynchronous request. Disabling is not supported: passing false, or enabling it when it is already on, returns an error. Requires Rubrik CDM 9.0 or later.
+
+- There is a single argument of type ConfigureLogExportInput.
+- Returns AsyncRequestStatus.
 ### confirmpartupload
 Confirm the upload of a part of the CDM package.
 
@@ -324,12 +355,12 @@ Create a new custom data type.
 - There is a single argument of type CreateCustomDataTypeInput.
 - Returns CreateCustomDataTypeReply.
 ### createdistributionlistdigestbatch
-Create distribution list digests for specific recipients.
+Creates distribution list digests that email activity summaries to each digest's eventDigestConfig.emailAddresses. A digest with no email address or an invalid activity type rejects the whole request.
 
 - There is a single argument of type CreateDistributionListDigestBatchInput.
 - Returns System.String.
 ### createeventdigestbatch
-Create event digests for specific recipients.
+Creates one event digest, a periodic email summary of events, per entry in the batch.
 
 - There is a single argument of type CreateEventDigestBatchInput.
 - Returns System.String.
@@ -373,8 +404,15 @@ Create an on-demand snapshot for the given Volume Group ID.
 
 - There is a single argument of type CreateOnDemandVolumeGroupBackupInput.
 - Returns AsyncRequestStatus.
+### createpasskey
+Registers a passkey for the calling user's sign-in. Use editPasskey to rename it and deletePasskey to
+remove it.
+
+- There is a single argument of type CreatePasskeyInput.
+- Returns CreatePasskeyReply.
 ### createrecoveryplanv2
-CreateRecoveryPlan creates a new recovery plan with the specified configuration.
+Creates a recovery plan from the given configuration and returns the plan
+ID and the IDs of its recovery specifications.
 
 - There is a single argument of type CreateRecoveryPlanV2Input.
 - Returns CreateRecoveryPlanV2Reply.
@@ -388,6 +426,17 @@ Creates recovery specifications for a recovery plan.
 
 - There is a single argument of type CreateRecoverySpecsInput.
 - Returns CreateRecoverySpecsReply.
+### creatersctag
+Creates an RSC tag.
+
+- There is a single argument of type CreateRscTagInput.
+- Returns CreateRscTagReply.
+### creates3bucket
+Creates an S3 bucket in the given AWS region, with its access control,
+tags, and versioning settings.
+
+- There is a single argument of type CreateS3BucketInput.
+- Returns CreateS3BucketReply.
 ### createssousers
 Create SSO users.
 
@@ -433,12 +482,29 @@ Deactivate document attribute for a given ID.
 
 - There is a single argument of type DeactivateDocumentAttributeInput.
 - Returns DeactivateDocumentAttributeReply.
+### deactivateotherspat
+Deactivates personal access tokens that belong to other users in the caller's organization and ends their
+sessions. Fails if any ID does not exist or belongs to another organization.
+
+- There is a single argument of type DeactivateOthersPatInput.
+- Returns System.String.
+### deactivateownpat
+Deactivates the caller's own personal access token and ends every session issued with it; an already inactive
+token is left as is. Use deactivateOthersPat for other users' tokens.
+
+- There is a single argument of type DeactivateOwnPatInput.
+- Returns System.String.
 ### deleteadgroupsfromhierarchy
 DeleteADGroupsFromHierarchyV2 is the V2 GraphQL entry point for
 DeleteADGroupsFromHierarchy.
 
 - There is a single argument of type DeleteAdGroupsFromHierarchyInput.
 - Returns RequestStatus.
+### deletebrandlogo
+Removes the brand logo for the account.
+
+- The deletebrandlogo subcommand takes no arguments.
+- Returns System.String.
 ### deletecephsetting
 Delete a Ceph setting for an OpenStack Availability Zone
 
@@ -469,7 +535,7 @@ Delete specific distribution list digests.
 - There is a single argument of type DeleteDistributionListDigestBatchInput.
 - Returns System.String.
 ### deleteeventdigest
-Delete event digests for specific recipients.
+Deletes every event digest for the given recipient users.
 
 - There is a single argument of type DeleteEventDigestInput.
 - Returns System.String.
@@ -506,6 +572,18 @@ Delete entries from the IP allowlist.
 
 - There is a single argument of type DeleteIpWhitelistEntriesInput.
 - Returns System.String.
+### deletekmipserver
+Removes a KMIP (Key Management Interoperability Protocol) server from the given Rubrik
+clusters. Returns succeeded=true once the removal is accepted, not when it is applied on
+every cluster.
+
+- There is a single argument of type DeleteKmipServerInput.
+- Returns DeleteKmipServerReply.
+### deletekmsinstance
+Deletes a key manager (KMS instance) of any type by its ID.
+
+- There is a single argument of type DeleteKmsInstanceInput.
+- Returns System.String.
 ### deletemvcprofiles
 DeleteMvcProfiles archives the minimum viable company profiles.
 
@@ -527,6 +605,11 @@ Initiates a job to delete a MySQL instance. GET /mysqldb/instance/request/{id} e
 
 - There is a single argument of type DeleteMysqldbInstanceInput.
 - Returns AsyncRequestStatus.
+### deletepasskey
+Delete a passkey for the user.
+
+- There is a single argument of type DeletePasskeyInput.
+- Returns DeletePasskeyReply.
 ### deleterecoveryplansv2
 Deletes recovery plans.
 
@@ -536,6 +619,16 @@ Deletes recovery plans.
 Deletes a recovery schedule for a recovery plan.
 
 - There is a single argument of type DeleteRecoveryScheduleV2Input.
+- Returns System.String.
+### deletersctag
+Deletes an RSC tag.
+
+- There is a single argument of type DeleteRscTagInput.
+- Returns System.String.
+### deleteuserdevice
+Deletes a user login device.
+
+- There is a single argument of type DeleteUserDeviceInput.
 - Returns System.String.
 ### deletevolumegroupmount
 Request to delete a mount
@@ -555,13 +648,19 @@ Deregister the Private Container Registry (PCR) for an Exocompute account.
 
 - There is a single argument of type DeregisterPrivateContainerRegistryInput.
 - Returns System.String.
+### disableemaildomainallowlist
+Stops enforcing the email domain allowlist. Existing entries are kept and apply again after
+enableEmailDomainAllowlist.
+
+- The disableemaildomainallowlist subcommand takes no arguments.
+- Returns System.String.
 ### disablesupportuseraccess
 Disables a Rubrik Support representative's access to the customer's account.
 
 - There is a single argument of type DisableSupportUserAccessInput.
 - Returns System.String.
 ### disabletprorg
-Disable TPR for an organization.
+Turns off quorum authorization (two-person rule) for an organization.
 
 - There is a single argument of type DisableTprOrgInput.
 - Returns System.String.
@@ -570,23 +669,40 @@ Dissolve legal hold on snapshots.
 
 - There is a single argument of type DissolveLegalHoldInput.
 - Returns DissolveLegalHoldReply.
+### editpasskey
+Renames one of the calling user's passkeys.
+
+- There is a single argument of type EditPasskeyInput.
+- Returns EditPasskeyReply.
+### edituserdevice
+Edits a user login device's name.
+
+- There is a single argument of type EditUserDeviceInput.
+- Returns System.String.
 ### enableautomaticfmdupload
 Enable/disable auto fmd upload on given cluster.
 
 - There is a single argument of type EnableAutomaticFmdUploadInput.
 - Returns EnableAutomaticFmdUploadReply.
 ### enabledisableappconsistency
-Enable/ Disable App consistency for a VM
+Turns application-consistent snapshots on or off for an Azure virtual
+machine.
 
 - There is a single argument of type EnableDisableAppConsistencyInput.
 - Returns EnableDisableAppConsistencyReply.
+### enableemaildomainallowlist
+Turns on the email domain allowlist, so only listed email domains and addresses are permitted; check an
+address with isEmailAllowedByDomainAllowlist.
+
+- The enableemaildomainallowlist subcommand takes no arguments.
+- Returns System.String.
 ### enablesupportuseraccess
 Enables a Rubrik Support representative's access to the customer's account.
 
 - There is a single argument of type EnableSupportUserAccessInput.
 - Returns System.String.
 ### enabletprorg
-Enable TPR for an organization.
+Turns on quorum authorization (two-person rule) for an organization.
 
 - There is a single argument of type EnableTprOrgInput.
 - Returns System.String.
@@ -691,11 +807,6 @@ Bulk install and register RBS on Linux host.
 
 - There is a single argument of type LinuxRbsBulkInstallInput.
 - Returns LinuxRbsBulkInstallReply.
-### listcidrsforcomputesetting
-List CIDRs for compute settings.
-
-- There is a single argument of type ListCidrsForComputeSettingInput.
-- Returns ListCidrsForComputeSettingReply.
 ### lockcyberrecovery
 Locks a cyber recovery to prevent modifications or deletions.
 
@@ -712,10 +823,7 @@ Logout from Rubrik support portal using username.
 - The logoutfromrubriksupportportal subcommand takes no arguments.
 - Returns SupportPortalLogoutReply.
 ### makeprimary
-Make this cluster the primary for agents on a set of hosts
-
-Supported in v5.3+
-Migrate the primary cluster with which the agent is able to perform regular operations (backup, restore etc). This can be done on a specified set of hosts or for all hosts that currently have a specified primary cluster for disaster recovery. Specify exactly one of `ids` or `oldPrimaryClusterUuid`.
+Makes this Rubrik cluster the primary cluster for the backup agent on the given hosts, or on every host whose primary is a given cluster.
 
 - There is a single argument of type MakePrimaryInput.
 - Returns AsyncRequestStatus.
@@ -741,12 +849,12 @@ Triggers a datastore migration job to migrate the datastore of a Hyper-V virtual
 - There is a single argument of type MigrateVmDataStoreInput.
 - Returns AsyncRequestStatus.
 ### modifydistributionlistdigestbatch
-Modify distribution list digests.
+Overwrites the distribution list digests identified by each entry's digestId. IDs not found in the caller's organization are skipped without error.
 
 - There is a single argument of type ModifyDistributionListDigestBatchInput.
 - Returns System.String.
 ### modifyeventdigestbatch
-Modify event digests for specific recipients.
+Overwrites the event digests identified by each entry's digestId; use updateEventDigest to apply one setting to many recipients. IDs not found in the caller's organization are skipped without error.
 
 - There is a single argument of type ModifyEventDigestBatchInput.
 - Returns System.String.
@@ -764,7 +872,7 @@ modify IPMI settings.
 - There is a single argument of type ModifyIpmiInput.
 - Returns ModifyIpmiReply.
 ### mountdisk
-Mount disks to the given workload.
+Mounts disks from a snapshot onto the given workload.
 
 - There is a single argument of type MountDiskInput.
 - Returns MountDiskReply.
@@ -803,6 +911,12 @@ in a public cloud environment and returns the provisioning details.
 
 - There is a single argument of type ProvisionCloudDirectCloudVmInput.
 - Returns ProvisionCloudDirectCloudVmReply.
+### provisionclouddirectcontainer
+ProvisionCloudDirectContainer returns the NAS Cloud Direct container
+image and the enrollment data to run it with.
+
+- There is a single argument of type ProvisionCloudDirectContainerInput.
+- Returns ProvisionCloudDirectContainerReply.
 ### recoverclouddirectmultipaths
 NAS Cloud Direct MultiPaths Recovery.
 
@@ -830,7 +944,7 @@ DevOps organizations to sync their data with the RSC.
 - There is a single argument of type RefreshDevOpsOrganizationsInput.
 - Returns RefreshDevOpsOrganizationsReply.
 ### refreshdomain
-Initiates an on-demand refresh job of a specified Active Directory domain.
+Starts an on-demand refresh of an Active Directory domain; track it with activeDirectoryAsyncRequestStatus.
 
 - There is a single argument of type RefreshDomainInput.
 - Returns AsyncRequestStatus.
@@ -869,6 +983,11 @@ Marks the disk removed and updates cluster metadata.
 
 - There is a single argument of type RemoveDiskInput.
 - Returns ResponseSuccess.
+### removeemaildomainallowlistentries
+Remove entries from the email domain allowlist.
+
+- There is a single argument of type RemoveEmailDomainAllowlistEntriesInput.
+- Returns System.String.
 ### removeinventoryworkloads
 Remove account level inventory workloads.
 
@@ -880,10 +999,9 @@ Remove a node for replacement.
 - There is a single argument of type RemoveNodeForReplacementInput.
 - Returns RemoveNodeForReplacementReply.
 ### removeprivateendpointlist
-Removes a private endpoint connection from an RCV location.
-After removing a Private endpoint connection to an RCV storage account,
-the private tunnel can't be used to send data to and from cdm cluster to
-Rubrik hosted storage account.
+Removes a private endpoint connection from a Rubrik Cloud Vault Azure
+location. The Rubrik cluster can then no longer reach the Rubrik-hosted
+storage account over that private link.
 
 - There is a single argument of type RemovePrivateEndpointConnectionInput.
 - Returns System.String.
@@ -920,6 +1038,12 @@ Used by the administrator to reset passwords for all users in the organization.
 
 - The resetallorguserspasswords subcommand takes no arguments.
 - Returns System.String.
+### resetpasskeys
+Removes all registered passkeys for the given users in the caller's account, so they must register new
+ones.
+
+- There is a single argument of type ResetPasskeysInput.
+- Returns ResetPasskeysReply.
 ### resetuserspasswordswithuserids
 Used by the administrator to reset passwords for selected users in the organization.
 
@@ -944,7 +1068,8 @@ Marks that the user has resolved that there are no conflicting volume groups on 
 - There is a single argument of type ResolveVolumeGroupsConflictInput.
 - Returns RequestSuccess.
 ### resumerecovery
-Resume existing paused recovery.
+Resumes a paused recovery and returns nothing. Follow the recovery with
+recoveries.
 
 - There is a single argument of type ResumeRecoveryInput.
 - Returns System.String.
@@ -970,6 +1095,12 @@ Runs a custom analyzer against sample content and returns the matches.
 
 - There is a single argument of type RunCustomAnalyzerInput.
 - Returns RunCustomAnalyzerReply.
+### schedulebulkcertrotation
+Schedules rotation of the given Rubrik Backup Service certificates and returns nothing. Check readiness
+first with runCertificateRotationPrechecks.
+
+- There is a single argument of type ScheduleBulkCertRotationInput.
+- Returns System.String.
 ### scheduleupgradebatchjob
 Schedule an upgrade job in batch.
 
@@ -981,11 +1112,23 @@ Schedule an upgrade job in batch.
     - scheduleAt - DateTime: Specifies the ISO8601 timestamp string.
     - context_tag - System.String: Specifies the Context tag.
 - Returns list of UpgradeJobReplyWithUuids.
+### setadforesttransitionaccountsetting
+Switches the account between the forest-based and the domain-based Active Directory inventory. Check readiness
+first with validateAdForestTransition.
+
+- There is a single argument of type System.Boolean.
+- Returns System.String.
 ### setanalyzerrisks
 Set risk for analyzers.
 
 - There is a single argument of type SetAnalyzerRisksInput.
 - Returns SetAnalyzerRisksReply.
+### setbrandlogo
+Sets the logo shown in RSC for the account, from a base64-encoded image and an optional link URL. An empty
+image removes the logo, as deleteBrandLogo does.
+
+- There is a single argument of type SetBrandLogoInput.
+- Returns SetBrandLogoReply.
 ### setbundleapprovalstatus
 Sets the approval status of an Exocompute container image bundle.
 
@@ -1032,6 +1175,11 @@ Set datastore freespace thresholds.
 
 - There is a single argument of type SetDatastoreFreespaceThresholdsInput.
 - Returns SetDatastoreFreespaceThresholdsReply.
+### setfederatedloginstatus
+Turns federated sign-in on or off for the caller's account.
+
+- There is a single argument of type FederatedLoginStatusInput.
+- Returns System.Boolean.
 ### setipwhitelistenabled
 Enable or disable the IP allowlist for the given organization.
 
@@ -1062,6 +1210,20 @@ any existing object-level override on the listed objects is cleared.
 
 - There is a single argument of type SetObjectBackupWindowsInput.
 - Returns System.String.
+### setobjectstagsassignment
+Replace the complete set of tags assigned to the specified objects.
+Each object ends up assigned to exactly the tags listed in the request;
+any tag currently assigned to an object but absent from the request is
+unassigned from it.
+
+- There is a single argument of type SetObjectsTagsAssignmentInput.
+- Returns System.String.
+### setpasskeyconfig
+Sets the passkey sign-in configuration for the caller's organization. Set deletePasskeys to true to also
+remove the registered passkeys of any type that was allowed and is now disallowed.
+
+- There is a single argument of type SetPasskeyConfigInput.
+- Returns SetPasskeyConfigReply.
 ### setprivatecontainerregistry
 Sets the Private Container Registry (PCR) details for an Exocompute cloud account. Updates the details if the registry already exists and creates a new entry if it does not exist.
 
@@ -1072,6 +1234,12 @@ Sets the rolling upgrade enabled setting for the account.
 
 - There is a single argument of type SetSelfServeRollingUpgradeInput.
 - Returns SetSelfServeRollingUpgradeReply.
+### settempserviceprovider
+Sets a temporary SAML service provider for the caller's account so a new SSO certificate setup can be
+tested before it replaces the active one.
+
+- There is a single argument of type SetTempServiceProviderInput.
+- Returns System.String.
 ### settotpconfig
 Setup TOTP configuration for a user. Return true when the operation succeeds.
 
@@ -1105,6 +1273,13 @@ Update the session management configurations for the user account.
 
 - There is a single argument of type SetUserSessionManagementConfigInput.
 - Returns SetUserSessionManagementConfigReply.
+### setusersetting
+Set user-specific settings.
+
+- There are 2 arguments.
+    - userSetting - UserSettingInputType: Settings to add for a specific user.
+    - isOrgSpecificSetting - System.Boolean: Specifies whether the setting has been scoped to the tenant organization.
+- Returns UserSetting.
 ### setworkloadalertsetting
 Enable/disable alerts for given workload on given cluster.
 
@@ -1134,12 +1309,19 @@ Starts CDM job to download installer package in batch.
     - size - System.Int64: Specifies the size in bytes of the Rubrik CDM package.
 - Returns list of DownloadPackageReplyWithUuids.
 ### startexportrdsinstancejob
-StartExportRdsInstanceJob starts an on-demand export of an RDS or Aurora
-database, either launching a new RDS instance from a snapshot or a point
-in time, or writing the snapshot data to a customer S3 bucket.
+Starts a job that exports an RDS or Aurora database to a new instance,
+from a snapshot or a point in time, or writes the snapshot data to an S3
+bucket.
 
 - There is a single argument of type StartExportRdsInstanceJobInput.
 - Returns AsyncJobStatus.
+### startfetchcdmrbacconfigjob
+Starts a job that copies a Rubrik cluster's role-based access control (RBAC) configuration
+into Rubrik Security Cloud, where cdmUsersForMigration, cdmRolesForMigration, and
+cdmSSOGroupsForMigration read it. Returns nothing.
+
+- There is a single argument of type StartFetchCdmRbacConfigJobInput.
+- Returns System.String.
 ### startgithubappsetup
 Starts the GitHub App setup flow for the specified organization and app
 purposes. This is step 1 of the 3-step GitHub App registration flow:
@@ -1180,13 +1362,21 @@ Requires the Salesforce data masking feature to be enabled.
 
 - There is a single argument of type StartInPlaceDataMaskingInput.
 - Returns StartInPlaceDataMaskingReply.
+### startmigratecdmrbacconfigjob
+Starts a job that creates matching role-based access control (RBAC) configuration in Rubrik
+Security Cloud from the configuration copied from a Rubrik cluster. Returns nothing.
+
+- There is a single argument of type StartMigrateCdmRbacConfigJobInput.
+- Returns System.String.
 ### startperiodicupgradeprechecksondemandjob
 Starts an on demand periodic upgrade prechecks job in CDM cluster.
 
 - There is a single argument of type System.String.
 - Returns PrechecksJobReply.
 ### startrecovery
-StartRecovery triggers a recovery job for the relevant recovery spec.
+Starts a recovery from a saved recovery plan, or an ad hoc cyber
+recovery, and returns its recoveryId. Follow it with recoveries or
+allWorkloadsRecoveryInfo.
 
 - There is a single argument of type StartRecoveryInput.
 - Returns StartRecoveryReply.
@@ -1232,11 +1422,6 @@ Create a live mount request for a Volume Group snapshot.
 
 - There is a single argument of type StartVolumeGroupMountInput.
 - Returns AsyncRequestStatus.
-### stopjobinstance
-Issue request to stop a job instance. If successful, stop process for job instance is initiated. Job instance is stopped asynchronously in the background. The input must contain either the job instance ID or the event series ID. If it contains the job instance ID, this will stop the job instance corresponding to the ID. If it contains the event series ID, it will retrieve the latest job instance associated with the event series, and stop it.
-
-- There is a single argument of type StopJobInstanceInput.
-- Returns StopJobInstanceReply.
 ### stopjobinstancefromeventseries
 Send a request to stop a job instance with the event series ID. If
 successful, stop process for the job instance is initiated, and the job
@@ -1245,7 +1430,7 @@ instance is terminated asynchronously in the background.
 - There is a single argument of type StopJobInstanceFromEventSeriesInput.
 - Returns System.String.
 ### submittprrequest
-Submit a TPR request.
+Submits a quorum authorization (two-person rule) request for approval.
 
 - There is a single argument of type SubmitTprRequestInput.
 - Returns System.String.
@@ -1260,21 +1445,21 @@ Moves an M365 organization product from day-to-day mode to onboarding mode.
 - There is a single argument of type SwitchProductToOnboardingModeInput.
 - Returns System.String.
 ### triggerblimigration
-TriggerBLIMigration triggers blob immutability migration for a list
-of RCV Azure locations.
+Starts blob-level immutability migration for the given Rubrik Cloud Vault
+Azure locations. Each location is paused during migration. Locations
+that use unified encryption, or whose migration is already in progress
+or done, are skipped. Follow progress with rcvAzureBliMigrationDetails.
 
 - There is a single argument of type TriggerBliMigrationInput.
 - Returns TriggerBliMigrationReply.
 ### triggercloudcomputeconnectivitycheck
-Trigger cloud compute connectivity check
-
-Supported in v6.0+
-Triggers a background job to perform the cloud compute connectivity check for the specified archival location.
+Starts a background check of cloud compute connectivity for an archival location on a Rubrik cluster. Follow it with checkCloudComputeConnectivityJobProgress.
 
 - There is a single argument of type TriggerCloudComputeConnectivityCheckInput.
 - Returns AsyncRequestStatus.
 ### triggerexocomputehealthcheck
-Initiates on-demand Exocompute health check.
+Starts an on-demand Exocompute health check; read the results with
+exocomputeHealthChecks.
 
 - There is a single argument of type TriggerExocomputeHealthCheckInput.
 - Returns TriggerExocomputeHealthCheckReply.
@@ -1284,6 +1469,11 @@ assignment identifier. The result reports the outcome for each assignment.
 
 - There is a single argument of type UnassignCloudDirectCopyScheduleInput.
 - Returns UnassignCloudDirectCopyScheduleReply.
+### unassignobjectsfromtag
+Unassign objects from a tag.
+
+- There is a single argument of type UnassignObjectsFromTagInput.
+- Returns System.String.
 ### uninstallgithubapp
 Uninstalls a GitHub App for the specified organization and permission group.
 
@@ -1303,7 +1493,7 @@ Specifies the endpoint through which the admin can unlock the user accounts.
 - There is a single argument of type UnlockUsersByAdminInput.
 - Returns System.String.
 ### unmountdisk
-Unmount selected disks.
+Unmounts the selected disks mounted from snapshots.
 
 - There is a single argument of type UnmountDiskInput.
 - Returns System.String.
@@ -1346,10 +1536,7 @@ Update backup throttle setting.
 - There is a single argument of type UpdateBackupThrottleSettingInput.
 - Returns UpdateBackupThrottleSettingReply.
 ### updatebackuptriggerforworkloads
-Set the backup trigger type for the workloads
-
-Supported in v9.4+
-Updates the backup trigger type for the workloads passed in the input.
+Sets how backups are triggered for workloads of one type on a Rubrik cluster running version 9.4 or later.
 
 - There is a single argument of type UpdateBackupTriggerForWorkloadsInput.
 - Returns System.String.
@@ -1359,10 +1546,7 @@ Find bad disk of a node in the CDM cluster.
 - There is a single argument of type UpdateBadDiskLedStatusInput.
 - Returns UpdateBadDiskLedStatusReply.
 ### updatecdmuser
-ADMIN ONLY: Update existing User
-
-Supported in v5.0+
-To be used by Admin to update existing User.
+Updates an existing local user on a Rubrik cluster. Only administrators can call it.
 
 - There is a single argument of type UpdateCdmUserInput.
 - Returns UpdateCdmUserReply.
@@ -1406,7 +1590,7 @@ Update custom intel feed.
 - There is a single argument of type UpdateCustomIntelFeedInput.
 - Returns System.String.
 ### updatedistributionlistdigest
-Update specific distribution list digests.
+Creates or updates the distribution list digest named digestName for each user in recipientUserIds, matched by recipient and name; digestId is not used. Returns the saved digests.
 
 - There is a single argument of type UpdateDistributionListDigestInput.
 - Returns UpdateDistributionListDigestReply.
@@ -1420,8 +1604,13 @@ Update a document type with the specified details.
 
 - There is a single argument of type UpdateDocumentTypeInput.
 - Returns UpdateDocumentTypeReply.
+### updateemaildomainallowlistentry
+Update an existing entry in the email domain allowlist.
+
+- There is a single argument of type UpdateEmailDomainAllowlistEntryInput.
+- Returns System.String.
 ### updateeventdigest
-Update event digests for specific recipients.
+Creates or updates the event digest named digestName for each user in recipientUserIds, matched by recipient and name; digestId is not used. Email addresses are rejected; use updateDistributionListDigest for those.
 
 - There is a single argument of type UpdateEventDigestInput.
 - Returns UpdateEventDigestReply.
@@ -1491,6 +1680,12 @@ Update an entry in the IP allowlist.
 
 - There is a single argument of type UpdateIpWhitelistEntryInput.
 - Returns System.String.
+### updatekmipserver
+Updates a KMIP (Key Management Interoperability Protocol) server on the given Rubrik
+clusters. The change is scheduled and the reply always reports it as pending.
+
+- There is a single argument of type UpdateKmipServerInput.
+- Returns UpdateKmipServerReply.
 ### updatelambdasettings
 Updates the anomaly detection settings for the account.
 
@@ -1504,24 +1699,28 @@ Used by the administrator to update the account lockout settings for an organiza
 
 - There is a single argument of type UpdateLockoutConfigInput.
 - Returns UpdateLockoutConfigReply.
-### updatemanagedidentities
-Transition to Managed Identities.
-
-- There is a single argument of type UpdateManagedIdentitiesInput.
-- Returns UpdateManagedIdentitiesReply.
 ### updatemanagedidentitiesasync
 Async transition of Azure Cloud Cluster to managed identities.
 
 - There is a single argument of type UpdateManagedIdentitiesAsyncInput.
 - Returns CcProvisionJobReply.
-### updatenetworkthrottle
-Update a network throttle
+### updatemanualkmsmapping
+Verifies each account's gateway KMS key and finalizes its manual KMS
+key-sharing mapping.
 
-Supported in v5.0+
-Update the configuration of a specified network throttle object.
+- There is a single argument of type UpdateManualKmsMappingInput.
+- Returns UpdateManualKmsMappingReply.
+### updatenetworkthrottle
+Updates a network throttle on a Rubrik cluster. Values not given are left unchanged.
 
 - There is a single argument of type UpdateNetworkThrottleInput.
 - Returns UpdateNetworkThrottleReply.
+### updatepatconfigurations
+Replaces the personal access token settings for the caller's organization. Pass 0 for a value to reset it to its
+default.
+
+- There is a single argument of type UpdatePatConfigurationsInput.
+- Returns System.String.
 ### updatepredefineddatatype
 Update a predefined data type.
 
@@ -1556,13 +1755,19 @@ Exclude or include multiple volumes from snapshot processing for a specific prot
 
 - There is a single argument of type UpdatePureStorageProtectionGroupVolumeExclusionsInput.
 - Returns UpdatePureStorageProtectionGroupVolumeExclusionsReply.
+### updatereaderlocationmasterkeywithownerlocationkey
+Updates a reader archival location's master key to its owner location's
+key.
+
+- There is a single argument of type UpdateReaderLocationMasterKeyWithOwnerLocationKeyInput.
+- Returns System.String.
 ### updaterecoveryplanv2
 Updates an existing recovery plan.
 
 - There is a single argument of type UpdateRecoveryPlanV2Input.
 - Returns UpdateRecoveryPlanV2Reply.
 ### updaterecoveryschedulev2
-Updates a recovery schedule for a recovery plan.
+Updates the recovery schedule of a recovery plan.
 
 - There is a single argument of type UpdateRecoveryScheduleV2Input.
 - Returns System.String.
@@ -1575,6 +1780,11 @@ Existing role assignments are overwritten with the provided role IDs.
     - groupIds - list of System.Strings: List of group IDs.
     - roleIds - list of System.Strings: List of role IDs to assign.
 - Returns System.Boolean.
+### updatersctag
+Updates an RSC tag.
+
+- There is a single argument of type UpdateRscTagInput.
+- Returns System.String.
 ### updatesupportcase
 Update a support case.
 
@@ -1633,7 +1843,7 @@ Upgrade the Rubrik ioFilter for a VMware cluster with a specific ID. The cluster
 - There is a single argument of type UpgradeIoFilterInput.
 - Returns RequestSuccess.
 ### upgradetorsc
-Converts a GPS account to an RSC account.
+Converts a legacy account to a Rubrik Security Cloud (RSC) account.
 
 - The upgradetorsc subcommand takes no arguments.
 - Returns System.String.

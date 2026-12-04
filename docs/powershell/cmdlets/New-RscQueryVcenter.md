@@ -52,7 +52,7 @@ Retrieve HotAdd proxy virtual machines.
 ### list
 Query vSphere vCenters.
 
-- There are 7 arguments.
+- There are 8 arguments.
     - first - System.Int32: Returns the first n elements from the list.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
     - last - System.Int32: Returns the last n elements from the list.
@@ -60,6 +60,7 @@ Query vSphere vCenters.
     - sortBy - HierarchySortByField: Sort hierarchy objects according to the hierarchy field.
     - sortOrder - SortOrder: Sorts the order of results.
     - filter - list of Filters: Hierarchy object filter.
+    - vcfInstanceFid - System.String: Rubrik UUID of the VCF instance whose vCenters to list.
 - Returns VsphereVcenterConnection.
 ### networks
 Get the user-configured networks in the vCenter

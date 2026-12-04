@@ -28,7 +28,7 @@ Input to initiate an export job for an AWS native EC2 instance.
 - snapshotType: SnapshotType
   - Type of snapshot used for export.
 - amiId: System.String
-  - ID of the Amazon Machine Image (AMI) to be used for launching the EC2 instance. This field should be specified only when snapshotType is specified as Archived and amiTypeForAwsNativeArchivedSnapshot returns AMI type as USER_SPECIFIED. In other cases, either a pre-existing AMI is picked, or a new AMI is created at runtime, and an AMI ID is not required. The AMI specified here should be present in the target account and region of export. The specified AMI will be used for launching the instance for export, and all its volumes will be replaced.
+  - ID of the Amazon Machine Image (AMI) to launch the exported EC2 instance from. When omitted for an archived snapshot, RSC selects one and tells you if you must supply one (amiTypeForAwsNativeArchivedSnapshotExport returns USER_SPECIFIED). The AMI is used only to launch the instance, and all its volumes are replaced. Together with amiAccountId and amiRegionId it names where the AMI is reached; without them RSC looks for it in the destination account and region, then in the snapshot's source account and region.
 - iamInstanceProfileArn: System.String
   - ARN of the IAM instance profile to be attached to the exported EC2 instance.
 - archivedSnapshotId: System.String
@@ -47,3 +47,9 @@ Input to initiate an export job for an AWS native EC2 instance.
   - Clean-version selections for a surgical recovery: which quarantined files keep their clean version restored, and which encrypted files are restored from their clean counterparts. Requires recoveryPurpose SURGICAL_RECOVERY and the surgical recovery V2 entitlement on the account. Omit to export with quarantined files excluded and encrypted files left as they stand.
 - customTags: TagsInput
   - Tags to apply to the exported EC2 Instance and to every resource Rubrik creates for the export (volumes, copied or registered images and snapshots, network interfaces and Elastic IPs), in addition to the tags Rubrik manages and any tags copied from the source instance. These tags apply only to this export. The request is rejected if any tag uses the key Name, a key reserved by Rubrik (rk_) or AWS (aws:), a key or value AWS will not accept, or a key more than once, or if there are more than 41 tags.
+- recoveryVolumeIds: list of System.Strings
+  - Native IDs of the source EBS volumes to export, as recorded in the snapshot (not the volumes attached to the instance today). When empty, every volume in the snapshot is exported. The root volume is always exported, whether or not it is listed. Not supported for application-consistent snapshots or for snapshots whose volumes cannot be identified individually. Requires the EC2 recovery enhancements to be enabled for the account.
+- amiAccountId: System.String
+  - Rubrik UUID of the AWS account that amiId is reached through. Must be the AWS account the snapshot was taken in or destinationAwsAccountRubrikId. Requires amiId and amiRegionId.
+- amiRegionId: AwsNativeRegion
+  - Region of amiId. Must be the region the snapshot was taken in or destinationRegionId. Requires amiId and amiAccountId.

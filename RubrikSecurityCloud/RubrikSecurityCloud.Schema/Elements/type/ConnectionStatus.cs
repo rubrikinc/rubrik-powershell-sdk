@@ -20,6 +20,11 @@ namespace RubrikSecurityCloud.Types
     {
         #region members
 
+        //      C# -> SaasAuthenticationMethod? AuthenticationMethod
+        // GraphQL -> authenticationMethod: SaasAuthenticationMethod (enum)
+        [JsonProperty("authenticationMethod")]
+        public SaasAuthenticationMethod? AuthenticationMethod { get; set; }
+
         //      C# -> SaasConnectionStatus? Status
         // GraphQL -> status: SaasConnectionStatus! (enum)
         [JsonProperty("status")]
@@ -29,6 +34,11 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> expirationTime: DateTime (scalar)
         [JsonProperty("expirationTime")]
         public DateTime? ExpirationTime { get; set; }
+
+        //      C# -> System.Boolean? IsAppUpgradeRequired
+        // GraphQL -> isAppUpgradeRequired: Boolean! (scalar)
+        [JsonProperty("isAppUpgradeRequired")]
+        public System.Boolean? IsAppUpgradeRequired { get; set; }
 
         //      C# -> DateTime? LastUpdated
         // GraphQL -> lastUpdated: DateTime (scalar)
@@ -50,17 +60,25 @@ namespace RubrikSecurityCloud.Types
     }
 
     public ConnectionStatus Set(
+        SaasAuthenticationMethod? AuthenticationMethod = null,
         SaasConnectionStatus? Status = null,
         DateTime? ExpirationTime = null,
+        System.Boolean? IsAppUpgradeRequired = null,
         DateTime? LastUpdated = null,
         System.String? OrgId = null
     ) 
     {
+        if ( AuthenticationMethod != null ) {
+            this.AuthenticationMethod = AuthenticationMethod;
+        }
         if ( Status != null ) {
             this.Status = Status;
         }
         if ( ExpirationTime != null ) {
             this.ExpirationTime = ExpirationTime;
+        }
+        if ( IsAppUpgradeRequired != null ) {
+            this.IsAppUpgradeRequired = IsAppUpgradeRequired;
         }
         if ( LastUpdated != null ) {
             this.LastUpdated = LastUpdated;
@@ -82,6 +100,15 @@ namespace RubrikSecurityCloud.Types
         }
         string ind = conf.IndentStr();
         string s = "";
+        //      C# -> SaasAuthenticationMethod? AuthenticationMethod
+        // GraphQL -> authenticationMethod: SaasAuthenticationMethod (enum)
+        if (this.AuthenticationMethod != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "authenticationMethod\n" ;
+            } else {
+                s += ind + "authenticationMethod\n" ;
+            }
+        }
         //      C# -> SaasConnectionStatus? Status
         // GraphQL -> status: SaasConnectionStatus! (enum)
         if (this.Status != null) {
@@ -98,6 +125,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "expirationTime\n" ;
             } else {
                 s += ind + "expirationTime\n" ;
+            }
+        }
+        //      C# -> System.Boolean? IsAppUpgradeRequired
+        // GraphQL -> isAppUpgradeRequired: Boolean! (scalar)
+        if (this.IsAppUpgradeRequired != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "isAppUpgradeRequired\n" ;
+            } else {
+                s += ind + "isAppUpgradeRequired\n" ;
             }
         }
         //      C# -> DateTime? LastUpdated
@@ -125,6 +161,23 @@ namespace RubrikSecurityCloud.Types
     
     public override void ApplyExploratoryFieldSpec(AutofieldContext ec)
     {
+        //      C# -> SaasAuthenticationMethod? AuthenticationMethod
+        // GraphQL -> authenticationMethod: SaasAuthenticationMethod (enum)
+        if (ec.Includes("authenticationMethod",true))
+        {
+            if(this.AuthenticationMethod == null) {
+
+                this.AuthenticationMethod = new SaasAuthenticationMethod();
+
+            } else {
+
+
+            }
+        }
+        else if (this.AuthenticationMethod != null && ec.Excludes("authenticationMethod",true))
+        {
+            this.AuthenticationMethod = null;
+        }
         //      C# -> SaasConnectionStatus? Status
         // GraphQL -> status: SaasConnectionStatus! (enum)
         if (ec.Includes("status",true))
@@ -158,6 +211,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.ExpirationTime != null && ec.Excludes("expirationTime",true))
         {
             this.ExpirationTime = null;
+        }
+        //      C# -> System.Boolean? IsAppUpgradeRequired
+        // GraphQL -> isAppUpgradeRequired: Boolean! (scalar)
+        if (ec.Includes("isAppUpgradeRequired",true))
+        {
+            if(this.IsAppUpgradeRequired == null) {
+
+                this.IsAppUpgradeRequired = true;
+
+            } else {
+
+
+            }
+        }
+        else if (this.IsAppUpgradeRequired != null && ec.Excludes("isAppUpgradeRequired",true))
+        {
+            this.IsAppUpgradeRequired = null;
         }
         //      C# -> DateTime? LastUpdated
         // GraphQL -> lastUpdated: DateTime (scalar)

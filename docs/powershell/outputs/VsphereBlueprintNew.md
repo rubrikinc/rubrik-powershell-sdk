@@ -1,17 +1,40 @@
 ### VsphereBlueprintNew
-
++
++
 
 - platform: BlueprintPlatform
+  - +
++
 - children: list of VSphereVmChilds
+  - +
++
 - isArchived: System.Boolean
+  - +
++
 - status: BlueprintStatus
+  - +
++
 - version: System.Int32
+  - +
++
 - lastTestFailoverId: System.String
+  - +
++
 - lastFailoverId: System.String
+  - +
++
 - lastTestFailoverTimeOpt: DateTime
+  - +
++
 - lastTestFailoverStatus: BlueprintFailoverStatus
+  - +
++
 - lastFailoverTimeOpt: DateTime
+  - +
++
 - lastFailoverStatus: BlueprintFailoverStatus
+  - +
++
 - lastFailoverSource: System.String
   - Last failover source location.
 - lastLocalRecoveryTimeOpt: DateTime
@@ -27,7 +50,11 @@
 - blueprintRecoveryCount: BlueprintRecoveryCount
   - Recovery count of the Recovery Plan.
 - blueprintWorkloadType: ObjectTypeEnum
+  - +
++
 - latestFailover: BlueprintFailover
+  - +
++
 - id: System.String
   - ID of the hierarchy object.
 - name: System.String

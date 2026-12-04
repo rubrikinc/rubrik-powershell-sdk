@@ -18,6 +18,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "UNKNOWN")]
         UNKNOWN,
 
+        [EnumMember(Value = "ACTOR_STATE_CANDIDATE")]
+        ACTOR_STATE_CANDIDATE,
+
         [EnumMember(Value = "ACTOR_STATE_IDENTIFIED")]
         ACTOR_STATE_IDENTIFIED,
 

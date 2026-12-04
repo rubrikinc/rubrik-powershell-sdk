@@ -1,5 +1,10 @@
 # New-RscQueryCluster
 ## Subcommands
+### areclusteralertspaused
+Returns whether alert notifications are paused for a Rubrik cluster, as set by pauseClusterAlerts and unpauseClusterAlerts. Returns false, not an error, for a cluster that was never paused or is unknown.
+
+- There is a single argument of type AreClusterAlertsPausedInput.
+- Returns System.Boolean.
 ### canignoreclusterremovalprechecks
 Specifies if the cluster can ignore cluster removal prechecks.
 
@@ -115,7 +120,7 @@ Get details for the compute cluster.
 - There is a single argument of type GetComputeClusterInput.
 - Returns ComputeClusterDetail.
 ### connected
-List all connected clusters.
+Lists the Rubrik clusters connected to the caller's account that the caller can view. Only on-premises Rubrik clusters are supported.
 
 - There is a single argument of type ClusterTypeEnum.
 - Returns list of DataLocationSupportedClusters.
@@ -230,6 +235,8 @@ number of clusters.
 - The getgroupcountbycdmclusterstatus subcommand takes no arguments.
 - Returns GroupCountListWithTotal.
 ### groupbylist
+Get a paginated list of groups for clusters, grouped by the specified field.
+
 - There are 7 arguments.
     - first - System.Int32: Returns the first n elements from the list.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
@@ -415,7 +422,7 @@ Info about the cluster product types the user is entitled to.
 - The registrationproductinfo subcommand takes no arguments.
 - Returns ClusterRegistrationProductInfoType.
 ### replicationtargets
-All replication targets for a cluster.
+Lists the replication target clusters for a source Rubrik cluster.
 
 - There is a single argument of type System.String.
 - Returns list of ClusterReplicationTargets.

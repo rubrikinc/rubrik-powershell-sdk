@@ -271,6 +271,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("k8sAppMetadata")]
         public K8sResourceSnapshotMetadata? K8sAppMetadata { get; set; }
 
+        //      C# -> K8sPostgresDbClusterAppMetadata? K8sPostgresDbClusterAppMetadata
+        // GraphQL -> k8sPostgresDbClusterAppMetadata: K8sPostgresDbClusterAppMetadata (type)
+        [JsonProperty("k8sPostgresDbClusterAppMetadata")]
+        public K8sPostgresDbClusterAppMetadata? K8sPostgresDbClusterAppMetadata { get; set; }
+
         //      C# -> K8sSnapshotResourceSummary? K8sResourceSummary
         // GraphQL -> k8sResourceSummary: K8sSnapshotResourceSummary (type)
         [JsonProperty("k8sResourceSummary")]
@@ -306,6 +311,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("mariadbInstanceAppMetadata")]
         public MariadbInstanceAppMetadata? MariadbInstanceAppMetadata { get; set; }
 
+        //      C# -> MongoDatabaseAppMetadata? MongoDatabaseAppMetadata
+        // GraphQL -> mongoDatabaseAppMetadata: MongoDatabaseAppMetadata (type)
+        [JsonProperty("mongoDatabaseAppMetadata")]
+        public MongoDatabaseAppMetadata? MongoDatabaseAppMetadata { get; set; }
+
         //      C# -> MongoSourceAppMetadata? MongoSourceAppMetadata
         // GraphQL -> mongoSourceAppMetadata: MongoSourceAppMetadata (type)
         [JsonProperty("mongoSourceAppMetadata")]
@@ -340,6 +350,11 @@ namespace RubrikSecurityCloud.Types
         // GraphQL -> postgresDbClusterAppMetadata: PostgresDbClusterAppMetadata (type)
         [JsonProperty("postgresDbClusterAppMetadata")]
         public PostgresDbClusterAppMetadata? PostgresDbClusterAppMetadata { get; set; }
+
+        //      C# -> ProxmoxSnapshotNetworkAdapters? ProxmoxSnapshotNetworkAdapters
+        // GraphQL -> proxmoxSnapshotNetworkAdapters: ProxmoxSnapshotNetworkAdapters (type)
+        [JsonProperty("proxmoxSnapshotNetworkAdapters")]
+        public ProxmoxSnapshotNetworkAdapters? ProxmoxSnapshotNetworkAdapters { get; set; }
 
         //      C# -> List<DataLocation>? ReplicationLocations
         // GraphQL -> replicationLocations: [DataLocation!] (type)
@@ -431,6 +446,7 @@ namespace RubrikSecurityCloud.Types
         HypervAppMetadata? HypervVirtualMachineAppMetadata = null,
         IrisdbInstanceAppMetadata? IrisdbInstanceAppMetadata = null,
         K8sResourceSnapshotMetadata? K8sAppMetadata = null,
+        K8sPostgresDbClusterAppMetadata? K8sPostgresDbClusterAppMetadata = null,
         K8sSnapshotResourceSummary? K8sResourceSummary = null,
         LatestUserNote? LatestUserNote = null,
         LegalHoldInfo? LegalHoldInfo = null,
@@ -438,6 +454,7 @@ namespace RubrikSecurityCloud.Types
         List<DataLocation>? Locations = null,
         ManagedVolumeAppMetadata? ManagedVolumeAppMetadata = null,
         MariadbInstanceAppMetadata? MariadbInstanceAppMetadata = null,
+        MongoDatabaseAppMetadata? MongoDatabaseAppMetadata = null,
         MongoSourceAppMetadata? MongoSourceAppMetadata = null,
         MssqlAppMetadata? MssqlAppMetadata = null,
         KosmosWorkloadAppMetadata? MysqldbInstanceAppMetadata = null,
@@ -445,6 +462,7 @@ namespace RubrikSecurityCloud.Types
         PendingSnapshotDeletion? PendingSnapshotDeletion = null,
         PingFederateAppMetadata? PingFederateAppMetadata = null,
         PostgresDbClusterAppMetadata? PostgresDbClusterAppMetadata = null,
+        ProxmoxSnapshotNetworkAdapters? ProxmoxSnapshotNetworkAdapters = null,
         List<DataLocation>? ReplicationLocations = null,
         SapHanaAppMetadata? SapHanaAppMetadata = null,
         CdmSnapshotRetentionInfo? SnapshotRetentionInfo = null,
@@ -603,6 +621,9 @@ namespace RubrikSecurityCloud.Types
         if ( K8sAppMetadata != null ) {
             this.K8sAppMetadata = K8sAppMetadata;
         }
+        if ( K8sPostgresDbClusterAppMetadata != null ) {
+            this.K8sPostgresDbClusterAppMetadata = K8sPostgresDbClusterAppMetadata;
+        }
         if ( K8sResourceSummary != null ) {
             this.K8sResourceSummary = K8sResourceSummary;
         }
@@ -624,6 +645,9 @@ namespace RubrikSecurityCloud.Types
         if ( MariadbInstanceAppMetadata != null ) {
             this.MariadbInstanceAppMetadata = MariadbInstanceAppMetadata;
         }
+        if ( MongoDatabaseAppMetadata != null ) {
+            this.MongoDatabaseAppMetadata = MongoDatabaseAppMetadata;
+        }
         if ( MongoSourceAppMetadata != null ) {
             this.MongoSourceAppMetadata = MongoSourceAppMetadata;
         }
@@ -644,6 +668,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( PostgresDbClusterAppMetadata != null ) {
             this.PostgresDbClusterAppMetadata = PostgresDbClusterAppMetadata;
+        }
+        if ( ProxmoxSnapshotNetworkAdapters != null ) {
+            this.ProxmoxSnapshotNetworkAdapters = ProxmoxSnapshotNetworkAdapters;
         }
         if ( ReplicationLocations != null ) {
             this.ReplicationLocations = ReplicationLocations;
@@ -1181,6 +1208,18 @@ namespace RubrikSecurityCloud.Types
                 }
             }
         }
+        //      C# -> K8sPostgresDbClusterAppMetadata? K8sPostgresDbClusterAppMetadata
+        // GraphQL -> k8sPostgresDbClusterAppMetadata: K8sPostgresDbClusterAppMetadata (type)
+        if (this.K8sPostgresDbClusterAppMetadata != null) {
+            var fspec = this.K8sPostgresDbClusterAppMetadata.AsFieldSpec(conf.Child("k8sPostgresDbClusterAppMetadata"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "k8sPostgresDbClusterAppMetadata" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
         //      C# -> K8sSnapshotResourceSummary? K8sResourceSummary
         // GraphQL -> k8sResourceSummary: K8sSnapshotResourceSummary (type)
         if (this.K8sResourceSummary != null) {
@@ -1265,6 +1304,18 @@ namespace RubrikSecurityCloud.Types
                 }
             }
         }
+        //      C# -> MongoDatabaseAppMetadata? MongoDatabaseAppMetadata
+        // GraphQL -> mongoDatabaseAppMetadata: MongoDatabaseAppMetadata (type)
+        if (this.MongoDatabaseAppMetadata != null) {
+            var fspec = this.MongoDatabaseAppMetadata.AsFieldSpec(conf.Child("mongoDatabaseAppMetadata"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "mongoDatabaseAppMetadata" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
         //      C# -> MongoSourceAppMetadata? MongoSourceAppMetadata
         // GraphQL -> mongoSourceAppMetadata: MongoSourceAppMetadata (type)
         if (this.MongoSourceAppMetadata != null) {
@@ -1346,6 +1397,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "postgresDbClusterAppMetadata" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> ProxmoxSnapshotNetworkAdapters? ProxmoxSnapshotNetworkAdapters
+        // GraphQL -> proxmoxSnapshotNetworkAdapters: ProxmoxSnapshotNetworkAdapters (type)
+        if (this.ProxmoxSnapshotNetworkAdapters != null) {
+            var fspec = this.ProxmoxSnapshotNetworkAdapters.AsFieldSpec(conf.Child("proxmoxSnapshotNetworkAdapters"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "proxmoxSnapshotNetworkAdapters" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -2327,6 +2390,25 @@ namespace RubrikSecurityCloud.Types
         {
             this.K8sAppMetadata = null;
         }
+        //      C# -> K8sPostgresDbClusterAppMetadata? K8sPostgresDbClusterAppMetadata
+        // GraphQL -> k8sPostgresDbClusterAppMetadata: K8sPostgresDbClusterAppMetadata (type)
+        if (ec.Includes("k8sPostgresDbClusterAppMetadata",false))
+        {
+            if(this.K8sPostgresDbClusterAppMetadata == null) {
+
+                this.K8sPostgresDbClusterAppMetadata = new K8sPostgresDbClusterAppMetadata();
+                this.K8sPostgresDbClusterAppMetadata.ApplyExploratoryFieldSpec(ec.NewChild("k8sPostgresDbClusterAppMetadata"));
+
+            } else {
+
+                this.K8sPostgresDbClusterAppMetadata.ApplyExploratoryFieldSpec(ec.NewChild("k8sPostgresDbClusterAppMetadata"));
+
+            }
+        }
+        else if (this.K8sPostgresDbClusterAppMetadata != null && ec.Excludes("k8sPostgresDbClusterAppMetadata",false))
+        {
+            this.K8sPostgresDbClusterAppMetadata = null;
+        }
         //      C# -> K8sSnapshotResourceSummary? K8sResourceSummary
         // GraphQL -> k8sResourceSummary: K8sSnapshotResourceSummary (type)
         if (ec.Includes("k8sResourceSummary",false))
@@ -2460,6 +2542,25 @@ namespace RubrikSecurityCloud.Types
         {
             this.MariadbInstanceAppMetadata = null;
         }
+        //      C# -> MongoDatabaseAppMetadata? MongoDatabaseAppMetadata
+        // GraphQL -> mongoDatabaseAppMetadata: MongoDatabaseAppMetadata (type)
+        if (ec.Includes("mongoDatabaseAppMetadata",false))
+        {
+            if(this.MongoDatabaseAppMetadata == null) {
+
+                this.MongoDatabaseAppMetadata = new MongoDatabaseAppMetadata();
+                this.MongoDatabaseAppMetadata.ApplyExploratoryFieldSpec(ec.NewChild("mongoDatabaseAppMetadata"));
+
+            } else {
+
+                this.MongoDatabaseAppMetadata.ApplyExploratoryFieldSpec(ec.NewChild("mongoDatabaseAppMetadata"));
+
+            }
+        }
+        else if (this.MongoDatabaseAppMetadata != null && ec.Excludes("mongoDatabaseAppMetadata",false))
+        {
+            this.MongoDatabaseAppMetadata = null;
+        }
         //      C# -> MongoSourceAppMetadata? MongoSourceAppMetadata
         // GraphQL -> mongoSourceAppMetadata: MongoSourceAppMetadata (type)
         if (ec.Includes("mongoSourceAppMetadata",false))
@@ -2592,6 +2693,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.PostgresDbClusterAppMetadata != null && ec.Excludes("postgresDbClusterAppMetadata",false))
         {
             this.PostgresDbClusterAppMetadata = null;
+        }
+        //      C# -> ProxmoxSnapshotNetworkAdapters? ProxmoxSnapshotNetworkAdapters
+        // GraphQL -> proxmoxSnapshotNetworkAdapters: ProxmoxSnapshotNetworkAdapters (type)
+        if (ec.Includes("proxmoxSnapshotNetworkAdapters",false))
+        {
+            if(this.ProxmoxSnapshotNetworkAdapters == null) {
+
+                this.ProxmoxSnapshotNetworkAdapters = new ProxmoxSnapshotNetworkAdapters();
+                this.ProxmoxSnapshotNetworkAdapters.ApplyExploratoryFieldSpec(ec.NewChild("proxmoxSnapshotNetworkAdapters"));
+
+            } else {
+
+                this.ProxmoxSnapshotNetworkAdapters.ApplyExploratoryFieldSpec(ec.NewChild("proxmoxSnapshotNetworkAdapters"));
+
+            }
+        }
+        else if (this.ProxmoxSnapshotNetworkAdapters != null && ec.Excludes("proxmoxSnapshotNetworkAdapters",false))
+        {
+            this.ProxmoxSnapshotNetworkAdapters = null;
         }
         //      C# -> List<DataLocation>? ReplicationLocations
         // GraphQL -> replicationLocations: [DataLocation!] (type)

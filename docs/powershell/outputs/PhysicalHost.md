@@ -81,6 +81,11 @@ cluster. Null when the source cluster is unknown.
   - Network throttle information associated with this physical host.
 - clusterRelation: RbsClusterRelation
   - The relation of the cluster to the primary cluster.
+- serialNumber: System.String
+  - Hardware serial number reported by the Rubrik Backup Service from system
+firmware. Null when the serial cannot be read or is a firmware
+placeholder. Not unique: virtual machines and partitions of one physical
+machine can share a serial. Not verified by Rubrik.
 - hostRbaCertificate: GlobalCertificate
   - The RBA certificate of the host.
 - defaultCbt: System.Boolean

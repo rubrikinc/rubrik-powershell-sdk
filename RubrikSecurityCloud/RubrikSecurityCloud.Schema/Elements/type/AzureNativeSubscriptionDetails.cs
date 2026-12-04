@@ -25,6 +25,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("cloudType")]
         public AzureCloudType? CloudType { get; set; }
 
+        //      C# -> AzureCloudAccountServiceType? ServiceType
+        // GraphQL -> serviceType: AzureCloudAccountServiceType! (enum)
+        [JsonProperty("serviceType")]
+        public AzureCloudAccountServiceType? ServiceType { get; set; }
+
         //      C# -> AzureSubscriptionStatus? Status
         // GraphQL -> status: AzureSubscriptionStatus! (enum)
         [JsonProperty("status")]
@@ -76,6 +81,7 @@ namespace RubrikSecurityCloud.Types
 
     public AzureNativeSubscriptionDetails Set(
         AzureCloudType? CloudType = null,
+        AzureCloudAccountServiceType? ServiceType = null,
         AzureSubscriptionStatus? Status = null,
         System.String? AccountConnectionId = null,
         System.String? Id = null,
@@ -88,6 +94,9 @@ namespace RubrikSecurityCloud.Types
     {
         if ( CloudType != null ) {
             this.CloudType = CloudType;
+        }
+        if ( ServiceType != null ) {
+            this.ServiceType = ServiceType;
         }
         if ( Status != null ) {
             this.Status = Status;
@@ -134,6 +143,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "cloudType\n" ;
             } else {
                 s += ind + "cloudType\n" ;
+            }
+        }
+        //      C# -> AzureCloudAccountServiceType? ServiceType
+        // GraphQL -> serviceType: AzureCloudAccountServiceType! (enum)
+        if (this.ServiceType != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "serviceType\n" ;
+            } else {
+                s += ind + "serviceType\n" ;
             }
         }
         //      C# -> AzureSubscriptionStatus? Status
@@ -237,6 +255,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.CloudType != null && ec.Excludes("cloudType",true))
         {
             this.CloudType = null;
+        }
+        //      C# -> AzureCloudAccountServiceType? ServiceType
+        // GraphQL -> serviceType: AzureCloudAccountServiceType! (enum)
+        if (ec.Includes("serviceType",true))
+        {
+            if(this.ServiceType == null) {
+
+                this.ServiceType = new AzureCloudAccountServiceType();
+
+            } else {
+
+
+            }
+        }
+        else if (this.ServiceType != null && ec.Excludes("serviceType",true))
+        {
+            this.ServiceType = null;
         }
         //      C# -> AzureSubscriptionStatus? Status
         // GraphQL -> status: AzureSubscriptionStatus! (enum)

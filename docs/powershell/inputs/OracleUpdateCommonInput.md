@@ -26,7 +26,8 @@ Boolean value specifying whether to use the high file count format for database 
   - Supported in v8.0+
 Boolean value specifying whether to use secure thrift as the data transfer mechanism between the Rubrik cluster and the Oracle database instead of NFS. The default data transfer mechanism is NFS.
 - sectionSizeInGb: System.Int32
-  - Supported in Rubrik CDM version 9.0 and later. Specifies the section size, in gigabytes, to be used during database backup.
+  - Supported in Rubrik CDM version 9.0 and later.
+Specifies the section size, in gigabytes, to be used during database backup.
 - logRatePerRmanChannelInMb: System.Int32
   - Supported in v9.5+
 Specifies, in megabytes per second, the RMAN RATE parameter, which limits the log backup throughput per channel. This controls the maximum rate at which RMAN transfers data during log backup operations for each channel. Only values greater than or equal to 0 are accepted. A value of 0 means no rate limit will be applied. This field is only effective when updating Oracle Databases or Oracle DataGuard Groups.

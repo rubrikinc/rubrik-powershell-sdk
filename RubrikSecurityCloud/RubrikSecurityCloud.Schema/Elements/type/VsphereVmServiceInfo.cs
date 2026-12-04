@@ -26,7 +26,7 @@ namespace RubrikSecurityCloud.Types
         public System.String? StorageClassName { get; set; }
 
         //      C# -> System.String? VmClassName
-        // GraphQL -> vmClassName: String! (scalar)
+        // GraphQL -> vmClassName: String (scalar)
         [JsonProperty("vmClassName")]
         public System.String? VmClassName { get; set; }
 
@@ -41,7 +41,7 @@ namespace RubrikSecurityCloud.Types
         public PathNode? Namespace { get; set; }
 
         //      C# -> PathNode? Supervisor
-        // GraphQL -> supervisor: PathNode! (type)
+        // GraphQL -> supervisor: PathNode (type)
         [JsonProperty("supervisor")]
         public PathNode? Supervisor { get; set; }
 
@@ -101,7 +101,7 @@ namespace RubrikSecurityCloud.Types
             }
         }
         //      C# -> System.String? VmClassName
-        // GraphQL -> vmClassName: String! (scalar)
+        // GraphQL -> vmClassName: String (scalar)
         if (this.VmClassName != null) {
             if (conf.Flat) {
                 s += conf.Prefix + "vmClassName\n" ;
@@ -131,7 +131,7 @@ namespace RubrikSecurityCloud.Types
             }
         }
         //      C# -> PathNode? Supervisor
-        // GraphQL -> supervisor: PathNode! (type)
+        // GraphQL -> supervisor: PathNode (type)
         if (this.Supervisor != null) {
             var fspec = this.Supervisor.AsFieldSpec(conf.Child("supervisor"));
             if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
@@ -167,7 +167,7 @@ namespace RubrikSecurityCloud.Types
             this.StorageClassName = null;
         }
         //      C# -> System.String? VmClassName
-        // GraphQL -> vmClassName: String! (scalar)
+        // GraphQL -> vmClassName: String (scalar)
         if (ec.Includes("vmClassName",true))
         {
             if(this.VmClassName == null) {
@@ -220,7 +220,7 @@ namespace RubrikSecurityCloud.Types
             this.Namespace = null;
         }
         //      C# -> PathNode? Supervisor
-        // GraphQL -> supervisor: PathNode! (type)
+        // GraphQL -> supervisor: PathNode (type)
         if (ec.Includes("supervisor",false))
         {
             if(this.Supervisor == null) {

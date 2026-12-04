@@ -50,6 +50,8 @@ List of relic database IDs present in this Db2 instance.
 - hadrDatabaseIds: list of System.Strings
   - Supported in v8.1+
 List of HADR database IDs present in this Db2 instance.
+- slaProtection: SlaProtection
+  - How the Db2 instance is protected, computed by the Rubrik cluster from the SLA Domain assigned to the instance. A Db2 instance has no parent to inherit an SLA Domain from, so the status is NO_SLA when no SLA Domain is assigned. Use this, not slaDomainId, to display the protection of the instance.
 - instanceType: Db2InstanceSummaryInstanceType
   - Supported in v9.6+
 Specifies the type of the Db2 instance.

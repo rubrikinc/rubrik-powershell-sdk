@@ -171,6 +171,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("latestUserNote")]
         public LatestUserNote? LatestUserNote { get; set; }
 
+        //      C# -> List<MssqlAvailabilityGroupListener>? Listeners
+        // GraphQL -> listeners: [MssqlAvailabilityGroupListener!]! (type)
+        [JsonProperty("listeners")]
+        public List<MssqlAvailabilityGroupListener>? Listeners { get; set; }
+
         //      C# -> MssqlAvailabilityGroupLogicalChildTypeConnection? LogicalChildConnection
         // GraphQL -> logicalChildConnection: MssqlAvailabilityGroupLogicalChildTypeConnection! (type)
         [JsonProperty("logicalChildConnection")]
@@ -243,6 +248,8 @@ namespace RubrikSecurityCloud.Types
             Tuple<string, string>[] descendantConnectionArgs = {
                     Tuple.Create("first", "Int"),
                     Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
                     Tuple.Create("sortBy", "HierarchySortByField"),
                     Tuple.Create("sortOrder", "SortOrder"),
                     Tuple.Create("typeFilter", "[HierarchyObjectTypeEnum!]"),
@@ -254,6 +261,8 @@ namespace RubrikSecurityCloud.Types
             Tuple<string, string>[] logicalChildConnectionArgs = {
                     Tuple.Create("first", "Int"),
                     Tuple.Create("after", "String"),
+                    Tuple.Create("last", "Int"),
+                    Tuple.Create("before", "String"),
                     Tuple.Create("sortBy", "HierarchySortByField"),
                     Tuple.Create("sortOrder", "SortOrder"),
                     Tuple.Create("typeFilter", "[HierarchyObjectTypeEnum!]"),
@@ -305,6 +314,7 @@ namespace RubrikSecurityCloud.Types
         FutureLegalHoldInfo? FutureLegalHoldInfo = null,
         List<MssqlInstance>? Instances = null,
         LatestUserNote? LatestUserNote = null,
+        List<MssqlAvailabilityGroupListener>? Listeners = null,
         MssqlAvailabilityGroupLogicalChildTypeConnection? LogicalChildConnection = null,
         List<PathNode>? LogicalPath = null,
         ObjectBackupWindowStatus? ObjectBackupWindow = null,
@@ -405,6 +415,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( LatestUserNote != null ) {
             this.LatestUserNote = LatestUserNote;
+        }
+        if ( Listeners != null ) {
+            this.Listeners = Listeners;
         }
         if ( LogicalChildConnection != null ) {
             this.LogicalChildConnection = LogicalChildConnection;
@@ -761,6 +774,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "latestUserNote" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> List<MssqlAvailabilityGroupListener>? Listeners
+        // GraphQL -> listeners: [MssqlAvailabilityGroupListener!]! (type)
+        if (this.Listeners != null) {
+            var fspec = this.Listeners.AsFieldSpec(conf.Child("listeners"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "listeners" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -1436,6 +1461,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.LatestUserNote != null && ec.Excludes("latestUserNote",false))
         {
             this.LatestUserNote = null;
+        }
+        //      C# -> List<MssqlAvailabilityGroupListener>? Listeners
+        // GraphQL -> listeners: [MssqlAvailabilityGroupListener!]! (type)
+        if (ec.Includes("listeners",false))
+        {
+            if(this.Listeners == null) {
+
+                this.Listeners = new List<MssqlAvailabilityGroupListener>();
+                this.Listeners.ApplyExploratoryFieldSpec(ec.NewChild("listeners"));
+
+            } else {
+
+                this.Listeners.ApplyExploratoryFieldSpec(ec.NewChild("listeners"));
+
+            }
+        }
+        else if (this.Listeners != null && ec.Excludes("listeners",false))
+        {
+            this.Listeners = null;
         }
         //      C# -> MssqlAvailabilityGroupLogicalChildTypeConnection? LogicalChildConnection
         // GraphQL -> logicalChildConnection: MssqlAvailabilityGroupLogicalChildTypeConnection! (type)

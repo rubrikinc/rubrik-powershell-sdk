@@ -6,6 +6,8 @@ Azure native virtual machine recovery specification.
 - version: System.Int64
 - userData: System.String
 - recoveryPointOpt: System.Int64
+- snapshotType: AzureSnapshotType
+  - Which type of snapshot used to recovery VM from. This is only used in INSTANCE Spec for a recovery
 - sizeType: System.String
   - Size type of the recovered VM.
 - availabilityZone: System.String
@@ -22,5 +24,3 @@ Azure native virtual machine recovery specification.
   - Native ID of the availability set used for the recovered VM.
 - shouldEnableAcceleratedNetworking: System.Boolean
   - Indicates whether accelerated networking should be enabled for the VM's network interface.
-- snapshotType: AzureSnapshotType
-  - Which type of snapshot used to recovery VM from. This is only used in INSTANCE Spec for a recovery

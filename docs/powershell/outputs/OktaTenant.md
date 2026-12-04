@@ -72,6 +72,13 @@ Okta tenant managed by Rubrik.
 tenant, at most one of each. Empty when the snapshot holds none.
 - latestDeviceAssurancePolicyCount: System.Int64
   - Latest count of device assurance policies in the Okta tenant.
+- latestUserSchemaCount: System.Int64
+  - Latest count of user schemas in the Okta tenant, one per user type.
+- latestGroupSchemaCount: System.Int64
+  - Latest count of group schemas in the Okta tenant, at most one.
+- latestApplicationSchemaCount: System.Int64
+  - Latest count of application and identity provider schemas in the Okta
+tenant.
 - authorizedOperations: list of Operations
   - The authorized operations on the object.
 - backupRegion: System.String

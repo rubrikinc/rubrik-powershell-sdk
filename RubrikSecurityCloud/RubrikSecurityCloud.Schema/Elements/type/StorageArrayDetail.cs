@@ -30,6 +30,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("caCerts")]
         public System.String? CaCerts { get; set; }
 
+        //      C# -> DateTime? CertificateRequiredDeadline
+        // GraphQL -> certificateRequiredDeadline: DateTime (scalar)
+        [JsonProperty("certificateRequiredDeadline")]
+        public DateTime? CertificateRequiredDeadline { get; set; }
+
         //      C# -> System.String? Hostname
         // GraphQL -> hostname: String! (scalar)
         [JsonProperty("hostname")]
@@ -77,6 +82,7 @@ namespace RubrikSecurityCloud.Types
     public StorageArrayDetail Set(
         StorageArrayType? ArrayType = null,
         System.String? CaCerts = null,
+        DateTime? CertificateRequiredDeadline = null,
         System.String? Hostname = null,
         System.String? Id = null,
         System.Boolean? IsIrisdbProtectionEnabled = null,
@@ -91,6 +97,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( CaCerts != null ) {
             this.CaCerts = CaCerts;
+        }
+        if ( CertificateRequiredDeadline != null ) {
+            this.CertificateRequiredDeadline = CertificateRequiredDeadline;
         }
         if ( Hostname != null ) {
             this.Hostname = Hostname;
@@ -143,6 +152,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "caCerts\n" ;
             } else {
                 s += ind + "caCerts\n" ;
+            }
+        }
+        //      C# -> DateTime? CertificateRequiredDeadline
+        // GraphQL -> certificateRequiredDeadline: DateTime (scalar)
+        if (this.CertificateRequiredDeadline != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "certificateRequiredDeadline\n" ;
+            } else {
+                s += ind + "certificateRequiredDeadline\n" ;
             }
         }
         //      C# -> System.String? Hostname
@@ -251,6 +269,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.CaCerts != null && ec.Excludes("caCerts",true))
         {
             this.CaCerts = null;
+        }
+        //      C# -> DateTime? CertificateRequiredDeadline
+        // GraphQL -> certificateRequiredDeadline: DateTime (scalar)
+        if (ec.Includes("certificateRequiredDeadline",true))
+        {
+            if(this.CertificateRequiredDeadline == null) {
+
+                this.CertificateRequiredDeadline = new DateTime();
+
+            } else {
+
+
+            }
+        }
+        else if (this.CertificateRequiredDeadline != null && ec.Excludes("certificateRequiredDeadline",true))
+        {
+            this.CertificateRequiredDeadline = null;
         }
         //      C# -> System.String? Hostname
         // GraphQL -> hostname: String! (scalar)
