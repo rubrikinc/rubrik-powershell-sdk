@@ -234,7 +234,7 @@ function Get-RscSnapshot {
             }
 
             if ($BeforeTime -and $AfterTime) {
-                $query.var.timeRange = New-Object -TypeName RubrikSecurityCloud.Types.TimeRange
+                $query.var.timeRange = New-Object -TypeName RubrikSecurityCloud.Types.TimeRangeInput
                 $query.var.timeRange.start = $AfterTime
                 $query.var.timeRange.end = $BeforeTime
             }
