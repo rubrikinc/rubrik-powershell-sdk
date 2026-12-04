@@ -13,6 +13,8 @@ New Features:
 
 Fixes:
 
+- `Get-RscSnapshot -AfterTime -BeforeTime` no longer fails with "Cannot
+  find type [RubrikSecurityCloud.Types.TimeRange]". (#286)
 - `Invoke-Rsc` no longer fails with "Object reference not set to an
   instance of an object" when a paginated query does not select
   `pageInfo`, for example with `-FieldProfile EMPTY -AddField Nodes.Id`.
