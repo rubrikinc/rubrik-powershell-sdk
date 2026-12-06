@@ -1,4 +1,4 @@
-# v20261130-22
+# v20261130-26
 type Query {
   # Retrieves a list of AWS Key Management Service (AWS KMS) keys in the specified cloud account and region.
   AwsCloudAccountListKMSKeys(
@@ -16475,7 +16475,15 @@ type Query {
     objectFid: UUID!,
 
     # Optional filename search.
-    filenameSearchFilter: String): FileMatchConnection!
+    filenameSearchFilter: String,
+
+    # Optional match types to filter by. Empty returns all.
+    # Only IOC_HASH and IOC_YARA are valid.
+    matchTypeFilter: [IndicatorOfCompromiseKind!],
+
+    # Optional detection states to filter by. Empty returns
+    # all. Rejected when detection management is not enabled for the account.
+    stateFilter: [ThreatMonitoringMatchState!]): FileMatchConnection!
 
   # List of matched objects for Threat Monitoring.
   threatMonitoringMatchedObjects(
@@ -25518,7 +25526,22 @@ type AccountResourceGraphNode {
   # auto ID. Not stable across calls; use uri to reference a resource.
   autoId: ID!
 
-  # Whether the resource matches any of the requested tags.
+  # Auto ID of the resource that opens this node's gate. Application sync
+  # follows gated_resource_ids only while that resource starts the
+  # application: it is an anchor-type resource matching the application tags,
+  # or it is in the resource inclusion list. 0 means the node has no gate.
+  # Only an AWS subnet has a gate, granted by its VPC.
+  gateResourceId: ID!
+
+  # Subset of relatedResourceIds that application sync follows from this
+  # resource only while the resource named by gate_resource_id starts the
+  # application. Empty when the node has no gate.
+  gatedRelatedResourceIds: [ID!]!
+
+  # True only when the resource is of an anchor type and matches at least
+  # one of the requested tag filters (OR across filters). Only such a
+  # resource starts an application in sync through its tags; a matching
+  # resource of any other type is reported as not tagged.
   isTagged: Boolean!
 
   # Display name of the resource.
@@ -32525,7 +32548,7 @@ type AgentCloudApplicationRef {
   # Name of the application.
   name: String!
 }
-# Authorization status of an agent or tool.
+# Authorization status of an agent, tool or MCP server.
 enum AgentCloudAuthorizationStatus {
   # Authorized.
   AUTHORIZED
@@ -68747,6 +68770,11 @@ type CheckAwsMarketplaceSubscriptionReply {
   # Whether the user is subscribed to the marketplace product.
   isSubscribed: Boolean!
 
+  # True when the subscription could not be verified for a reason the caller
+  # cannot act on (permissions, missing instances, AWS errors). is_subscribed
+  # is false in this case and callers must not block on it.
+  isVerificationInconclusive: Boolean!
+
   # AWS marketplace terms link for subscription.
   marketplaceTermsLink: String!
 
@@ -68767,6 +68795,13 @@ input CheckAwsMarketplaceSubscriptionReq {
 
   # AWS cloud account ID in RSC.
   cloudAccountId: String
+
+  # The cloud cluster that nodes are being added to. The launch subnet and
+  # security groups are derived from this cluster's existing instances, and a
+  # check that cannot be verified returns is_verification_inconclusive. When
+  # empty, the server checks with subnet_id instead and returns failures as
+  # errors.
+  clusterUuid: UUID
 
   # AWS region.
   region: String
@@ -111337,6 +111372,11 @@ input GetAccountResourceDependencyGraphRequest {
   # Region to build the graph for.
   region: CloudRegionInput!
 
+  # Service configuration of the application being built. The graph loads
+  # only the services it enables, as application sync does. Unset loads every
+  # entitled service.
+  serviceConfigured: ApplicationServiceConfigurationInput
+
   # Tags used only to compute each node's isTagged flag. Multiple tags use
   # OR logic. The graph structure never depends on these tags.
   tags: [TagFilterInput!]
@@ -111359,7 +111399,7 @@ type GetAccountResourceDependencyGraphResponse {
   # Static traversal rules: when the client selects a node of type, it
   # follows only edges to nodes whose type is in traversableTypes. Types
   # without a rule are not traversed.
-  traversalRules: [ResourceTraversalRule!]!
+  traversalRules: [ResourceTraversalRule!]! @deprecated(reason: "Compute inclusion from relatedResourceIds and the gate fields (gatedRelatedResourceIds, gateResourceId). Still filled so earlier UI releases keep working.")
 }
 # Reply carrying the standalone host-promotion child jobs for a forest-restore
 # taskchain.
@@ -130373,6 +130413,9 @@ enum InventoryCard {
 
   # Inventory Card is DB2.
   DB2
+
+  # Inventory card is Microsoft Entra Connect Server.
+  ENTRA_CONNECT_SERVER
 
   # Inventory Card is Exchange.
   EXCHANGE
@@ -161422,6 +161465,9 @@ enum NotificationResourceSubtype {
 }
 # The resource type associated with the notification.
 enum NotificationResourceType {
+  # Alert policy.
+  ALERT_POLICY
+
   # Data center archival location.
   ARCHIVAL_LOCATION
 
@@ -227095,6 +227141,20 @@ type ThreatMonitoringFileMatchDetailsV2 {
   # Modified time of the matched file.
   mtime: DateTime
 }
+# State of a threat monitoring file match, as shown to the user.
+enum ThreatMonitoringMatchState {
+  # The match was classified as a false positive.
+  FALSE_POSITIVE
+
+  # The match was classified as internal testing.
+  INTERNAL_TESTING
+
+  # New match that has not been quarantined or classified.
+  NEW_MATCH
+
+  # The matched file version is quarantined.
+  QUARANTINED
+}
 # Details about the scanned object.
 type ThreatMonitoringMatchedObject {
   # The cluster of the scan.
@@ -239139,7 +239199,10 @@ enum VcfConnectionStatus {
   # Rubrik completed a refresh of the object.
   CONNECTED
 
-  # Rubrik cannot reach or authenticate to the object. Not reported yet.
+  # Rubrik cannot reach or authenticate to the object. Reported for a VCF
+  # instance whose SDDC Manager is unreachable or rejected its credential; an
+  # update of the instance's credential completes a rejected one. Not reported
+  # for a VCF fleet.
   DISCONNECTED
 
   # Rubrik has not completed a refresh of the object.
@@ -239309,7 +239372,9 @@ type VcfInstance implements HierarchyObject , CdmHierarchyObject {
   # SLA Domain configured for the hierarchy object.
   configuredSlaDomain: SlaDomain!
 
-  # Rubrik's connection status for the instance.
+  # Rubrik's connection status for the instance: the status the Rubrik cluster
+  # recorded for it, or, when it recorded none this enum can show, the status
+  # derived from the last completed refresh.
   connectionStatus: VcfConnectionStatus!
 
   # Cross-account objects either replicated by this object or related to this object by replication.

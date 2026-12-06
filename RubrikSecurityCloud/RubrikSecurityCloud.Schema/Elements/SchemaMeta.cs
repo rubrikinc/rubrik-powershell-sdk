@@ -15,7 +15,7 @@ namespace RubrikSecurityCloud.Types
         /// <summary>
         /// The version of the schema used to generate the SDK.
         /// </summary>
-        public static string GraphqlSchemaVersion = "v20261130-22" ;
+        public static string GraphqlSchemaVersion = "v20261130-26" ;
 
         /// <summary>
         /// All GraphQL interface names.
