@@ -6,6 +6,13 @@ New Features:
 
 Fixes:
 
+- `Get-RscWorkload -SearchTerm` and `Get-RscWorkload -ExcludeType` now
+  filter the results. Both parameters were accepted but never added to
+  the query filter, so all workloads were returned. (#287)
+- `Protect-RscLinkedWorkload -ExistingSnapshotAction` is now sent as
+  `existingSnapshotRetention`. It was accepted but never added to the
+  mutation, so the choice for existing snapshots was ignored. (#287)
+
 Breaking Changes:
 
 ## Version 1.23.20261130

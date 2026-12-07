@@ -172,6 +172,12 @@ function Get-RscWorkload {
         if ($Type) {
             $query.var.filter.objectType = $Type
         }
+        if ($ExcludeType) {
+            $query.var.filter.excludedObjectTypes = $ExcludeType
+        }
+        if ($SearchTerm) {
+            $query.var.filter.searchTerm = $SearchTerm
+        }
         if ($Id) {
             $query.var.filter.ObjectFid = $Id
         }

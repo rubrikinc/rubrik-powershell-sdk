@@ -134,6 +134,10 @@ function Protect-RscLinkedWorkload
             if ($ShouldApplyToNonPolicySnapshots) {
               $query.Var.Input.AssignSlaReq.ShouldApplyToNonPolicySnapshots = "true"
             }
+
+            if ($ExistingSnapshotAction) {
+              $query.Var.Input.AssignSlaReq.ExistingSnapshotRetention = $ExistingSnapshotAction
+            }
             
             # Validate early: -MssqlLogConfigFromSla requires -Sla
             if ($MssqlLogConfigFromSla -and -not $Sla) {
