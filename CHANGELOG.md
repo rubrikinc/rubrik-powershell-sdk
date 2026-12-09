@@ -15,6 +15,10 @@ Fixes:
   target type, not only `RubrikManagedAwsTarget`. Previously `Set-RscSla` could
   lose the archival location of non-AWS cascading archival specs when updating
   an SLA fetched with `Get-RscSla`. (#282)
+- Mutations no longer fail under Quorum Authorization with "http request
+  contains more than one mutation or field node". The SDK added
+  `__typename` to the root of every request, which gave a mutation two
+  top-level fields. `__typename` is now added only inside fields. (#283)
 
 Breaking Changes:
 
