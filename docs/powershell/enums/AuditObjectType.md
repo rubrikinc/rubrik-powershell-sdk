@@ -282,3 +282,4 @@ Represents all the object types for which we expect to see audits.
 - VMWARE_SUPERVISOR - VMware vSphere Supervisor, the Kubernetes control plane that runs virtual machines.
 - VMWARE_NAMESPACE - VMware vSphere Namespace on a Supervisor.
 - AD_OBJECT_LOCK_POLICY - Active Directory Object Lock policy.
+- GITHUB_ORG_SETTINGS_FIXED_OBJECT - GitHub organization settings per organization.

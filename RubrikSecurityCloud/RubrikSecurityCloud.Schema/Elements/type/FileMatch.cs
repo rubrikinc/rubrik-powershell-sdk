@@ -20,6 +20,11 @@ namespace RubrikSecurityCloud.Types
     {
         #region members
 
+        //      C# -> ThreatMonitoringMatchState? DetectionState
+        // GraphQL -> detectionState: ThreatMonitoringMatchState! (enum)
+        [JsonProperty("detectionState")]
+        public ThreatMonitoringMatchState? DetectionState { get; set; }
+
         //      C# -> IndicatorOfCompromiseKind? MatchType
         // GraphQL -> matchType: IndicatorOfCompromiseKind! (enum)
         [JsonProperty("matchType")]
@@ -150,6 +155,7 @@ namespace RubrikSecurityCloud.Types
     }
 
     public FileMatch Set(
+        ThreatMonitoringMatchState? DetectionState = null,
         IndicatorOfCompromiseKind? MatchType = null,
         HierarchyObjectTypeEnum? ObjectType = null,
         MatchSeverity? Severity = null,
@@ -176,6 +182,9 @@ namespace RubrikSecurityCloud.Types
         FileMetadata? FileMetadata = null
     ) 
     {
+        if ( DetectionState != null ) {
+            this.DetectionState = DetectionState;
+        }
         if ( MatchType != null ) {
             this.MatchType = MatchType;
         }
@@ -262,6 +271,15 @@ namespace RubrikSecurityCloud.Types
         }
         string ind = conf.IndentStr();
         string s = "";
+        //      C# -> ThreatMonitoringMatchState? DetectionState
+        // GraphQL -> detectionState: ThreatMonitoringMatchState! (enum)
+        if (this.DetectionState != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "detectionState\n" ;
+            } else {
+                s += ind + "detectionState\n" ;
+            }
+        }
         //      C# -> IndicatorOfCompromiseKind? MatchType
         // GraphQL -> matchType: IndicatorOfCompromiseKind! (enum)
         if (this.MatchType != null) {
@@ -488,6 +506,23 @@ namespace RubrikSecurityCloud.Types
     
     public override void ApplyExploratoryFieldSpec(AutofieldContext ec)
     {
+        //      C# -> ThreatMonitoringMatchState? DetectionState
+        // GraphQL -> detectionState: ThreatMonitoringMatchState! (enum)
+        if (ec.Includes("detectionState",true))
+        {
+            if(this.DetectionState == null) {
+
+                this.DetectionState = new ThreatMonitoringMatchState();
+
+            } else {
+
+
+            }
+        }
+        else if (this.DetectionState != null && ec.Excludes("detectionState",true))
+        {
+            this.DetectionState = null;
+        }
         //      C# -> IndicatorOfCompromiseKind? MatchType
         // GraphQL -> matchType: IndicatorOfCompromiseKind! (enum)
         if (ec.Includes("matchType",true))

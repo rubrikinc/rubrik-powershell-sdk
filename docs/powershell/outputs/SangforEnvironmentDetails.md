@@ -17,3 +17,6 @@ Details of a Sangfor Cloud Platform (SCP) environment.
   - Whether the Sangfor Cloud Platform has been refreshed.
 - lastRefreshTime: DateTime
   - Last refresh time of the Sangfor Cloud Platform.
+- version: System.String
+  - Version the Sangfor Cloud Platform reported to its last CDM refresh, for
+example "SCP6.11.3". Null until CDM records one.

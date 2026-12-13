@@ -41,6 +41,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("dbInstanceClass")]
         public AwsNativeRdsDbInstanceClass? DbInstanceClass { get; set; }
 
+        //      C# -> FileIndexingStatus? DbObjectIndexingStatus
+        // GraphQL -> dbObjectIndexingStatus: FileIndexingStatus! (enum)
+        [JsonProperty("dbObjectIndexingStatus")]
+        public FileIndexingStatus? DbObjectIndexingStatus { get; set; }
+
         //      C# -> HierarchyObjectTypeEnum? ObjectType
         // GraphQL -> objectType: HierarchyObjectTypeEnum! (enum)
         [JsonProperty("objectType")]
@@ -430,6 +435,7 @@ namespace RubrikSecurityCloud.Types
         CrpMonitoringStatus? CrpMonitoringStatus = null,
         AwsNativeRdsDbEngine? DbEngine = null,
         AwsNativeRdsDbInstanceClass? DbInstanceClass = null,
+        FileIndexingStatus? DbObjectIndexingStatus = null,
         HierarchyObjectTypeEnum? ObjectType = null,
         AwsNativeRdsType? RdsType = null,
         AwsNativeRegion? Region = null,
@@ -498,6 +504,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( DbInstanceClass != null ) {
             this.DbInstanceClass = DbInstanceClass;
+        }
+        if ( DbObjectIndexingStatus != null ) {
+            this.DbObjectIndexingStatus = DbObjectIndexingStatus;
         }
         if ( ObjectType != null ) {
             this.ObjectType = ObjectType;
@@ -712,6 +721,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "dbInstanceClass\n" ;
             } else {
                 s += ind + "dbInstanceClass\n" ;
+            }
+        }
+        //      C# -> FileIndexingStatus? DbObjectIndexingStatus
+        // GraphQL -> dbObjectIndexingStatus: FileIndexingStatus! (enum)
+        if (this.DbObjectIndexingStatus != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "dbObjectIndexingStatus\n" ;
+            } else {
+                s += ind + "dbObjectIndexingStatus\n" ;
             }
         }
         //      C# -> HierarchyObjectTypeEnum? ObjectType
@@ -1364,6 +1382,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.DbInstanceClass != null && ec.Excludes("dbInstanceClass",true))
         {
             this.DbInstanceClass = null;
+        }
+        //      C# -> FileIndexingStatus? DbObjectIndexingStatus
+        // GraphQL -> dbObjectIndexingStatus: FileIndexingStatus! (enum)
+        if (ec.Includes("dbObjectIndexingStatus",true))
+        {
+            if(this.DbObjectIndexingStatus == null) {
+
+                this.DbObjectIndexingStatus = new FileIndexingStatus();
+
+            } else {
+
+
+            }
+        }
+        else if (this.DbObjectIndexingStatus != null && ec.Excludes("dbObjectIndexingStatus",true))
+        {
+            this.DbObjectIndexingStatus = null;
         }
         //      C# -> HierarchyObjectTypeEnum? ObjectType
         // GraphQL -> objectType: HierarchyObjectTypeEnum! (enum)

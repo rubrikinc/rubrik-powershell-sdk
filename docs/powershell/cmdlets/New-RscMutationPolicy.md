@@ -1,8 +1,10 @@
 # New-RscMutationPolicy
 ## Subcommands
 ### addagentcloudpolicypacks
-Add policy packs to the account. Adding a pack turns on all its policies;
-a pack the account already has is left unchanged.
+Add policy packs to the account, 1 to 100 pack IDs per call. Adding a pack
+turns on all its policies; a pack the account already has is left
+unchanged. The call is all or nothing: an ID that names no pack available
+to the account fails the call, and no pack is added.
 
 - There is a single argument of type AddAgentCloudPolicyPacksInput.
 - Returns AddAgentCloudPolicyPacksReply.
@@ -22,9 +24,11 @@ Bulk update policy violations' status.
 - Returns System.String.
 ### createagentcloudpolicies
 Create custom policies, 1 to 100 per call. Each item succeeds or fails on
-its own; the call fails only when no item succeeded. If a failure happens
-after some policies were saved, the error names the saved policy IDs:
-update those IDs rather than looking the policies up by name.
+its own and has a result. When no item succeeds, including in a batch of
+one, the call fails instead of returning results: the error lists each
+item's failure, except that a failure inside the service is reported as a
+generic server error. A saved policy whose enforcement is delayed still
+succeeds; see isEnforcementPending.
 
 - There is a single argument of type CreateAgentCloudPoliciesInput.
 - Returns CreateAgentCloudPoliciesReply.
@@ -52,9 +56,14 @@ Deactivate a classification policy.
     - disableDataCategory - System.Boolean: Disable data category.
 - Returns list of System.Strings.
 ### deleteagentcloudpolicies
-Delete custom policies, 1 to 100 per call. A deleted policy is archived:
-its alerts are dismissed and it is no longer found. Built-in policies
-cannot be deleted.
+Delete custom policies, 1 to 100 per call. Deleting a policy archives it:
+its alerts are dismissed, it can no longer be changed, and it is found only
+by a get with shouldIncludeArchived. Built-in policies cannot be deleted.
+Each item succeeds or fails on its own and has a result. When no item
+succeeds, including in a batch of one, the call fails instead of returning
+results: the error lists each item's failure, except that a failure inside
+the service is reported as a generic server error. A deletion whose
+enforcement is delayed still succeeds; see isEnforcementPending.
 
 - There is a single argument of type DeleteAgentCloudPoliciesInput.
 - Returns DeleteAgentCloudPoliciesReply.
@@ -100,8 +109,10 @@ so and no duplicate job is started.
 - The refreshharmfullifecyclepolicies subcommand takes no arguments.
 - Returns RefreshHarmfulLifecyclePoliciesReply.
 ### removeagentcloudpolicypacks
-Remove policy packs from the account. Policies that no remaining pack
-contains are turned off and no longer listed.
+Remove policy packs from the account, 1 to 100 pack IDs per call. Policies
+that no remaining pack contains are turned off and no longer listed; a pack
+the account does not have is left unchanged. The call is all or nothing: an
+ID that names no pack fails the call, and no pack is removed.
 
 - There is a single argument of type RemoveAgentCloudPolicyPacksInput.
 - Returns RemoveAgentCloudPolicyPacksReply.
@@ -132,8 +143,13 @@ Set the password complexity policy for the current organization.
 - Returns System.String.
 ### updateagentcloudpolicies
 Update policies, 1 to 100 per call. A field left out keeps its value.
-Built-in policies accept settings only: status, enforcement type,
-severity, surfaces and scope. Each item succeeds or fails on its own.
+Built-in policies accept settings only: status, enforcement type, severity,
+surfaces, scope and block message. Each item succeeds or fails on its own
+and has a result. When no item succeeds, including in a batch of one, the
+call fails instead of returning results: the error lists each item's
+failure, except that a failure inside the service is reported as a generic
+server error. A saved change whose enforcement is delayed still succeeds;
+see isEnforcementPending.
 
 - There is a single argument of type UpdateAgentCloudPoliciesInput.
 - Returns UpdateAgentCloudPoliciesReply.

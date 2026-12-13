@@ -13,7 +13,7 @@ prevents a violation from being created.
 - scope: list of AirPolicyRules
   - Scope restricts which contexts this policy applies to.
 Empty = global; when set, all scope rules must match for the policy
-to fire. Only agent_rule and tool_rule are allowed.
+to fire. Only agent_rule, tool_rule and connection_rule are allowed.
 - enforcedSurfaces: list of AirPolicySurfaces
   - Surfaces on which this policy is enforced in realtime -- the surfaces
 whose blocking pipelines load this policy. Only interactions on a

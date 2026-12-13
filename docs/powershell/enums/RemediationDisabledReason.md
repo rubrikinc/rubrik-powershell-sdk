@@ -21,3 +21,6 @@ Bulk remediation requires all activities to be in the same security boundary.
 - REMEDIATION_DISABLED_REASON_POLICY_DELETED_OR_DISABLED - Policy is deleted or inactive.
 - REMEDIATION_DISABLED_REASON_ACTOR_TYPE_SYSTEM - Actor type is system.
 - REMEDIATION_DISABLED_REASON_AD_DNS_EVENTS_DISABLED - AD DNS event processing is disabled.
+- REMEDIATION_DISABLED_REASON_M365_CONFIG_OLD_VALUE_UNKNOWN - The old value of a changed M365 Configs setting is unknown.
+- REMEDIATION_DISABLED_REASON_M365_CONFIG_NOT_SETTABLE - A changed M365 Configs setting cannot be written by Rubrik.
+- REMEDIATION_DISABLED_REASON_M365_CONFIG_REVERTED - The M365 Configs activities are already reverted.

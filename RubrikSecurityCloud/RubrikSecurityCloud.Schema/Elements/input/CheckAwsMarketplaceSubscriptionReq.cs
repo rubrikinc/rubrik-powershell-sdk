@@ -44,6 +44,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("subnetId")]
         public System.String? SubnetId { get; set; }
 
+        //      C# -> System.String? ClusterUuid
+        // GraphQL -> clusterUuid: UUID (scalar)
+        [JsonProperty("clusterUuid")]
+        public System.String? ClusterUuid { get; set; }
+
 
         #endregion
 

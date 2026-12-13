@@ -22,5 +22,8 @@ is today; a surface added later is not included.
   - Surfaces where the policy raises alerts. Left out, every surface there is
 today; a surface added later is not included.
 - scope: AgentCloudPolicyScope
-  - Agents and tools the policy applies to. Left out, it applies to every
-agent and tool.
+  - Agents, tools and connections the policy applies to. Left out, it applies
+to every agent, tool and connection.
+- blockMessage: AgentCloudBlockMessage
+  - The message shown to the user and the agent when the policy blocks or
+asks. Left out, the policy uses the account's default message.

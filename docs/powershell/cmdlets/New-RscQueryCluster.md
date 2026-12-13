@@ -252,6 +252,16 @@ clusters.
 
 - There is a single argument of type list of System.Strings.
 - Returns GetImageClassificationClusterConfigsReply.
+### inmaintenancemode
+Lists the Rubrik clusters that currently have a maintenance mode session.
+
+- There are 5 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - clusterUuids - list of System.Strings: Cluster UUIDs to restrict the results to. Omit to cover every registered cluster.
+- Returns ClusterMaintenanceStateConnection.
 ### ipmi
 Get IPMI details
 
@@ -297,6 +307,11 @@ List of the available cluster objects.
     - sortOrder - SortOrder: Cluster sort order.
     - sortBy - ClusterSortByEnum: Sort clusters by field.
 - Returns ClusterConnection.
+### maintenancemodestatus
+Retrieves the maintenance mode session state of a Rubrik cluster.
+
+- There is a single argument of type System.String.
+- Returns ClusterMaintenanceModeStatusReply.
 ### missing
 All missing clusters from the account.
 

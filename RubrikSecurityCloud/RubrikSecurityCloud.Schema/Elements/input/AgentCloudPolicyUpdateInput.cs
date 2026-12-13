@@ -81,6 +81,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("scopeEdit")]
         public AgentCloudPolicyScopeEditInput? ScopeEdit { get; set; }
 
+        //      C# -> AgentCloudBlockMessageUpdateInput? BlockMessage
+        // GraphQL -> blockMessage: AgentCloudBlockMessageUpdateInput (input)
+        [JsonProperty("blockMessage")]
+        public AgentCloudBlockMessageUpdateInput? BlockMessage { get; set; }
+
 
         #endregion
 

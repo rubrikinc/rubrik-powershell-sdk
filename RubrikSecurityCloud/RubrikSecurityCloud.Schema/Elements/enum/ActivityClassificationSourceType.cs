@@ -30,6 +30,12 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "MICROSOFT_DEFENDER")]
         MICROSOFT_DEFENDER,
 
+        [EnumMember(Value = "OKTA_IGA")]
+        OKTA_IGA,
+
+        [EnumMember(Value = "OKTA_ITP")]
+        OKTA_ITP,
+
         [EnumMember(Value = "SAILPOINT")]
         SAILPOINT,
 

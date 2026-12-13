@@ -43,6 +43,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("cloudType")]
         public CloudServiceProvider? CloudType { get; set; }
 
+        //      C# -> ApplicationServiceConfigurationInput? ServiceConfigured
+        // GraphQL -> serviceConfigured: ApplicationServiceConfigurationInput (input)
+        [JsonProperty("serviceConfigured")]
+        public ApplicationServiceConfigurationInput? ServiceConfigured { get; set; }
+
 
         #endregion
 

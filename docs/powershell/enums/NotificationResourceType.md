@@ -28,3 +28,4 @@ The resource type associated with the notification.
 - ARCHIVAL_LOCATION - Data center archival location.
 - TPR_BREAK_GLASS_ACCESS - Quorum Authorization break-glass approver management page.
 - GCP_PRIVATE_CONTAINER_REGISTRY - GCP private container registry for Exocompute.
+- ALERT_POLICY - Alert policy.

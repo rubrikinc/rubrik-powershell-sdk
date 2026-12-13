@@ -285,6 +285,7 @@ Operations defined in the RBAC system.
 - DELETE_CDM_KERBEROS_REALM - Delete Kerberos realms.
 - VIEW_M365_JOURNAL_MIGRATION - View M365 Journal Vault historical archive migration runs, batches and exceptions.
 - MANAGE_M365_JOURNAL_MIGRATION - Start, control and close M365 Journal Vault historical archive migration runs.
+- PRE_REGISTER_BAAS_HOST - Pre-register an EDP BaaS host with RSC.
 - CATEGORY_VIEW_DATA_SOURCE - View data source.
 - CATEGORY_MANAGE_DATA_SOURCE - Manage data source.
 - CATEGORY_PROTECTION - Manage protection.

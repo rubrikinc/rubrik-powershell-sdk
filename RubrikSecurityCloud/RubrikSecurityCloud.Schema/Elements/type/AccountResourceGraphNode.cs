@@ -25,6 +25,16 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("autoId")]
         public System.String? AutoId { get; set; }
 
+        //      C# -> System.String? GateResourceId
+        // GraphQL -> gateResourceId: ID! (scalar)
+        [JsonProperty("gateResourceId")]
+        public System.String? GateResourceId { get; set; }
+
+        //      C# -> List<System.String>? GatedRelatedResourceIds
+        // GraphQL -> gatedRelatedResourceIds: [ID!]! (scalar)
+        [JsonProperty("gatedRelatedResourceIds")]
+        public List<System.String>? GatedRelatedResourceIds { get; set; }
+
         //      C# -> System.Boolean? IsTagged
         // GraphQL -> isTagged: Boolean! (scalar)
         [JsonProperty("isTagged")]
@@ -56,6 +66,8 @@ namespace RubrikSecurityCloud.Types
 
     public AccountResourceGraphNode Set(
         System.String? AutoId = null,
+        System.String? GateResourceId = null,
+        List<System.String>? GatedRelatedResourceIds = null,
         System.Boolean? IsTagged = null,
         System.String? Name = null,
         List<System.String>? RelatedResourceIds = null,
@@ -64,6 +76,12 @@ namespace RubrikSecurityCloud.Types
     {
         if ( AutoId != null ) {
             this.AutoId = AutoId;
+        }
+        if ( GateResourceId != null ) {
+            this.GateResourceId = GateResourceId;
+        }
+        if ( GatedRelatedResourceIds != null ) {
+            this.GatedRelatedResourceIds = GatedRelatedResourceIds;
         }
         if ( IsTagged != null ) {
             this.IsTagged = IsTagged;
@@ -98,6 +116,24 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "autoId\n" ;
             } else {
                 s += ind + "autoId\n" ;
+            }
+        }
+        //      C# -> System.String? GateResourceId
+        // GraphQL -> gateResourceId: ID! (scalar)
+        if (this.GateResourceId != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "gateResourceId\n" ;
+            } else {
+                s += ind + "gateResourceId\n" ;
+            }
+        }
+        //      C# -> List<System.String>? GatedRelatedResourceIds
+        // GraphQL -> gatedRelatedResourceIds: [ID!]! (scalar)
+        if (this.GatedRelatedResourceIds != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "gatedRelatedResourceIds\n" ;
+            } else {
+                s += ind + "gatedRelatedResourceIds\n" ;
             }
         }
         //      C# -> System.Boolean? IsTagged
@@ -159,6 +195,40 @@ namespace RubrikSecurityCloud.Types
         else if (this.AutoId != null && ec.Excludes("autoId",true))
         {
             this.AutoId = null;
+        }
+        //      C# -> System.String? GateResourceId
+        // GraphQL -> gateResourceId: ID! (scalar)
+        if (ec.Includes("gateResourceId",true))
+        {
+            if(this.GateResourceId == null) {
+
+                this.GateResourceId = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.GateResourceId != null && ec.Excludes("gateResourceId",true))
+        {
+            this.GateResourceId = null;
+        }
+        //      C# -> List<System.String>? GatedRelatedResourceIds
+        // GraphQL -> gatedRelatedResourceIds: [ID!]! (scalar)
+        if (ec.Includes("gatedRelatedResourceIds",true))
+        {
+            if(this.GatedRelatedResourceIds == null) {
+
+                this.GatedRelatedResourceIds = new List<System.String>();
+
+            } else {
+
+
+            }
+        }
+        else if (this.GatedRelatedResourceIds != null && ec.Excludes("gatedRelatedResourceIds",true))
+        {
+            this.GatedRelatedResourceIds = null;
         }
         //      C# -> System.Boolean? IsTagged
         // GraphQL -> isTagged: Boolean! (scalar)

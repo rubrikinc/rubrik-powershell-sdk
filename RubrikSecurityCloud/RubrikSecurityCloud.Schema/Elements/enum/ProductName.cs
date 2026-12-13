@@ -102,6 +102,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "M365_BACKUP_STORAGE")]
         M365_BACKUP_STORAGE,
 
+        [EnumMember(Value = "NASCD_BAAS")]
+        NASCD_BAAS,
+
         [EnumMember(Value = "NAS_CLOUDDIRECT")]
         NAS_CLOUDDIRECT,
 

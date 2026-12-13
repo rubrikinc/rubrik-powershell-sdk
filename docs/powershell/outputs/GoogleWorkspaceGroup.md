@@ -33,6 +33,8 @@ Google Workspace Group.
   - Display name of the Google Workspace group.
 - deletedAtSource: DateTime
   - The time at which the group was detected as deleted in Google Workspace.
+- rscNativeObjectPendingSla: CompactSlaDomain
+  - SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
 - authorizedOperations: list of Operations
   - The authorized operations on the object.
 - slaPauseStatus: System.Boolean
@@ -43,8 +45,6 @@ Google Workspace Group.
   - Effective retention of the SLA Domain of the hierarchy object.
 - configuredSlaDomain: SlaDomain
   - SLA Domain configured for the hierarchy object.
-- rscNativeObjectPendingSla: CompactSlaDomain
-  - SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
 - rscPendingObjectPauseAssignment: PendingObjectPauseAssignmentStatus
   - Pending pause or unpause assignment for RSC-native objects.
 - snapshotDistribution: SnapshotDistribution

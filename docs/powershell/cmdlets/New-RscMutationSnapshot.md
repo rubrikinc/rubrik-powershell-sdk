@@ -64,6 +64,17 @@ Deletes the snapshots of a fileset. Snapshots under a retention lock or legal ho
 
 - There is a single argument of type DeleteFilesetSnapshotsInput.
 - Returns ResponseSuccess.
+### deleteokta
+DeleteOktaSnapshot deletes an Okta snapshot.
+
+- There is a single argument of type DeleteOktaSnapshotInput.
+- Returns System.String.
+### deletes
+DeleteSnapshots deletes the specified snapshots of a single object at all
+the provided location IDs.
+
+- There is a single argument of type DeleteSnapshotsInput.
+- Returns System.String.
 ### deletesofobjects
 DeleteSnapshotsOfObjects deletes all the snapshots of the specified
 objects from the provided location IDs.
@@ -187,12 +198,27 @@ NAS Cloud Direct on demand snapshot.
 
 - There is a single argument of type TakeCloudDirectSnapshotInput.
 - Returns BatchAsyncRequestStatus.
+### takeoktaondemand
+Takes on-demand snapshots for the provided Okta tenants.
+
+- There are 2 arguments.
+    - tenandIds - list of System.Strings: The IDs of the Okta tenants to backup.
+    - slaId - System.String: SLA ID to be used for the backup.
+- Returns BatchAsyncJobStatus.
 ### takeondemand
 Triggers on-demand snapshots for the specified workloads.
 Account and subject contexts are derived from req_ctx inside the handler.
 
 - There is a single argument of type TakeOnDemandSnapshotInput.
 - Returns TakeOnDemandSnapshotReply.
+### takeondemandsaas
+Starts asynchronous on-demand snapshot jobs for one or more SaaS app
+workloads. Returns the job and taskchain IDs for each snapshot that was
+started, and an error for each workload whose snapshot could not be
+started.
+
+- There is a single argument of type TakeOnDemandSaasSnapshotInput.
+- Returns TakeOnDemandSaasSnapshotReply.
 ### takeondemandsync
 Triggers synchronous on-demand snapshots for the workloads provided.
 

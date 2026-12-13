@@ -19,7 +19,7 @@ Status of the domain controller forest restore job.
   - ID of the snapshot the domain controller is recovered from. Matches the
 snapshot_id of an entry in snapshot_download_statuses when the snapshot is
 downloaded from an archival location. Empty on legacy records.
-- domainController: ActiveDirectoryDomainController
-  - Summary of the given Active Directory domain controller.
 - recoveryTargetDcId: System.String
   - FID of the domain controller on the cluster where the recovery ran.
+- domainController: ActiveDirectoryDomainController
+  - Summary of the given Active Directory domain controller.

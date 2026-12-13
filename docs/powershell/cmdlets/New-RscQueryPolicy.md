@@ -14,9 +14,12 @@ included.
 - Returns AgentCloudPolicyConnection.
 ### agentcloudpolicy
 Get one policy by ID. A built-in policy from a pack the account has not
-added is returned read-only, with isAddedToAccount set to false.
+added is returned read-only, with isAddedToAccount set to false. A deleted
+policy is not found unless shouldIncludeArchived is set.
 
-- There is a single argument of type System.String.
+- There are 2 arguments.
+    - id - System.String: ID of the policy.
+    - shouldIncludeArchived - System.Boolean: Whether to also return a deleted policy, read-only and with status ARCHIVED.
 - Returns AgentCloudPolicy.
 ### agentcloudpolicycategories
 List the policy categories. The names are the valid values for a
@@ -33,7 +36,8 @@ createAgentCloudPolicies.
 - There is a single argument of type AgentCloudDocumentInput.
 - Returns list of AgentCloudPolicyDrafts.
 ### agentcloudpolicypacks
-List the built-in policy packs, with whether the account has added each.
+List the built-in policy packs, sorted by name, with whether the account
+has added each.
 
 - There are 5 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -81,6 +85,34 @@ Checks whether a name can be used for a new quorum authorization (two-person rul
 
 - There is a single argument of type System.String.
 - Returns System.Boolean.
+### oktaauthserverpolicies
+OktaAuthServerPolicies returns the list of access policies for Okta
+authorization servers in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve access policies from.
+    - filters - list of OktaAuthServerPolicyFilters: Filters to apply (auth_server_id is required).
+    - sortBy - OktaAuthServerPolicySortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaAuthServerPolicyConnection.
+### oktaauthserverpolicyrules
+OktaAuthServerPolicyRules returns the list of access policy rules for
+Okta authorization servers in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve policy rules from.
+    - filters - list of OktaAuthServerPolicyRuleFilters: Filters to apply (access_policy_id is required).
+    - sortBy - OktaAuthServerPolicyRuleSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaAuthServerPolicyRuleConnection.
 ### oktadeviceassurancepolicies
 Retrieves a paginated list of Okta device assurance policies from a tenant
 snapshot.
@@ -109,6 +141,32 @@ policy from a tenant snapshot.
     - sortBy - OktaDeviceAssurancePolicyConditionListSortByField: Sort options.
     - sortOrder - SortOrder: Sort order options.
 - Returns OktaDeviceAssurancePolicyConditionConnection.
+### oktapolicies
+OktaPolicies returns the list of okta policies in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve policies from.
+    - filters - list of OktaPolicyFilters: Filters to apply.
+    - sortBy - OktaPolicySortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaPolicyConnection.
+### oktapolicyrules
+OktaPolicyRules returns the list of okta policy rules in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve policy rules from.
+    - policyId - System.String: ID of the policy to get rules for.
+    - sortBy - OktaPolicyRuleSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaPolicyRuleConnection.
 ### orgsecuritypolicy
 Organization security policy.
 

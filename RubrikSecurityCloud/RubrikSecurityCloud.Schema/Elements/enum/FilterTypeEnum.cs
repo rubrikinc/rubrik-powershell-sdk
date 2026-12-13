@@ -27,6 +27,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "ANOMALY_DATE_RANGE")]
         ANOMALY_DATE_RANGE,
 
+        [EnumMember(Value = "ARCHIVAL_LOCATION")]
+        ARCHIVAL_LOCATION,
+
         [EnumMember(Value = "AUDIT_OBJECT_TYPE")]
         AUDIT_OBJECT_TYPE,
 

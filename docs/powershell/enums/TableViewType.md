@@ -143,3 +143,11 @@ policies).
 - CDM_USER_ALL_TABLE - Main table for the CDM Users report.
 - BLAST_RADIUS_DATA_TYPES_TABLE - Data types table for the Blast Radius report.
 - BLAST_RADIUS_OBJECT_DETAILS_TABLE - Object details table for the Blast Radius report.
+- OBJECT_CAPACITY_BY_ARCHIVAL_LOCATION_TABLE - Main table for the per-(object, archival location) report.
+- OBJECT_CAPACITY_BY_ARCHIVAL_LOCATION_BY_ARCHIVAL_LOCATION_TABLE - Per-(object, archival location) report table grouped by archival
+location.
+- OBJECT_CAPACITY_BY_ARCHIVAL_LOCATION_BY_CLUSTER_TABLE - Per-(object, archival location) report table grouped by cluster.
+- OBJECT_CAPACITY_BY_ARCHIVAL_LOCATION_BY_OBJECT_TYPE_TABLE - Per-(object, archival location) report table grouped by object type.
+- OBJECT_CAPACITY_BY_ARCHIVAL_LOCATION_BY_CLUSTER_TYPE_TABLE - Per-(object, archival location) report table grouped by cluster type.
+- OBJECT_CAPACITY_BY_ARCHIVAL_LOCATION_BY_OBJECT_LOCATION_TABLE - Per-(object, archival location) report table grouped by object
+location.

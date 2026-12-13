@@ -29,3 +29,8 @@ Defaults to the edition of the source instance in the snapshot.
   - The database version of the exported instance. If specified, must be the
 same major version as the source instance in the snapshot.
 Defaults to the database version of the source instance in the snapshot.
+- encryptionKey: GcpRecoveryEncryptionKeyConfig
+  - Encryption configuration for the exported instance. A specific customer
+managed key must be in the target region. Defaults to the source
+instance's key, which requires the target region to match the source
+region when the source instance is CMEK-encrypted.

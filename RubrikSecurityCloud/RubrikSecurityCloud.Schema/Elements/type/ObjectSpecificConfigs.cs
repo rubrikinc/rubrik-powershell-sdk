@@ -90,6 +90,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("irisdbSlaConfig")]
         public IrisdbSlaConfig? IrisdbSlaConfig { get; set; }
 
+        //      C# -> K8sPostgresDbClusterSlaConfig? K8sPostgresDbClusterSlaConfig
+        // GraphQL -> k8sPostgresDbClusterSlaConfig: K8sPostgresDbClusterSlaConfig (type)
+        [JsonProperty("k8sPostgresDbClusterSlaConfig")]
+        public K8sPostgresDbClusterSlaConfig? K8sPostgresDbClusterSlaConfig { get; set; }
+
         //      C# -> ManagedVolumeSlaConfig? ManagedVolumeSlaConfig
         // GraphQL -> managedVolumeSlaConfig: ManagedVolumeSlaConfig (type)
         [JsonProperty("managedVolumeSlaConfig")]
@@ -164,6 +169,7 @@ namespace RubrikSecurityCloud.Types
         IcebergSlaConfig? IcebergSlaConfig = null,
         InformixSlaConfig? InformixSlaConfig = null,
         IrisdbSlaConfig? IrisdbSlaConfig = null,
+        K8sPostgresDbClusterSlaConfig? K8sPostgresDbClusterSlaConfig = null,
         ManagedVolumeSlaConfig? ManagedVolumeSlaConfig = null,
         MariadbSlaConfig? MariadbSlaConfig = null,
         MongoConfig? MongoConfig = null,
@@ -217,6 +223,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( IrisdbSlaConfig != null ) {
             this.IrisdbSlaConfig = IrisdbSlaConfig;
+        }
+        if ( K8sPostgresDbClusterSlaConfig != null ) {
+            this.K8sPostgresDbClusterSlaConfig = K8sPostgresDbClusterSlaConfig;
         }
         if ( ManagedVolumeSlaConfig != null ) {
             this.ManagedVolumeSlaConfig = ManagedVolumeSlaConfig;
@@ -427,6 +436,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "irisdbSlaConfig" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> K8sPostgresDbClusterSlaConfig? K8sPostgresDbClusterSlaConfig
+        // GraphQL -> k8sPostgresDbClusterSlaConfig: K8sPostgresDbClusterSlaConfig (type)
+        if (this.K8sPostgresDbClusterSlaConfig != null) {
+            var fspec = this.K8sPostgresDbClusterSlaConfig.AsFieldSpec(conf.Child("k8sPostgresDbClusterSlaConfig"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "k8sPostgresDbClusterSlaConfig" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -822,6 +843,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.IrisdbSlaConfig != null && ec.Excludes("irisdbSlaConfig",false))
         {
             this.IrisdbSlaConfig = null;
+        }
+        //      C# -> K8sPostgresDbClusterSlaConfig? K8sPostgresDbClusterSlaConfig
+        // GraphQL -> k8sPostgresDbClusterSlaConfig: K8sPostgresDbClusterSlaConfig (type)
+        if (ec.Includes("k8sPostgresDbClusterSlaConfig",false))
+        {
+            if(this.K8sPostgresDbClusterSlaConfig == null) {
+
+                this.K8sPostgresDbClusterSlaConfig = new K8sPostgresDbClusterSlaConfig();
+                this.K8sPostgresDbClusterSlaConfig.ApplyExploratoryFieldSpec(ec.NewChild("k8sPostgresDbClusterSlaConfig"));
+
+            } else {
+
+                this.K8sPostgresDbClusterSlaConfig.ApplyExploratoryFieldSpec(ec.NewChild("k8sPostgresDbClusterSlaConfig"));
+
+            }
+        }
+        else if (this.K8sPostgresDbClusterSlaConfig != null && ec.Excludes("k8sPostgresDbClusterSlaConfig",false))
+        {
+            this.K8sPostgresDbClusterSlaConfig = null;
         }
         //      C# -> ManagedVolumeSlaConfig? ManagedVolumeSlaConfig
         // GraphQL -> managedVolumeSlaConfig: ManagedVolumeSlaConfig (type)

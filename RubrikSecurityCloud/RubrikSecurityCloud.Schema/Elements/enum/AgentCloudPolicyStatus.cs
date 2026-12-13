@@ -21,6 +21,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "ACTIVE")]
         ACTIVE,
 
+        [EnumMember(Value = "ARCHIVED")]
+        ARCHIVED,
+
         [EnumMember(Value = "INACTIVE")]
         INACTIVE
 

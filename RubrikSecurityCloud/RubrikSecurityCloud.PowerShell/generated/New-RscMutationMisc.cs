@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 314
+    /// Create a new RscQuery object for any of the 320
     /// operations in the 'Miscellaneous' API domain:
-    /// ActivateDataCategory, ActivateDataType, ActivateDocumentAttribute, AddAdGroupsToHierarchy, AddCloudDirectGenericS3TenantCredentials, AddCloudDirectKerberosCredential, AddCloudDirectSharesToSystem, AddCloudDirectSystem, AddConfiguredGroupToHierarchy, AddCustomIntelFeed, AddEmailDomainAllowlistEntries, AddIdentityProvider, AddInventoryWorkloads, AddIpWhitelistEntries, AddMysqlInstance, AddRoleAssignments, AddSupportCaseComment, AddVlan, AddVmAppConsistentSpecs, AirGapStatus, AirUpdateMcpGateway, ApproveTprRequest, ArchiveCrawl, AssignCloudDirectCopySchedule, AssignObjectsToTag, AssignObjectsToTags, AssignVmName, BackupDevOpsRepository, BatchDeassignRoleFromUserGroups, BatchQuarantineOperations, BatchRefreshDomains, BatchTriggerExocomputeHealthCheck, BulkAddKmipServer, BulkCreateFusionComputeVmBackup, BulkCreateNasFilesets, BulkObjectPause, BulkUpdateNasNamespaces, BulkUpdateSupportTunnel, BulkUpdateSystemConfig, CancelDownloadPackage, CancelScheduledUpgrade, CancelTaskchain, CancelTprRequest, ChangeCurrentUserPassword, ChangePassword, CleanupRecoveries, CloseSupportCase, CloudDirectAddSubdirBackup, CloudDirectSetKerberosEnforceConfig, CloudDirectSetWanThrottleSettings, CloudDirectSystemDelete, CloudDirectSystemRescan, CloudDirectValidateSubdir, CompleteGitHubAppInstallation, CompleteGitHubAppRegistration, CompleteUploadSession, ConfigureLogExport, ConfirmPartUpload, CreateAutomatedRestoreMysqldbInstance, CreateCloudDirectCopySchedule, CreateCustomAnalyzer, CreateCustomDataType, CreateDistributionListDigestBatch, CreateEventDigestBatch, CreateFusionComputeMount, CreateFusionComputeVmBackup, CreateGuestCredential, CreateLegalHold, CreateOnDemandGlueIcebergTableBackup, CreateOnDemandS3TablesIcebergTableBackup, CreateOnDemandVolumeGroupBackup, CreatePasskey, CreateRecoveryPlanV2, CreateRecoveryScheduleV2, CreateRecoverySpecs, CreateRscTag, CreateS3Bucket, CreateSsoUsers, CreateSupportCase, CreateVappsInstantRecovery, CreateViolationRemediation, CreateVrm, DeactivateCustomAnalyzer, DeactivateDataType, DeactivateDocumentAttribute, DeactivateOthersPat, DeactivateOwnPat, DeleteAdGroupsFromHierarchy, DeleteBrandLogo, DeleteCephSetting, DeleteCloudDirectCopySchedule, DeleteCloudDirectGenericS3TenantCredential, DeleteCloudDirectKerberosCredential, DeleteDistributionListDigestBatch, DeleteEventDigest, DeleteFusionComputeMount, DeleteFusionComputeVrm, DeleteGuestCredentialById, DeleteIdentityProviderById, DeleteIntelFeed, DeleteIpWhitelistEntries, DeleteKmipServer, DeleteKmsInstance, DeleteMvcProfiles, DeleteMysqlInstance, DeleteMysqldbInstanceLiveMount, DeletePasskey, DeleteRecoveryPlansV2, DeleteRecoveryScheduleV2, DeleteRscTag, DeleteUserDevice, DeleteVolumeGroupMount, DenyTprRequests, DeregisterPrivateContainerRegistry, DisableEmailDomainAllowlist, DisableSupportUserAccess, DisableTprOrg, DissolveLegalHold, EditPasskey, EditUserDevice, EnableAutomaticFmdUpload, EnableDisableAppConsistency, EnableEmailDomainAllowlist, EnableSupportUserAccess, EnableTprOrg, EscalateSupportCaseWithComment, ExcludeVmDisks, ExecuteTprRequests, ExpireSnoozedDirectories, ExportPermissions, ExportPrincipalsSummary, GenerateCdmTotpSecret, GenerateConfigProtectionRestoreForm, GeneratePresignedUrlForDownload, GeneratePresignedUrlForPartUpload, GenerateSupportBundle, GetDownloadUrl, HideRevealNasNamespaces, InitializeUploadSession, InstallIoFilter, InviteSsoGroup, LinuxRbsBulkInstall, LockCyberRecovery, LockUsersByAdmin, LogoutFromRubrikSupportPortal, MakePrimary, ManageProtectionForLinkedObjects, MigrateFusionComputeMount, MigrateVmDataStore, ModifyDistributionListDigestBatch, ModifyEventDigestBatch, ModifyIdentityProvider, ModifyIpmi, MountDisk, NotificationForGetLicense, PatchFusionComputeVm, PatchMysqlInstance, PitRestoreMysqlInstance, ProvisionCloudDirectCloudVm, ProvisionCloudDirectContainer, RecoverCloudDirectMultiPaths, RecoverCloudDirectNasShare, RecoverCloudDirectPath, RecoverDevOpsRepository, RefreshDevOpsOrganizations, RefreshDomain, RefreshFusionComputeVrm, RefreshGlobalManagerConnectivityStatus, RefreshMysqlInstance, RegisterProductInterest, RemoveDisk, RemoveEmailDomainAllowlistEntries, RemoveInventoryWorkloads, RemoveNodeForReplacement, RemovePrivateEndpointList, RemoveProxyConfig, RemoveUploadRecord, RemoveVlans, ReopenSupportCase, ReseedLogShippingSecondary, ResetAllOrgUsersPasswords, ResetPasskeys, ResetUsersPasswordsWithUserIds, ResizeDisk, ResolveAnomaly, ResolveVolumeGroupsConflict, ResumeRecovery, RetryBackup, RetryDownloadPackageJob, RevokeAllOrgRoles, RunCustomAnalyzer, ScheduleBulkCertRotation, ScheduleUpgradeBatchJob, SetAdForestTransitionAccountSetting, SetAnalyzerRisks, SetBrandLogo, SetBundleApprovalStatus, SetCephSettings, SetCloudDirectNamespaceOverride, SetCloudDirectShareExclusions, SetCloudDirectSystemOverride, SetCoordinatorLabels, SetCustomerTags, SetDatastoreFreespaceThresholds, SetFederatedLoginStatus, SetIpWhitelistEnabled, SetIpWhitelistSetting, SetIsIdentitySecurityRoleAssignmentComplete, SetMfaSetting, SetObjectBackupWindows, SetObjectsTagsAssignment, SetPasskeyConfig, SetPrivateContainerRegistry, SetSelfServeRollingUpgrade, SetTempServiceProvider, SetTotpConfig, SetUpgradeType, SetUserLevelTotpEnforcement, SetUserSessionManagementConfig, SetUserSetting, SetWorkloadAlertSetting, SetupCdmTotp, SetupDisk, StartCrawl, StartDownloadPackageBatchJob, StartExportRdsInstanceJob, StartFetchCdmRbacConfigJob, StartGitHubAppSetup, StartInPlaceDataMasking, StartMigrateCdmRbacConfigJob, StartPeriodicUpgradePrechecksOnDemandJob, StartRecovery, StartRscpPackageDownload, StartRscpUpgrade, StartSalesforceObjectsUnarchive, StartSalesforcePermissionAssessment, StartUpgradeBatchJob, StartVolumeGroupMount, StopJobInstanceFromEventSeries, SubmitTprRequest, SupportPortalLogin, SwitchProductToOnboardingMode, TriggerBliMigration, TriggerCloudComputeConnectivityCheck, TriggerExocomputeHealthCheck, UnassignCloudDirectCopySchedule, UnassignObjectsFromTag, UninstallGitHubApp, UninstallIoFilter, UnlockUsersByAdmin, UnmountDisk, UpdateAccountOwner, UpdateAdGroup, UpdateAgentDeploymentSetting, UpdateAgentDeploymentSettingInBatch, UpdateAgentDeploymentSettingInBatchNew, UpdateAuthDomainUsersHiddenStatus, UpdateBackupThrottleSetting, UpdateBackupTriggerForWorkloads, UpdateBadDiskLedStatus, UpdateCdmUser, UpdateCloudDirectCopySchedule, UpdateCloudDirectKerberosCredential, UpdateConfiguredGroup, UpdateCustomAnalyzer, UpdateCustomDataType, UpdateCustomIntelFeed, UpdateCustomerAppPermissions, UpdateDistributionListDigest, UpdateDnsServersAndSearchDomains, UpdateDocumentType, UpdateEmailDomainAllowlistEntry, UpdateEventDigest, UpdateFeed, UpdateFloatingIps, UpdateFusionComputeMount, UpdateFusionComputeUnmountTime, UpdateFusionComputeVrm, UpdateGuestCredential, UpdateImageClassificationConfig, UpdateInsightState, UpdateIocStatus, UpdateIpWhitelist, UpdateIpWhitelistEntry, UpdateKmipServer, UpdateLambdaSettings, UpdateLockoutConfig, UpdateManagedIdentitiesAsync, UpdateManualKmsMapping, UpdateNetworkThrottle, UpdatePatConfigurations, UpdatePredefinedDataType, UpdateProxmoxEnvironment, UpdateProxyConfig, UpdatePureStorageProtectionGroup, UpdatePureStorageProtectionGroupVolumeExclusions, UpdateReaderLocationMasterKeyWithOwnerLocationKey, UpdateRecoveryPlanV2, UpdateRecoveryScheduleV2, UpdateRoleAssignments, UpdateRscTag, UpdateSupportCase, UpdateSupportUserAccess, UpdateTprConfiguration, UpdateTunnelStatus, UpdateVlan, UpdateVolumeGroup, UpdateWhitelistedAnalyzers, UpgradeIoFilter, UpgradeToRsc, ValidateAndSaveCustomerKmsInfo, VmMakePrimary, WarmSearchCache, or WindowsRbsBulkInstall.
+    /// ActivateDataCategory, ActivateDataType, ActivateDocumentAttribute, AddAdGroupsToHierarchy, AddCloudDirectGenericS3TenantCredentials, AddCloudDirectKerberosCredential, AddCloudDirectSharesToSystem, AddCloudDirectSystem, AddConfiguredGroupToHierarchy, AddCustomIntelFeed, AddEmailDomainAllowlistEntries, AddIdentityProvider, AddInventoryWorkloads, AddIpWhitelistEntries, AddMysqlInstance, AddRoleAssignments, AddSupportCaseComment, AddVlan, AddVmAppConsistentSpecs, AirGapStatus, AirUpdateMcpGateway, ApproveTprRequest, ArchiveCrawl, AssignCloudDirectCopySchedule, AssignObjectsToTag, AssignObjectsToTags, AssignVmName, BackupDevOpsRepository, BatchDeassignRoleFromUserGroups, BatchQuarantineOperations, BatchRefreshDomains, BatchTriggerExocomputeHealthCheck, BulkAddKmipServer, BulkCreateFusionComputeVmBackup, BulkCreateNasFilesets, BulkObjectPause, BulkUpdateNasNamespaces, BulkUpdateSupportTunnel, BulkUpdateSystemConfig, CancelDownloadPackage, CancelScheduledUpgrade, CancelTaskchain, CancelTprRequest, ChangeCurrentUserPassword, ChangePassword, CleanupRecoveries, CloseSupportCase, CloudDirectAddSubdirBackup, CloudDirectSetKerberosEnforceConfig, CloudDirectSetWanThrottleSettings, CloudDirectSystemDelete, CloudDirectSystemRescan, CloudDirectValidateSubdir, CompleteGitHubAppInstallation, CompleteGitHubAppRegistration, CompleteUploadSession, ConfigureLogExport, ConfirmPartUpload, CreateAutomatedRestoreMysqldbInstance, CreateCloudDirectCopySchedule, CreateCustomAnalyzer, CreateCustomDataType, CreateDistributionListDigestBatch, CreateEventDigestBatch, CreateFusionComputeMount, CreateFusionComputeVmBackup, CreateGuestCredential, CreateLegalHold, CreateOnDemandGlueIcebergTableBackup, CreateOnDemandS3TablesIcebergTableBackup, CreateOnDemandVolumeGroupBackup, CreatePasskey, CreateRecoveryPlanV2, CreateRecoveryScheduleV2, CreateRecoverySpecs, CreateRscTag, CreateS3Bucket, CreateSsoUsers, CreateSupportCase, CreateVappsInstantRecovery, CreateViolationRemediation, CreateVrm, DeactivateCustomAnalyzer, DeactivateDataType, DeactivateDocumentAttribute, DeactivateOthersPat, DeactivateOwnPat, DeleteAdGroupsFromHierarchy, DeleteBrandLogo, DeleteCephSetting, DeleteCloudDirectCopySchedule, DeleteCloudDirectGenericS3TenantCredential, DeleteCloudDirectKerberosCredential, DeleteDistributionListDigestBatch, DeleteEventDigest, DeleteFusionComputeMount, DeleteFusionComputeVrm, DeleteGuestCredentialById, DeleteIdentityProviderById, DeleteIntelFeed, DeleteIpWhitelistEntries, DeleteKmipServer, DeleteKmsInstance, DeleteMvcProfiles, DeleteMysqlInstance, DeleteMysqldbInstanceLiveMount, DeletePasskey, DeleteRecoveryPlansV2, DeleteRecoveryScheduleV2, DeleteRscTag, DeleteUserDevice, DeleteVolumeGroupMount, DenyTprRequests, DeregisterPrivateContainerRegistry, DisableEmailDomainAllowlist, DisableSupportUserAccess, DisableTprOrg, DissolveLegalHold, EditPasskey, EditUserDevice, EnableAutomaticFmdUpload, EnableDisableAppConsistency, EnableEmailDomainAllowlist, EnableSupportUserAccess, EnableTprOrg, EnterNodeMaintenanceMode, EscalateSupportCaseWithComment, ExcludeVmDisks, ExecuteTprRequests, ExitNodeMaintenanceMode, ExpireSnoozedDirectories, ExportPermissions, ExportPrincipalsSummary, GenerateCdmTotpSecret, GenerateConfigProtectionRestoreForm, GenerateEdgeRegistrationCodes, GeneratePresignedUrlForDownload, GeneratePresignedUrlForPartUpload, GenerateSupportBundle, GetDownloadUrl, HideRevealNasNamespaces, InitializeUploadSession, InstallIoFilter, InviteSsoGroup, LinuxRbsBulkInstall, LockCyberRecovery, LockUsersByAdmin, LogoutFromRubrikSupportPortal, MakePrimary, ManageProtectionForLinkedObjects, MigrateFusionComputeMount, MigrateVmDataStore, ModifyDistributionListDigestBatch, ModifyEventDigestBatch, ModifyIdentityProvider, ModifyIpmi, MountDisk, NotificationForGetLicense, PatchFusionComputeVm, PatchMysqlInstance, PitRestoreMysqlInstance, ProvisionCloudDirectCloudVm, ProvisionCloudDirectContainer, RecoverCloudDirectMultiPaths, RecoverCloudDirectNasShare, RecoverCloudDirectPath, RecoverDevOpsRepository, RecoverOktaTenant, RefreshDevOpsOrganizations, RefreshDomain, RefreshFusionComputeVrm, RefreshGlobalManagerConnectivityStatus, RefreshMysqlInstance, RegisterProductInterest, RemoveDisk, RemoveEmailDomainAllowlistEntries, RemoveInventoryWorkloads, RemoveNodeForReplacement, RemovePrivateEndpointList, RemoveProxyConfig, RemoveUploadRecord, RemoveVlans, ReopenSupportCase, ReseedLogShippingSecondary, ResetAllOrgUsersPasswords, ResetPasskeys, ResetUsersPasswordsWithUserIds, ResizeDisk, ResolveAnomaly, ResolveVolumeGroupsConflict, ResumeRecovery, RetryBackup, RetryDownloadPackageJob, RevokeAllOrgRoles, RunCustomAnalyzer, ScheduleBulkCertRotation, ScheduleUpgradeBatchJob, SetAdForestTransitionAccountSetting, SetAnalyzerRisks, SetBrandLogo, SetBundleApprovalStatus, SetCephSettings, SetCloudDirectNamespaceOverride, SetCloudDirectShareExclusions, SetCloudDirectSystemOverride, SetCoordinatorLabels, SetCustomerTags, SetDatastoreFreespaceThresholds, SetFederatedLoginStatus, SetIpWhitelistEnabled, SetIpWhitelistSetting, SetIsIdentitySecurityRoleAssignmentComplete, SetMfaSetting, SetObjectBackupWindows, SetObjectsTagsAssignment, SetPasskeyConfig, SetPrivateContainerRegistry, SetSelfServeRollingUpgrade, SetTempServiceProvider, SetTotpConfig, SetUpgradeType, SetUserLevelTotpEnforcement, SetUserSessionManagementConfig, SetUserSetting, SetWorkloadAlertSetting, SetupCdmTotp, SetupDisk, StartCrawl, StartDownloadPackageBatchJob, StartExportRdsInstanceJob, StartFetchCdmRbacConfigJob, StartGitHubAppSetup, StartInPlaceDataMasking, StartMigrateCdmRbacConfigJob, StartPeriodicUpgradePrechecksOnDemandJob, StartRecovery, StartRscpPackageDownload, StartRscpUpgrade, StartSalesforceObjectsUnarchive, StartSalesforcePermissionAssessment, StartUpgradeBatchJob, StartVolumeGroupMount, StopJobInstanceFromEventSeries, SubmitTprRequest, SupportPortalLogin, SwitchProductToOnboardingMode, TriggerBliMigration, TriggerCloudComputeConnectivityCheck, TriggerExocomputeHealthCheck, UnassignCloudDirectCopySchedule, UnassignObjectsFromTag, UninstallGitHubApp, UninstallIoFilter, UnlockUsersByAdmin, UnmountDisk, UpdateAccountOwner, UpdateAdGroup, UpdateAgentDeploymentSetting, UpdateAgentDeploymentSettingInBatch, UpdateAgentDeploymentSettingInBatchNew, UpdateAuthDomainUsersHiddenStatus, UpdateBackupThrottleSetting, UpdateBackupTriggerForWorkloads, UpdateBadDiskLedStatus, UpdateCdmUser, UpdateCloudDirectCopySchedule, UpdateCloudDirectKerberosCredential, UpdateConfiguredGroup, UpdateCustomAnalyzer, UpdateCustomDataType, UpdateCustomIntelFeed, UpdateCustomerAppPermissions, UpdateDistributionListDigest, UpdateDnsServersAndSearchDomains, UpdateDocumentType, UpdateEmailDomainAllowlistEntry, UpdateEventDigest, UpdateFeed, UpdateFloatingIps, UpdateFusionComputeMount, UpdateFusionComputeUnmountTime, UpdateFusionComputeVrm, UpdateGuestCredential, UpdateImageClassificationConfig, UpdateInsightState, UpdateIocStatus, UpdateIpWhitelist, UpdateIpWhitelistEntry, UpdateKmipServer, UpdateLambdaSettings, UpdateLockoutConfig, UpdateManagedIdentitiesAsync, UpdateManualKmsMapping, UpdateNetworkThrottle, UpdateOktaOrganisation, UpdatePatConfigurations, UpdatePredefinedDataType, UpdateProxmoxEnvironment, UpdateProxyConfig, UpdatePureStorageProtectionGroup, UpdatePureStorageProtectionGroupVolumeExclusions, UpdateReaderLocationMasterKeyWithOwnerLocationKey, UpdateRecoveryPlanV2, UpdateRecoveryScheduleV2, UpdateRoleAssignments, UpdateRscTag, UpdateSupportCase, UpdateSupportUserAccess, UpdateTprConfiguration, UpdateTunnelStatus, UpdateVlan, UpdateVolumeGroup, UpdateWhitelistedAnalyzers, UpgradeIoFilter, UpgradeToRsc, ValidateAndCreateOktaOrg, ValidateAndSaveCustomerKmsInfo, VmMakePrimary, WarmSearchCache, or WindowsRbsBulkInstall.
     /// </summary>
     /// <description>
     /// New-RscMutationMisc creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 314 operations
+    /// There are 320 operations
     /// in the 'Miscellaneous' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: ActivateDataCategory, ActivateDataType, ActivateDocumentAttribute, AddAdGroupsToHierarchy, AddCloudDirectGenericS3TenantCredentials, AddCloudDirectKerberosCredential, AddCloudDirectSharesToSystem, AddCloudDirectSystem, AddConfiguredGroupToHierarchy, AddCustomIntelFeed, AddEmailDomainAllowlistEntries, AddIdentityProvider, AddInventoryWorkloads, AddIpWhitelistEntries, AddMysqlInstance, AddRoleAssignments, AddSupportCaseComment, AddVlan, AddVmAppConsistentSpecs, AirGapStatus, AirUpdateMcpGateway, ApproveTprRequest, ArchiveCrawl, AssignCloudDirectCopySchedule, AssignObjectsToTag, AssignObjectsToTags, AssignVmName, BackupDevOpsRepository, BatchDeassignRoleFromUserGroups, BatchQuarantineOperations, BatchRefreshDomains, BatchTriggerExocomputeHealthCheck, BulkAddKmipServer, BulkCreateFusionComputeVmBackup, BulkCreateNasFilesets, BulkObjectPause, BulkUpdateNasNamespaces, BulkUpdateSupportTunnel, BulkUpdateSystemConfig, CancelDownloadPackage, CancelScheduledUpgrade, CancelTaskchain, CancelTprRequest, ChangeCurrentUserPassword, ChangePassword, CleanupRecoveries, CloseSupportCase, CloudDirectAddSubdirBackup, CloudDirectSetKerberosEnforceConfig, CloudDirectSetWanThrottleSettings, CloudDirectSystemDelete, CloudDirectSystemRescan, CloudDirectValidateSubdir, CompleteGitHubAppInstallation, CompleteGitHubAppRegistration, CompleteUploadSession, ConfigureLogExport, ConfirmPartUpload, CreateAutomatedRestoreMysqldbInstance, CreateCloudDirectCopySchedule, CreateCustomAnalyzer, CreateCustomDataType, CreateDistributionListDigestBatch, CreateEventDigestBatch, CreateFusionComputeMount, CreateFusionComputeVmBackup, CreateGuestCredential, CreateLegalHold, CreateOnDemandGlueIcebergTableBackup, CreateOnDemandS3TablesIcebergTableBackup, CreateOnDemandVolumeGroupBackup, CreatePasskey, CreateRecoveryPlanV2, CreateRecoveryScheduleV2, CreateRecoverySpecs, CreateRscTag, CreateS3Bucket, CreateSsoUsers, CreateSupportCase, CreateVappsInstantRecovery, CreateViolationRemediation, CreateVrm, DeactivateCustomAnalyzer, DeactivateDataType, DeactivateDocumentAttribute, DeactivateOthersPat, DeactivateOwnPat, DeleteAdGroupsFromHierarchy, DeleteBrandLogo, DeleteCephSetting, DeleteCloudDirectCopySchedule, DeleteCloudDirectGenericS3TenantCredential, DeleteCloudDirectKerberosCredential, DeleteDistributionListDigestBatch, DeleteEventDigest, DeleteFusionComputeMount, DeleteFusionComputeVrm, DeleteGuestCredentialById, DeleteIdentityProviderById, DeleteIntelFeed, DeleteIpWhitelistEntries, DeleteKmipServer, DeleteKmsInstance, DeleteMvcProfiles, DeleteMysqlInstance, DeleteMysqldbInstanceLiveMount, DeletePasskey, DeleteRecoveryPlansV2, DeleteRecoveryScheduleV2, DeleteRscTag, DeleteUserDevice, DeleteVolumeGroupMount, DenyTprRequests, DeregisterPrivateContainerRegistry, DisableEmailDomainAllowlist, DisableSupportUserAccess, DisableTprOrg, DissolveLegalHold, EditPasskey, EditUserDevice, EnableAutomaticFmdUpload, EnableDisableAppConsistency, EnableEmailDomainAllowlist, EnableSupportUserAccess, EnableTprOrg, EscalateSupportCaseWithComment, ExcludeVmDisks, ExecuteTprRequests, ExpireSnoozedDirectories, ExportPermissions, ExportPrincipalsSummary, GenerateCdmTotpSecret, GenerateConfigProtectionRestoreForm, GeneratePresignedUrlForDownload, GeneratePresignedUrlForPartUpload, GenerateSupportBundle, GetDownloadUrl, HideRevealNasNamespaces, InitializeUploadSession, InstallIoFilter, InviteSsoGroup, LinuxRbsBulkInstall, LockCyberRecovery, LockUsersByAdmin, LogoutFromRubrikSupportPortal, MakePrimary, ManageProtectionForLinkedObjects, MigrateFusionComputeMount, MigrateVmDataStore, ModifyDistributionListDigestBatch, ModifyEventDigestBatch, ModifyIdentityProvider, ModifyIpmi, MountDisk, NotificationForGetLicense, PatchFusionComputeVm, PatchMysqlInstance, PitRestoreMysqlInstance, ProvisionCloudDirectCloudVm, ProvisionCloudDirectContainer, RecoverCloudDirectMultiPaths, RecoverCloudDirectNasShare, RecoverCloudDirectPath, RecoverDevOpsRepository, RefreshDevOpsOrganizations, RefreshDomain, RefreshFusionComputeVrm, RefreshGlobalManagerConnectivityStatus, RefreshMysqlInstance, RegisterProductInterest, RemoveDisk, RemoveEmailDomainAllowlistEntries, RemoveInventoryWorkloads, RemoveNodeForReplacement, RemovePrivateEndpointList, RemoveProxyConfig, RemoveUploadRecord, RemoveVlans, ReopenSupportCase, ReseedLogShippingSecondary, ResetAllOrgUsersPasswords, ResetPasskeys, ResetUsersPasswordsWithUserIds, ResizeDisk, ResolveAnomaly, ResolveVolumeGroupsConflict, ResumeRecovery, RetryBackup, RetryDownloadPackageJob, RevokeAllOrgRoles, RunCustomAnalyzer, ScheduleBulkCertRotation, ScheduleUpgradeBatchJob, SetAdForestTransitionAccountSetting, SetAnalyzerRisks, SetBrandLogo, SetBundleApprovalStatus, SetCephSettings, SetCloudDirectNamespaceOverride, SetCloudDirectShareExclusions, SetCloudDirectSystemOverride, SetCoordinatorLabels, SetCustomerTags, SetDatastoreFreespaceThresholds, SetFederatedLoginStatus, SetIpWhitelistEnabled, SetIpWhitelistSetting, SetIsIdentitySecurityRoleAssignmentComplete, SetMfaSetting, SetObjectBackupWindows, SetObjectsTagsAssignment, SetPasskeyConfig, SetPrivateContainerRegistry, SetSelfServeRollingUpgrade, SetTempServiceProvider, SetTotpConfig, SetUpgradeType, SetUserLevelTotpEnforcement, SetUserSessionManagementConfig, SetUserSetting, SetWorkloadAlertSetting, SetupCdmTotp, SetupDisk, StartCrawl, StartDownloadPackageBatchJob, StartExportRdsInstanceJob, StartFetchCdmRbacConfigJob, StartGitHubAppSetup, StartInPlaceDataMasking, StartMigrateCdmRbacConfigJob, StartPeriodicUpgradePrechecksOnDemandJob, StartRecovery, StartRscpPackageDownload, StartRscpUpgrade, StartSalesforceObjectsUnarchive, StartSalesforcePermissionAssessment, StartUpgradeBatchJob, StartVolumeGroupMount, StopJobInstanceFromEventSeries, SubmitTprRequest, SupportPortalLogin, SwitchProductToOnboardingMode, TriggerBliMigration, TriggerCloudComputeConnectivityCheck, TriggerExocomputeHealthCheck, UnassignCloudDirectCopySchedule, UnassignObjectsFromTag, UninstallGitHubApp, UninstallIoFilter, UnlockUsersByAdmin, UnmountDisk, UpdateAccountOwner, UpdateAdGroup, UpdateAgentDeploymentSetting, UpdateAgentDeploymentSettingInBatch, UpdateAgentDeploymentSettingInBatchNew, UpdateAuthDomainUsersHiddenStatus, UpdateBackupThrottleSetting, UpdateBackupTriggerForWorkloads, UpdateBadDiskLedStatus, UpdateCdmUser, UpdateCloudDirectCopySchedule, UpdateCloudDirectKerberosCredential, UpdateConfiguredGroup, UpdateCustomAnalyzer, UpdateCustomDataType, UpdateCustomIntelFeed, UpdateCustomerAppPermissions, UpdateDistributionListDigest, UpdateDnsServersAndSearchDomains, UpdateDocumentType, UpdateEmailDomainAllowlistEntry, UpdateEventDigest, UpdateFeed, UpdateFloatingIps, UpdateFusionComputeMount, UpdateFusionComputeUnmountTime, UpdateFusionComputeVrm, UpdateGuestCredential, UpdateImageClassificationConfig, UpdateInsightState, UpdateIocStatus, UpdateIpWhitelist, UpdateIpWhitelistEntry, UpdateKmipServer, UpdateLambdaSettings, UpdateLockoutConfig, UpdateManagedIdentitiesAsync, UpdateManualKmsMapping, UpdateNetworkThrottle, UpdatePatConfigurations, UpdatePredefinedDataType, UpdateProxmoxEnvironment, UpdateProxyConfig, UpdatePureStorageProtectionGroup, UpdatePureStorageProtectionGroupVolumeExclusions, UpdateReaderLocationMasterKeyWithOwnerLocationKey, UpdateRecoveryPlanV2, UpdateRecoveryScheduleV2, UpdateRoleAssignments, UpdateRscTag, UpdateSupportCase, UpdateSupportUserAccess, UpdateTprConfiguration, UpdateTunnelStatus, UpdateVlan, UpdateVolumeGroup, UpdateWhitelistedAnalyzers, UpgradeIoFilter, UpgradeToRsc, ValidateAndSaveCustomerKmsInfo, VmMakePrimary, WarmSearchCache, or WindowsRbsBulkInstall.
+    /// one of: ActivateDataCategory, ActivateDataType, ActivateDocumentAttribute, AddAdGroupsToHierarchy, AddCloudDirectGenericS3TenantCredentials, AddCloudDirectKerberosCredential, AddCloudDirectSharesToSystem, AddCloudDirectSystem, AddConfiguredGroupToHierarchy, AddCustomIntelFeed, AddEmailDomainAllowlistEntries, AddIdentityProvider, AddInventoryWorkloads, AddIpWhitelistEntries, AddMysqlInstance, AddRoleAssignments, AddSupportCaseComment, AddVlan, AddVmAppConsistentSpecs, AirGapStatus, AirUpdateMcpGateway, ApproveTprRequest, ArchiveCrawl, AssignCloudDirectCopySchedule, AssignObjectsToTag, AssignObjectsToTags, AssignVmName, BackupDevOpsRepository, BatchDeassignRoleFromUserGroups, BatchQuarantineOperations, BatchRefreshDomains, BatchTriggerExocomputeHealthCheck, BulkAddKmipServer, BulkCreateFusionComputeVmBackup, BulkCreateNasFilesets, BulkObjectPause, BulkUpdateNasNamespaces, BulkUpdateSupportTunnel, BulkUpdateSystemConfig, CancelDownloadPackage, CancelScheduledUpgrade, CancelTaskchain, CancelTprRequest, ChangeCurrentUserPassword, ChangePassword, CleanupRecoveries, CloseSupportCase, CloudDirectAddSubdirBackup, CloudDirectSetKerberosEnforceConfig, CloudDirectSetWanThrottleSettings, CloudDirectSystemDelete, CloudDirectSystemRescan, CloudDirectValidateSubdir, CompleteGitHubAppInstallation, CompleteGitHubAppRegistration, CompleteUploadSession, ConfigureLogExport, ConfirmPartUpload, CreateAutomatedRestoreMysqldbInstance, CreateCloudDirectCopySchedule, CreateCustomAnalyzer, CreateCustomDataType, CreateDistributionListDigestBatch, CreateEventDigestBatch, CreateFusionComputeMount, CreateFusionComputeVmBackup, CreateGuestCredential, CreateLegalHold, CreateOnDemandGlueIcebergTableBackup, CreateOnDemandS3TablesIcebergTableBackup, CreateOnDemandVolumeGroupBackup, CreatePasskey, CreateRecoveryPlanV2, CreateRecoveryScheduleV2, CreateRecoverySpecs, CreateRscTag, CreateS3Bucket, CreateSsoUsers, CreateSupportCase, CreateVappsInstantRecovery, CreateViolationRemediation, CreateVrm, DeactivateCustomAnalyzer, DeactivateDataType, DeactivateDocumentAttribute, DeactivateOthersPat, DeactivateOwnPat, DeleteAdGroupsFromHierarchy, DeleteBrandLogo, DeleteCephSetting, DeleteCloudDirectCopySchedule, DeleteCloudDirectGenericS3TenantCredential, DeleteCloudDirectKerberosCredential, DeleteDistributionListDigestBatch, DeleteEventDigest, DeleteFusionComputeMount, DeleteFusionComputeVrm, DeleteGuestCredentialById, DeleteIdentityProviderById, DeleteIntelFeed, DeleteIpWhitelistEntries, DeleteKmipServer, DeleteKmsInstance, DeleteMvcProfiles, DeleteMysqlInstance, DeleteMysqldbInstanceLiveMount, DeletePasskey, DeleteRecoveryPlansV2, DeleteRecoveryScheduleV2, DeleteRscTag, DeleteUserDevice, DeleteVolumeGroupMount, DenyTprRequests, DeregisterPrivateContainerRegistry, DisableEmailDomainAllowlist, DisableSupportUserAccess, DisableTprOrg, DissolveLegalHold, EditPasskey, EditUserDevice, EnableAutomaticFmdUpload, EnableDisableAppConsistency, EnableEmailDomainAllowlist, EnableSupportUserAccess, EnableTprOrg, EnterNodeMaintenanceMode, EscalateSupportCaseWithComment, ExcludeVmDisks, ExecuteTprRequests, ExitNodeMaintenanceMode, ExpireSnoozedDirectories, ExportPermissions, ExportPrincipalsSummary, GenerateCdmTotpSecret, GenerateConfigProtectionRestoreForm, GenerateEdgeRegistrationCodes, GeneratePresignedUrlForDownload, GeneratePresignedUrlForPartUpload, GenerateSupportBundle, GetDownloadUrl, HideRevealNasNamespaces, InitializeUploadSession, InstallIoFilter, InviteSsoGroup, LinuxRbsBulkInstall, LockCyberRecovery, LockUsersByAdmin, LogoutFromRubrikSupportPortal, MakePrimary, ManageProtectionForLinkedObjects, MigrateFusionComputeMount, MigrateVmDataStore, ModifyDistributionListDigestBatch, ModifyEventDigestBatch, ModifyIdentityProvider, ModifyIpmi, MountDisk, NotificationForGetLicense, PatchFusionComputeVm, PatchMysqlInstance, PitRestoreMysqlInstance, ProvisionCloudDirectCloudVm, ProvisionCloudDirectContainer, RecoverCloudDirectMultiPaths, RecoverCloudDirectNasShare, RecoverCloudDirectPath, RecoverDevOpsRepository, RecoverOktaTenant, RefreshDevOpsOrganizations, RefreshDomain, RefreshFusionComputeVrm, RefreshGlobalManagerConnectivityStatus, RefreshMysqlInstance, RegisterProductInterest, RemoveDisk, RemoveEmailDomainAllowlistEntries, RemoveInventoryWorkloads, RemoveNodeForReplacement, RemovePrivateEndpointList, RemoveProxyConfig, RemoveUploadRecord, RemoveVlans, ReopenSupportCase, ReseedLogShippingSecondary, ResetAllOrgUsersPasswords, ResetPasskeys, ResetUsersPasswordsWithUserIds, ResizeDisk, ResolveAnomaly, ResolveVolumeGroupsConflict, ResumeRecovery, RetryBackup, RetryDownloadPackageJob, RevokeAllOrgRoles, RunCustomAnalyzer, ScheduleBulkCertRotation, ScheduleUpgradeBatchJob, SetAdForestTransitionAccountSetting, SetAnalyzerRisks, SetBrandLogo, SetBundleApprovalStatus, SetCephSettings, SetCloudDirectNamespaceOverride, SetCloudDirectShareExclusions, SetCloudDirectSystemOverride, SetCoordinatorLabels, SetCustomerTags, SetDatastoreFreespaceThresholds, SetFederatedLoginStatus, SetIpWhitelistEnabled, SetIpWhitelistSetting, SetIsIdentitySecurityRoleAssignmentComplete, SetMfaSetting, SetObjectBackupWindows, SetObjectsTagsAssignment, SetPasskeyConfig, SetPrivateContainerRegistry, SetSelfServeRollingUpgrade, SetTempServiceProvider, SetTotpConfig, SetUpgradeType, SetUserLevelTotpEnforcement, SetUserSessionManagementConfig, SetUserSetting, SetWorkloadAlertSetting, SetupCdmTotp, SetupDisk, StartCrawl, StartDownloadPackageBatchJob, StartExportRdsInstanceJob, StartFetchCdmRbacConfigJob, StartGitHubAppSetup, StartInPlaceDataMasking, StartMigrateCdmRbacConfigJob, StartPeriodicUpgradePrechecksOnDemandJob, StartRecovery, StartRscpPackageDownload, StartRscpUpgrade, StartSalesforceObjectsUnarchive, StartSalesforcePermissionAssessment, StartUpgradeBatchJob, StartVolumeGroupMount, StopJobInstanceFromEventSeries, SubmitTprRequest, SupportPortalLogin, SwitchProductToOnboardingMode, TriggerBliMigration, TriggerCloudComputeConnectivityCheck, TriggerExocomputeHealthCheck, UnassignCloudDirectCopySchedule, UnassignObjectsFromTag, UninstallGitHubApp, UninstallIoFilter, UnlockUsersByAdmin, UnmountDisk, UpdateAccountOwner, UpdateAdGroup, UpdateAgentDeploymentSetting, UpdateAgentDeploymentSettingInBatch, UpdateAgentDeploymentSettingInBatchNew, UpdateAuthDomainUsersHiddenStatus, UpdateBackupThrottleSetting, UpdateBackupTriggerForWorkloads, UpdateBadDiskLedStatus, UpdateCdmUser, UpdateCloudDirectCopySchedule, UpdateCloudDirectKerberosCredential, UpdateConfiguredGroup, UpdateCustomAnalyzer, UpdateCustomDataType, UpdateCustomIntelFeed, UpdateCustomerAppPermissions, UpdateDistributionListDigest, UpdateDnsServersAndSearchDomains, UpdateDocumentType, UpdateEmailDomainAllowlistEntry, UpdateEventDigest, UpdateFeed, UpdateFloatingIps, UpdateFusionComputeMount, UpdateFusionComputeUnmountTime, UpdateFusionComputeVrm, UpdateGuestCredential, UpdateImageClassificationConfig, UpdateInsightState, UpdateIocStatus, UpdateIpWhitelist, UpdateIpWhitelistEntry, UpdateKmipServer, UpdateLambdaSettings, UpdateLockoutConfig, UpdateManagedIdentitiesAsync, UpdateManualKmsMapping, UpdateNetworkThrottle, UpdateOktaOrganisation, UpdatePatConfigurations, UpdatePredefinedDataType, UpdateProxmoxEnvironment, UpdateProxyConfig, UpdatePureStorageProtectionGroup, UpdatePureStorageProtectionGroupVolumeExclusions, UpdateReaderLocationMasterKeyWithOwnerLocationKey, UpdateRecoveryPlanV2, UpdateRecoveryScheduleV2, UpdateRoleAssignments, UpdateRscTag, UpdateSupportCase, UpdateSupportUserAccess, UpdateTprConfiguration, UpdateTunnelStatus, UpdateVlan, UpdateVolumeGroup, UpdateWhitelistedAnalyzers, UpgradeIoFilter, UpgradeToRsc, ValidateAndCreateOktaOrg, ValidateAndSaveCustomerKmsInfo, VmMakePrimary, WarmSearchCache, or WindowsRbsBulkInstall.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -6463,6 +6463,45 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the EnterNodeMaintenanceMode operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: EnterNodeMaintenanceMode
+    /// 
+    /// $query = New-RscMutationMisc -Operation EnterNodeMaintenanceMode
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	clusterUuid = $someString
+    /// 	# REQUIRED
+    /// 	nodeId = $someString
+    /// 	# OPTIONAL
+    /// 	isDryRun = $someBoolean
+    /// 	# OPTIONAL
+    /// 	shouldSkipQuiesce = $someBoolean
+    /// 	# OPTIONAL
+    /// 	shouldSkipPrechecks = $someBoolean
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: EnterNodeMaintenanceModeReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the EscalateSupportCaseWithComment operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -6556,6 +6595,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the ExitNodeMaintenanceMode operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: ExitNodeMaintenanceMode
+    /// 
+    /// $query = New-RscMutationMisc -Operation ExitNodeMaintenanceMode
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	clusterUuid = $someString
+    /// 	# REQUIRED
+    /// 	nodeId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ExitNodeMaintenanceModeReply
     /// 
     /// 
     /// 
@@ -6749,6 +6821,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: GenerateConfigProtectionRestoreFormReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the GenerateEdgeRegistrationCodes operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: GenerateEdgeRegistrationCodes
+    /// 
+    /// $query = New-RscMutationMisc -Operation GenerateEdgeRegistrationCodes
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	numberOfEdges = $someInt
+    /// 	# REQUIRED
+    /// 	cdmOvaLink = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: GenerateEdgeRegistrationCodesReply
     /// 
     /// 
     /// 
@@ -7987,6 +8092,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 	cloudRegion = $someString
     /// 	# OPTIONAL
     /// 	listRegions = $someBoolean
+    /// 	# OPTIONAL
+    /// 	architecture = $someCloudDirectVmArchitecture # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudDirectVmArchitecture]) for enum values.
     /// }
     /// 
     /// # Execute the query
@@ -8213,6 +8320,205 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: RecoverDevOpsRepositoryReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the RecoverOktaTenant operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: RecoverOktaTenant
+    /// 
+    /// $query = New-RscMutationMisc -Operation RecoverOktaTenant
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	snapshotId = $someString
+    /// 	# OPTIONAL
+    /// 	userIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	groupIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	applicationIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	policyIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	dependentUserIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	dependentGroupIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	dependentApplicationIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	dependentPolicyIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	networkZoneIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	dependentNetworkZoneIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	authServerIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	identityProviderIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	dependentIdentityProviderIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	recoveryType = $someOktaRecoveryType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaRecoveryType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	multivaluedPropertiesBehavior = $someOktaMultivaluedPropertiesBehavior # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaMultivaluedPropertiesBehavior]) for enum values.
+    /// 	# OPTIONAL
+    /// 	passwordResetStrategy = $someOktaPasswordResetStrategy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaPasswordResetStrategy]) for enum values.
+    /// 	# OPTIONAL
+    /// 	userPasswordMappings = @(
+    /// 		@{
+    /// 			# OPTIONAL
+    /// 			userId = $someString
+    /// 			# OPTIONAL
+    /// 			password = $someString
+    /// 			# OPTIONAL
+    /// 			safePassword = $someString
+    /// 		}
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	resetAllAuthenticators = $someBoolean
+    /// 	# OPTIONAL
+    /// 	destinationOrgId = $someString
+    /// 	# OPTIONAL
+    /// 	stagedUserRecoveryStrategy = $someOktaStagedUserRecoveryStrategy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaStagedUserRecoveryStrategy]) for enum values.
+    /// 	# OPTIONAL
+    /// 	groupRuleIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	workflowIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	eventHookIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	inlineHookIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	dependentEventHookIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	dependentInlineHookIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	shouldKeepLiveAuthConfig = $someBoolean
+    /// 	# OPTIONAL
+    /// 	memberRestoreGroups = @(
+    /// 		@{
+    /// 			# OPTIONAL
+    /// 			groupId = $someString
+    /// 		}
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	authenticatorIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	dependentAuthenticatorIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	adminRoleIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	resourceSetIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	behaviorDetectionIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	dependentBehaviorDetectionIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	generalSecuritySettingIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	linkedObjectIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	generalSecuritySettingTypes = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	deviceAssurancePolicyIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	dependentDeviceAssurancePolicyIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	userTypeIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	groupSchemaIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	appSchemaIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	standardAdminRoleTypes = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: RecoverOktaTenantReply
     /// 
     /// 
     /// 
@@ -14086,6 +14392,43 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the UpdateOktaOrganisation operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: UpdateOktaOrganisation
+    /// 
+    /// $query = New-RscMutationMisc -Operation UpdateOktaOrganisation
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	oktaTenantId = $someString
+    /// 	# REQUIRED
+    /// 	domain = $someString
+    /// 	# REQUIRED
+    /// 	clientId = $someString
+    /// 	# REQUIRED
+    /// 	clientSecret = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: UpdateOktaOrganisationReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the UpdatePatConfigurations operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -15430,6 +15773,38 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the ValidateAndCreateOktaOrg operation
+    /// of the 'Miscellaneous' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Misc
+    /// # API Operation: ValidateAndCreateOktaOrg
+    /// 
+    /// $query = New-RscMutationMisc -Operation ValidateAndCreateOktaOrg
+    /// 
+    /// # REQUIRED
+    /// $query.Var.domain = $someString
+    /// # REQUIRED
+    /// $query.Var.clientId = $someString
+    /// # REQUIRED
+    /// $query.Var.clientSecret = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ValidateAndCreateOktaOrgResponse
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the ValidateAndSaveCustomerKmsInfo operation
     /// of the 'Miscellaneous' API domain.
     /// <code>
@@ -15736,14 +16111,17 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "EnableEmailDomainAllowlist",
                 "EnableSupportUserAccess",
                 "EnableTprOrg",
+                "EnterNodeMaintenanceMode",
                 "EscalateSupportCaseWithComment",
                 "ExcludeVmDisks",
                 "ExecuteTprRequests",
+                "ExitNodeMaintenanceMode",
                 "ExpireSnoozedDirectories",
                 "ExportPermissions",
                 "ExportPrincipalsSummary",
                 "GenerateCdmTotpSecret",
                 "GenerateConfigProtectionRestoreForm",
+                "GenerateEdgeRegistrationCodes",
                 "GeneratePresignedUrlForDownload",
                 "GeneratePresignedUrlForPartUpload",
                 "GenerateSupportBundle",
@@ -15775,6 +16153,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "RecoverCloudDirectNasShare",
                 "RecoverCloudDirectPath",
                 "RecoverDevOpsRepository",
+                "RecoverOktaTenant",
                 "RefreshDevOpsOrganizations",
                 "RefreshDomain",
                 "RefreshFusionComputeVrm",
@@ -15901,6 +16280,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "UpdateManagedIdentitiesAsync",
                 "UpdateManualKmsMapping",
                 "UpdateNetworkThrottle",
+                "UpdateOktaOrganisation",
                 "UpdatePatConfigurations",
                 "UpdatePredefinedDataType",
                 "UpdateProxmoxEnvironment",
@@ -15921,6 +16301,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "UpdateWhitelistedAnalyzers",
                 "UpgradeIoFilter",
                 "UpgradeToRsc",
+                "ValidateAndCreateOktaOrg",
                 "ValidateAndSaveCustomerKmsInfo",
                 "VmMakePrimary",
                 "WarmSearchCache",
@@ -16315,6 +16696,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "EnableTprOrg":
                         this.ProcessRecord_EnableTprOrg();
                         break;
+                    case "EnterNodeMaintenanceMode":
+                        this.ProcessRecord_EnterNodeMaintenanceMode();
+                        break;
                     case "EscalateSupportCaseWithComment":
                         this.ProcessRecord_EscalateSupportCaseWithComment();
                         break;
@@ -16323,6 +16707,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "ExecuteTprRequests":
                         this.ProcessRecord_ExecuteTprRequests();
+                        break;
+                    case "ExitNodeMaintenanceMode":
+                        this.ProcessRecord_ExitNodeMaintenanceMode();
                         break;
                     case "ExpireSnoozedDirectories":
                         this.ProcessRecord_ExpireSnoozedDirectories();
@@ -16338,6 +16725,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "GenerateConfigProtectionRestoreForm":
                         this.ProcessRecord_GenerateConfigProtectionRestoreForm();
+                        break;
+                    case "GenerateEdgeRegistrationCodes":
+                        this.ProcessRecord_GenerateEdgeRegistrationCodes();
                         break;
                     case "GeneratePresignedUrlForDownload":
                         this.ProcessRecord_GeneratePresignedUrlForDownload();
@@ -16431,6 +16821,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "RecoverDevOpsRepository":
                         this.ProcessRecord_RecoverDevOpsRepository();
+                        break;
+                    case "RecoverOktaTenant":
+                        this.ProcessRecord_RecoverOktaTenant();
                         break;
                     case "RefreshDevOpsOrganizations":
                         this.ProcessRecord_RefreshDevOpsOrganizations();
@@ -16810,6 +17203,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "UpdateNetworkThrottle":
                         this.ProcessRecord_UpdateNetworkThrottle();
                         break;
+                    case "UpdateOktaOrganisation":
+                        this.ProcessRecord_UpdateOktaOrganisation();
+                        break;
                     case "UpdatePatConfigurations":
                         this.ProcessRecord_UpdatePatConfigurations();
                         break;
@@ -16869,6 +17265,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "UpgradeToRsc":
                         this.ProcessRecord_UpgradeToRsc();
+                        break;
+                    case "ValidateAndCreateOktaOrg":
+                        this.ProcessRecord_ValidateAndCreateOktaOrg();
                         break;
                     case "ValidateAndSaveCustomerKmsInfo":
                         this.ProcessRecord_ValidateAndSaveCustomerKmsInfo();
@@ -18018,6 +18417,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // enterNodeMaintenanceMode.
+        internal void ProcessRecord_EnterNodeMaintenanceMode()
+        {
+            this._logger.name += " -EnterNodeMaintenanceMode";
+            // Create new graphql operation enterNodeMaintenanceMode
+            InitMutationEnterNodeMaintenanceMode();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // escalateSupportCaseWithComment.
         internal void ProcessRecord_EscalateSupportCaseWithComment()
         {
@@ -18042,6 +18450,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -ExecuteTprRequests";
             // Create new graphql operation executeTprRequests
             InitMutationExecuteTprRequests();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // exitNodeMaintenanceMode.
+        internal void ProcessRecord_ExitNodeMaintenanceMode()
+        {
+            this._logger.name += " -ExitNodeMaintenanceMode";
+            // Create new graphql operation exitNodeMaintenanceMode
+            InitMutationExitNodeMaintenanceMode();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -18087,6 +18504,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -GenerateConfigProtectionRestoreForm";
             // Create new graphql operation generateConfigProtectionRestoreForm
             InitMutationGenerateConfigProtectionRestoreForm();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // generateEdgeRegistrationCodes.
+        internal void ProcessRecord_GenerateEdgeRegistrationCodes()
+        {
+            this._logger.name += " -GenerateEdgeRegistrationCodes";
+            // Create new graphql operation generateEdgeRegistrationCodes
+            InitMutationGenerateEdgeRegistrationCodes();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -18366,6 +18792,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -RecoverDevOpsRepository";
             // Create new graphql operation recoverDevOpsRepository
             InitMutationRecoverDevOpsRepository();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // recoverOktaTenant.
+        internal void ProcessRecord_RecoverOktaTenant()
+        {
+            this._logger.name += " -RecoverOktaTenant";
+            // Create new graphql operation recoverOktaTenant
+            InitMutationRecoverOktaTenant();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -19503,6 +19938,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // updateOktaOrganisation.
+        internal void ProcessRecord_UpdateOktaOrganisation()
+        {
+            this._logger.name += " -UpdateOktaOrganisation";
+            // Create new graphql operation updateOktaOrganisation
+            InitMutationUpdateOktaOrganisation();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // updatePatConfigurations.
         internal void ProcessRecord_UpdatePatConfigurations()
         {
@@ -19680,6 +20124,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -UpgradeToRsc";
             // Create new graphql operation upgradeToRsc
             InitMutationUpgradeToRsc();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // validateAndCreateOktaOrg.
+        internal void ProcessRecord_ValidateAndCreateOktaOrg()
+        {
+            this._logger.name += " -ValidateAndCreateOktaOrg";
+            // Create new graphql operation validateAndCreateOktaOrg
+            InitMutationValidateAndCreateOktaOrg();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -25106,6 +25559,37 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // enterNodeMaintenanceMode(input: EnterNodeMaintenanceModeInput!): EnterNodeMaintenanceModeReply!
+        internal void InitMutationEnterNodeMaintenanceMode()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "EnterNodeMaintenanceModeInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationEnterNodeMaintenanceMode",
+                "($input: EnterNodeMaintenanceModeInput!)",
+                "EnterNodeMaintenanceModeReply",
+                Mutation.EnterNodeMaintenanceMode,
+                Mutation.EnterNodeMaintenanceModeFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	clusterUuid = $someString
+	# REQUIRED
+	nodeId = $someString
+	# OPTIONAL
+	isDryRun = $someBoolean
+	# OPTIONAL
+	shouldSkipQuiesce = $someBoolean
+	# OPTIONAL
+	shouldSkipPrechecks = $someBoolean
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // escalateSupportCaseWithComment(input: EscalateSupportCaseWithCommentInput!): EscalateSupportCaseWithCommentReply!
         internal void InitMutationEscalateSupportCaseWithComment()
         {
@@ -25178,6 +25662,31 @@ $query.Var.input = @{
 	requestIds = @(
 		$someString
 	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // exitNodeMaintenanceMode(input: ExitNodeMaintenanceModeInput!): ExitNodeMaintenanceModeReply!
+        internal void InitMutationExitNodeMaintenanceMode()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "ExitNodeMaintenanceModeInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationExitNodeMaintenanceMode",
+                "($input: ExitNodeMaintenanceModeInput!)",
+                "ExitNodeMaintenanceModeReply",
+                Mutation.ExitNodeMaintenanceMode,
+                Mutation.ExitNodeMaintenanceModeFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	clusterUuid = $someString
+	# REQUIRED
+	nodeId = $someString
 }"
             );
         }
@@ -25333,6 +25842,31 @@ $query.Var.input = @{
 	}
 	# REQUIRED
 	clusterUuid = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // generateEdgeRegistrationCodes(input: GenerateEdgeRegistrationCodesInput!): GenerateEdgeRegistrationCodesReply!
+        internal void InitMutationGenerateEdgeRegistrationCodes()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "GenerateEdgeRegistrationCodesInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationGenerateEdgeRegistrationCodes",
+                "($input: GenerateEdgeRegistrationCodesInput!)",
+                "GenerateEdgeRegistrationCodesReply",
+                Mutation.GenerateEdgeRegistrationCodes,
+                Mutation.GenerateEdgeRegistrationCodesFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	numberOfEdges = $someInt
+	# REQUIRED
+	cdmOvaLink = $someString
 }"
             );
         }
@@ -26369,6 +26903,8 @@ $query.Var.input = @{
 	cloudRegion = $someString
 	# OPTIONAL
 	listRegions = $someBoolean
+	# OPTIONAL
+	architecture = $someCloudDirectVmArchitecture # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudDirectVmArchitecture]) for enum values.
 }"
             );
         }
@@ -26548,6 +27084,197 @@ $query.Var.input = @{
 	includePipelines = $someBoolean
 	# OPTIONAL
 	developerCollaborationSnapshotId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // recoverOktaTenant(input: RecoverOktaTenantInput!): RecoverOktaTenantReply!
+        internal void InitMutationRecoverOktaTenant()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "RecoverOktaTenantInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationRecoverOktaTenant",
+                "($input: RecoverOktaTenantInput!)",
+                "RecoverOktaTenantReply",
+                Mutation.RecoverOktaTenant,
+                Mutation.RecoverOktaTenantFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	snapshotId = $someString
+	# OPTIONAL
+	userIds = @(
+		$someString
+	)
+	# OPTIONAL
+	groupIds = @(
+		$someString
+	)
+	# OPTIONAL
+	applicationIds = @(
+		$someString
+	)
+	# OPTIONAL
+	policyIds = @(
+		$someString
+	)
+	# OPTIONAL
+	dependentUserIds = @(
+		$someString
+	)
+	# OPTIONAL
+	dependentGroupIds = @(
+		$someString
+	)
+	# OPTIONAL
+	dependentApplicationIds = @(
+		$someString
+	)
+	# OPTIONAL
+	dependentPolicyIds = @(
+		$someString
+	)
+	# OPTIONAL
+	networkZoneIds = @(
+		$someString
+	)
+	# OPTIONAL
+	dependentNetworkZoneIds = @(
+		$someString
+	)
+	# OPTIONAL
+	authServerIds = @(
+		$someString
+	)
+	# OPTIONAL
+	identityProviderIds = @(
+		$someString
+	)
+	# OPTIONAL
+	dependentIdentityProviderIds = @(
+		$someString
+	)
+	# OPTIONAL
+	recoveryType = $someOktaRecoveryType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaRecoveryType]) for enum values.
+	# OPTIONAL
+	multivaluedPropertiesBehavior = $someOktaMultivaluedPropertiesBehavior # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaMultivaluedPropertiesBehavior]) for enum values.
+	# OPTIONAL
+	passwordResetStrategy = $someOktaPasswordResetStrategy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaPasswordResetStrategy]) for enum values.
+	# OPTIONAL
+	userPasswordMappings = @(
+		@{
+			# OPTIONAL
+			userId = $someString
+			# OPTIONAL
+			password = $someString
+			# OPTIONAL
+			safePassword = $someString
+		}
+	)
+	# OPTIONAL
+	resetAllAuthenticators = $someBoolean
+	# OPTIONAL
+	destinationOrgId = $someString
+	# OPTIONAL
+	stagedUserRecoveryStrategy = $someOktaStagedUserRecoveryStrategy # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaStagedUserRecoveryStrategy]) for enum values.
+	# OPTIONAL
+	groupRuleIds = @(
+		$someString
+	)
+	# OPTIONAL
+	workflowIds = @(
+		$someString
+	)
+	# OPTIONAL
+	eventHookIds = @(
+		$someString
+	)
+	# OPTIONAL
+	inlineHookIds = @(
+		$someString
+	)
+	# OPTIONAL
+	dependentEventHookIds = @(
+		$someString
+	)
+	# OPTIONAL
+	dependentInlineHookIds = @(
+		$someString
+	)
+	# OPTIONAL
+	shouldKeepLiveAuthConfig = $someBoolean
+	# OPTIONAL
+	memberRestoreGroups = @(
+		@{
+			# OPTIONAL
+			groupId = $someString
+		}
+	)
+	# OPTIONAL
+	authenticatorIds = @(
+		$someString
+	)
+	# OPTIONAL
+	dependentAuthenticatorIds = @(
+		$someString
+	)
+	# OPTIONAL
+	adminRoleIds = @(
+		$someString
+	)
+	# OPTIONAL
+	resourceSetIds = @(
+		$someString
+	)
+	# OPTIONAL
+	behaviorDetectionIds = @(
+		$someString
+	)
+	# OPTIONAL
+	dependentBehaviorDetectionIds = @(
+		$someString
+	)
+	# OPTIONAL
+	generalSecuritySettingIds = @(
+		$someString
+	)
+	# OPTIONAL
+	linkedObjectIds = @(
+		$someString
+	)
+	# OPTIONAL
+	generalSecuritySettingTypes = @(
+		$someString
+	)
+	# OPTIONAL
+	deviceAssurancePolicyIds = @(
+		$someString
+	)
+	# OPTIONAL
+	dependentDeviceAssurancePolicyIds = @(
+		$someString
+	)
+	# OPTIONAL
+	userTypeIds = @(
+		$someString
+	)
+	# OPTIONAL
+	groupSchemaIds = @(
+		$someString
+	)
+	# OPTIONAL
+	appSchemaIds = @(
+		$someString
+	)
+	# OPTIONAL
+	standardAdminRoleTypes = @(
+		$someString
+	)
 }"
             );
         }
@@ -31456,6 +32183,35 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // updateOktaOrganisation(input: UpdateOktaOrganisationInput!): UpdateOktaOrganisationReply!
+        internal void InitMutationUpdateOktaOrganisation()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "UpdateOktaOrganisationInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationUpdateOktaOrganisation",
+                "($input: UpdateOktaOrganisationInput!)",
+                "UpdateOktaOrganisationReply",
+                Mutation.UpdateOktaOrganisation,
+                Mutation.UpdateOktaOrganisationFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	oktaTenantId = $someString
+	# REQUIRED
+	domain = $someString
+	# REQUIRED
+	clientId = $someString
+	# REQUIRED
+	clientSecret = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // updatePatConfigurations(input: UpdatePatConfigurationsInput!): Void
         internal void InitMutationUpdatePatConfigurations()
         {
@@ -32647,6 +33403,32 @@ $query.Var.input = @{
                 Mutation.UpgradeToRsc,
                 Mutation.UpgradeToRscFieldSpec,
                 @""
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // validateAndCreateOktaOrg(domain: String!, clientId: String!, clientSecret: String!): ValidateAndCreateOktaOrgResponse!
+        internal void InitMutationValidateAndCreateOktaOrg()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("domain", "String!"),
+                Tuple.Create("clientId", "String!"),
+                Tuple.Create("clientSecret", "String!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationValidateAndCreateOktaOrg",
+                "($domain: String!,$clientId: String!,$clientSecret: String!)",
+                "ValidateAndCreateOktaOrgResponse",
+                Mutation.ValidateAndCreateOktaOrg,
+                Mutation.ValidateAndCreateOktaOrgFieldSpec,
+                @"# REQUIRED
+$query.Var.domain = $someString
+# REQUIRED
+$query.Var.clientId = $someString
+# REQUIRED
+$query.Var.clientSecret = $someString"
             );
         }
 

@@ -53,3 +53,5 @@ Input to initiate an export job for an AWS native EC2 instance.
   - Rubrik UUID of the AWS account that amiId is reached through. Must be the AWS account the snapshot was taken in or destinationAwsAccountRubrikId. Requires amiId and amiRegionId.
 - amiRegionId: AwsNativeRegion
   - Region of amiId. Must be the region the snapshot was taken in or destinationRegionId. Requires amiId and amiAccountId.
+- instanceProperties: AwsNativeEc2InstancePropertiesInput
+  - EC2 instance properties to apply to the exported instance. Each unset field keeps the value captured with the snapshot, or the AWS default when the snapshot predates property capture. Termination protection cannot be enabled together with shouldResurrectSnapshot.

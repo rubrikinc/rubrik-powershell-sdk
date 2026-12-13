@@ -105,6 +105,18 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 	exocomputeRegion = $someString
     /// 	# OPTIONAL
     /// 	organizationUrl = $someString
+    /// 	# OPTIONAL
+    /// 	encryptionKey = @{
+    /// 		# OPTIONAL
+    /// 		azureKeyVaultKey = @{
+    /// 			# REQUIRED
+    /// 			kmsKeyVaultId = $someString
+    /// 			# REQUIRED
+    /// 			keyName = $someString
+    /// 			# REQUIRED
+    /// 			keyVersion = $someString
+    /// 		}
+    /// 	}
     /// }
     /// 
     /// # Execute the query
@@ -568,6 +580,18 @@ $query.Var.input = @{
 	exocomputeRegion = $someString
 	# OPTIONAL
 	organizationUrl = $someString
+	# OPTIONAL
+	encryptionKey = @{
+		# OPTIONAL
+		azureKeyVaultKey = @{
+			# REQUIRED
+			kmsKeyVaultId = $someString
+			# REQUIRED
+			keyName = $someString
+			# REQUIRED
+			keyVersion = $someString
+		}
+	}
 }"
             );
         }

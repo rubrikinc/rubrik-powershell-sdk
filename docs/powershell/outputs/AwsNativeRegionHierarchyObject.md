@@ -45,6 +45,8 @@ AWS native region.
   - Number of S3 Tables Iceberg tables in this region.
 - common: AwsNativeHierarchyObjectCommon
   - Common hierarchy object fields including ID, name, and metadata.
+- rscNativeObjectPendingSla: CompactSlaDomain
+  - SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
 - slaPauseStatus: System.Boolean
   - Pause status of the effective SLA Domain of the hierarchy object.
 - effectiveSlaDomain: SlaDomain
@@ -53,8 +55,6 @@ AWS native region.
   - Effective retention of the SLA Domain of the hierarchy object.
 - configuredSlaDomain: SlaDomain
   - SLA Domain configured for the hierarchy object.
-- rscNativeObjectPendingSla: CompactSlaDomain
-  - SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
 - rscPendingObjectPauseAssignment: PendingObjectPauseAssignmentStatus
   - Pending pause or unpause assignment for RSC-native objects.
 - snapshotDistribution: SnapshotDistribution

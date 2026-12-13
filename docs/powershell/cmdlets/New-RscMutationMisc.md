@@ -706,6 +706,11 @@ Turns on quorum authorization (two-person rule) for an organization.
 
 - There is a single argument of type EnableTprOrgInput.
 - Returns System.String.
+### enternodemaintenancemode
+Places a single node of a Rubrik cluster into maintenance mode.
+
+- There is a single argument of type EnterNodeMaintenanceModeInput.
+- Returns EnterNodeMaintenanceModeReply.
 ### escalatesupportcasewithcomment
 EscalateSupportCaseWithComment escalates a support case and posts a required comment.
 
@@ -721,6 +726,12 @@ Execute two-person rule (TPR) requests.
 
 - There is a single argument of type ExecuteTprRequestsInput.
 - Returns System.String.
+### exitnodemaintenancemode
+Returns a single node of a Rubrik cluster to service after verifying the
+node is healthy.
+
+- There is a single argument of type ExitNodeMaintenanceModeInput.
+- Returns ExitNodeMaintenanceModeReply.
 ### expiresnoozeddirectories
 Expire snoozed directories.
 
@@ -753,6 +764,14 @@ Generate restore form for the configuration backup file.
 
 - There is a single argument of type GenerateConfigProtectionRestoreFormInput.
 - Returns GenerateConfigProtectionRestoreFormReply.
+### generateedgeregistrationcodes
+Generates OAuth registration codes for registering the given number of Rubrik Edge
+instances with Rubrik Security Cloud, along with the OVA and Windows tool download links.
+Each call creates and stores a new single-use registration code for every requested
+Rubrik Edge, so the call is not idempotent and retrying it issues additional codes.
+
+- There is a single argument of type GenerateEdgeRegistrationCodesInput.
+- Returns GenerateEdgeRegistrationCodesReply.
 ### generatepresignedurlfordownload
 Generate a presigned URL for downloading a specific package in CDM.
 
@@ -937,6 +956,11 @@ Recover DevOps repository.
 
 - There is a single argument of type RecoverDevOpsRepositoryInput.
 - Returns RecoverDevOpsRepositoryReply.
+### recoveroktatenant
+RecoverOktaTenant initiates recovery of an Okta tenant from a snapshot.
+
+- There is a single argument of type RecoverOktaTenantInput.
+- Returns RecoverOktaTenantReply.
 ### refreshdevopsorganizations
 RefreshDevOpsOrganizations triggers a refresh of the specified
 DevOps organizations to sync their data with the RSC.
@@ -1715,6 +1739,11 @@ Updates a network throttle on a Rubrik cluster. Values not given are left unchan
 
 - There is a single argument of type UpdateNetworkThrottleInput.
 - Returns UpdateNetworkThrottleReply.
+### updateoktaorganisation
+Update Okta organization details and OAuth app credentials.
+
+- There is a single argument of type UpdateOktaOrganisationInput.
+- Returns UpdateOktaOrganisationReply.
 ### updatepatconfigurations
 Replaces the personal access token settings for the caller's organization. Pass 0 for a value to reset it to its
 default.
@@ -1847,6 +1876,14 @@ Converts a legacy account to a Rubrik Security Cloud (RSC) account.
 
 - The upgradetorsc subcommand takes no arguments.
 - Returns System.String.
+### validateandcreateoktaorg
+Validates Okta credentials and creates organization setup session.
+
+- There are 3 arguments.
+    - domain - System.String: Okta domain (e.g., company.okta.com).
+    - clientId - System.String: Okta client ID for API access.
+    - clientSecret - System.String: Okta client secret for API access.
+- Returns ValidateAndCreateOktaOrgResponse.
 ### validateandsavecustomerkmsinfo
 Validates and saves the customer's KMS (Key Management Service) information.
 

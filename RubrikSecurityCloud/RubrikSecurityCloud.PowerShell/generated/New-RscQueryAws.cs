@@ -1188,6 +1188,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 	}
     /// 	# OPTIONAL
     /// 	subnetId = $someString
+    /// 	# OPTIONAL
+    /// 	clusterUuid = $someString
     /// }
     /// 
     /// # Execute the query
@@ -3723,6 +3725,8 @@ $query.Var.input = @{
 	}
 	# OPTIONAL
 	subnetId = $someString
+	# OPTIONAL
+	clusterUuid = $someString
 }"
             );
         }

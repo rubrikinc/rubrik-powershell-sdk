@@ -63,6 +63,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "REMEDIATION_TYPE_IDP_EVENT_REVERT")]
         REMEDIATION_TYPE_IDP_EVENT_REVERT,
 
+        [EnumMember(Value = "REMEDIATION_TYPE_M365_CONFIG_REVERT")]
+        REMEDIATION_TYPE_M365_CONFIG_REVERT,
+
         [EnumMember(Value = "REMEDIATION_TYPE_REMEDIATE_AD_RISK")]
         REMEDIATION_TYPE_REMEDIATE_AD_RISK,
 

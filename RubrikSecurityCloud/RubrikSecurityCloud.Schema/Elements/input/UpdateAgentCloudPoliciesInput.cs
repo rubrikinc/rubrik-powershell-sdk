@@ -26,6 +26,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("policies")]
         public List<AgentCloudPolicyUpdateInput>? Policies { get; set; }
 
+        //      C# -> System.Boolean? ShouldDismissMatchingAlerts
+        // GraphQL -> shouldDismissMatchingAlerts: Boolean (scalar)
+        [JsonProperty("shouldDismissMatchingAlerts")]
+        public System.Boolean? ShouldDismissMatchingAlerts { get; set; }
+
 
         #endregion
 

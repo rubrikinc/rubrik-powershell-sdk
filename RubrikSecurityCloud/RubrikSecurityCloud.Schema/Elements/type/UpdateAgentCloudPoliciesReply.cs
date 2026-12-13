@@ -20,6 +20,21 @@ namespace RubrikSecurityCloud.Types
     {
         #region members
 
+        //      C# -> System.Int32? DismissedAlertCount
+        // GraphQL -> dismissedAlertCount: Int! (scalar)
+        [JsonProperty("dismissedAlertCount")]
+        public System.Int32? DismissedAlertCount { get; set; }
+
+        //      C# -> System.Int32? DismissedViolationCount
+        // GraphQL -> dismissedViolationCount: Int! (scalar)
+        [JsonProperty("dismissedViolationCount")]
+        public System.Int32? DismissedViolationCount { get; set; }
+
+        //      C# -> System.Boolean? IsEnforcementPending
+        // GraphQL -> isEnforcementPending: Boolean! (scalar)
+        [JsonProperty("isEnforcementPending")]
+        public System.Boolean? IsEnforcementPending { get; set; }
+
         //      C# -> List<AgentCloudPolicyResult>? Results
         // GraphQL -> results: [AgentCloudPolicyResult!]! (type)
         [JsonProperty("results")]
@@ -35,9 +50,21 @@ namespace RubrikSecurityCloud.Types
     }
 
     public UpdateAgentCloudPoliciesReply Set(
+        System.Int32? DismissedAlertCount = null,
+        System.Int32? DismissedViolationCount = null,
+        System.Boolean? IsEnforcementPending = null,
         List<AgentCloudPolicyResult>? Results = null
     ) 
     {
+        if ( DismissedAlertCount != null ) {
+            this.DismissedAlertCount = DismissedAlertCount;
+        }
+        if ( DismissedViolationCount != null ) {
+            this.DismissedViolationCount = DismissedViolationCount;
+        }
+        if ( IsEnforcementPending != null ) {
+            this.IsEnforcementPending = IsEnforcementPending;
+        }
         if ( Results != null ) {
             this.Results = Results;
         }
@@ -55,6 +82,33 @@ namespace RubrikSecurityCloud.Types
         }
         string ind = conf.IndentStr();
         string s = "";
+        //      C# -> System.Int32? DismissedAlertCount
+        // GraphQL -> dismissedAlertCount: Int! (scalar)
+        if (this.DismissedAlertCount != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "dismissedAlertCount\n" ;
+            } else {
+                s += ind + "dismissedAlertCount\n" ;
+            }
+        }
+        //      C# -> System.Int32? DismissedViolationCount
+        // GraphQL -> dismissedViolationCount: Int! (scalar)
+        if (this.DismissedViolationCount != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "dismissedViolationCount\n" ;
+            } else {
+                s += ind + "dismissedViolationCount\n" ;
+            }
+        }
+        //      C# -> System.Boolean? IsEnforcementPending
+        // GraphQL -> isEnforcementPending: Boolean! (scalar)
+        if (this.IsEnforcementPending != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "isEnforcementPending\n" ;
+            } else {
+                s += ind + "isEnforcementPending\n" ;
+            }
+        }
         //      C# -> List<AgentCloudPolicyResult>? Results
         // GraphQL -> results: [AgentCloudPolicyResult!]! (type)
         if (this.Results != null) {
@@ -74,6 +128,57 @@ namespace RubrikSecurityCloud.Types
     
     public override void ApplyExploratoryFieldSpec(AutofieldContext ec)
     {
+        //      C# -> System.Int32? DismissedAlertCount
+        // GraphQL -> dismissedAlertCount: Int! (scalar)
+        if (ec.Includes("dismissedAlertCount",true))
+        {
+            if(this.DismissedAlertCount == null) {
+
+                this.DismissedAlertCount = Int32.MinValue;
+
+            } else {
+
+
+            }
+        }
+        else if (this.DismissedAlertCount != null && ec.Excludes("dismissedAlertCount",true))
+        {
+            this.DismissedAlertCount = null;
+        }
+        //      C# -> System.Int32? DismissedViolationCount
+        // GraphQL -> dismissedViolationCount: Int! (scalar)
+        if (ec.Includes("dismissedViolationCount",true))
+        {
+            if(this.DismissedViolationCount == null) {
+
+                this.DismissedViolationCount = Int32.MinValue;
+
+            } else {
+
+
+            }
+        }
+        else if (this.DismissedViolationCount != null && ec.Excludes("dismissedViolationCount",true))
+        {
+            this.DismissedViolationCount = null;
+        }
+        //      C# -> System.Boolean? IsEnforcementPending
+        // GraphQL -> isEnforcementPending: Boolean! (scalar)
+        if (ec.Includes("isEnforcementPending",true))
+        {
+            if(this.IsEnforcementPending == null) {
+
+                this.IsEnforcementPending = true;
+
+            } else {
+
+
+            }
+        }
+        else if (this.IsEnforcementPending != null && ec.Excludes("isEnforcementPending",true))
+        {
+            this.IsEnforcementPending = null;
+        }
         //      C# -> List<AgentCloudPolicyResult>? Results
         // GraphQL -> results: [AgentCloudPolicyResult!]! (type)
         if (ec.Includes("results",false))

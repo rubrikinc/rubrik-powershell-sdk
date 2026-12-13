@@ -35,6 +35,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("ipAddresses")]
         public List<System.String>? IpAddresses { get; set; }
 
+        //      C# -> System.String? MacAddress
+        // GraphQL -> macAddress: String (scalar)
+        [JsonProperty("macAddress")]
+        public System.String? MacAddress { get; set; }
+
         //      C# -> System.String? Netmask
         // GraphQL -> netmask: String! (scalar)
         [JsonProperty("netmask")]
@@ -68,6 +73,7 @@ namespace RubrikSecurityCloud.Types
         NetworkInterfaceType? InterfaceType = null,
         System.String? InterfaceName = null,
         List<System.String>? IpAddresses = null,
+        System.String? MacAddress = null,
         System.String? Netmask = null,
         System.String? Node = null,
         System.String? NodeId = null,
@@ -82,6 +88,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( IpAddresses != null ) {
             this.IpAddresses = IpAddresses;
+        }
+        if ( MacAddress != null ) {
+            this.MacAddress = MacAddress;
         }
         if ( Netmask != null ) {
             this.Netmask = Netmask;
@@ -134,6 +143,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "ipAddresses\n" ;
             } else {
                 s += ind + "ipAddresses\n" ;
+            }
+        }
+        //      C# -> System.String? MacAddress
+        // GraphQL -> macAddress: String (scalar)
+        if (this.MacAddress != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "macAddress\n" ;
+            } else {
+                s += ind + "macAddress\n" ;
             }
         }
         //      C# -> System.String? Netmask
@@ -229,6 +247,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.IpAddresses != null && ec.Excludes("ipAddresses",true))
         {
             this.IpAddresses = null;
+        }
+        //      C# -> System.String? MacAddress
+        // GraphQL -> macAddress: String (scalar)
+        if (ec.Includes("macAddress",true))
+        {
+            if(this.MacAddress == null) {
+
+                this.MacAddress = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.MacAddress != null && ec.Excludes("macAddress",true))
+        {
+            this.MacAddress = null;
         }
         //      C# -> System.String? Netmask
         // GraphQL -> netmask: String! (scalar)

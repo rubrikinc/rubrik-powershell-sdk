@@ -81,6 +81,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("targetDatabaseVersion")]
         public System.String? TargetDatabaseVersion { get; set; }
 
+        //      C# -> GcpRecoveryEncryptionKeyConfig? EncryptionKey
+        // GraphQL -> encryptionKey: GcpRecoveryEncryptionKeyConfig (input)
+        [JsonProperty("encryptionKey")]
+        public GcpRecoveryEncryptionKeyConfig? EncryptionKey { get; set; }
+
 
         #endregion
 

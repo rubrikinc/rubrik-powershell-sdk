@@ -16,7 +16,8 @@ using RubrikSecurityCloud;
 namespace RubrikSecurityCloud.Types
 {
     #region OktaApplicationSchema
-    public class OktaApplicationSchema: BaseType
+ 
+    public class OktaApplicationSchema: BaseType, OktaUnifiedObjectUnion
     {
         #region members
 

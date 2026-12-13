@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 27
+    /// Create a new RscQuery object for any of the 31
     /// operations in the 'Policy' API domain:
-    /// AgentCloudPolicies, AgentCloudPolicy, AgentCloudPolicyCategories, AgentCloudPolicyDrafts, AgentCloudPolicyPacks, CustomTprPolicies, HaPolicies, HarmfulLifecyclePolicies, IsValidTprPolicyName, OktaDeviceAssurancePolicies, OktaDeviceAssurancePolicyConditions, OrgSecurityPolicy, PasswordComplexityPolicy, Policies, Policy, PolicyCategories, PolicyFilterTypes, PolicyFilterValues, PolicyFrameworks, PolicyObjectUsages, PolicyRiskSummaries, PolicyViolationTicketNumbers, SecurityPolicies, SecurityPolicy, SidsPolicyHitsSummary, TopRiskPolicySummaries, or TprPolicyDetail.
+    /// AgentCloudPolicies, AgentCloudPolicy, AgentCloudPolicyCategories, AgentCloudPolicyDrafts, AgentCloudPolicyPacks, CustomTprPolicies, HaPolicies, HarmfulLifecyclePolicies, IsValidTprPolicyName, OktaAuthServerPolicies, OktaAuthServerPolicyRules, OktaDeviceAssurancePolicies, OktaDeviceAssurancePolicyConditions, OktaPolicies, OktaPolicyRules, OrgSecurityPolicy, PasswordComplexityPolicy, Policies, Policy, PolicyCategories, PolicyFilterTypes, PolicyFilterValues, PolicyFrameworks, PolicyObjectUsages, PolicyRiskSummaries, PolicyViolationTicketNumbers, SecurityPolicies, SecurityPolicy, SidsPolicyHitsSummary, TopRiskPolicySummaries, or TprPolicyDetail.
     /// </summary>
     /// <description>
     /// New-RscQueryPolicy creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 27 operations
+    /// There are 31 operations
     /// in the 'Policy' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AgentCloudPolicies, AgentCloudPolicy, AgentCloudPolicyCategories, AgentCloudPolicyDrafts, AgentCloudPolicyPacks, CustomTprPolicies, HaPolicies, HarmfulLifecyclePolicies, IsValidTprPolicyName, OktaDeviceAssurancePolicies, OktaDeviceAssurancePolicyConditions, OrgSecurityPolicy, PasswordComplexityPolicy, Policies, Policy, PolicyCategories, PolicyFilterTypes, PolicyFilterValues, PolicyFrameworks, PolicyObjectUsages, PolicyRiskSummaries, PolicyViolationTicketNumbers, SecurityPolicies, SecurityPolicy, SidsPolicyHitsSummary, TopRiskPolicySummaries, or TprPolicyDetail.
+    /// one of: AgentCloudPolicies, AgentCloudPolicy, AgentCloudPolicyCategories, AgentCloudPolicyDrafts, AgentCloudPolicyPacks, CustomTprPolicies, HaPolicies, HarmfulLifecyclePolicies, IsValidTprPolicyName, OktaAuthServerPolicies, OktaAuthServerPolicyRules, OktaDeviceAssurancePolicies, OktaDeviceAssurancePolicyConditions, OktaPolicies, OktaPolicyRules, OrgSecurityPolicy, PasswordComplexityPolicy, Policies, Policy, PolicyCategories, PolicyFilterTypes, PolicyFilterValues, PolicyFrameworks, PolicyObjectUsages, PolicyRiskSummaries, PolicyViolationTicketNumbers, SecurityPolicies, SecurityPolicy, SidsPolicyHitsSummary, TopRiskPolicySummaries, or TprPolicyDetail.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -172,6 +172,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 
     /// # REQUIRED
     /// $query.Var.id = $someString
+    /// # OPTIONAL
+    /// $query.Var.shouldIncludeArchived = $someBoolean
     /// 
     /// # Execute the query
     /// 
@@ -484,6 +486,126 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the OktaAuthServerPolicies operation
+    /// of the 'Policy' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Policy
+    /// # API Operation: OktaAuthServerPolicies
+    /// 
+    /// $query = New-RscQueryPolicy -Operation OktaAuthServerPolicies
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # OPTIONAL
+    /// $query.Var.filters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		filterType = @{
+    /// 			# OPTIONAL
+    /// 			authServerIdFilter = @{
+    /// 				# REQUIRED
+    /// 				values = @(
+    /// 					$someString
+    /// 				)
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			searchFilter = @{
+    /// 				# REQUIRED
+    /// 				value = $someString
+    /// 			}
+    /// 		}
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someOktaAuthServerPolicySortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaAuthServerPolicySortByField]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaAuthServerPolicyConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OktaAuthServerPolicyRules operation
+    /// of the 'Policy' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Policy
+    /// # API Operation: OktaAuthServerPolicyRules
+    /// 
+    /// $query = New-RscQueryPolicy -Operation OktaAuthServerPolicyRules
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # OPTIONAL
+    /// $query.Var.filters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		filterType = @{
+    /// 			# OPTIONAL
+    /// 			accessPolicyIdFilter = @{
+    /// 				# REQUIRED
+    /// 				values = @(
+    /// 					$someString
+    /// 				)
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			searchFilter = @{
+    /// 				# REQUIRED
+    /// 				value = $someString
+    /// 			}
+    /// 		}
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someOktaAuthServerPolicyRuleSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaAuthServerPolicyRuleSortByField]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaAuthServerPolicyRuleConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the OktaDeviceAssurancePolicies operation
     /// of the 'Policy' API domain.
     /// <code>
@@ -580,6 +702,124 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: OktaDeviceAssurancePolicyConditionConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OktaPolicies operation
+    /// of the 'Policy' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Policy
+    /// # API Operation: OktaPolicies
+    /// 
+    /// $query = New-RscQueryPolicy -Operation OktaPolicies
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # OPTIONAL
+    /// $query.Var.filters = @(
+    /// 	@{
+    /// 		# REQUIRED
+    /// 		filterType = @{
+    /// 			# OPTIONAL
+    /// 			idFilter = @{
+    /// 				# REQUIRED
+    /// 				type = $someOktaPolicyIdFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaPolicyIdFilterType]) for enum values.
+    /// 				# REQUIRED
+    /// 				values = @(
+    /// 					$someString
+    /// 				)
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			searchFilter = @{
+    /// 				# REQUIRED
+    /// 				value = $someString
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			typeFilter = @{
+    /// 				# OPTIONAL
+    /// 				values = @(
+    /// 					$someOktaPolicyType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaPolicyType]) for enum values.
+    /// 				)
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			statusFilter = @{
+    /// 				# REQUIRED
+    /// 				values = @(
+    /// 					$someOktaPolicyStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaPolicyStatus]) for enum values.
+    /// 				)
+    /// 			}
+    /// 		}
+    /// }
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someOktaPolicySortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaPolicySortByField]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaPolicyConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the OktaPolicyRules operation
+    /// of the 'Policy' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Policy
+    /// # API Operation: OktaPolicyRules
+    /// 
+    /// $query = New-RscQueryPolicy -Operation OktaPolicyRules
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # REQUIRED
+    /// $query.Var.policyId = $someString
+    /// # OPTIONAL
+    /// $query.Var.sortBy = $someOktaPolicyRuleSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaPolicyRuleSortByField]) for enum values.
+    /// # OPTIONAL
+    /// $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: OktaPolicyRuleConnection
     /// 
     /// 
     /// 
@@ -1343,8 +1583,12 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "HaPolicies",
                 "HarmfulLifecyclePolicies",
                 "IsValidTprPolicyName",
+                "OktaAuthServerPolicies",
+                "OktaAuthServerPolicyRules",
                 "OktaDeviceAssurancePolicies",
                 "OktaDeviceAssurancePolicyConditions",
+                "OktaPolicies",
+                "OktaPolicyRules",
                 "OrgSecurityPolicy",
                 "PasswordComplexityPolicy",
                 "Policies",
@@ -1403,11 +1647,23 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "IsValidTprPolicyName":
                         this.ProcessRecord_IsValidTprPolicyName();
                         break;
+                    case "OktaAuthServerPolicies":
+                        this.ProcessRecord_OktaAuthServerPolicies();
+                        break;
+                    case "OktaAuthServerPolicyRules":
+                        this.ProcessRecord_OktaAuthServerPolicyRules();
+                        break;
                     case "OktaDeviceAssurancePolicies":
                         this.ProcessRecord_OktaDeviceAssurancePolicies();
                         break;
                     case "OktaDeviceAssurancePolicyConditions":
                         this.ProcessRecord_OktaDeviceAssurancePolicyConditions();
+                        break;
+                    case "OktaPolicies":
+                        this.ProcessRecord_OktaPolicies();
+                        break;
+                    case "OktaPolicyRules":
+                        this.ProcessRecord_OktaPolicyRules();
                         break;
                     case "OrgSecurityPolicy":
                         this.ProcessRecord_OrgSecurityPolicy();
@@ -1549,6 +1805,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // oktaAuthServerPolicies.
+        internal void ProcessRecord_OktaAuthServerPolicies()
+        {
+            this._logger.name += " -OktaAuthServerPolicies";
+            // Create new graphql operation oktaAuthServerPolicies
+            InitQueryOktaAuthServerPolicies();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // oktaAuthServerPolicyRules.
+        internal void ProcessRecord_OktaAuthServerPolicyRules()
+        {
+            this._logger.name += " -OktaAuthServerPolicyRules";
+            // Create new graphql operation oktaAuthServerPolicyRules
+            InitQueryOktaAuthServerPolicyRules();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // oktaDeviceAssurancePolicies.
         internal void ProcessRecord_OktaDeviceAssurancePolicies()
         {
@@ -1564,6 +1838,24 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -OktaDeviceAssurancePolicyConditions";
             // Create new graphql operation oktaDeviceAssurancePolicyConditions
             InitQueryOktaDeviceAssurancePolicyConditions();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // oktaPolicies.
+        internal void ProcessRecord_OktaPolicies()
+        {
+            this._logger.name += " -OktaPolicies";
+            // Create new graphql operation oktaPolicies
+            InitQueryOktaPolicies();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // oktaPolicyRules.
+        internal void ProcessRecord_OktaPolicyRules()
+        {
+            this._logger.name += " -OktaPolicyRules";
+            // Create new graphql operation oktaPolicyRules
+            InitQueryOktaPolicyRules();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1797,22 +2089,25 @@ $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCl
         }
 
         // Create new GraphQL Query:
-        // agentCloudPolicy(id: UUID!): AgentCloudPolicy
+        // agentCloudPolicy(id: UUID!, shouldIncludeArchived: Boolean): AgentCloudPolicy
         internal void InitQueryAgentCloudPolicy()
         {
             Tuple<string, string>[] argDefs = {
                 Tuple.Create("id", "UUID!"),
+                Tuple.Create("shouldIncludeArchived", "Boolean"),
             };
             Initialize(
                 argDefs,
                 "query",
                 "QueryAgentCloudPolicy",
-                "($id: UUID!)",
+                "($id: UUID!,$shouldIncludeArchived: Boolean)",
                 "AgentCloudPolicy",
                 Query.AgentCloudPolicy,
                 Query.AgentCloudPolicyFieldSpec,
                 @"# REQUIRED
-$query.Var.id = $someString"
+$query.Var.id = $someString
+# OPTIONAL
+$query.Var.shouldIncludeArchived = $someBoolean"
             );
         }
 
@@ -2102,6 +2397,142 @@ $query.Var.tprPolicyName = $someString"
         }
 
         // Create new GraphQL Query:
+        // oktaAuthServerPolicies(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     snapshotId: UUID!
+        //     filters: [OktaAuthServerPolicyFilter!]
+        //     sortBy: OktaAuthServerPolicySortByField
+        //     sortOrder: SortOrder
+        //   ): OktaAuthServerPolicyConnection!
+        internal void InitQueryOktaAuthServerPolicies()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("filters", "[OktaAuthServerPolicyFilter!]"),
+                Tuple.Create("sortBy", "OktaAuthServerPolicySortByField"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaAuthServerPolicies",
+                "($first: Int,$after: String,$last: Int,$before: String,$snapshotId: UUID!,$filters: [OktaAuthServerPolicyFilter!],$sortBy: OktaAuthServerPolicySortByField,$sortOrder: SortOrder)",
+                "OktaAuthServerPolicyConnection",
+                Query.OktaAuthServerPolicies,
+                Query.OktaAuthServerPoliciesFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.snapshotId = $someString
+# OPTIONAL
+$query.Var.filters = @(
+	@{
+		# REQUIRED
+		filterType = @{
+			# OPTIONAL
+			authServerIdFilter = @{
+				# REQUIRED
+				values = @(
+					$someString
+				)
+			}
+			# OPTIONAL
+			searchFilter = @{
+				# REQUIRED
+				value = $someString
+			}
+		}
+}
+)
+# OPTIONAL
+$query.Var.sortBy = $someOktaAuthServerPolicySortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaAuthServerPolicySortByField]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // oktaAuthServerPolicyRules(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     snapshotId: UUID!
+        //     filters: [OktaAuthServerPolicyRuleFilter!]
+        //     sortBy: OktaAuthServerPolicyRuleSortByField
+        //     sortOrder: SortOrder
+        //   ): OktaAuthServerPolicyRuleConnection!
+        internal void InitQueryOktaAuthServerPolicyRules()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("filters", "[OktaAuthServerPolicyRuleFilter!]"),
+                Tuple.Create("sortBy", "OktaAuthServerPolicyRuleSortByField"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaAuthServerPolicyRules",
+                "($first: Int,$after: String,$last: Int,$before: String,$snapshotId: UUID!,$filters: [OktaAuthServerPolicyRuleFilter!],$sortBy: OktaAuthServerPolicyRuleSortByField,$sortOrder: SortOrder)",
+                "OktaAuthServerPolicyRuleConnection",
+                Query.OktaAuthServerPolicyRules,
+                Query.OktaAuthServerPolicyRulesFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.snapshotId = $someString
+# OPTIONAL
+$query.Var.filters = @(
+	@{
+		# REQUIRED
+		filterType = @{
+			# OPTIONAL
+			accessPolicyIdFilter = @{
+				# REQUIRED
+				values = @(
+					$someString
+				)
+			}
+			# OPTIONAL
+			searchFilter = @{
+				# REQUIRED
+				value = $someString
+			}
+		}
+}
+)
+# OPTIONAL
+$query.Var.sortBy = $someOktaAuthServerPolicyRuleSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaAuthServerPolicyRuleSortByField]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
         // oktaDeviceAssurancePolicies(
         //     first: Int
         //     after: String
@@ -2216,6 +2647,140 @@ $query.Var.snapshotId = $someString
 $query.Var.deviceAssurancePolicyId = $someString
 # OPTIONAL
 $query.Var.sortBy = $someOktaDeviceAssurancePolicyConditionListSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaDeviceAssurancePolicyConditionListSortByField]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // oktaPolicies(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     snapshotId: UUID!
+        //     filters: [OktaPolicyFilter!]
+        //     sortBy: OktaPolicySortByField
+        //     sortOrder: SortOrder
+        //   ): OktaPolicyConnection!
+        internal void InitQueryOktaPolicies()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("filters", "[OktaPolicyFilter!]"),
+                Tuple.Create("sortBy", "OktaPolicySortByField"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaPolicies",
+                "($first: Int,$after: String,$last: Int,$before: String,$snapshotId: UUID!,$filters: [OktaPolicyFilter!],$sortBy: OktaPolicySortByField,$sortOrder: SortOrder)",
+                "OktaPolicyConnection",
+                Query.OktaPolicies,
+                Query.OktaPoliciesFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.snapshotId = $someString
+# OPTIONAL
+$query.Var.filters = @(
+	@{
+		# REQUIRED
+		filterType = @{
+			# OPTIONAL
+			idFilter = @{
+				# REQUIRED
+				type = $someOktaPolicyIdFilterType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaPolicyIdFilterType]) for enum values.
+				# REQUIRED
+				values = @(
+					$someString
+				)
+			}
+			# OPTIONAL
+			searchFilter = @{
+				# REQUIRED
+				value = $someString
+			}
+			# OPTIONAL
+			typeFilter = @{
+				# OPTIONAL
+				values = @(
+					$someOktaPolicyType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaPolicyType]) for enum values.
+				)
+			}
+			# OPTIONAL
+			statusFilter = @{
+				# REQUIRED
+				values = @(
+					$someOktaPolicyStatus # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaPolicyStatus]) for enum values.
+				)
+			}
+		}
+}
+)
+# OPTIONAL
+$query.Var.sortBy = $someOktaPolicySortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaPolicySortByField]) for enum values.
+# OPTIONAL
+$query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // oktaPolicyRules(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     snapshotId: UUID!
+        //     policyId: String!
+        //     sortBy: OktaPolicyRuleSortByField
+        //     sortOrder: SortOrder
+        //   ): OktaPolicyRuleConnection!
+        internal void InitQueryOktaPolicyRules()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("policyId", "String!"),
+                Tuple.Create("sortBy", "OktaPolicyRuleSortByField"),
+                Tuple.Create("sortOrder", "SortOrder"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaPolicyRules",
+                "($first: Int,$after: String,$last: Int,$before: String,$snapshotId: UUID!,$policyId: String!,$sortBy: OktaPolicyRuleSortByField,$sortOrder: SortOrder)",
+                "OktaPolicyRuleConnection",
+                Query.OktaPolicyRules,
+                Query.OktaPolicyRulesFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.snapshotId = $someString
+# REQUIRED
+$query.Var.policyId = $someString
+# OPTIONAL
+$query.Var.sortBy = $someOktaPolicyRuleSortByField # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaPolicyRuleSortByField]) for enum values.
 # OPTIONAL
 $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values."
             );

@@ -342,3 +342,4 @@ Represents different types of activity objects.
 - VMWARE_TAG_CATEGORY - VMware vSphere tag category.
 - VMWARE_SUPERVISOR - VMware vSphere Supervisor, the Kubernetes control plane that runs virtual machines.
 - VMWARE_NAMESPACE - VMware vSphere Namespace on a Supervisor.
+- GITHUB_ORG_SETTINGS_FIXED_OBJECT - GitHub organization settings per organization.

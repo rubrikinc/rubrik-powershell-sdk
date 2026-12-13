@@ -18,6 +18,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "UNKNOWN")]
         UNKNOWN,
 
+        [EnumMember(Value = "ALERT_POLICY")]
+        ALERT_POLICY,
+
         [EnumMember(Value = "ARCHIVAL_LOCATION")]
         ARCHIVAL_LOCATION,
 

@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 22
+    /// Create a new RscQuery object for any of the 23
     /// operations in the 'Archival' API domain:
-    /// ArchivalPerObjectInfo, BandwidthStats, CnpGroupsEncryptionDetails, Entities, FailoverGroupLocations, FeaturePermissionForDataCenterRoleBased, HierarchyObjectRecoveryTarget, IsTotpMandatoryInTargetVersion, LocationEncryptionDetails, LocationForecastRefreshStatus, LocationForecasts, LocationLag, LocationsForFailoverGroup, Migration, PerObjectInfo, RcsLocationsConsumptionStats, ReaderInfo, StorageUsage, Target, TargetMapping, TargetMappings, or Targets.
+    /// ArchivalPerObjectInfo, BandwidthStats, CnpGroupsEncryptionDetails, Entities, FailoverGroupLocations, FeaturePermissionForDataCenterRoleBased, HierarchyObjectRecoveryTarget, IsTotpMandatoryInTargetVersion, LocationEncryptionDetails, LocationForecastRefreshStatus, LocationForecasts, LocationLag, LocationsForFailoverGroup, Migration, OktaCrossTenantTargetValidation, PerObjectInfo, RcsLocationsConsumptionStats, ReaderInfo, StorageUsage, Target, TargetMapping, TargetMappings, or Targets.
     /// </summary>
     /// <description>
     /// New-RscQueryArchival creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 22 operations
+    /// There are 23 operations
     /// in the 'Archival' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: ArchivalPerObjectInfo, BandwidthStats, CnpGroupsEncryptionDetails, Entities, FailoverGroupLocations, FeaturePermissionForDataCenterRoleBased, HierarchyObjectRecoveryTarget, IsTotpMandatoryInTargetVersion, LocationEncryptionDetails, LocationForecastRefreshStatus, LocationForecasts, LocationLag, LocationsForFailoverGroup, Migration, PerObjectInfo, RcsLocationsConsumptionStats, ReaderInfo, StorageUsage, Target, TargetMapping, TargetMappings, or Targets.
+    /// one of: ArchivalPerObjectInfo, BandwidthStats, CnpGroupsEncryptionDetails, Entities, FailoverGroupLocations, FeaturePermissionForDataCenterRoleBased, HierarchyObjectRecoveryTarget, IsTotpMandatoryInTargetVersion, LocationEncryptionDetails, LocationForecastRefreshStatus, LocationForecasts, LocationLag, LocationsForFailoverGroup, Migration, OktaCrossTenantTargetValidation, PerObjectInfo, RcsLocationsConsumptionStats, ReaderInfo, StorageUsage, Target, TargetMapping, TargetMappings, or Targets.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -616,6 +616,40 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the OktaCrossTenantTargetValidation operation
+    /// of the 'Archival' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Archival
+    /// # API Operation: OktaCrossTenantTargetValidation
+    /// 
+    /// $query = New-RscQueryArchival -Operation OktaCrossTenantTargetValidation
+    /// 
+    /// # REQUIRED
+    /// $query.Var.destinationOrgId = $someString
+    /// # REQUIRED
+    /// $query.Var.snapshotId = $someString
+    /// # OPTIONAL
+    /// $query.Var.isWorkflowsRecovery = $someBoolean
+    /// # OPTIONAL
+    /// $query.Var.recoveryType = $someOktaCrossTenantRecoveryType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaCrossTenantRecoveryType]) for enum values.
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ValidateOktaCrossTenantTargetReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the PerObjectInfo operation
     /// of the 'Archival' API domain.
     /// <code>
@@ -952,6 +986,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "LocationLag",
                 "LocationsForFailoverGroup",
                 "Migration",
+                "OktaCrossTenantTargetValidation",
                 "PerObjectInfo",
                 "RcsLocationsConsumptionStats",
                 "ReaderInfo",
@@ -1016,6 +1051,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "Migration":
                         this.ProcessRecord_Migration();
+                        break;
+                    case "OktaCrossTenantTargetValidation":
+                        this.ProcessRecord_OktaCrossTenantTargetValidation();
                         break;
                     case "PerObjectInfo":
                         this.ProcessRecord_PerObjectInfo();
@@ -1175,6 +1213,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -Migration";
             // Create new graphql operation archivalMigration
             InitQueryArchivalMigration();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // oktaCrossTenantTargetValidation.
+        internal void ProcessRecord_OktaCrossTenantTargetValidation()
+        {
+            this._logger.name += " -OktaCrossTenantTargetValidation";
+            // Create new graphql operation oktaCrossTenantTargetValidation
+            InitQueryOktaCrossTenantTargetValidation();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -1769,6 +1816,40 @@ $query.Var.filter = @{
                 Query.ArchivalMigrationFieldSpec,
                 @"# REQUIRED
 $query.Var.sourceLocationId = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // oktaCrossTenantTargetValidation(
+        //     destinationOrgId: UUID!
+        //     snapshotId: UUID!
+        //     isWorkflowsRecovery: Boolean
+        //     recoveryType: OktaCrossTenantRecoveryType
+        //   ): ValidateOktaCrossTenantTargetReply!
+        internal void InitQueryOktaCrossTenantTargetValidation()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("destinationOrgId", "UUID!"),
+                Tuple.Create("snapshotId", "UUID!"),
+                Tuple.Create("isWorkflowsRecovery", "Boolean"),
+                Tuple.Create("recoveryType", "OktaCrossTenantRecoveryType"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryOktaCrossTenantTargetValidation",
+                "($destinationOrgId: UUID!,$snapshotId: UUID!,$isWorkflowsRecovery: Boolean,$recoveryType: OktaCrossTenantRecoveryType)",
+                "ValidateOktaCrossTenantTargetReply",
+                Query.OktaCrossTenantTargetValidation,
+                Query.OktaCrossTenantTargetValidationFieldSpec,
+                @"# REQUIRED
+$query.Var.destinationOrgId = $someString
+# REQUIRED
+$query.Var.snapshotId = $someString
+# OPTIONAL
+$query.Var.isWorkflowsRecovery = $someBoolean
+# OPTIONAL
+$query.Var.recoveryType = $someOktaCrossTenantRecoveryType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.OktaCrossTenantRecoveryType]) for enum values."
             );
         }
 

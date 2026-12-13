@@ -110,7 +110,7 @@ protected objects.
 - There is a single argument of type UpdateCloudNativeGcpStorageSettingInput.
 - Returns UpdateCloudNativeGcpStorageSettingReply.
 ### updateindexingstatus
-Turns file indexing on or off for cloud native workloads.
+Turns indexing on or off for cloud native workloads: file indexing for virtual machines and disks, and database-object indexing for Amazon RDS instances.
 
 - There is a single argument of type UpdateCloudNativeIndexingStatusInput.
 - Returns UpdateCloudNativeIndexingStatusReply.

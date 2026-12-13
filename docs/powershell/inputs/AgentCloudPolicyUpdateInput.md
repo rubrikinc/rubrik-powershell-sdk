@@ -25,9 +25,13 @@ there is today, not a surface added later.
 surface there is today, not a surface added later.
 - scope: AgentCloudPolicyScopeInput
   - New scope, replacing the whole scope. An empty scope applies the policy to
-every agent and tool.
+every agent, tool and connection.
 - scopeEdit: AgentCloudPolicyScopeEditInput
   - Agents and tools to include in or exclude from the scope, applied to the
-policy as stored, so concurrent edits all keep their IDs. At most one of
+policy as stored, so concurrent edits all keep their IDs. The connections
+the policy applies to are kept as stored. At most one of
 scope and scopeEdit. Every item in a call that excludes must exclude the
 same agents and tools; send different exclusions in separate calls.
+- blockMessage: AgentCloudBlockMessageUpdateInput
+  - New block message. Send it with no value to go back to the account's
+default message.

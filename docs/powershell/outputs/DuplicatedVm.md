@@ -8,10 +8,10 @@ after vCenter migration or a stale snapshot).
   - The Rubrik cluster for this virtual machine.
 - slaAssignment: SlaAssignmentTypeEnum
   - The SLA Domain assignment type for this object.
-- effectiveSlaDomain: SlaDomain
-  - The effective retention of the SLA Domain of the hierarchy object.
 - effectiveSlaSourceObject: PathNode
   - The path node of the effective SLA Domain source.
+- effectiveSlaDomain: SlaDomain
+  - The effective retention of the SLA Domain of the hierarchy object.
 - snapshotDistribution: SnapshotDistribution
   - The snapshot distribution of the hierarchy object.
 - reportWorkload: Snappable

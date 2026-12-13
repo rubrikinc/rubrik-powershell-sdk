@@ -25,6 +25,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("agents")]
         public AgentCloudAgentScopeTarget? Agents { get; set; }
 
+        //      C# -> AgentCloudConnectionScopeTarget? Connections
+        // GraphQL -> connections: AgentCloudConnectionScopeTarget (type)
+        [JsonProperty("connections")]
+        public AgentCloudConnectionScopeTarget? Connections { get; set; }
+
         //      C# -> AgentCloudToolScopeTarget? Tools
         // GraphQL -> tools: AgentCloudToolScopeTarget (type)
         [JsonProperty("tools")]
@@ -41,11 +46,15 @@ namespace RubrikSecurityCloud.Types
 
     public AgentCloudPolicyScope Set(
         AgentCloudAgentScopeTarget? Agents = null,
+        AgentCloudConnectionScopeTarget? Connections = null,
         AgentCloudToolScopeTarget? Tools = null
     ) 
     {
         if ( Agents != null ) {
             this.Agents = Agents;
+        }
+        if ( Connections != null ) {
+            this.Connections = Connections;
         }
         if ( Tools != null ) {
             this.Tools = Tools;
@@ -73,6 +82,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "agents" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> AgentCloudConnectionScopeTarget? Connections
+        // GraphQL -> connections: AgentCloudConnectionScopeTarget (type)
+        if (this.Connections != null) {
+            var fspec = this.Connections.AsFieldSpec(conf.Child("connections"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "connections" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -113,6 +134,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.Agents != null && ec.Excludes("agents",false))
         {
             this.Agents = null;
+        }
+        //      C# -> AgentCloudConnectionScopeTarget? Connections
+        // GraphQL -> connections: AgentCloudConnectionScopeTarget (type)
+        if (ec.Includes("connections",false))
+        {
+            if(this.Connections == null) {
+
+                this.Connections = new AgentCloudConnectionScopeTarget();
+                this.Connections.ApplyExploratoryFieldSpec(ec.NewChild("connections"));
+
+            } else {
+
+                this.Connections.ApplyExploratoryFieldSpec(ec.NewChild("connections"));
+
+            }
+        }
+        else if (this.Connections != null && ec.Excludes("connections",false))
+        {
+            this.Connections = null;
         }
         //      C# -> AgentCloudToolScopeTarget? Tools
         // GraphQL -> tools: AgentCloudToolScopeTarget (type)

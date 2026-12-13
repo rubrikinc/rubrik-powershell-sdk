@@ -36,6 +36,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("connectionStatus")]
         public VcfConnectionStatus? ConnectionStatus { get; set; }
 
+        //      C# -> VcfInstanceCredentialSource? CredentialSource
+        // GraphQL -> credentialSource: VcfInstanceCredentialSource! (enum)
+        [JsonProperty("credentialSource")]
+        public VcfInstanceCredentialSource? CredentialSource { get; set; }
+
         //      C# -> HierarchyObjectTypeEnum? ObjectType
         // GraphQL -> objectType: HierarchyObjectTypeEnum! (enum)
         [JsonProperty("objectType")]
@@ -262,6 +267,7 @@ namespace RubrikSecurityCloud.Types
         List<Operation>? AuthorizedOperations = null,
         PendingObjectPauseAssignmentStatus? CdmPendingObjectPauseAssignment = null,
         VcfConnectionStatus? ConnectionStatus = null,
+        VcfInstanceCredentialSource? CredentialSource = null,
         HierarchyObjectTypeEnum? ObjectType = null,
         SlaAssignmentTypeEnum? SlaAssignment = null,
         SlaDomain? ConfiguredSlaDomain = null,
@@ -310,6 +316,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( ConnectionStatus != null ) {
             this.ConnectionStatus = ConnectionStatus;
+        }
+        if ( CredentialSource != null ) {
+            this.CredentialSource = CredentialSource;
         }
         if ( ObjectType != null ) {
             this.ObjectType = ObjectType;
@@ -464,6 +473,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "connectionStatus\n" ;
             } else {
                 s += ind + "connectionStatus\n" ;
+            }
+        }
+        //      C# -> VcfInstanceCredentialSource? CredentialSource
+        // GraphQL -> credentialSource: VcfInstanceCredentialSource! (enum)
+        if (this.CredentialSource != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "credentialSource\n" ;
+            } else {
+                s += ind + "credentialSource\n" ;
             }
         }
         //      C# -> HierarchyObjectTypeEnum? ObjectType
@@ -930,6 +948,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.ConnectionStatus != null && ec.Excludes("connectionStatus",true))
         {
             this.ConnectionStatus = null;
+        }
+        //      C# -> VcfInstanceCredentialSource? CredentialSource
+        // GraphQL -> credentialSource: VcfInstanceCredentialSource! (enum)
+        if (ec.Includes("credentialSource",true))
+        {
+            if(this.CredentialSource == null) {
+
+                this.CredentialSource = new VcfInstanceCredentialSource();
+
+            } else {
+
+
+            }
+        }
+        else if (this.CredentialSource != null && ec.Excludes("credentialSource",true))
+        {
+            this.CredentialSource = null;
         }
         //      C# -> HierarchyObjectTypeEnum? ObjectType
         // GraphQL -> objectType: HierarchyObjectTypeEnum! (enum)

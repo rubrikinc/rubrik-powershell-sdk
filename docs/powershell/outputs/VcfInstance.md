@@ -38,10 +38,17 @@ cluster. Null when the source cluster is unknown.
 - lastRefreshTime: DateTime
   - Time of the last completed refresh.
 - connectionStatus: VcfConnectionStatus
-  - Rubrik's connection status for the instance.
+  - Rubrik's connection status for the instance: the status the Rubrik cluster
+recorded for it, or, when it recorded none this enum can show, the status
+derived from the last completed refresh.
 - vcenterFilterSelection: list of System.Strings
   - The vSphere instance UUIDs of the vCenter Servers selected for management,
 as stored. Used only while isVcenterFilterEnabled is true.
+- credentialSource: VcfInstanceCredentialSource
+  - Where the SDDC Manager of this VCF instance, and the vCenter Servers that
+follow the instance, get their credential: the VCF fleet's credential or
+the instance's own. The credential itself never reaches Rubrik Security
+Cloud.
 - snapshotDistribution: SnapshotDistribution
   - Distribution of the snapshots of the hierarchy object.
 - numWorkloadDescendants: System.Int32

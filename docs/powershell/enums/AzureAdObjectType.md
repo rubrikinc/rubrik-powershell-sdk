@@ -70,3 +70,12 @@ Entra ID object types.
 - TOKEN_ISSUANCE_POLICY - Object type is a token issuance policy.
 - TOKEN_LIFETIME_POLICY - Object type is a token lifetime policy.
 - HOME_REALM_DISCOVERY_POLICY - Object type is a home realm discovery policy.
+- AUTHORIZATION_POLICY - Object type is Entra ID authorization policy.
+- ADMIN_CONSENT_REQUEST_POLICY - Object type is Entra ID admin consent request policy.
+- PERMISSION_GRANT_POLICY - Object type is Entra ID app consent policy.
+- APP_MANAGEMENT_POLICY_SETTING - Object type is Entra ID application management policy setting.
+- CERTIFICATE_BASED_APPLICATION_CONFIGURATION - Object type is Entra ID certificate-based application configuration.
+- PERMISSION_GRANT_POLICY_CONDITION - Object type is Entra ID app consent policy rule.
+- OAUTH2_PERMISSION_GRANT - Object type is Entra ID OAuth 2.0 delegated permission grant.
+- CONSENT_POLICY_ASSIGNMENT - Object type is Entra ID consent policy assignment.
+- APP_MANAGEMENT_POLICY_SETTING_OVERRIDE - Object type is Entra ID application management policy setting override.

@@ -48,3 +48,9 @@ definition. Targets the scope tags constraining the role.
 - MANAGER - Manager relationship of an Entra ID object.
 - SSO_POLICY_APPLIES_TO - Service principals and applications an SSO policy is applied to.
 - SSO_POLICY_EXTENSION - The application that a claims mapping policy extends.
+- CONSENT_POLICY_ASSIGNMENT - These are the app consent policies assigned through tenant consent settings or custom roles.
+- PERMISSION_GRANT_POLICY_CONDITION - These rules specify which consent requests an app consent policy includes or excludes.
+- ADMIN_CONSENT_REVIEWER - These are the users, groups, and roles that review admin consent requests.
+- DELEGATED_PERMISSION_GRANT - These are the delegated permission grants received by an enterprise app.
+- APP_MANAGEMENT_POLICY_SETTING_OVERRIDE - These are the overrides of an application management policy setting for individual app registrations or enterprise apps.
+- APP_MANAGEMENT_POLICY_SETTING_CSA_EXEMPTION - These are the custom security attribute definitions used to identify callers exempt from application management restrictions.

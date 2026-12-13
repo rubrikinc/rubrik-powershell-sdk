@@ -77,3 +77,5 @@ Inventory Card options that the user can select as a workload.
 - M365_JOURNALING - Inventory card is Microsoft 365 Exchange Journal Vault.
 - GCP_GCS - Inventory card is GCP Cloud Storage.
 - SANGFOR - Inventory Card is Sangfor.
+- GCP_SPANNER - Inventory card is GCP Spanner.
+- ENTRA_CONNECT_SERVER - Inventory card is Microsoft Entra Connect Server.

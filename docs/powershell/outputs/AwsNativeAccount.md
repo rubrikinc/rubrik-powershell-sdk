@@ -59,6 +59,8 @@ AWS native account.
   - The 12-digit AWS account number.
 - orgId: System.String
   - ID of the AWS Organization this account belongs to, if any.
+- rscNativeObjectPendingSla: CompactSlaDomain
+  - SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
 - authorizedOperations: list of PolarisObjectAuthorizedOperationsEnums
   - The authorized operations on the object.
 - applicationCloudAccountExoConfigs: ApplicationCloudAccountToExocomputeConfig
@@ -85,8 +87,6 @@ AWS native account.
   - Effective retention of the SLA Domain of the hierarchy object.
 - configuredSlaDomain: SlaDomain
   - SLA Domain configured for the hierarchy object.
-- rscNativeObjectPendingSla: CompactSlaDomain
-  - SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
 - rscPendingObjectPauseAssignment: PendingObjectPauseAssignmentStatus
   - Pending pause or unpause assignment for RSC-native objects.
 - snapshotDistribution: SnapshotDistribution

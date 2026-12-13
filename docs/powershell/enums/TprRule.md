@@ -67,3 +67,11 @@ copy-schedule source shares.
 - RESTORE_AD_DOMAIN_CONTROLLER - Quorum authorization is required for restoring an Active Directory domain controller snapshot.
 - RESTORE_AD_OBJECTS - Quorum authorization is required for granular restore of Active Directory objects.
 - IDENTITY_RESILIENCE_REVERT - Quorum authorization is required for Identity Resilience revert actions (manual activity log reverts and automated alert rule reverts).
+- RESTORE_IN_PLACE - Quorum authorization is required for restoring a workload over its
+original location.
+- RESTORE_TO_NEW_LOCATION - Quorum authorization is required for restoring a workload to a location
+other than its original one.
+- RESTORE_EXPORT - Quorum authorization is required for exporting a workload as a new object.
+- RESTORE_LIVE_MOUNT - Quorum authorization is required for live mounting or instantly
+recovering a workload.
+- RESTORE_DOWNLOAD - Quorum authorization is required for downloading workload data or files.

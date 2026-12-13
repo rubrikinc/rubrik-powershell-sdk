@@ -25,6 +25,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("agentStatus")]
         public System.String? AgentStatus { get; set; }
 
+        //      C# -> System.String? GuestOsName
+        // GraphQL -> guestOsName: String (scalar)
+        [JsonProperty("guestOsName")]
+        public System.String? GuestOsName { get; set; }
+
         //      C# -> List<System.String>? IpAddresses
         // GraphQL -> ipAddresses: [String!]! (scalar)
         [JsonProperty("ipAddresses")]
@@ -76,6 +81,7 @@ namespace RubrikSecurityCloud.Types
 
     public SangforVirtualMachineDetails Set(
         System.String? AgentStatus = null,
+        System.String? GuestOsName = null,
         List<System.String>? IpAddresses = null,
         System.String? OsType = null,
         System.String? PowerState = null,
@@ -88,6 +94,9 @@ namespace RubrikSecurityCloud.Types
     {
         if ( AgentStatus != null ) {
             this.AgentStatus = AgentStatus;
+        }
+        if ( GuestOsName != null ) {
+            this.GuestOsName = GuestOsName;
         }
         if ( IpAddresses != null ) {
             this.IpAddresses = IpAddresses;
@@ -134,6 +143,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "agentStatus\n" ;
             } else {
                 s += ind + "agentStatus\n" ;
+            }
+        }
+        //      C# -> System.String? GuestOsName
+        // GraphQL -> guestOsName: String (scalar)
+        if (this.GuestOsName != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "guestOsName\n" ;
+            } else {
+                s += ind + "guestOsName\n" ;
             }
         }
         //      C# -> List<System.String>? IpAddresses
@@ -231,6 +249,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.AgentStatus != null && ec.Excludes("agentStatus",true))
         {
             this.AgentStatus = null;
+        }
+        //      C# -> System.String? GuestOsName
+        // GraphQL -> guestOsName: String (scalar)
+        if (ec.Includes("guestOsName",true))
+        {
+            if(this.GuestOsName == null) {
+
+                this.GuestOsName = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.GuestOsName != null && ec.Excludes("guestOsName",true))
+        {
+            this.GuestOsName = null;
         }
         //      C# -> List<System.String>? IpAddresses
         // GraphQL -> ipAddresses: [String!]! (scalar)

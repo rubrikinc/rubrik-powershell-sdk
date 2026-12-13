@@ -198,6 +198,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "Db2Instance")]
         DB2_INSTANCE,
 
+        [EnumMember(Value = "ENTRA_CONNECT_SERVER")]
+        ENTRA_CONNECT_SERVER,
+
         [EnumMember(Value = "EXCHANGE_DAG")]
         EXCHANGE_DAG,
 
@@ -269,6 +272,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "GITHUB_ORG_PACKAGES_FIXED_OBJECT")]
         GITHUB_ORG_PACKAGES_FIXED_OBJECT,
+
+        [EnumMember(Value = "GITHUB_ORG_SETTINGS_FIXED_OBJECT")]
+        GITHUB_ORG_SETTINGS_FIXED_OBJECT,
 
         [EnumMember(Value = "GITHUB_REPOSITORY")]
         GITHUB_REPOSITORY,

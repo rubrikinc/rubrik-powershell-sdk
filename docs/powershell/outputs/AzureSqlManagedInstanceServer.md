@@ -49,6 +49,8 @@ Retrieves an Azure SQL Managed Instance Server. Refers to the server the Azure S
   - The type of authentication for logging into the server.
 - encryptionType: AzureSqlEncryptionType
   - The type of encryption used by the server.
+- rscNativeObjectPendingSla: CompactSlaDomain
+  - SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
 - authorizedOperations: list of PolarisSnappableAuthorizedOperationsEnums
   - The authorized operations on the object.
 - azureNativeResourceGroup: AzureNativeResourceGroup
@@ -67,8 +69,6 @@ Retrieves an Azure SQL Managed Instance Server. Refers to the server the Azure S
   - Effective retention of the SLA Domain of the hierarchy object.
 - configuredSlaDomain: SlaDomain
   - SLA Domain configured for the hierarchy object.
-- rscNativeObjectPendingSla: CompactSlaDomain
-  - SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
 - snapshotDistribution: SnapshotDistribution
   - Distribution of the snapshots of the hierarchy object.
 - numWorkloadDescendants: System.Int32

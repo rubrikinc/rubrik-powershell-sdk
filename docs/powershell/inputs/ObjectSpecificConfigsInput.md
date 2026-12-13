@@ -49,3 +49,5 @@ Object-specific configurations.
   - Input to configure the SLA Domain for GitHub developer collaboration backup.
 - azureCosmosNosqlConfigInput: AzureCosmosNosqlConfigInput
   - Input to configure the SLA Domain for Azure Cosmos DB for NoSQL.
+- k8sPostgresDbClusterSlaConfigInput: K8sPostgresDbClusterSlaConfigInput
+  - Input to configure the SLA Domain for K8s PostgreSQL database clusters.

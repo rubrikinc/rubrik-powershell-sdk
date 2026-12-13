@@ -65,7 +65,7 @@ status. Sorted by name. Their IDs are the ones a policy scope names.
 - Returns AgentCloudAgentConnection.
 ### agentcloudtools
 List the tools discovered in the account, with their authorization status
-and use. Their IDs are the ones a policy scope names.
+and use. Sorted by name. Their IDs are the ones a policy scope names.
 
 - There are 5 arguments.
     - first - System.Int32: Returns the first n elements from the list.
@@ -849,6 +849,13 @@ DevOps Protected object count summary.
 
 - There is a single argument of type ManagedObjectType.
 - Returns DevOpsProtectedObjectCountSummary.
+### devopssaasexocomputesupportedregions
+Lists the Azure regions where Rubrik-hosted exocompute is available for
+Azure DevOps and GitHub protection. Use one of these regions when setting
+up a Rubrik-hosted Azure DevOps or GitHub organization.
+
+- The devopssaasexocomputesupportedregions subcommand takes no arguments.
+- Returns AllDevopsSaasExocomputeSupportedRegionsReply.
 ### dhrcactiverecommendations
 Active DHRC recommendations for the requested categories.
 
@@ -2012,7 +2019,9 @@ Support-tunnel status of every node in a Rubrik cluster. The status remains avai
 - Returns NodeTunnelStatusConnection.
 ### oauthcodesforedgereg
 Returns OAuth registration codes for registering the given number of Rubrik Edge instances
-with Rubrik Security Cloud, along with the OVA download link.
+with Rubrik Security Cloud, along with the OVA download link. Each call creates and stores
+a new single-use registration code for every requested Rubrik Edge, so the call is not
+idempotent and retrying it issues additional codes.
 
 - There are 2 arguments.
     - numberOfEdges - System.Int32: Input to enter the number of Rubrik Edge installations.
@@ -2065,6 +2074,19 @@ Returns total sensitive hits grouped by object type and also gives policy level 
     - sort - ObjectTypeAccessSummarySortBy: Field on which to perform the sorting operation.
     - groupBy - ObjectTypeAccessSummaryGroupBy: Field on which to perform the grouping operation.
 - Returns ObjectTypeAccessSummaryConnection.
+### oktaapplications
+OktaApplications returns the list of okta applications in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve applications from.
+    - filters - list of OktaApplicationFilters: Filters to apply.
+    - sortBy - OktaApplicationSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaApplicationConnection.
 ### oktaapplicationschemas
 Retrieves a paginated list of the application and identity provider
 schemas in an Okta tenant snapshot.
@@ -2093,6 +2115,50 @@ snapshot.
     - sortBy - OktaAuthenticatorSortByField: Sort options.
     - sortOrder - SortOrder: Sort order options.
 - Returns OktaAuthenticatorConnection.
+### oktaauthorizationservers
+OktaAuthorizationServers returns the list of Okta authorization servers
+in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve authorization servers
+from.
+    - filters - list of OktaAuthorizationServerFilters: Filters to apply.
+    - sortBy - OktaAuthorizationServerSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaAuthorizationServerConnection.
+### oktaauthserverclaims
+OktaAuthServerClaims returns the list of claims for Okta authorization
+servers in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve claims from.
+    - filters - list of OktaAuthServerClaimFilters: Filters to apply (auth_server_id is required).
+    - sortBy - OktaAuthServerClaimSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaAuthServerClaimConnection.
+### oktaauthserverscopes
+OktaAuthServerScopes returns the list of scopes for Okta authorization
+servers in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve scopes from.
+    - filters - list of OktaAuthServerScopeFilters: Filters to apply (auth_server_id, claim_id, or
+policy_rule_id is required).
+    - sortBy - OktaAuthServerScopeSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaAuthServerScopeConnection.
 ### oktabehaviordetections
 Retrieves a paginated list of Okta behavior detections from a tenant
 snapshot.
@@ -2120,6 +2186,36 @@ conditions and actions.
 
 - There is a single argument of type OktaConfigurationSettingsInput.
 - Returns OktaConfigurationSettings.
+### oktadependentobjects
+OktaDependentObjects returns dependent objects related to originally
+selected objects for Okta recovery.
+
+- There are 10 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: Identifier to retrieve dependent objects from.
+    - filters - list of OktaDependentObjectFilters: Filters to apply.
+    - sortBy - OktaDependentObjectSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+    - initiallySelectedObjectIds - list of OktaDependentObjectOriginalIdFilters: Initially selected object IDs.
+    - destinationOrgId - System.String: RSC org ID of the destination Okta tenant for a
+cross-tenant restore. Omit for an in-place restore.
+- Returns OktaDependentObjectConnection.
+### oktaeventhooks
+OktaEventHooks returns the list of okta event hooks in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve event hooks from.
+    - filters - list of OktaEventHookFilters: Filters to apply.
+    - sortBy - OktaEventHookSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaEventHookConnection.
 ### oktageneralsecuritysettings
 OktaGeneralSecuritySettings returns the backed-up org-wide security
 settings, such as ThreatInsight, in a snapshot, for browsing before
@@ -2129,6 +2225,47 @@ recovery. Bounded result, at most one entry per setting type.
     - snapshotId - System.String: ID of the snapshot.
     - settingTypes - list of OktaGeneralSecuritySettingTypes: Setting types to return. Empty returns all of them.
 - Returns OktaGeneralSecuritySettingsResp.
+### oktagrouppushmappings
+OktaGroupPushMappings returns the list of okta group push mappings in a
+paginated format.
+
+- There are 9 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve group push mappings from.
+    - appId - System.String: ID of the application to get group push mappings for.
+    - filters - list of OktaGroupPushMappingFilters: Filters to apply.
+    - sortBy - OktaGroupPushMappingSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaGroupPushMappingConnection.
+### oktagrouprules
+OktaGroupRules returns the list of okta group rules in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve group rules from.
+    - filters - list of OktaGroupRuleFilters: Filters to apply.
+    - sortBy - OktaGroupRuleSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaGroupRuleConnection.
+### oktagroups
+OktaGroups returns the list of okta groups in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: Backup ID to retrieve groups from.
+    - filters - list of OktaGroupFilters: Filters to apply.
+    - sortBy - OktaGroupSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaGroupConnection.
 ### oktagroupschemas
 Retrieves the group schema of an Okta tenant snapshot. The org has one, so
 the list holds at most one.
@@ -2140,6 +2277,34 @@ the list holds at most one.
     - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
     - snapshotId - System.String: ID of the snapshot to retrieve the group schema from.
 - Returns OktaGroupSchemaConnection.
+### oktahookcustomheaders
+OktaHookCustomHeaders returns the custom request headers of the given event
+hooks and/or inline hooks in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve headers from.
+    - filters - list of OktaHookCustomHeaderFilters: Filters selecting the hooks whose custom headers to return.
+    - sortBy - OktaHookCustomHeaderListSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaHookCustomHeaderConnection.
+### oktahooksubscribedevents
+OktaHookSubscribedEvents returns the subscribed event names of the given
+event hooks in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve subscribed events from.
+    - filters - list of OktaHookSubscribedEventFilters: Filters selecting the event hooks whose subscribed events to return.
+    - sortBy - OktaHookSubscribedEventListSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaHookSubscribedEventConnection.
 ### oktaidentityproviders
 OktaIdentityProviders returns the paginated list of
 identity providers in a snapshot for the granular-recovery object
@@ -2175,6 +2340,126 @@ Policy routing rules that reference a specific identity provider
     - sortBy - OktaIdpRoutingRuleSortByField: Sort options (Name or Priority).
     - sortOrder - SortOrder: Sort order options.
 - Returns OktaIdpRoutingRuleConnection.
+### oktainlinehooks
+OktaInlineHooks returns the list of okta inline hooks in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve inline hooks from.
+    - filters - list of OktaInlineHookFilters: Filters to apply.
+    - sortBy - OktaInlineHookSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaInlineHookConnection.
+### oktanetworkzoneasns
+OktaNetworkZoneAsns returns the ASNs for a network zone in a paginated
+format.
+
+- There are 6 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot.
+    - networkZoneId - System.String: ID of the network zone.
+- Returns OktaNetworkZoneAsnConnection.
+### oktanetworkzonegatewayips
+OktaNetworkZoneGatewayIps returns the gateway IPs for a network zone in a
+paginated format.
+
+- There are 6 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot.
+    - networkZoneId - System.String: ID of the network zone.
+- Returns OktaNetworkZoneIpAddressConnection.
+### oktanetworkzoneipservicecategories
+OktaNetworkZoneIpServiceCategories returns the IP service categories for a
+network zone in a paginated format.
+
+- There are 6 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot.
+    - networkZoneId - System.String: ID of the network zone.
+- Returns OktaNetworkZoneIpServiceCategoryConnection.
+### oktanetworkzoneregions
+OktaNetworkZoneRegions returns the regions for a network zone in a
+paginated format.
+
+- There are 6 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot.
+    - networkZoneId - System.String: ID of the network zone.
+- Returns OktaNetworkZoneRegionConnection.
+### oktanetworkzones
+OktaNetworkZones returns the list of okta network zones in a paginated
+format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve network zones from.
+    - filters - list of OktaNetworkZoneFilters: Filters to apply.
+    - sortBy - OktaNetworkZoneSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaNetworkZoneConnection.
+### oktanetworkzonetrustedproxyips
+OktaNetworkZoneTrustedProxyIps returns the trusted proxy IPs for a network
+zone in a paginated format.
+
+- There are 6 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot.
+    - networkZoneId - System.String: ID of the network zone.
+- Returns OktaNetworkZoneIpAddressConnection.
+### oktaprofilemappingattributes
+OktaProfileMappingAttributes returns the paginated attribute mappings for a
+single (source object, direction, user type) profile mapping in a given
+snapshot.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve the profile mapping from.
+    - sourceObjectId - System.String: ID of the source object (application or identity provider) to get the profile mapping for.
+    - direction - OktaProfileMappingDirection: Direction of the profile mapping (TO_SOURCE_OBJECT or TO_OKTA).
+    - userTypeId - System.String: ID of the user type.
+- Returns OktaProfileMappingAttributeConnection.
+### oktaprofilemappingusertypes
+OktaProfileMappingUserTypes returns the user types that have profile
+mappings for an Okta application and direction in a given snapshot.
+
+- There are 3 arguments.
+    - snapshotId - System.String: ID of the snapshot to retrieve profile mapping user types from.
+    - sourceObjectId - System.String: ID of the source object (application or identity provider) to get profile mapping user types for.
+    - direction - OktaProfileMappingDirection: Direction of the profile mapping (TO_SOURCE_OBJECT or TO_OKTA).
+- Returns OktaProfileMappingUserTypesResponse.
+### oktaprovisioningsettings
+OktaProvisioningSettings returns the backed-up provisioning settings
+(USER_PROVISIONING / INBOUND_PROVISIONING) for one application in a
+snapshot, for browsing before recovery. Bounded result (0..2 entries).
+
+- There are 2 arguments.
+    - snapshotId - System.String: ID of the snapshot.
+    - applicationId - System.String: ID of the application.
+- Returns OktaProvisioningSettingsResp.
 ### oktaschemaattributes
 Retrieves a paginated list of the attributes of a user, group,
 application or identity provider schema in an Okta tenant snapshot.
@@ -2190,6 +2475,56 @@ application or identity provider schema in an Okta tenant snapshot.
     - sortBy - OktaSchemaAttributeSortByField: Sort options.
     - sortOrder - SortOrder: Sort order options.
 - Returns OktaSchemaAttributeConnection.
+### oktaselectedusers
+Returns the users aggregated from the members of the given groups,
+unioned with the explicitly selected user IDs, in a paginated format.
+Works when groupIds is empty (only userIds).
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve users from.
+    - userIds - list of System.Strings: Explicitly selected user IDs to include.
+    - groupIds - list of System.Strings: Group IDs whose members to include.
+    - statusFilter - OktaUserStatusFilter: Status filter to apply.
+- Returns OktaUserConnection.
+### oktatenant
+Details of a specific Okta tenant.
+
+- There is a single argument of type System.String.
+- Returns OktaTenant.
+### oktatenants
+Okta tenants in an account.
+
+- There are 7 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - sortBy - HierarchySortByField: Sort hierarchy objects according to the hierarchy field.
+    - sortOrder - SortOrder: Sorts the order of results.
+    - filter - list of Filters: The hierarchy object filter.
+- Returns OktaTenantConnection.
+### oktatenantstats
+Statistics for Okta tenants.
+
+- There is a single argument of type list of Filters.
+- Returns OktaTenantStatsNode.
+### oktausers
+OktaUsers returns the list of okta users in a paginated format.
+
+- There are 8 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - snapshotId - System.String: ID of the snapshot to retrieve users from.
+    - filters - list of OktaUserFilters: Filters to apply.
+    - sortBy - OktaUserSortByField: Sort options.
+    - sortOrder - SortOrder: Sort order options.
+- Returns OktaUserConnection.
 ### oktauserschemas
 Retrieves a paginated list of the user schemas in an Okta tenant
 snapshot, one per user type.

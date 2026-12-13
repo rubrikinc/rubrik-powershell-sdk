@@ -80,4 +80,7 @@ cloudCostResourceGroups query.
 account's data types.
 - BLAST_RADIUS_OBJECT - Blast Radius object filter. Options are retrieved dynamically from the
 account's objects.
+- ARCHIVAL_LOCATION - Archival location filter of the Object Capacity by Archival Location
+report. Values are archival location IDs; options come from the
+GetReportArchivalLocations RPC.
 - UNRECOGNIZED - The value of this enum was not recognized by the API.

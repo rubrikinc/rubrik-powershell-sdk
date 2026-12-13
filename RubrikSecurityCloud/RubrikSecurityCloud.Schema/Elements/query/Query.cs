@@ -1159,6 +1159,24 @@ namespace RubrikSecurityCloud.Types
             return "FETCH" ;
         }
 
+        //      C# -> System.Boolean? DoesAzureDevOpsRefreshTokenExist
+        // GraphQL -> doesAzureDevOpsRefreshTokenExist: Boolean! (scalar)
+        public static string DoesAzureDevOpsRefreshTokenExist(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ntenantDomainName: $tenantDomainName\n)";
+            return "doesAzureDevOpsRefreshTokenExist" + args + "\n";
+        }
+        public static object DoesAzureDevOpsRefreshTokenExistFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return true ;
+        }
+
         //      C# -> System.Boolean? DoesAzureNativeResourceGroupExist
         // GraphQL -> doesAzureNativeResourceGroupExist: Boolean! (scalar)
         public static string DoesAzureNativeResourceGroupExist(object fsObj)
@@ -2406,7 +2424,7 @@ namespace RubrikSecurityCloud.Types
         public static string AgentCloudPolicy(object fsObj)
         {
             var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
-            string args = "\n(\nid: $id\n)";
+            string args = "\n(\nid: $id\nshouldIncludeArchived: $shouldIncludeArchived\n)";
             return "agentCloudPolicy" + args + "\n{\n" + fs + "}\n";
         }
         public static object AgentCloudPolicyFieldSpec(AutofieldContext? ec=null)
@@ -3729,6 +3747,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new List<DefenderIngestionStatus>() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> AllDevopsSaasExocomputeSupportedRegionsReply? AllDevopsSaasExocomputeSupportedRegions
+        // GraphQL -> allDevopsSaasExocomputeSupportedRegions: AllDevopsSaasExocomputeSupportedRegionsReply! (type)
+        public static string AllDevopsSaasExocomputeSupportedRegions(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "";
+            return "allDevopsSaasExocomputeSupportedRegions" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object AllDevopsSaasExocomputeSupportedRegionsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new AllDevopsSaasExocomputeSupportedRegionsReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -9385,6 +9421,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> ClusterMaintenanceModeStatusReply? ClusterMaintenanceModeStatus
+        // GraphQL -> clusterMaintenanceModeStatus: ClusterMaintenanceModeStatusReply! (type)
+        public static string ClusterMaintenanceModeStatus(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nclusterUuid: $clusterUuid\n)";
+            return "clusterMaintenanceModeStatus" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object ClusterMaintenanceModeStatusFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new ClusterMaintenanceModeStatusReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> NetworkInterfaceListResponse? ClusterNetworkInterfaces
         // GraphQL -> clusterNetworkInterfaces: NetworkInterfaceListResponse! (type)
         public static string ClusterNetworkInterfaces(object fsObj)
@@ -9687,6 +9741,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new ClusterConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> ClusterMaintenanceStateConnection? ClustersInMaintenanceMode
+        // GraphQL -> clustersInMaintenanceMode: ClusterMaintenanceStateConnection! (type)
+        public static string ClustersInMaintenanceMode(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nclusterUuids: $clusterUuids\n)";
+            return "clustersInMaintenanceMode" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object ClustersInMaintenanceModeFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new ClusterMaintenanceStateConnection() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -17251,6 +17323,96 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> OktaApplicationConnection? OktaApplications
+        // GraphQL -> oktaApplications: OktaApplicationConnection! (type)
+        public static string OktaApplications(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaApplications" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaApplicationsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaApplicationConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaAuthServerClaimConnection? OktaAuthServerClaims
+        // GraphQL -> oktaAuthServerClaims: OktaAuthServerClaimConnection! (type)
+        public static string OktaAuthServerClaims(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaAuthServerClaims" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaAuthServerClaimsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaAuthServerClaimConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaAuthServerPolicyConnection? OktaAuthServerPolicies
+        // GraphQL -> oktaAuthServerPolicies: OktaAuthServerPolicyConnection! (type)
+        public static string OktaAuthServerPolicies(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaAuthServerPolicies" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaAuthServerPoliciesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaAuthServerPolicyConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaAuthServerPolicyRuleConnection? OktaAuthServerPolicyRules
+        // GraphQL -> oktaAuthServerPolicyRules: OktaAuthServerPolicyRuleConnection! (type)
+        public static string OktaAuthServerPolicyRules(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaAuthServerPolicyRules" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaAuthServerPolicyRulesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaAuthServerPolicyRuleConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaAuthServerScopeConnection? OktaAuthServerScopes
+        // GraphQL -> oktaAuthServerScopes: OktaAuthServerScopeConnection! (type)
+        public static string OktaAuthServerScopes(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaAuthServerScopes" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaAuthServerScopesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaAuthServerScopeConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> OktaAuthenticatorConnection? OktaAuthenticators
         // GraphQL -> oktaAuthenticators: OktaAuthenticatorConnection! (type)
         public static string OktaAuthenticators(object fsObj)
@@ -17265,6 +17427,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new OktaAuthenticatorConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaAuthorizationServerConnection? OktaAuthorizationServers
+        // GraphQL -> oktaAuthorizationServers: OktaAuthorizationServerConnection! (type)
+        public static string OktaAuthorizationServers(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaAuthorizationServers" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaAuthorizationServersFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaAuthorizationServerConnection() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -17323,6 +17503,42 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> ValidateOktaCrossTenantTargetReply? OktaCrossTenantTargetValidation
+        // GraphQL -> oktaCrossTenantTargetValidation: ValidateOktaCrossTenantTargetReply! (type)
+        public static string OktaCrossTenantTargetValidation(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ndestinationOrgId: $destinationOrgId\nsnapshotId: $snapshotId\nisWorkflowsRecovery: $isWorkflowsRecovery\nrecoveryType: $recoveryType\n)";
+            return "oktaCrossTenantTargetValidation" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaCrossTenantTargetValidationFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new ValidateOktaCrossTenantTargetReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaDependentObjectConnection? OktaDependentObjects
+        // GraphQL -> oktaDependentObjects: OktaDependentObjectConnection! (type)
+        public static string OktaDependentObjects(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\ninitiallySelectedObjectIds: $initiallySelectedObjectIds\ndestinationOrgId: $destinationOrgId\n)";
+            return "oktaDependentObjects" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaDependentObjectsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaDependentObjectConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> OktaDeviceAssurancePolicyConnection? OktaDeviceAssurancePolicies
         // GraphQL -> oktaDeviceAssurancePolicies: OktaDeviceAssurancePolicyConnection! (type)
         public static string OktaDeviceAssurancePolicies(object fsObj)
@@ -17359,6 +17575,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> OktaEventHookConnection? OktaEventHooks
+        // GraphQL -> oktaEventHooks: OktaEventHookConnection! (type)
+        public static string OktaEventHooks(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaEventHooks" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaEventHooksFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaEventHookConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> OktaGeneralSecuritySettingsResp? OktaGeneralSecuritySettings
         // GraphQL -> oktaGeneralSecuritySettings: OktaGeneralSecuritySettingsResp! (type)
         public static string OktaGeneralSecuritySettings(object fsObj)
@@ -17377,6 +17611,42 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> OktaGroupPushMappingConnection? OktaGroupPushMappings
+        // GraphQL -> oktaGroupPushMappings: OktaGroupPushMappingConnection! (type)
+        public static string OktaGroupPushMappings(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nappId: $appId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaGroupPushMappings" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaGroupPushMappingsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaGroupPushMappingConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaGroupRuleConnection? OktaGroupRules
+        // GraphQL -> oktaGroupRules: OktaGroupRuleConnection! (type)
+        public static string OktaGroupRules(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaGroupRules" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaGroupRulesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaGroupRuleConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> OktaGroupSchemaConnection? OktaGroupSchemas
         // GraphQL -> oktaGroupSchemas: OktaGroupSchemaConnection! (type)
         public static string OktaGroupSchemas(object fsObj)
@@ -17391,6 +17661,60 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new OktaGroupSchemaConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaGroupConnection? OktaGroups
+        // GraphQL -> oktaGroups: OktaGroupConnection! (type)
+        public static string OktaGroups(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaGroups" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaGroupsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaGroupConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaHookCustomHeaderConnection? OktaHookCustomHeaders
+        // GraphQL -> oktaHookCustomHeaders: OktaHookCustomHeaderConnection! (type)
+        public static string OktaHookCustomHeaders(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaHookCustomHeaders" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaHookCustomHeadersFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaHookCustomHeaderConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaHookSubscribedEventConnection? OktaHookSubscribedEvents
+        // GraphQL -> oktaHookSubscribedEvents: OktaHookSubscribedEventConnection! (type)
+        public static string OktaHookSubscribedEvents(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaHookSubscribedEvents" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaHookSubscribedEventsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaHookSubscribedEventConnection() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -17431,6 +17755,222 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> OktaInlineHookConnection? OktaInlineHooks
+        // GraphQL -> oktaInlineHooks: OktaInlineHookConnection! (type)
+        public static string OktaInlineHooks(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaInlineHooks" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaInlineHooksFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaInlineHookConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaNetworkZoneAsnConnection? OktaNetworkZoneAsns
+        // GraphQL -> oktaNetworkZoneAsns: OktaNetworkZoneAsnConnection! (type)
+        public static string OktaNetworkZoneAsns(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nnetworkZoneId: $networkZoneId\n)";
+            return "oktaNetworkZoneAsns" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaNetworkZoneAsnsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaNetworkZoneAsnConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaNetworkZoneIpAddressConnection? OktaNetworkZoneGatewayIps
+        // GraphQL -> oktaNetworkZoneGatewayIps: OktaNetworkZoneIpAddressConnection! (type)
+        public static string OktaNetworkZoneGatewayIps(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nnetworkZoneId: $networkZoneId\n)";
+            return "oktaNetworkZoneGatewayIps" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaNetworkZoneGatewayIpsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaNetworkZoneIpAddressConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaNetworkZoneIpServiceCategoryConnection? OktaNetworkZoneIpServiceCategories
+        // GraphQL -> oktaNetworkZoneIpServiceCategories: OktaNetworkZoneIpServiceCategoryConnection! (type)
+        public static string OktaNetworkZoneIpServiceCategories(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nnetworkZoneId: $networkZoneId\n)";
+            return "oktaNetworkZoneIpServiceCategories" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaNetworkZoneIpServiceCategoriesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaNetworkZoneIpServiceCategoryConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaNetworkZoneRegionConnection? OktaNetworkZoneRegions
+        // GraphQL -> oktaNetworkZoneRegions: OktaNetworkZoneRegionConnection! (type)
+        public static string OktaNetworkZoneRegions(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nnetworkZoneId: $networkZoneId\n)";
+            return "oktaNetworkZoneRegions" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaNetworkZoneRegionsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaNetworkZoneRegionConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaNetworkZoneIpAddressConnection? OktaNetworkZoneTrustedProxyIps
+        // GraphQL -> oktaNetworkZoneTrustedProxyIps: OktaNetworkZoneIpAddressConnection! (type)
+        public static string OktaNetworkZoneTrustedProxyIps(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nnetworkZoneId: $networkZoneId\n)";
+            return "oktaNetworkZoneTrustedProxyIps" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaNetworkZoneTrustedProxyIpsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaNetworkZoneIpAddressConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaNetworkZoneConnection? OktaNetworkZones
+        // GraphQL -> oktaNetworkZones: OktaNetworkZoneConnection! (type)
+        public static string OktaNetworkZones(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaNetworkZones" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaNetworkZonesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaNetworkZoneConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaPolicyConnection? OktaPolicies
+        // GraphQL -> oktaPolicies: OktaPolicyConnection! (type)
+        public static string OktaPolicies(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaPolicies" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaPoliciesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaPolicyConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaPolicyRuleConnection? OktaPolicyRules
+        // GraphQL -> oktaPolicyRules: OktaPolicyRuleConnection! (type)
+        public static string OktaPolicyRules(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\npolicyId: $policyId\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaPolicyRules" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaPolicyRulesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaPolicyRuleConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaProfileMappingAttributeConnection? OktaProfileMappingAttributes
+        // GraphQL -> oktaProfileMappingAttributes: OktaProfileMappingAttributeConnection! (type)
+        public static string OktaProfileMappingAttributes(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nsourceObjectId: $sourceObjectId\ndirection: $direction\nuserTypeId: $userTypeId\n)";
+            return "oktaProfileMappingAttributes" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaProfileMappingAttributesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaProfileMappingAttributeConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaProfileMappingUserTypesResponse? OktaProfileMappingUserTypes
+        // GraphQL -> oktaProfileMappingUserTypes: OktaProfileMappingUserTypesResponse! (type)
+        public static string OktaProfileMappingUserTypes(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nsnapshotId: $snapshotId\nsourceObjectId: $sourceObjectId\ndirection: $direction\n)";
+            return "oktaProfileMappingUserTypes" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaProfileMappingUserTypesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaProfileMappingUserTypesResponse() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaProvisioningSettingsResp? OktaProvisioningSettings
+        // GraphQL -> oktaProvisioningSettings: OktaProvisioningSettingsResp! (type)
+        public static string OktaProvisioningSettings(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nsnapshotId: $snapshotId\napplicationId: $applicationId\n)";
+            return "oktaProvisioningSettings" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaProvisioningSettingsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaProvisioningSettingsResp() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> OktaSchemaAttributeConnection? OktaSchemaAttributes
         // GraphQL -> oktaSchemaAttributes: OktaSchemaAttributeConnection! (type)
         public static string OktaSchemaAttributes(object fsObj)
@@ -17449,6 +17989,78 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> OktaUserConnection? OktaSelectedUsers
+        // GraphQL -> oktaSelectedUsers: OktaUserConnection! (type)
+        public static string OktaSelectedUsers(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nuserIds: $userIds\ngroupIds: $groupIds\nstatusFilter: $statusFilter\n)";
+            return "oktaSelectedUsers" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaSelectedUsersFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaUserConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaTenant? OktaTenant
+        // GraphQL -> oktaTenant: OktaTenant (type)
+        public static string OktaTenant(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\noktaTenantId: $oktaTenantId\n)";
+            return "oktaTenant" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaTenantFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaTenant() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaTenantStatsNode? OktaTenantStats
+        // GraphQL -> oktaTenantStats: OktaTenantStatsNode (type)
+        public static string OktaTenantStats(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfilter: $filter\n)";
+            return "oktaTenantStats" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaTenantStatsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaTenantStatsNode() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaTenantConnection? OktaTenants
+        // GraphQL -> oktaTenants: OktaTenantConnection! (type)
+        public static string OktaTenants(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsortBy: $sortBy\nsortOrder: $sortOrder\nfilter: $filter\n)";
+            return "oktaTenants" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaTenantsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaTenantConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> OktaUserSchemaConnection? OktaUserSchemas
         // GraphQL -> oktaUserSchemas: OktaUserSchemaConnection! (type)
         public static string OktaUserSchemas(object fsObj)
@@ -17463,6 +18075,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new OktaUserSchemaConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> OktaUserConnection? OktaUsers
+        // GraphQL -> oktaUsers: OktaUserConnection! (type)
+        public static string OktaUsers(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nsnapshotId: $snapshotId\nfilters: $filters\nsortBy: $sortBy\nsortOrder: $sortOrder\n)";
+            return "oktaUsers" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object OktaUsersFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new OktaUserConnection() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -21157,6 +21787,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> SnapshotSummaryByObjectAndLocationConnection? SnapshotSummariesByLocationForObjects
+        // GraphQL -> snapshotSummariesByLocationForObjects: SnapshotSummaryByObjectAndLocationConnection! (type)
+        public static string SnapshotSummariesByLocationForObjects(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nobjectIds: $objectIds\nlocationIds: $locationIds\nobjectNameFilter: $objectNameFilter\n)";
+            return "snapshotSummariesByLocationForObjects" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object SnapshotSummariesByLocationForObjectsFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new SnapshotSummaryByObjectAndLocationConnection() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> SnapshotSummaryConnection? SnapshotsForUnmanagedObject
         // GraphQL -> snapshotsForUnmanagedObject: SnapshotSummaryConnection! (type)
         public static string SnapshotsForUnmanagedObject(object fsObj)
@@ -21954,7 +22602,7 @@ namespace RubrikSecurityCloud.Types
         public static string ThreatMonitoringMatchedFiles(object fsObj)
         {
             var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
-            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nobjectFid: $objectFid\nfilenameSearchFilter: $filenameSearchFilter\n)";
+            string args = "\n(\nfirst: $first\nafter: $after\nlast: $last\nbefore: $before\nobjectFid: $objectFid\nfilenameSearchFilter: $filenameSearchFilter\nmatchTypeFilter: $matchTypeFilter\nstateFilter: $stateFilter\n)";
             return "threatMonitoringMatchedFiles" + args + "\n{\n" + fs + "}\n";
         }
         public static object ThreatMonitoringMatchedFilesFieldSpec(AutofieldContext? ec=null)

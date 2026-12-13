@@ -288,3 +288,5 @@ this hierarchy.
 - GCP_SPANNER_INSTANCE - GCP Cloud Spanner instance.
 - GCP_SPANNER_DATABASE - GCP Cloud Spanner database.
 - AGENT_CLOUD_POLICY - Rubrik Agent Cloud policy.
+- ENTRA_CONNECT_SERVER - Entra Connect server.
+- GITHUB_ORG_SETTINGS_FIXED_OBJECT - GitHub organization settings.

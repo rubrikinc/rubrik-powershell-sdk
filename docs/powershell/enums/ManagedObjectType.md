@@ -292,6 +292,8 @@ level under the vSphere root, not a protectable object.
 - GCP_SPANNER_INSTANCE - GCP Cloud Spanner instance. A hierarchy-only container of Spanner
 databases, not a protectable object.
 - GCP_SPANNER_DATABASE - GCP Cloud Spanner database.
+- ENTRA_CONNECT_SERVER - Entra Connect server.
+- GITHUB_ORG_SETTINGS_FIXED_OBJECT - GitHub organization settings.
 - FAKE_OBJECT_TYPE - Fake object type, used for testing only.
 - UNKNOWN_MANAGED_OBJECT_TYPE - Unsupported managed object type
 NB: ideally we should use 0, but we missed it.

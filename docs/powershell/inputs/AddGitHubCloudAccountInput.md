@@ -28,3 +28,6 @@ when host_type is RUBRIK_HOST.
 residency where the org lives on a *.ghe.com domain (e.g.,
 "https://acme.ghe.com/my-org"). For github.com orgs, callers may pass
 "https://github.com/<organization_name>" or omit this field.
+- encryptionKey: DevOpsEncryptionKeyInput
+  - Customer-managed encryption key for the organization. Omit to use a
+Rubrik-managed key. Requires the REL_ENABLE_DEVOPS_BYOK feature.

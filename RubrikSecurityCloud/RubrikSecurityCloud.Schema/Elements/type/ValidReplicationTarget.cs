@@ -45,6 +45,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("isCrossAccount")]
         public System.Boolean? IsCrossAccount { get; set; }
 
+        //      C# -> System.Boolean? IsSharedCluster
+        // GraphQL -> isSharedCluster: Boolean (scalar)
+        [JsonProperty("isSharedCluster")]
+        public System.Boolean? IsSharedCluster { get; set; }
+
         //      C# -> System.String? Name
         // GraphQL -> name: String! (scalar)
         [JsonProperty("name")]
@@ -75,6 +80,7 @@ namespace RubrikSecurityCloud.Types
         System.Boolean? IsAirGapped = null,
         System.Boolean? IsConnected = null,
         System.Boolean? IsCrossAccount = null,
+        System.Boolean? IsSharedCluster = null,
         System.String? Name = null,
         System.String? Uuid = null,
         System.String? Version = null
@@ -94,6 +100,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( IsCrossAccount != null ) {
             this.IsCrossAccount = IsCrossAccount;
+        }
+        if ( IsSharedCluster != null ) {
+            this.IsSharedCluster = IsSharedCluster;
         }
         if ( Name != null ) {
             this.Name = Name;
@@ -161,6 +170,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "isCrossAccount\n" ;
             } else {
                 s += ind + "isCrossAccount\n" ;
+            }
+        }
+        //      C# -> System.Boolean? IsSharedCluster
+        // GraphQL -> isSharedCluster: Boolean (scalar)
+        if (this.IsSharedCluster != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "isSharedCluster\n" ;
+            } else {
+                s += ind + "isSharedCluster\n" ;
             }
         }
         //      C# -> System.String? Name
@@ -281,6 +299,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.IsCrossAccount != null && ec.Excludes("isCrossAccount",true))
         {
             this.IsCrossAccount = null;
+        }
+        //      C# -> System.Boolean? IsSharedCluster
+        // GraphQL -> isSharedCluster: Boolean (scalar)
+        if (ec.Includes("isSharedCluster",true))
+        {
+            if(this.IsSharedCluster == null) {
+
+                this.IsSharedCluster = true;
+
+            } else {
+
+
+            }
+        }
+        else if (this.IsSharedCluster != null && ec.Excludes("isSharedCluster",true))
+        {
+            this.IsSharedCluster = null;
         }
         //      C# -> System.String? Name
         // GraphQL -> name: String! (scalar)

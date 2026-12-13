@@ -74,3 +74,4 @@ Name of product.
 - RADAR_CLU_INVESTIGATION - Data Impact Investigation add-on to RADAR_CLU.
 - RADAR_NAS_INVESTIGATION - Data Impact Investigation add-on to RADAR_NAS.
 - RADAR_O365_INVESTIGATION - Data Impact Investigation add-on to RADAR_O365.
+- NASCD_BAAS - Rubrik-hosted NAS Cloud Direct (NASCD BaaS).

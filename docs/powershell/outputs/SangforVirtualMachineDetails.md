@@ -23,3 +23,6 @@ Null when no mandate is configured.
 - agentStatus: System.String
   - Connection status of the Rubrik Backup Service (RBS) agent on the Sangfor
 virtual machine. Null when CDM has not reported a status.
+- guestOsName: System.String
+  - Guest operating system the Rubrik Backup Service (RBS) agent reported,
+lower-cased (for example "windows"). Null until the agent registers.

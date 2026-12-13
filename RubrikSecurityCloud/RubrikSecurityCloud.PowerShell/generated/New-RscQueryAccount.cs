@@ -324,6 +324,39 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 	)
     /// 	# OPTIONAL
     /// 	cloudType = $someCloudServiceProvider # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudServiceProvider]) for enum values.
+    /// 	# OPTIONAL
+    /// 	serviceConfigured = @{
+    /// 		# OPTIONAL
+    /// 		configurationEnabled = $someBoolean
+    /// 		# OPTIONAL
+    /// 		applicationCloudConfig = @{
+    /// 			# OPTIONAL
+    /// 			awsConfig = @{
+    /// 				# OPTIONAL
+    /// 				ec2Enabled = $someBoolean
+    /// 				# OPTIONAL
+    /// 				rdsEnabled = $someBoolean
+    /// 				# OPTIONAL
+    /// 				ebsEnabled = $someBoolean
+    /// 				# OPTIONAL
+    /// 				elbEnabled = $someBoolean
+    /// 				# OPTIONAL
+    /// 				s3Enabled = $someBoolean
+    /// 				# OPTIONAL
+    /// 				secretsEnabled = $someBoolean
+    /// 				# OPTIONAL
+    /// 				elasticacheEnabled = $someBoolean
+    /// 				# OPTIONAL
+    /// 				eksEnabled = $someBoolean
+    /// 				# OPTIONAL
+    /// 				ecrEnabled = $someBoolean
+    /// 				# OPTIONAL
+    /// 				lambdaEnabled = $someBoolean
+    /// 				# OPTIONAL
+    /// 				isEcsEnabled = $someBoolean
+    /// 			}
+    /// 		}
+    /// 	}
     /// }
     /// 
     /// # Execute the query
@@ -770,6 +803,39 @@ $query.Var.input = @{
 	)
 	# OPTIONAL
 	cloudType = $someCloudServiceProvider # Call [Enum]::GetValues([RubrikSecurityCloud.Types.CloudServiceProvider]) for enum values.
+	# OPTIONAL
+	serviceConfigured = @{
+		# OPTIONAL
+		configurationEnabled = $someBoolean
+		# OPTIONAL
+		applicationCloudConfig = @{
+			# OPTIONAL
+			awsConfig = @{
+				# OPTIONAL
+				ec2Enabled = $someBoolean
+				# OPTIONAL
+				rdsEnabled = $someBoolean
+				# OPTIONAL
+				ebsEnabled = $someBoolean
+				# OPTIONAL
+				elbEnabled = $someBoolean
+				# OPTIONAL
+				s3Enabled = $someBoolean
+				# OPTIONAL
+				secretsEnabled = $someBoolean
+				# OPTIONAL
+				elasticacheEnabled = $someBoolean
+				# OPTIONAL
+				eksEnabled = $someBoolean
+				# OPTIONAL
+				ecrEnabled = $someBoolean
+				# OPTIONAL
+				lambdaEnabled = $someBoolean
+				# OPTIONAL
+				isEcsEnabled = $someBoolean
+			}
+		}
+	}
 }"
             );
         }

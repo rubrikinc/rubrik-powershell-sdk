@@ -15,7 +15,7 @@ namespace RubrikSecurityCloud.Types
         /// <summary>
         /// The version of the schema used to generate the SDK.
         /// </summary>
-        public static string GraphqlSchemaVersion = "v20261130-26" ;
+        public static string GraphqlSchemaVersion = "v20261207-40" ;
 
         /// <summary>
         /// All GraphQL interface names.
@@ -427,6 +427,8 @@ namespace RubrikSecurityCloud.Types
             AgentCloudAgentEdge,
             AgentCloudAgentScopeTarget,
             AgentCloudApplicationRef,
+            AgentCloudBlockMessage,
+            AgentCloudConnectionScopeTarget,
             AgentCloudEnforcementTypeAvailability,
             AgentCloudFrameworkControl,
             AgentCloudMcpServerRef,
@@ -458,6 +460,8 @@ namespace RubrikSecurityCloud.Types
             AirAgentPolicyRuleAttribute,
             AirBlockMessageConfig,
             AirConnectionInfo,
+            AirConnectionPolicyRule,
+            AirConnectionPolicyRuleAttribute,
             AirEvaluationCodePolicyRule,
             AirGappedTprReqChangesTemplate,
             AirMcpGatewayConnectionData,
@@ -477,6 +481,7 @@ namespace RubrikSecurityCloud.Types
             AirToolPolicyRuleAttribute,
             AirUpdateMcpGatewayReply,
             AlertInfo,
+            AllDevopsSaasExocomputeSupportedRegionsReply,
             AllEnabledFeaturesForAccountReply,
             AllRcvAccountEntitlements,
             AllStorageArraysReply,
@@ -1343,6 +1348,10 @@ namespace RubrikSecurityCloud.Types
             ClusterKeyRotation,
             ClusterLicenseCapacityValidations,
             ClusterLicenseInfo,
+            ClusterMaintenanceModeStatusReply,
+            ClusterMaintenanceState,
+            ClusterMaintenanceStateConnection,
+            ClusterMaintenanceStateEdge,
             ClusterMetric,
             ClusterMetricTimeSeriesNew,
             ClusterNetworkInterfaceDetails,
@@ -1633,6 +1642,7 @@ namespace RubrikSecurityCloud.Types
             DeleteAzureCloudAccountStatus,
             DeleteAzureCloudAccountWithoutOauthReply,
             DeleteCloudDirectCopyScheduleReply,
+            DeleteClusterMaintenanceStateReply,
             DeleteGlobalCertificateReply,
             DeleteKmipServerReply,
             DeleteManagedVolumeReply,
@@ -1664,6 +1674,7 @@ namespace RubrikSecurityCloud.Types
             DevOpsOrgRefreshStatus,
             DevOpsProtectedObjectCountSummary,
             DevOpsRubrikHostedExocompute,
+            DevopsSaasExocomputeRegion,
             DevOpsSnapshot,
             DevOpsSnapshotConnection,
             DevOpsSnapshotEdge,
@@ -1745,9 +1756,18 @@ namespace RubrikSecurityCloud.Types
             EnableTargetReply,
             EndDateRecurrenceRange,
             EndManagedVolumeSnapshotReply,
+            EnterNodeMaintenanceModeReply,
             EntityInfo,
             EntitySource,
+            EntraConnectServer,
+            EntraConnectSyncInfo,
+            EntraIdAdminConsentRequestPolicy,
+            EntraIdAppManagementPolicySetting,
+            EntraIdAppManagementPolicySettingOverride,
+            EntraIdAuthorizationPolicy,
+            EntraIdCertificateBasedApplicationConfiguration,
             EntraIdClaimsMappingPolicy,
+            EntraIdConsentPolicyAssignment,
             EntraIdGroupMetadataProperties,
             EntraIdHomeRealmDiscoveryPolicy,
             EntraIdipRange,
@@ -1755,7 +1775,10 @@ namespace RubrikSecurityCloud.Types
             EntraIdNamedLocationCountryProperties,
             EntraIdNamedLocationIpProperties,
             EntraIdNamedLocationMetadataProperties,
+            EntraIdOauth2PermissionGrant,
             EntraIdOwner,
+            EntraIdPermissionGrantPolicy,
+            EntraIdPermissionGrantPolicyCondition,
             EntraIdPrincipalMetadata,
             EntraIdRoleProperties,
             EntraIdServicePrincipalMetadataProperties,
@@ -1802,6 +1825,7 @@ namespace RubrikSecurityCloud.Types
             ExcludedContainerEdge,
             ExistingOrgRule,
             ExistingUser,
+            ExitNodeMaintenanceModeReply,
             ExocomputeClusterConnectReply,
             ExocomputeClusterDetails,
             ExocomputeGetClusterConnectionInfoReply,
@@ -2007,6 +2031,7 @@ namespace RubrikSecurityCloud.Types
             GcpFeatureDetail,
             GcpFeatureWithPermissionGroups,
             GcpGcsBucket,
+            GcpGcsBucketSpecificSnapshot,
             GcpGetExocomputeConfigsReply,
             GcpGetResourceSetupTemplateReply,
             GcpImmutabilitySettings,
@@ -2061,6 +2086,7 @@ namespace RubrikSecurityCloud.Types
             GenerateCidrMappingsReply,
             GenerateCloudDirectTaskReportReply,
             GenerateConfigProtectionRestoreFormReply,
+            GenerateEdgeRegistrationCodesReply,
             GeneratePresignedUrlForDownloadReply,
             GeneratePresignedUrlForPartUploadReply,
             GeneratePreviewMessageForWebhookTemplateReply,
@@ -2506,6 +2532,7 @@ namespace RubrikSecurityCloud.Types
             K8sPostgresDatabaseStatus,
             K8sPostgresDbCluster,
             K8sPostgresDbClusterAppMetadata,
+            K8sPostgresDbClusterSlaConfig,
             K8sPostgresDbClusterStatus,
             K8sProtectionSetSummary,
             K8sRbsInfo,
@@ -3136,8 +3163,8 @@ namespace RubrikSecurityCloud.Types
             O365SaasSetupKickoffReply,
             O365ServiceAccountStatusResp,
             O365SetupKickoffResp,
-            O365SharePointDrive,
             O365SharepointDrive,
+            O365SharePointDrive,
             O365SharepointDriveConnection,
             O365SharepointDriveEdge,
             O365SharepointList,
@@ -3200,51 +3227,139 @@ namespace RubrikSecurityCloud.Types
             ObjectTypeUsage,
             ObjectVersion,
             ObjectWithSnapType,
+            OktaApplication,
+            OktaApplicationConnection,
+            OktaApplicationEdge,
             OktaApplicationSchema,
             OktaApplicationSchemaConnection,
             OktaApplicationSchemaEdge,
             OktaAuthenticator,
             OktaAuthenticatorConnection,
             OktaAuthenticatorEdge,
+            OktaAuthorizationServer,
+            OktaAuthorizationServerConnection,
+            OktaAuthorizationServerEdge,
+            OktaAuthServerClaim,
+            OktaAuthServerClaimConnection,
+            OktaAuthServerClaimEdge,
+            OktaAuthServerPolicy,
+            OktaAuthServerPolicyConnection,
+            OktaAuthServerPolicyEdge,
+            OktaAuthServerPolicyRule,
+            OktaAuthServerPolicyRuleConnection,
+            OktaAuthServerPolicyRuleEdge,
+            OktaAuthServerScope,
+            OktaAuthServerScopeConnection,
+            OktaAuthServerScopeEdge,
             OktaBehaviorDetection,
             OktaBehaviorDetectionAnomalousEventSettings,
             OktaBehaviorDetectionConnection,
             OktaBehaviorDetectionEdge,
             OktaBehaviorDetectionLocationSettings,
             OktaBehaviorDetectionVelocitySettings,
+            OktaCommonObject,
             OktaConfigurationRef,
             OktaConfigurationRule,
             OktaConfigurationRules,
             OktaConfigurationSettings,
+            OktaDependentObject,
+            OktaDependentObjectConnection,
+            OktaDependentObjectEdge,
             OktaDeviceAssurancePolicy,
             OktaDeviceAssurancePolicyCondition,
             OktaDeviceAssurancePolicyConditionConnection,
             OktaDeviceAssurancePolicyConditionEdge,
             OktaDeviceAssurancePolicyConnection,
             OktaDeviceAssurancePolicyEdge,
+            OktaEventHook,
+            OktaEventHookConnection,
+            OktaEventHookEdge,
             OktaGeneralSecuritySetting,
             OktaGeneralSecuritySettingsResp,
+            OktaGroup,
+            OktaGroupConnection,
+            OktaGroupEdge,
+            OktaGroupProfile,
+            OktaGroupPushMapping,
+            OktaGroupPushMappingConnection,
+            OktaGroupPushMappingEdge,
+            OktaGroupRule,
+            OktaGroupRuleConnection,
+            OktaGroupRuleEdge,
             OktaGroupSchema,
             OktaGroupSchemaConnection,
             OktaGroupSchemaEdge,
+            OktaHookCustomHeader,
+            OktaHookCustomHeaderConnection,
+            OktaHookCustomHeaderEdge,
+            OktaHookSubscribedEvent,
+            OktaHookSubscribedEventConnection,
+            OktaHookSubscribedEventEdge,
             OktaIdentityProvider,
             OktaIdentityProviderConnection,
             OktaIdentityProviderEdge,
             OktaIdpRoutingRule,
             OktaIdpRoutingRuleConnection,
             OktaIdpRoutingRuleEdge,
+            OktaInboundProvisioningAttributes,
+            OktaInlineHook,
+            OktaInlineHookConnection,
+            OktaInlineHookEdge,
             OktaIntegrationConfig,
+            OktaItpAlertMetadata,
+            OktaItpViolationDetails,
+            OktaNetworkZone,
+            OktaNetworkZoneAsn,
+            OktaNetworkZoneAsnConnection,
+            OktaNetworkZoneAsnEdge,
+            OktaNetworkZoneConnection,
+            OktaNetworkZoneEdge,
+            OktaNetworkZoneIpAddress,
+            OktaNetworkZoneIpAddressConnection,
+            OktaNetworkZoneIpAddressEdge,
+            OktaNetworkZoneIpServiceCategory,
+            OktaNetworkZoneIpServiceCategoryConnection,
+            OktaNetworkZoneIpServiceCategoryEdge,
+            OktaNetworkZoneRegion,
+            OktaNetworkZoneRegionConnection,
+            OktaNetworkZoneRegionEdge,
+            OktaPolicy,
+            OktaPolicyConnection,
+            OktaPolicyEdge,
+            OktaPolicyRule,
+            OktaPolicyRuleConnection,
+            OktaPolicyRuleEdge,
             OktaPrincipalMetadata,
+            OktaProfileMappingAttribute,
+            OktaProfileMappingAttributeConnection,
+            OktaProfileMappingAttributeEdge,
+            OktaProfileMappingUserType,
+            OktaProfileMappingUserTypesResponse,
+            OktaProvisioningSetting,
+            OktaProvisioningSettingsResp,
             OktaSchemaAttribute,
             OktaSchemaAttributeConnection,
             OktaSchemaAttributeEdge,
             OktaSchemaAttributeProfileSource,
             OktaTenant,
+            OktaTenantConnection,
+            OktaTenantEdge,
             OktaTenantSpecificSnapshot,
+            OktaTenantStatsNode,
             OktaThreatInsightDetail,
+            OktaUnifiedObject,
+            OktaUser,
+            OktaUserConnection,
+            OktaUserEdge,
+            OktaUserProfile,
+            OktaUserProvisioningAttributes,
             OktaUserSchema,
             OktaUserSchemaConnection,
             OktaUserSchemaEdge,
+            OktaUsersOfGroup,
+            OktaUserType,
+            OktaWorkflow,
+            OktaWorkflowDataTable,
             OlvmBackupScript,
             OlvmComputeClusterDescendantConnection,
             OlvmComputeClusterDescendantEdge,
@@ -3728,6 +3843,7 @@ namespace RubrikSecurityCloud.Types
             RecoverCloudNativeApplicationReply,
             RecoverDevOpsRepositoryReply,
             RecoverGlueIcebergTableSnapshotReply,
+            RecoverOktaTenantReply,
             RecoverS3TablesIcebergTableSnapshotReply,
             Recovery,
             RecoveryAnalysisMetadata,
@@ -3959,6 +4075,8 @@ namespace RubrikSecurityCloud.Types
             SaasAppsOrgSizeInfo,
             SaasAppsOrgStorageLocations,
             SaasAppsStorageLocation,
+            SaasAsyncJobError,
+            SaasAsyncJobInfo,
             SaaSorgTprReqChangesTemplate,
             SaasRbacHierarchyNode,
             SaasSnapshot,
@@ -4172,6 +4290,9 @@ namespace RubrikSecurityCloud.Types
             SnapshotSubObj,
             SnapshotSubObject,
             SnapshotSummary,
+            SnapshotSummaryByObjectAndLocation,
+            SnapshotSummaryByObjectAndLocationConnection,
+            SnapshotSummaryByObjectAndLocationEdge,
             SnapshotSummaryConnection,
             SnapshotSummaryEdge,
             SnmpConfiguration,
@@ -4278,6 +4399,7 @@ namespace RubrikSecurityCloud.Types
             TagPermission,
             TagRuleEffectiveSla,
             TagRuleTag,
+            TakeOnDemandSaasSnapshotReply,
             TakeOnDemandSnapshotError,
             TakeOnDemandSnapshotReply,
             TakeOnDemandSnapshotSyncReply,
@@ -4333,6 +4455,7 @@ namespace RubrikSecurityCloud.Types
             ThreatHuntResultObjectsSummaryConnection,
             ThreatHuntResultObjectsSummaryEdge,
             ThreatHuntResultSnapshotStats,
+            ThreatHuntScanTarget,
             ThreatHuntSnapshotDetails,
             ThreatHuntSnapshotInfo,
             ThreatHuntStats,
@@ -4474,6 +4597,7 @@ namespace RubrikSecurityCloud.Types
             UpdateNutanixPrismCentralReply,
             UpdateO365AppAuthStatusReply,
             UpdateO365OrgCustomNameReply,
+            UpdateOktaOrganisationReply,
             UpdateOrgReply,
             UpdatePredefinedDataTypeReply,
             UpdateProxmoxEnvironmentReply,
@@ -4553,6 +4677,7 @@ namespace RubrikSecurityCloud.Types
             ValidateAdForestTransition,
             ValidateAndCreateAwsCloudAccountReply,
             ValidateAndCreateAwsOrganizationReply,
+            ValidateAndCreateOktaOrgResponse,
             ValidateAndInitiateAwsOutpostAccountReply,
             ValidateAndSaveCustomerKmsInfoReply,
             ValidateAwsNativeDynamoDbTableNameForRecoveryReply,
@@ -4570,6 +4695,7 @@ namespace RubrikSecurityCloud.Types
             ValidateGcpPcrServiceAccountReply,
             ValidateGitHubRepositoryNameReply,
             ValidateKmsConnectionReply,
+            ValidateOktaCrossTenantTargetReply,
             ValidateOracleAcoFileReply,
             ValidateOrgNameReply,
             ValidateOutpostAccountNetworkReply,
@@ -4996,7 +5122,10 @@ namespace RubrikSecurityCloud.Types
             AgentCloudAgentFilter,
             AgentCloudAgentScopeEditInput,
             AgentCloudAgentScopeTargetInput,
+            AgentCloudBlockMessageInput,
+            AgentCloudBlockMessageUpdateInput,
             AgentCloudCategoryListInput,
+            AgentCloudConnectionScopeTargetInput,
             AgentCloudDocumentInput,
             AgentCloudNaturalLanguageExampleInput,
             AgentCloudNaturalLanguageRuleInput,
@@ -5122,7 +5251,9 @@ namespace RubrikSecurityCloud.Types
             AwsNativeEc2InstanceFileRecoveryStatusFilter,
             AwsNativeEc2InstanceFilters,
             AwsNativeEc2InstanceNameOrIdSubstringFilter,
+            AwsNativeEc2InstancePropertiesInput,
             AwsNativeEc2InstanceTypeFilter,
+            AwsNativeEc2VolumePropertiesInput,
             AwsNativeFeatureStatusFilter,
             AwsNativeIsEligibleForEbsProtectionFilter,
             AwsNativeIsEligibleForEc2ProtectionFilter,
@@ -5690,6 +5821,7 @@ namespace RubrikSecurityCloud.Types
             DeleteCloudNativeLabelRuleInput,
             DeleteCloudNativeTagRuleInput,
             DeleteCloudWorkloadSnapshotInput,
+            DeleteClusterMaintenanceStateInput,
             DeleteClusterRouteInput,
             DeleteCrossAccountPairInput,
             DeleteCsrInput,
@@ -5734,6 +5866,7 @@ namespace RubrikSecurityCloud.Types
             DeleteNutanixPrismCentralInput,
             DeleteNutanixSnapshotInput,
             DeleteNutanixSnapshotsInput,
+            DeleteOktaSnapshotInput,
             DeleteOracleMountInput,
             DeleteOrgInput,
             DeletePasskeyInput,
@@ -5748,6 +5881,7 @@ namespace RubrikSecurityCloud.Types
             DeleteScheduledReportInput,
             DeleteServiceAccountsFromAccountInput,
             DeleteSmbDomainInput,
+            DeleteSnapshotsInput,
             DeleteSnapshotsOfObjectsInput,
             DeleteSnapshotsOfUnmanagedObjectsInput,
             DeleteSsoGroupsFromAccountInput,
@@ -5769,9 +5903,12 @@ namespace RubrikSecurityCloud.Types
             DeregisterPrivateContainerRegistryInput,
             DestTeamInfo,
             DeviceConfigPolicyRecoveryOption,
+            DevOpsAzureKeyVaultKeyInput,
             DevOpsCloudAccountListCurrentPermissionsReq,
             DevOpsCloudAccountListLatestPermissionsReq,
+            DevOpsEncryptionKeyInput,
             DevOpsObjectSelection,
+            DevOpsOrgEncryptionKeyInput,
             DevOpsQueryFilter,
             DevOpsTimeRangeFilter,
             DevOpsTypeRepositoryRecoveryConfig,
@@ -5893,6 +6030,7 @@ namespace RubrikSecurityCloud.Types
             EndManagedVolumeSnapshotInfo,
             EndManagedVolumeSnapshotInput,
             EndSnapshotManagedVolumeRequestInput,
+            EnterNodeMaintenanceModeInput,
             EntityInfoInput,
             EntraIdCrossTenantRecoveryConfig,
             EntraIdEventHubOnboarding,
@@ -5920,6 +6058,7 @@ namespace RubrikSecurityCloud.Types
             ExistingSsoGroupInput,
             ExistingStorageAccountConfig,
             ExistingUserInput,
+            ExitNodeMaintenanceModeInput,
             ExocomputeClusterConnectInput,
             ExocomputeGetClusterConnectionInput,
             ExocomputeGetSupportedHealthChecksReq,
@@ -6106,6 +6245,7 @@ namespace RubrikSecurityCloud.Types
             GenerateCloudDirectTaskReportReq,
             GenerateClusterRegistrationTokenInput,
             GenerateConfigProtectionRestoreFormInput,
+            GenerateEdgeRegistrationCodesInput,
             GenerateFilesetBackupReportInput,
             GenerateK8sManifestInput,
             GeneratePresignedUrlForDownloadInput,
@@ -6363,6 +6503,7 @@ namespace RubrikSecurityCloud.Types
             K8sLabelSelectorInput,
             K8sManifestConfigInput,
             K8sNamespaceSnapshot,
+            K8sPostgresDbClusterSlaConfigInput,
             K8sProtectionSetAddInput,
             K8sProtectionSetUpdateConfigInput,
             K8sRegenerateManifestConfigInput,
@@ -6691,20 +6832,77 @@ namespace RubrikSecurityCloud.Types
             ObjectTagsFilterInput,
             ObjectTypeSummariesFilter,
             OciEsConfigInput,
+            OktaApplicationAuthServerPolicyIdFilter,
+            OktaApplicationDirectIdFilter,
+            OktaApplicationFilter,
+            OktaApplicationFilterType,
+            OktaApplicationIdFilter,
+            OktaApplicationIdFilterVariant,
+            OktaApplicationIdpRoutingRuleFilter,
+            OktaApplicationPolicyIdFilter,
             OktaApplicationSchemaFilter,
             OktaApplicationSchemaFilterType,
             OktaApplicationSchemaParentTypeFilter,
+            OktaApplicationStatusFilter,
             OktaAuthenticatorFilter,
             OktaAuthenticatorFilterType,
             OktaAuthenticatorIdFilter,
+            OktaAuthorizationServerFilter,
+            OktaAuthorizationServerFilterType,
+            OktaAuthorizationServerResourceSetIdFilter,
+            OktaAuthorizationServerTrustingServerIdFilter,
+            OktaAuthServerClaimAuthServerIdFilter,
+            OktaAuthServerClaimFilter,
+            OktaAuthServerClaimFilterType,
+            OktaAuthServerPolicyAuthServerIdFilter,
+            OktaAuthServerPolicyFilter,
+            OktaAuthServerPolicyFilterType,
+            OktaAuthServerPolicyRuleAccessPolicyIdFilter,
+            OktaAuthServerPolicyRuleFilter,
+            OktaAuthServerPolicyRuleFilterType,
+            OktaAuthServerScopeAuthServerIdFilter,
+            OktaAuthServerScopeClaimIdFilter,
+            OktaAuthServerScopeFilter,
+            OktaAuthServerScopeFilterType,
+            OktaAuthServerScopePolicyRuleIdFilter,
             OktaBehaviorDetectionFilter,
             OktaBehaviorDetectionFilterType,
             OktaBehaviorDetectionIdFilter,
             OktaConfigurationRulesInput,
             OktaConfigurationSettingsInput,
+            OktaDependentObjectFilter,
+            OktaDependentObjectFilterType,
+            OktaDependentObjectOriginalIdFilter,
+            OktaDependentObjectSearchFilter,
+            OktaDependentObjectTypeFilter,
             OktaDeviceAssurancePolicyFilter,
             OktaDeviceAssurancePolicyFilterType,
             OktaDeviceAssurancePolicyIdFilter,
+            OktaEventHookFilter,
+            OktaEventHookFilterType,
+            OktaEventHookIdFilter,
+            OktaGroupAuthServerPolicyRuleIdFilter,
+            OktaGroupDirectIdFilter,
+            OktaGroupFilter,
+            OktaGroupFilterType,
+            OktaGroupGroupRuleIdFilter,
+            OktaGroupIdentityProviderFilter,
+            OktaGroupIdFilter,
+            OktaGroupIdFilterVariant,
+            OktaGroupMemberRestoreInput,
+            OktaGroupPolicyIdFilter,
+            OktaGroupPushMappingFilter,
+            OktaGroupPushMappingFilterType,
+            OktaGroupPushMappingStatusFilter,
+            OktaGroupRuleFilter,
+            OktaGroupRuleFilterType,
+            OktaGroupRuleGroupIdFilter,
+            OktaGroupRuleNameFilter,
+            OktaGroupTypeFilter,
+            OktaHookCustomHeaderFilter,
+            OktaHookCustomHeaderFilterType,
+            OktaHookSubscribedEventFilter,
+            OktaHookSubscribedEventFilterType,
             OktaIdentityProviderAuthenticatorIdFilter,
             OktaIdentityProviderFilter,
             OktaIdentityProviderFilterType,
@@ -6712,10 +6910,33 @@ namespace RubrikSecurityCloud.Types
             OktaIdpRoutingRuleFilter,
             OktaIdpRoutingRuleFilterType,
             OktaIdpRoutingRuleIdentityProviderIdFilter,
+            OktaInlineHookFilter,
+            OktaInlineHookFilterType,
+            OktaInlineHookIdFilter,
             OktaIntegrationConfigInput,
+            OktaNetworkZoneFilter,
+            OktaNetworkZoneFilterType,
+            OktaNetworkZoneIdFilter,
+            OktaNetworkZonePolicyRuleIdFilter,
+            OktaNetworkZoneThreatInsightFilter,
+            OktaPolicyFilter,
+            OktaPolicyFilterType,
+            OktaPolicyIdFilter,
+            OktaPolicyStatusFilter,
+            OktaPolicyTypeFilter,
             OktaSearchFilter,
+            OktaUserAuthServerPolicyRuleIdFilter,
+            OktaUserDirectIdFilter,
+            OktaUserFilter,
+            OktaUserFilterType,
+            OktaUserGroupRuleIdFilter,
+            OktaUserIdFilter,
+            OktaUserIdFilterVariant,
+            OktaUserPasswordMapping,
+            OktaUserPolicyIdFilter,
             OktaUserSchemaFilter,
             OktaUserSchemaFilterType,
+            OktaUserStatusFilter,
             OldRestorePathPairInput,
             OnedriveSearchFilter,
             OnedriveSearchKeywordFilter,
@@ -6911,6 +7132,7 @@ namespace RubrikSecurityCloud.Types
             RecoverGlueIcebergTableSnapshotInput,
             RecoverMongoClusterInput,
             RecoverMongoSourceInput,
+            RecoverOktaTenantInput,
             RecoverOpsManagerManagedMongoSourceInput,
             RecoverOracleDbConfigInput,
             RecoverS3TablesIcebergTableSnapshotInput,
@@ -7327,6 +7549,7 @@ namespace RubrikSecurityCloud.Types
             TakeOnDemandOracleDatabaseSnapshotInput,
             TakeOnDemandOracleLogSnapshotInput,
             TakeOnDemandPostgreSqlDbClusterSnapshotInput,
+            TakeOnDemandSaasSnapshotInput,
             TakeOnDemandSnapshotInput,
             TakeOnDemandSnapshotSyncInput,
             TakeSaasOnDemandSnapshotInput,
@@ -7514,6 +7737,7 @@ namespace RubrikSecurityCloud.Types
             UpdateO365AppAuthStatusInput,
             UpdateO365AppPermissionsInput,
             UpdateO365OrgCustomNameInput,
+            UpdateOktaOrganisationInput,
             UpdateOracleDataGuardGroupInput,
             UpdateOrgInput,
             UpdateOrgSecurityPolicyInput,
@@ -7873,6 +8097,7 @@ namespace RubrikSecurityCloud.Types
             allDbSubnetGroupsByRegionFromAws,
             allDefenderIngestionStatuses,
             allDeploymentIpAddresses,
+            allDevopsSaasExocomputeSupportedRegions,
             allDhrcActiveRecommendations,
             allDhrcLatestMetrics,
             allDhrcScores,
@@ -8216,6 +8441,7 @@ namespace RubrikSecurityCloud.Types
             clusterGroupByConnection,
             clusterIpmi,
             clusterIpv6Mode,
+            clusterMaintenanceModeStatus,
             clusterNetworkInterfaces,
             clusterNodes,
             clusterNtpServers,
@@ -8228,6 +8454,7 @@ namespace RubrikSecurityCloud.Types
             clusterReportMigrationJobStatus,
             clusterReportMigrationStatus,
             clusterRoutes,
+            clustersInMaintenanceMode,
             clusterSlaDomains,
             clusterTypeList,
             clusterVlans,
@@ -8293,6 +8520,7 @@ namespace RubrikSecurityCloud.Types
             discoveryTimeline,
             distributionListDigest,
             documentTypesDetails,
+            doesAzureDevOpsRefreshTokenExist,
             doesAzureNativeResourceGroupExist,
             doesEmailDomainAllowlistEntryExist,
             downloadAnchorResources,
@@ -8689,18 +8917,49 @@ namespace RubrikSecurityCloud.Types
             objectTagKeys,
             objectTagValues,
             objectTypeAccessSummary,
+            oktaApplications,
             oktaApplicationSchemas,
             oktaAuthenticators,
+            oktaAuthorizationServers,
+            oktaAuthServerClaims,
+            oktaAuthServerPolicies,
+            oktaAuthServerPolicyRules,
+            oktaAuthServerScopes,
             oktaBehaviorDetections,
             oktaConfigurationRules,
             oktaConfigurationSettings,
+            oktaCrossTenantTargetValidation,
+            oktaDependentObjects,
             oktaDeviceAssurancePolicies,
             oktaDeviceAssurancePolicyConditions,
+            oktaEventHooks,
             oktaGeneralSecuritySettings,
+            oktaGroupPushMappings,
+            oktaGroupRules,
+            oktaGroups,
             oktaGroupSchemas,
+            oktaHookCustomHeaders,
+            oktaHookSubscribedEvents,
             oktaIdentityProviders,
             oktaIdpRoutingRules,
+            oktaInlineHooks,
+            oktaNetworkZoneAsns,
+            oktaNetworkZoneGatewayIps,
+            oktaNetworkZoneIpServiceCategories,
+            oktaNetworkZoneRegions,
+            oktaNetworkZones,
+            oktaNetworkZoneTrustedProxyIps,
+            oktaPolicies,
+            oktaPolicyRules,
+            oktaProfileMappingAttributes,
+            oktaProfileMappingUserTypes,
+            oktaProvisioningSettings,
             oktaSchemaAttributes,
+            oktaSelectedUsers,
+            oktaTenant,
+            oktaTenants,
+            oktaTenantStats,
+            oktaUsers,
             oktaUserSchemas,
             oldestSnapshotForCloudDirectObject,
             oracleAcoExampleDownloadLink,
@@ -8919,6 +9178,7 @@ namespace RubrikSecurityCloud.Types
             snapshotsOfCloudDirectBucket,
             snapshotsOfCloudDirectShare,
             snapshotsSecurityInfo,
+            snapshotSummariesByLocationForObjects,
             snmpConfigurations,
             snoozedDirectories,
             sonarContentReport,
@@ -9437,6 +9697,7 @@ namespace RubrikSecurityCloud.Types
             deleteCloudNativeLabelRule,
             deleteCloudNativeTagRule,
             deleteCloudWorkloadSnapshot,
+            deleteClusterMaintenanceState,
             deleteClusterRoute,
             deleteCrossAccountPair,
             deleteCsr,
@@ -9486,6 +9747,7 @@ namespace RubrikSecurityCloud.Types
             deleteO365AzureApp,
             deleteO365Org,
             deleteO365ServiceAccount,
+            deleteOktaSnapshot,
             deleteOracleMount,
             deleteOrg,
             deletePasskey,
@@ -9502,6 +9764,7 @@ namespace RubrikSecurityCloud.Types
             deleteSecurityPolicy,
             deleteServiceAccountsFromAccount,
             deleteSmbDomain,
+            deleteSnapshots,
             deleteSnapshotsOfObjects,
             deleteSnapshotsOfUnmanagedObjects,
             deleteSsoGroupsFromAccount,
@@ -9601,6 +9864,7 @@ namespace RubrikSecurityCloud.Types
             enableThreatMonitoring,
             enableTprOrg,
             endManagedVolumeSnapshot,
+            enterNodeMaintenanceMode,
             escalateSupportCaseWithComment,
             excludeAwsNativeEbsVolumesFromSnapshot,
             excludeAzureNativeManagedDisksFromSnapshot,
@@ -9608,6 +9872,7 @@ namespace RubrikSecurityCloud.Types
             excludeSharepointObjectsFromProtection,
             excludeVmDisks,
             executeTprRequests,
+            exitNodeMaintenanceMode,
             exocomputeClusterConnect,
             expireDownloadedDb2Snapshots,
             expireDownloadedSapHanaSnapshots,
@@ -9665,6 +9930,7 @@ namespace RubrikSecurityCloud.Types
             generateClusterRegistrationToken,
             generateConfigProtectionRestoreForm,
             generateCsr,
+            generateEdgeRegistrationCodes,
             generateFilesetBackupReport,
             generateK8sManifest,
             generatePresignedUrlForDownload,
@@ -9758,6 +10024,7 @@ namespace RubrikSecurityCloud.Types
             recoverGlueIcebergTableSnapshot,
             recoverMongoCluster,
             recoverMongoSource,
+            recoverOktaTenant,
             recoverOpsManagerManagedMongoSource,
             recoverS3TablesIcebergTableSnapshot,
             recoverSapHanaDatabaseToFullBackup,
@@ -9968,9 +10235,11 @@ namespace RubrikSecurityCloud.Types
             takeCloudDirectSnapshot,
             takeManagedVolumeOnDemandSnapshot,
             takeMssqlLogBackup,
+            takeOktaOnDemandSnapshot,
             takeOnDemandOracleDatabaseSnapshot,
             takeOnDemandOracleLogSnapshot,
             takeOnDemandPostgreSQLDbClusterSnapshot,
+            takeOnDemandSaasSnapshot,
             takeOnDemandSnapshot,
             takeOnDemandSnapshotSync,
             takeSaasOnDemandSnapshot,
@@ -10103,6 +10372,7 @@ namespace RubrikSecurityCloud.Types
             updateO365AppAuthStatus,
             updateO365AppPermissions,
             updateO365OrgCustomName,
+            updateOktaOrganisation,
             updateOracleDataGuardGroup,
             updateOrg,
             updateOrgSecurityPolicy,
@@ -10173,6 +10443,7 @@ namespace RubrikSecurityCloud.Types
             uploadSnapshotOnDemand,
             validateAndCreateAwsCloudAccount,
             validateAndCreateAwsOrganization,
+            validateAndCreateOktaOrg,
             validateAndInitiateAwsOutpostAccount,
             validateAndSaveCustomerKmsInfo,
             validateOracleAcoFile,
@@ -10259,6 +10530,7 @@ namespace RubrikSecurityCloud.Types
             AdVolumeExportSortByField,
             AffectedFilesDeltaType,
             AgentCloudAuthorizationStatus,
+            AgentCloudBlockMessageDisclosure,
             AgentCloudDocumentContentType,
             AgentCloudEnforcementTypeAvailabilityStatus,
             AgentCloudExampleClassification,
@@ -10565,6 +10837,7 @@ namespace RubrikSecurityCloud.Types
             CloudDirectSnapshotsFilterField,
             CloudDirectSnapshotsSortByField,
             CloudDirectSnapshotType,
+            CloudDirectVmArchitecture,
             CloudInstanceRbsConnectionStatus,
             CloudNativeAppDiscoveryMethod,
             CloudNativeApplicationNameValidationStatus,
@@ -10733,6 +11006,9 @@ namespace RubrikSecurityCloud.Types
             DynamoDbOverwriteMode,
             DynamoDbRestoreDestination,
             DynamoDbTtlHandling,
+            Ec2HttpTokensState,
+            Ec2InstanceMetadataEndpointState,
+            Ec2InstanceMetadataTagsState,
             EksClusterAccessType,
             EmailAddressFilterType,
             EmailDomainAllowlistEntriesSortByField,
@@ -10749,11 +11025,17 @@ namespace RubrikSecurityCloud.Types
             EncryptionType,
             EntitlementType,
             EntityStatus,
+            EntraIdAllowInvitesFrom,
+            EntraIdConsentActionKind,
+            EntraIdConsentConditionKind,
+            EntraIdConsentPolicyScope,
             EntraIdCountryLookupMethod,
             EntraIdEventHubPermissionsStatus,
             EntraIdGroupType,
+            EntraIdGuestUserRole,
             EntraIdipRangeType,
             EntraIdNamedLocationType,
+            EntraIdOauth2ConsentType,
             EntraIdRoleType,
             EntraIdTokenIssuanceSigningAlgorithm,
             EntraIdTokenResponseSigningPolicy,
@@ -11056,6 +11338,9 @@ namespace RubrikSecurityCloud.Types
             M365DashboardWorkloadType,
             M365ObjectType,
             M365RecoveryConflictRule,
+            MaintenanceModeNodeStage,
+            MaintenanceModeSessionStatus,
+            MaintenanceModeType,
             MalwareScanInSnapshotStatus,
             ManagedByRubrik,
             ManagedObjectType,
@@ -11185,34 +11470,105 @@ namespace RubrikSecurityCloud.Types
             ObjectTypeAccessSummaryGroupBy,
             ObjectTypeAccessSummarySortBy,
             ObjectTypeEnum,
+            OktaApplicationDirectIdFilterType,
+            OktaApplicationFilterInclusionRule,
+            OktaApplicationPolicyIdFilterType,
             OktaApplicationSchemaSortByField,
+            OktaApplicationSignOnMode,
+            OktaApplicationSortByField,
+            OktaApplicationStatus,
             OktaAuthenticatorIdFilterType,
             OktaAuthenticatorMethodType,
             OktaAuthenticatorSortByField,
             OktaAuthenticatorStatus,
             OktaAuthenticatorType,
+            OktaAuthorizationServerSortByField,
+            OktaAuthServerClaimSortByField,
+            OktaAuthServerClaimStatus,
+            OktaAuthServerClaimType,
+            OktaAuthServerClaimValueType,
+            OktaAuthServerGrantType,
+            OktaAuthServerPolicyRuleSortByField,
+            OktaAuthServerPolicyRuleStatus,
+            OktaAuthServerPolicySortByField,
+            OktaAuthServerPolicyStatus,
+            OktaAuthServerScopeConsent,
+            OktaAuthServerScopeSortByField,
+            OktaAuthServerStatus,
             OktaBehaviorDetectionIdFilterType,
             OktaBehaviorDetectionLocationGranularity,
             OktaBehaviorDetectionSortByField,
             OktaBehaviorDetectionStatus,
             OktaBehaviorDetectionType,
+            OktaCrossTenantRecoveryType,
+            OktaDependentObjectSortByField,
             OktaDeviceAssurancePolicyConditionListSortByField,
             OktaDeviceAssurancePolicyPolicyRuleIdFilterType,
             OktaDeviceAssurancePolicySortByField,
+            OktaEventHookSortByField,
+            OktaEventHookStatus,
+            OktaEventHookVerificationStatus,
             OktaGeneralSecuritySettingType,
+            OktaGroupDirectIdFilterType,
+            OktaGroupFilterInclusionRule,
+            OktaGroupPolicyIdFilterType,
+            OktaGroupPushMappingSortByField,
+            OktaGroupPushSyncStatus,
+            OktaGroupRuleSortByField,
+            OktaGroupRuleStatus,
+            OktaGroupSortByField,
+            OktaGroupType,
+            OktaHookAuthentication,
+            OktaHookCustomHeaderListSortByField,
+            OktaHookSubscribedEventListSortByField,
             OktaIdentityProviderSortByField,
             OktaIdpProvisioningAction,
             OktaIdpRoutingRuleSortByField,
             OktaIdpRoutingRuleStatus,
             OktaIdpStatus,
             OktaIdpType,
+            OktaInlineHookSortByField,
+            OktaInlineHookStatus,
+            OktaInlineHookType,
+            OktaMultivaluedPropertiesBehavior,
+            OktaNetworkZoneFilterInclusionRule,
+            OktaNetworkZoneListMode,
+            OktaNetworkZoneProxyType,
+            OktaNetworkZoneSortByField,
+            OktaNetworkZoneStatus,
+            OktaNetworkZoneType,
+            OktaNetworkZoneUsage,
             OktaObjectType,
+            OktaPasswordResetStrategy,
+            OktaPolicyIdFilterType,
+            OktaPolicyRuleSortByField,
+            OktaPolicyRuleStatus,
+            OktaPolicySortByField,
+            OktaPolicyStatus,
+            OktaPolicyType,
+            OktaProfileMappingDirection,
+            OktaProfileMappingPushStatus,
             OktaProfileMappingStatus,
+            OktaProvisioningExactMatchCriteria,
+            OktaProvisioningPasswordChange,
+            OktaProvisioningPasswordSeed,
+            OktaProvisioningStatus,
+            OktaProvisioningToggleStatus,
+            OktaProvisioningUsernameFormat,
+            OktaRecoveryType,
             OktaSchemaAttributeProfileSourceConfiguration,
             OktaSchemaAttributeSortByField,
             OktaSchemaAttributeType,
+            OktaStagedUserRecoveryStrategy,
             OktaThreatInsightAction,
+            OktaUserDirectIdFilterType,
+            OktaUserFilterInclusionRule,
+            OktaUserPolicyIdFilterType,
             OktaUserSchemaSortByField,
+            OktaUserSortByField,
+            OktaUserStatus,
+            OktaWorkflowStatus,
+            OktaWorkflowType,
             OlvmBackupScriptFailureHandling,
             OlvmSnapshotConsistencyMandate,
             OlvmVirtualMachinePowerStatus,
@@ -11415,6 +11771,7 @@ namespace RubrikSecurityCloud.Types
             RubrikProduct,
             S3CompatibleSubType,
             SaasAppApiType,
+            SaasApplicationType,
             SaasAppType,
             SaasAuthenticationMethod,
             SaasConnectionStatus,
@@ -11577,6 +11934,7 @@ namespace RubrikSecurityCloud.Types
             ThreatHuntStatus,
             ThreatHuntType,
             ThreatMonitoringEnablementEntity,
+            ThreatMonitoringMatchState,
             ThreatMonitoringMuteStatusFilter,
             TicketFieldType,
             TimeDuration,
@@ -11645,6 +12003,7 @@ namespace RubrikSecurityCloud.Types
             VcenterSummaryV2ConflictResolutionAuthz,
             VcenterUpdateConfigV2ConflictResolutionAuthz,
             VcfConnectionStatus,
+            VcfInstanceCredentialSource,
             VendorType,
             VersionStatus,
             ViolationHistoryEventType,
@@ -11739,6 +12098,7 @@ namespace RubrikSecurityCloud.Types
             NfAnomalyResultGroupByInfo,
             OktaBehaviorDetectionSettingsUnion,
             OktaGeneralSecuritySettingDetailUnion,
+            OktaUnifiedObjectUnion,
             OnPremAdPrincipalTypeSpecificMetadata,
             PcrImagePullDetails,
             PolarisSnapshotGroupByInfo,
@@ -11896,6 +12256,7 @@ namespace RubrikSecurityCloud.Types
                     "ActiveDirectoryForest",
                     "Db2Database",
                     "Db2Instance",
+                    "EntraConnectServer",
                     "ExchangeDag",
                     "ExchangeDatabase",
                     "ExchangeHost",
@@ -12039,6 +12400,7 @@ namespace RubrikSecurityCloud.Types
                     "ActiveDirectoryDomainController",
                     "ActiveDirectoryForest",
                     "Db2Database",
+                    "EntraConnectServer",
                     "ExchangeDatabase",
                     "FusionComputeVirtualMachine",
                     "HypervisorVirtualMachineV1",
@@ -12410,6 +12772,7 @@ namespace RubrikSecurityCloud.Types
                     "Db2Database",
                     "Db2Instance",
                     "Dynamics365Organization",
+                    "EntraConnectServer",
                     "ExchangeDag",
                     "ExchangeDatabase",
                     "ExchangeHost",
@@ -12626,6 +12989,7 @@ namespace RubrikSecurityCloud.Types
                     "ConfluenceSpace",
                     "D365DataverseTable",
                     "Db2Database",
+                    "EntraConnectServer",
                     "ExchangeDatabase",
                     "FusionComputeVirtualMachine",
                     "GcpAlloyDbCluster",
@@ -13716,6 +14080,7 @@ namespace RubrikSecurityCloud.Types
                     "AzureSqlDatabaseDbSpecificSnapshot",
                     "AzureSqlManagedInstanceDbSpecificSnapshot",
                     "GcpBigQueryDatasetSpecificSnapshot",
+                    "GcpGcsBucketSpecificSnapshot",
                     "GcpNativeCloudSqlSpecificSnapshot",
                     "GcpNativeGceInstanceSpecificSnapshot",
                     "GcpSpannerDatabaseSpecificSnapshot",
@@ -14790,6 +15155,30 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {
+                    "OktaApplication",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
+                    "OktaApplicationSchema",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
+                    "OktaAuthenticator",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
+                    "OktaBehaviorDetection",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
                     "OktaBehaviorDetectionAnomalousEventSettings",
                     new HashSet<string> {
                     "OktaBehaviorDetectionSettingsUnion",
@@ -14808,6 +15197,72 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {
+                    "OktaDeviceAssurancePolicy",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
+                    "OktaEventHook",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
+                    "OktaGeneralSecuritySetting",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
+                    "OktaGroup",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
+                    "OktaGroupRule",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
+                    "OktaIdentityProvider",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
+                    "OktaInlineHook",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
+                    "OktaItpAlertMetadata",
+                    new HashSet<string> {
+                    "ResourceMetadataUnion",
+                    }
+                },
+                {
+                    "OktaItpViolationDetails",
+                    new HashSet<string> {
+                    "ViolationDetailsUnion",
+                    }
+                },
+                {
+                    "OktaNetworkZone",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
+                    "OktaPolicy",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
                     "OktaPrincipalMetadata",
                     new HashSet<string> {
                     "IdpSpecificMetadata",
@@ -14817,6 +15272,30 @@ namespace RubrikSecurityCloud.Types
                     "OktaThreatInsightDetail",
                     new HashSet<string> {
                     "OktaGeneralSecuritySettingDetailUnion",
+                    }
+                },
+                {
+                    "OktaUser",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
+                    "OktaUsersOfGroup",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
+                    "OktaWorkflow",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
+                    }
+                },
+                {
+                    "OktaWorkflowDataTable",
+                    new HashSet<string> {
+                    "OktaUnifiedObjectUnion",
                     }
                 },
                 {
@@ -15172,6 +15651,7 @@ namespace RubrikSecurityCloud.Types
             allDbSubnetGroupsByRegionFromAws,
             allDefenderIngestionStatuses,
             allDeploymentIpAddresses,
+            allDevopsSaasExocomputeSupportedRegions,
             allDhrcActiveRecommendations,
             allDhrcLatestMetrics,
             allDhrcScores,
@@ -15632,6 +16112,7 @@ namespace RubrikSecurityCloud.Types
             clusterGroupByConnection,
             clusterIpmi,
             clusterIpv6Mode,
+            clusterMaintenanceModeStatus,
             clusterNetworkInterfaces,
             clusterNodes,
             clusterNtpServers,
@@ -15649,6 +16130,7 @@ namespace RubrikSecurityCloud.Types
             clusterVlans,
             clusterWebSignedCertificate,
             clusterWithUpgradesInfo,
+            clustersInMaintenanceMode,
             cnpArchivalGroupsEncryptionDetails,
             compareAzureAdObjectAttributes,
             completeAzureAdAppSetup,
@@ -15856,6 +16338,7 @@ namespace RubrikSecurityCloud.Types
             deleteCloudNativeLabelRule,
             deleteCloudNativeTagRule,
             deleteCloudWorkloadSnapshot,
+            deleteClusterMaintenanceState,
             deleteClusterRoute,
             deleteCrossAccountPair,
             deleteCsr,
@@ -15905,6 +16388,7 @@ namespace RubrikSecurityCloud.Types
             deleteO365AzureApp,
             deleteO365Org,
             deleteO365ServiceAccount,
+            deleteOktaSnapshot,
             deleteOracleMount,
             deleteOrg,
             deletePasskey,
@@ -15921,6 +16405,7 @@ namespace RubrikSecurityCloud.Types
             deleteSecurityPolicy,
             deleteServiceAccountsFromAccount,
             deleteSmbDomain,
+            deleteSnapshots,
             deleteSnapshotsOfObjects,
             deleteSnapshotsOfUnmanagedObjects,
             deleteSsoGroupsFromAccount,
@@ -15963,6 +16448,7 @@ namespace RubrikSecurityCloud.Types
             dissolveLegalHold,
             distributionListDigest,
             documentTypesDetails,
+            doesAzureDevOpsRefreshTokenExist,
             doesAzureNativeResourceGroupExist,
             doesEmailDomainAllowlistEntryExist,
             downloadActiveDirectorySnapshotFromLocation,
@@ -16048,6 +16534,7 @@ namespace RubrikSecurityCloud.Types
             enableThreatMonitoring,
             enableTprOrg,
             endManagedVolumeSnapshot,
+            enterNodeMaintenanceMode,
             entityInsights,
             escalateSupportCaseWithComment,
             eventSeriesOfWorkloadGroup,
@@ -16065,6 +16552,7 @@ namespace RubrikSecurityCloud.Types
             excludeSharepointObjectsFromProtection,
             excludeVmDisks,
             executeTprRequests,
+            exitNodeMaintenanceMode,
             exocomputeClusterConnect,
             exocomputeGetClusterConnectionInfo,
             exocomputeGetSupportedHealthChecks,
@@ -16192,6 +16680,7 @@ namespace RubrikSecurityCloud.Types
             generateClusterRegistrationToken,
             generateConfigProtectionRestoreForm,
             generateCsr,
+            generateEdgeRegistrationCodes,
             generateFilesetBackupReport,
             generateK8sManifest,
             generateNasMigrationReport,
@@ -16550,18 +17039,49 @@ namespace RubrikSecurityCloud.Types
             objectTagValues,
             objectTypeAccessSummary,
             oktaApplicationSchemas,
+            oktaApplications,
+            oktaAuthServerClaims,
+            oktaAuthServerPolicies,
+            oktaAuthServerPolicyRules,
+            oktaAuthServerScopes,
             oktaAuthenticators,
+            oktaAuthorizationServers,
             oktaBehaviorDetections,
             oktaConfigurationRules,
             oktaConfigurationSettings,
+            oktaCrossTenantTargetValidation,
+            oktaDependentObjects,
             oktaDeviceAssurancePolicies,
             oktaDeviceAssurancePolicyConditions,
+            oktaEventHooks,
             oktaGeneralSecuritySettings,
+            oktaGroupPushMappings,
+            oktaGroupRules,
             oktaGroupSchemas,
+            oktaGroups,
+            oktaHookCustomHeaders,
+            oktaHookSubscribedEvents,
             oktaIdentityProviders,
             oktaIdpRoutingRules,
+            oktaInlineHooks,
+            oktaNetworkZoneAsns,
+            oktaNetworkZoneGatewayIps,
+            oktaNetworkZoneIpServiceCategories,
+            oktaNetworkZoneRegions,
+            oktaNetworkZoneTrustedProxyIps,
+            oktaNetworkZones,
+            oktaPolicies,
+            oktaPolicyRules,
+            oktaProfileMappingAttributes,
+            oktaProfileMappingUserTypes,
+            oktaProvisioningSettings,
             oktaSchemaAttributes,
+            oktaSelectedUsers,
+            oktaTenant,
+            oktaTenantStats,
+            oktaTenants,
             oktaUserSchemas,
+            oktaUsers,
             oldestSnapshotForCloudDirectObject,
             oracleAcoExampleDownloadLink,
             oracleAcoParameters,
@@ -16711,6 +17231,7 @@ namespace RubrikSecurityCloud.Types
             recoverGlueIcebergTableSnapshot,
             recoverMongoCluster,
             recoverMongoSource,
+            recoverOktaTenant,
             recoverOpsManagerManagedMongoSource,
             recoverS3TablesIcebergTableSnapshot,
             recoverSapHanaDatabaseToFullBackup,
@@ -16959,6 +17480,7 @@ namespace RubrikSecurityCloud.Types
             snapshotResults,
             snapshotSharepointDriveSearch,
             snapshotSharepointListSearch,
+            snapshotSummariesByLocationForObjects,
             snapshotsForUnmanagedObject,
             snapshotsOfCloudDirectBucket,
             snapshotsOfCloudDirectShare,
@@ -17046,9 +17568,11 @@ namespace RubrikSecurityCloud.Types
             takeCloudDirectSnapshot,
             takeManagedVolumeOnDemandSnapshot,
             takeMssqlLogBackup,
+            takeOktaOnDemandSnapshot,
             takeOnDemandOracleDatabaseSnapshot,
             takeOnDemandOracleLogSnapshot,
             takeOnDemandPostgreSQLDbClusterSnapshot,
+            takeOnDemandSaasSnapshot,
             takeOnDemandSnapshot,
             takeOnDemandSnapshotSync,
             takeSaasOnDemandSnapshot,
@@ -17225,6 +17749,7 @@ namespace RubrikSecurityCloud.Types
             updateO365AppAuthStatus,
             updateO365AppPermissions,
             updateO365OrgCustomName,
+            updateOktaOrganisation,
             updateOracleDataGuardGroup,
             updateOrg,
             updateOrgSecurityPolicy,
@@ -17351,6 +17876,7 @@ namespace RubrikSecurityCloud.Types
             validateAdForestTransition,
             validateAndCreateAwsCloudAccount,
             validateAndCreateAwsOrganization,
+            validateAndCreateOktaOrg,
             validateAndInitiateAwsOutpostAccount,
             validateAndSaveCustomerKmsInfo,
             validateAwsNativeDynamoDbTableNameForRecovery,
@@ -18937,6 +19463,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "DeploymentIpAddresses",
                         gqlRootFieldName: "allDeploymentIpAddresses"
+                    )
+                },
+                {
+                    GqlRootFieldName.allDevopsSaasExocomputeSupportedRegions,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "DevopsSaasExocomputeSupportedRegions",
+                        gqlRootFieldName: "allDevopsSaasExocomputeSupportedRegions"
                     )
                 },
                 {
@@ -22620,6 +23154,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.clusterMaintenanceModeStatus,
+                    new RscOp(
+                        cmdletName: "New-RscQueryCluster",
+                        cmdletSwitchName: "MaintenanceModeStatus",
+                        gqlRootFieldName: "clusterMaintenanceModeStatus"
+                    )
+                },
+                {
                     GqlRootFieldName.clusterNetworkInterfaces,
                     new RscOp(
                         cmdletName: "New-RscQueryCluster",
@@ -22753,6 +23295,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryCluster",
                         cmdletSwitchName: "WithUpgradesInfo",
                         gqlRootFieldName: "clusterWithUpgradesInfo"
+                    )
+                },
+                {
+                    GqlRootFieldName.clustersInMaintenanceMode,
+                    new RscOp(
+                        cmdletName: "New-RscQueryCluster",
+                        cmdletSwitchName: "InMaintenanceMode",
+                        gqlRootFieldName: "clustersInMaintenanceMode"
                     )
                 },
                 {
@@ -24412,6 +24962,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.deleteClusterMaintenanceState,
+                    new RscOp(
+                        cmdletName: "New-RscMutationCluster",
+                        cmdletSwitchName: "DeleteClusterMaintenanceState",
+                        gqlRootFieldName: "deleteClusterMaintenanceState"
+                    )
+                },
+                {
                     GqlRootFieldName.deleteClusterRoute,
                     new RscOp(
                         cmdletName: "New-RscMutationCluster",
@@ -24804,6 +25362,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.deleteOktaSnapshot,
+                    new RscOp(
+                        cmdletName: "New-RscMutationSnapshot",
+                        cmdletSwitchName: "DeleteOkta",
+                        gqlRootFieldName: "deleteOktaSnapshot"
+                    )
+                },
+                {
                     GqlRootFieldName.deleteOracleMount,
                     new RscOp(
                         cmdletName: "New-RscMutationOracle",
@@ -24929,6 +25495,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationSmb",
                         cmdletSwitchName: "DeleteDomain",
                         gqlRootFieldName: "deleteSmbDomain"
+                    )
+                },
+                {
+                    GqlRootFieldName.deleteSnapshots,
+                    new RscOp(
+                        cmdletName: "New-RscMutationSnapshot",
+                        cmdletSwitchName: "Deletes",
+                        gqlRootFieldName: "deleteSnapshots"
                     )
                 },
                 {
@@ -25265,6 +25839,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "DocumentTypesDetails",
                         gqlRootFieldName: "documentTypesDetails"
+                    )
+                },
+                {
+                    GqlRootFieldName.doesAzureDevOpsRefreshTokenExist,
+                    new RscOp(
+                        cmdletName: "New-RscQueryAzure",
+                        cmdletSwitchName: "DoesDevOpsRefreshTokenExist",
+                        gqlRootFieldName: "doesAzureDevOpsRefreshTokenExist"
                     )
                 },
                 {
@@ -25948,6 +26530,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.enterNodeMaintenanceMode,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "EnterNodeMaintenanceMode",
+                        gqlRootFieldName: "enterNodeMaintenanceMode"
+                    )
+                },
+                {
                     GqlRootFieldName.entityInsights,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -26081,6 +26671,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationMisc",
                         cmdletSwitchName: "ExecuteTprRequests",
                         gqlRootFieldName: "executeTprRequests"
+                    )
+                },
+                {
+                    GqlRootFieldName.exitNodeMaintenanceMode,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "ExitNodeMaintenanceMode",
+                        gqlRootFieldName: "exitNodeMaintenanceMode"
                     )
                 },
                 {
@@ -27097,6 +27695,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationCertificate",
                         cmdletSwitchName: "GenerateCsr",
                         gqlRootFieldName: "generateCsr"
+                    )
+                },
+                {
+                    GqlRootFieldName.generateEdgeRegistrationCodes,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "GenerateEdgeRegistrationCodes",
+                        gqlRootFieldName: "generateEdgeRegistrationCodes"
                     )
                 },
                 {
@@ -29964,11 +30570,59 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.oktaApplications,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaApplications",
+                        gqlRootFieldName: "oktaApplications"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaAuthServerClaims,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaAuthServerClaims",
+                        gqlRootFieldName: "oktaAuthServerClaims"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaAuthServerPolicies,
+                    new RscOp(
+                        cmdletName: "New-RscQueryPolicy",
+                        cmdletSwitchName: "OktaAuthServerPolicies",
+                        gqlRootFieldName: "oktaAuthServerPolicies"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaAuthServerPolicyRules,
+                    new RscOp(
+                        cmdletName: "New-RscQueryPolicy",
+                        cmdletSwitchName: "OktaAuthServerPolicyRules",
+                        gqlRootFieldName: "oktaAuthServerPolicyRules"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaAuthServerScopes,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaAuthServerScopes",
+                        gqlRootFieldName: "oktaAuthServerScopes"
+                    )
+                },
+                {
                     GqlRootFieldName.oktaAuthenticators,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "OktaAuthenticators",
                         gqlRootFieldName: "oktaAuthenticators"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaAuthorizationServers,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaAuthorizationServers",
+                        gqlRootFieldName: "oktaAuthorizationServers"
                     )
                 },
                 {
@@ -29996,6 +30650,22 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.oktaCrossTenantTargetValidation,
+                    new RscOp(
+                        cmdletName: "New-RscQueryArchival",
+                        cmdletSwitchName: "OktaCrossTenantTargetValidation",
+                        gqlRootFieldName: "oktaCrossTenantTargetValidation"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaDependentObjects,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaDependentObjects",
+                        gqlRootFieldName: "oktaDependentObjects"
+                    )
+                },
+                {
                     GqlRootFieldName.oktaDeviceAssurancePolicies,
                     new RscOp(
                         cmdletName: "New-RscQueryPolicy",
@@ -30012,6 +30682,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.oktaEventHooks,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaEventHooks",
+                        gqlRootFieldName: "oktaEventHooks"
+                    )
+                },
+                {
                     GqlRootFieldName.oktaGeneralSecuritySettings,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -30020,11 +30698,51 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.oktaGroupPushMappings,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaGroupPushMappings",
+                        gqlRootFieldName: "oktaGroupPushMappings"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaGroupRules,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaGroupRules",
+                        gqlRootFieldName: "oktaGroupRules"
+                    )
+                },
+                {
                     GqlRootFieldName.oktaGroupSchemas,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "OktaGroupSchemas",
                         gqlRootFieldName: "oktaGroupSchemas"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaGroups,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaGroups",
+                        gqlRootFieldName: "oktaGroups"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaHookCustomHeaders,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaHookCustomHeaders",
+                        gqlRootFieldName: "oktaHookCustomHeaders"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaHookSubscribedEvents,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaHookSubscribedEvents",
+                        gqlRootFieldName: "oktaHookSubscribedEvents"
                     )
                 },
                 {
@@ -30044,6 +30762,102 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.oktaInlineHooks,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaInlineHooks",
+                        gqlRootFieldName: "oktaInlineHooks"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaNetworkZoneAsns,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaNetworkZoneAsns",
+                        gqlRootFieldName: "oktaNetworkZoneAsns"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaNetworkZoneGatewayIps,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaNetworkZoneGatewayIps",
+                        gqlRootFieldName: "oktaNetworkZoneGatewayIps"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaNetworkZoneIpServiceCategories,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaNetworkZoneIpServiceCategories",
+                        gqlRootFieldName: "oktaNetworkZoneIpServiceCategories"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaNetworkZoneRegions,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaNetworkZoneRegions",
+                        gqlRootFieldName: "oktaNetworkZoneRegions"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaNetworkZoneTrustedProxyIps,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaNetworkZoneTrustedProxyIps",
+                        gqlRootFieldName: "oktaNetworkZoneTrustedProxyIps"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaNetworkZones,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaNetworkZones",
+                        gqlRootFieldName: "oktaNetworkZones"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaPolicies,
+                    new RscOp(
+                        cmdletName: "New-RscQueryPolicy",
+                        cmdletSwitchName: "OktaPolicies",
+                        gqlRootFieldName: "oktaPolicies"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaPolicyRules,
+                    new RscOp(
+                        cmdletName: "New-RscQueryPolicy",
+                        cmdletSwitchName: "OktaPolicyRules",
+                        gqlRootFieldName: "oktaPolicyRules"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaProfileMappingAttributes,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaProfileMappingAttributes",
+                        gqlRootFieldName: "oktaProfileMappingAttributes"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaProfileMappingUserTypes,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaProfileMappingUserTypes",
+                        gqlRootFieldName: "oktaProfileMappingUserTypes"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaProvisioningSettings,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaProvisioningSettings",
+                        gqlRootFieldName: "oktaProvisioningSettings"
+                    )
+                },
+                {
                     GqlRootFieldName.oktaSchemaAttributes,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
@@ -30052,11 +30866,51 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.oktaSelectedUsers,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaSelectedUsers",
+                        gqlRootFieldName: "oktaSelectedUsers"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaTenant,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaTenant",
+                        gqlRootFieldName: "oktaTenant"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaTenantStats,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaTenantStats",
+                        gqlRootFieldName: "oktaTenantStats"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaTenants,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaTenants",
+                        gqlRootFieldName: "oktaTenants"
+                    )
+                },
+                {
                     GqlRootFieldName.oktaUserSchemas,
                     new RscOp(
                         cmdletName: "New-RscQueryMisc",
                         cmdletSwitchName: "OktaUserSchemas",
                         gqlRootFieldName: "oktaUserSchemas"
+                    )
+                },
+                {
+                    GqlRootFieldName.oktaUsers,
+                    new RscOp(
+                        cmdletName: "New-RscQueryMisc",
+                        cmdletSwitchName: "OktaUsers",
+                        gqlRootFieldName: "oktaUsers"
                     )
                 },
                 {
@@ -31249,6 +32103,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationMongo",
                         cmdletSwitchName: "RecoverSource",
                         gqlRootFieldName: "recoverMongoSource"
+                    )
+                },
+                {
+                    GqlRootFieldName.recoverOktaTenant,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "RecoverOktaTenant",
+                        gqlRootFieldName: "recoverOktaTenant"
                     )
                 },
                 {
@@ -33236,6 +34098,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.snapshotSummariesByLocationForObjects,
+                    new RscOp(
+                        cmdletName: "New-RscQuerySnapshot",
+                        cmdletSwitchName: "SummariesByLocationForObjects",
+                        gqlRootFieldName: "snapshotSummariesByLocationForObjects"
+                    )
+                },
+                {
                     GqlRootFieldName.snapshotsForUnmanagedObject,
                     new RscOp(
                         cmdletName: "New-RscQuerySnapshot",
@@ -33932,6 +34802,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.takeOktaOnDemandSnapshot,
+                    new RscOp(
+                        cmdletName: "New-RscMutationSnapshot",
+                        cmdletSwitchName: "TakeOktaOnDemand",
+                        gqlRootFieldName: "takeOktaOnDemandSnapshot"
+                    )
+                },
+                {
                     GqlRootFieldName.takeOnDemandOracleDatabaseSnapshot,
                     new RscOp(
                         cmdletName: "New-RscMutationOracle",
@@ -33953,6 +34831,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationCluster",
                         cmdletSwitchName: "TakeOnDemandPostgreSqlDbClusterSnapshot",
                         gqlRootFieldName: "takeOnDemandPostgreSQLDbClusterSnapshot"
+                    )
+                },
+                {
+                    GqlRootFieldName.takeOnDemandSaasSnapshot,
+                    new RscOp(
+                        cmdletName: "New-RscMutationSnapshot",
+                        cmdletSwitchName: "TakeOnDemandSaas",
+                        gqlRootFieldName: "takeOnDemandSaasSnapshot"
                     )
                 },
                 {
@@ -35364,6 +36250,14 @@ namespace RubrikSecurityCloud.Types
                     )
                 },
                 {
+                    GqlRootFieldName.updateOktaOrganisation,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "UpdateOktaOrganisation",
+                        gqlRootFieldName: "updateOktaOrganisation"
+                    )
+                },
+                {
                     GqlRootFieldName.updateOracleDataGuardGroup,
                     new RscOp(
                         cmdletName: "New-RscMutationOracle",
@@ -36369,6 +37263,14 @@ namespace RubrikSecurityCloud.Types
                         cmdletName: "New-RscMutationAws",
                         cmdletSwitchName: "ValidateAndCreateOrganization",
                         gqlRootFieldName: "validateAndCreateAwsOrganization"
+                    )
+                },
+                {
+                    GqlRootFieldName.validateAndCreateOktaOrg,
+                    new RscOp(
+                        cmdletName: "New-RscMutationMisc",
+                        cmdletSwitchName: "ValidateAndCreateOktaOrg",
+                        gqlRootFieldName: "validateAndCreateOktaOrg"
                     )
                 },
                 {
@@ -37881,6 +38783,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op DeploymentIpAddresses",
                     GqlRootFieldName.allDeploymentIpAddresses
+                },
+                {
+                    "New-RscQueryMisc -Op DevopsSaasExocomputeSupportedRegions",
+                    GqlRootFieldName.allDevopsSaasExocomputeSupportedRegions
                 },
                 {
                     "New-RscQueryMisc -Op DhrcActiveRecommendations",
@@ -39723,6 +40629,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.clusterIpv6Mode
                 },
                 {
+                    "New-RscQueryCluster -Op MaintenanceModeStatus",
+                    GqlRootFieldName.clusterMaintenanceModeStatus
+                },
+                {
                     "New-RscQueryCluster -Op NetworkInterfaces",
                     GqlRootFieldName.clusterNetworkInterfaces
                 },
@@ -39789,6 +40699,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryCluster -Op WithUpgradesInfo",
                     GqlRootFieldName.clusterWithUpgradesInfo
+                },
+                {
+                    "New-RscQueryCluster -Op InMaintenanceMode",
+                    GqlRootFieldName.clustersInMaintenanceMode
                 },
                 {
                     "New-RscQueryArchival -Op CnpGroupsEncryptionDetails",
@@ -40619,6 +41533,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.deleteCloudWorkloadSnapshot
                 },
                 {
+                    "New-RscMutationCluster -Op DeleteClusterMaintenanceState",
+                    GqlRootFieldName.deleteClusterMaintenanceState
+                },
+                {
                     "New-RscMutationCluster -Op DeleteClusterRoute",
                     GqlRootFieldName.deleteClusterRoute
                 },
@@ -40815,6 +41733,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.deleteO365ServiceAccount
                 },
                 {
+                    "New-RscMutationSnapshot -Op DeleteOkta",
+                    GqlRootFieldName.deleteOktaSnapshot
+                },
+                {
                     "New-RscMutationOracle -Op DeleteMount",
                     GqlRootFieldName.deleteOracleMount
                 },
@@ -40877,6 +41799,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationSmb -Op DeleteDomain",
                     GqlRootFieldName.deleteSmbDomain
+                },
+                {
+                    "New-RscMutationSnapshot -Op Deletes",
+                    GqlRootFieldName.deleteSnapshots
                 },
                 {
                     "New-RscMutationSnapshot -Op DeletesOfObjects",
@@ -41045,6 +41971,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscQueryMisc -Op DocumentTypesDetails",
                     GqlRootFieldName.documentTypesDetails
+                },
+                {
+                    "New-RscQueryAzure -Op DoesDevOpsRefreshTokenExist",
+                    GqlRootFieldName.doesAzureDevOpsRefreshTokenExist
                 },
                 {
                     "New-RscQueryAzureNative -Op DoesResourceGroupExist",
@@ -41387,6 +42317,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.endManagedVolumeSnapshot
                 },
                 {
+                    "New-RscMutationMisc -Op EnterNodeMaintenanceMode",
+                    GqlRootFieldName.enterNodeMaintenanceMode
+                },
+                {
                     "New-RscQueryMisc -Op EntityInsights",
                     GqlRootFieldName.entityInsights
                 },
@@ -41453,6 +42387,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationMisc -Op ExecuteTprRequests",
                     GqlRootFieldName.executeTprRequests
+                },
+                {
+                    "New-RscMutationMisc -Op ExitNodeMaintenanceMode",
+                    GqlRootFieldName.exitNodeMaintenanceMode
                 },
                 {
                     "New-RscMutationCluster -Op ExocomputeClusterConnect",
@@ -41961,6 +42899,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationCertificate -Op GenerateCsr",
                     GqlRootFieldName.generateCsr
+                },
+                {
+                    "New-RscMutationMisc -Op GenerateEdgeRegistrationCodes",
+                    GqlRootFieldName.generateEdgeRegistrationCodes
                 },
                 {
                     "New-RscMutationFileset -Op GenerateBackupReport",
@@ -43395,8 +44337,32 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.oktaApplicationSchemas
                 },
                 {
+                    "New-RscQueryMisc -Op OktaApplications",
+                    GqlRootFieldName.oktaApplications
+                },
+                {
+                    "New-RscQueryMisc -Op OktaAuthServerClaims",
+                    GqlRootFieldName.oktaAuthServerClaims
+                },
+                {
+                    "New-RscQueryPolicy -Op OktaAuthServerPolicies",
+                    GqlRootFieldName.oktaAuthServerPolicies
+                },
+                {
+                    "New-RscQueryPolicy -Op OktaAuthServerPolicyRules",
+                    GqlRootFieldName.oktaAuthServerPolicyRules
+                },
+                {
+                    "New-RscQueryMisc -Op OktaAuthServerScopes",
+                    GqlRootFieldName.oktaAuthServerScopes
+                },
+                {
                     "New-RscQueryMisc -Op OktaAuthenticators",
                     GqlRootFieldName.oktaAuthenticators
+                },
+                {
+                    "New-RscQueryMisc -Op OktaAuthorizationServers",
+                    GqlRootFieldName.oktaAuthorizationServers
                 },
                 {
                     "New-RscQueryMisc -Op OktaBehaviorDetections",
@@ -43411,6 +44377,14 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.oktaConfigurationSettings
                 },
                 {
+                    "New-RscQueryArchival -Op OktaCrossTenantTargetValidation",
+                    GqlRootFieldName.oktaCrossTenantTargetValidation
+                },
+                {
+                    "New-RscQueryMisc -Op OktaDependentObjects",
+                    GqlRootFieldName.oktaDependentObjects
+                },
+                {
                     "New-RscQueryPolicy -Op OktaDeviceAssurancePolicies",
                     GqlRootFieldName.oktaDeviceAssurancePolicies
                 },
@@ -43419,12 +44393,36 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.oktaDeviceAssurancePolicyConditions
                 },
                 {
+                    "New-RscQueryMisc -Op OktaEventHooks",
+                    GqlRootFieldName.oktaEventHooks
+                },
+                {
                     "New-RscQueryMisc -Op OktaGeneralSecuritySettings",
                     GqlRootFieldName.oktaGeneralSecuritySettings
                 },
                 {
+                    "New-RscQueryMisc -Op OktaGroupPushMappings",
+                    GqlRootFieldName.oktaGroupPushMappings
+                },
+                {
+                    "New-RscQueryMisc -Op OktaGroupRules",
+                    GqlRootFieldName.oktaGroupRules
+                },
+                {
                     "New-RscQueryMisc -Op OktaGroupSchemas",
                     GqlRootFieldName.oktaGroupSchemas
+                },
+                {
+                    "New-RscQueryMisc -Op OktaGroups",
+                    GqlRootFieldName.oktaGroups
+                },
+                {
+                    "New-RscQueryMisc -Op OktaHookCustomHeaders",
+                    GqlRootFieldName.oktaHookCustomHeaders
+                },
+                {
+                    "New-RscQueryMisc -Op OktaHookSubscribedEvents",
+                    GqlRootFieldName.oktaHookSubscribedEvents
                 },
                 {
                     "New-RscQueryMisc -Op OktaIdentityProviders",
@@ -43435,12 +44433,80 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.oktaIdpRoutingRules
                 },
                 {
+                    "New-RscQueryMisc -Op OktaInlineHooks",
+                    GqlRootFieldName.oktaInlineHooks
+                },
+                {
+                    "New-RscQueryMisc -Op OktaNetworkZoneAsns",
+                    GqlRootFieldName.oktaNetworkZoneAsns
+                },
+                {
+                    "New-RscQueryMisc -Op OktaNetworkZoneGatewayIps",
+                    GqlRootFieldName.oktaNetworkZoneGatewayIps
+                },
+                {
+                    "New-RscQueryMisc -Op OktaNetworkZoneIpServiceCategories",
+                    GqlRootFieldName.oktaNetworkZoneIpServiceCategories
+                },
+                {
+                    "New-RscQueryMisc -Op OktaNetworkZoneRegions",
+                    GqlRootFieldName.oktaNetworkZoneRegions
+                },
+                {
+                    "New-RscQueryMisc -Op OktaNetworkZoneTrustedProxyIps",
+                    GqlRootFieldName.oktaNetworkZoneTrustedProxyIps
+                },
+                {
+                    "New-RscQueryMisc -Op OktaNetworkZones",
+                    GqlRootFieldName.oktaNetworkZones
+                },
+                {
+                    "New-RscQueryPolicy -Op OktaPolicies",
+                    GqlRootFieldName.oktaPolicies
+                },
+                {
+                    "New-RscQueryPolicy -Op OktaPolicyRules",
+                    GqlRootFieldName.oktaPolicyRules
+                },
+                {
+                    "New-RscQueryMisc -Op OktaProfileMappingAttributes",
+                    GqlRootFieldName.oktaProfileMappingAttributes
+                },
+                {
+                    "New-RscQueryMisc -Op OktaProfileMappingUserTypes",
+                    GqlRootFieldName.oktaProfileMappingUserTypes
+                },
+                {
+                    "New-RscQueryMisc -Op OktaProvisioningSettings",
+                    GqlRootFieldName.oktaProvisioningSettings
+                },
+                {
                     "New-RscQueryMisc -Op OktaSchemaAttributes",
                     GqlRootFieldName.oktaSchemaAttributes
                 },
                 {
+                    "New-RscQueryMisc -Op OktaSelectedUsers",
+                    GqlRootFieldName.oktaSelectedUsers
+                },
+                {
+                    "New-RscQueryMisc -Op OktaTenant",
+                    GqlRootFieldName.oktaTenant
+                },
+                {
+                    "New-RscQueryMisc -Op OktaTenantStats",
+                    GqlRootFieldName.oktaTenantStats
+                },
+                {
+                    "New-RscQueryMisc -Op OktaTenants",
+                    GqlRootFieldName.oktaTenants
+                },
+                {
                     "New-RscQueryMisc -Op OktaUserSchemas",
                     GqlRootFieldName.oktaUserSchemas
+                },
+                {
+                    "New-RscQueryMisc -Op OktaUsers",
+                    GqlRootFieldName.oktaUsers
                 },
                 {
                     "New-RscQuerySnapshot -Op OldestForCloudDirectObject",
@@ -44037,6 +45103,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationMongo -Op RecoverSource",
                     GqlRootFieldName.recoverMongoSource
+                },
+                {
+                    "New-RscMutationMisc -Op RecoverOktaTenant",
+                    GqlRootFieldName.recoverOktaTenant
                 },
                 {
                     "New-RscMutationMongo -Op RecoverOpsManagerManagedSource",
@@ -45031,6 +46101,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.snapshotSharepointListSearch
                 },
                 {
+                    "New-RscQuerySnapshot -Op SummariesByLocationForObjects",
+                    GqlRootFieldName.snapshotSummariesByLocationForObjects
+                },
+                {
                     "New-RscQuerySnapshot -Op UnmanagedObject",
                     GqlRootFieldName.snapshotsForUnmanagedObject
                 },
@@ -45379,6 +46453,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.takeMssqlLogBackup
                 },
                 {
+                    "New-RscMutationSnapshot -Op TakeOktaOnDemand",
+                    GqlRootFieldName.takeOktaOnDemandSnapshot
+                },
+                {
                     "New-RscMutationOracle -Op TakeOnDemandDatabaseSnapshot",
                     GqlRootFieldName.takeOnDemandOracleDatabaseSnapshot
                 },
@@ -45389,6 +46467,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationCluster -Op TakeOnDemandPostgreSqlDbClusterSnapshot",
                     GqlRootFieldName.takeOnDemandPostgreSQLDbClusterSnapshot
+                },
+                {
+                    "New-RscMutationSnapshot -Op TakeOnDemandSaas",
+                    GqlRootFieldName.takeOnDemandSaasSnapshot
                 },
                 {
                     "New-RscMutationSnapshot -Op TakeOnDemand",
@@ -46095,6 +47177,10 @@ namespace RubrikSecurityCloud.Types
                     GqlRootFieldName.updateO365OrgCustomName
                 },
                 {
+                    "New-RscMutationMisc -Op UpdateOktaOrganisation",
+                    GqlRootFieldName.updateOktaOrganisation
+                },
+                {
                     "New-RscMutationOracle -Op UpdateDataGuardGroup",
                     GqlRootFieldName.updateOracleDataGuardGroup
                 },
@@ -46597,6 +47683,10 @@ namespace RubrikSecurityCloud.Types
                 {
                     "New-RscMutationAws -Op ValidateAndCreateOrganization",
                     GqlRootFieldName.validateAndCreateAwsOrganization
+                },
+                {
+                    "New-RscMutationMisc -Op ValidateAndCreateOktaOrg",
+                    GqlRootFieldName.validateAndCreateOktaOrg
                 },
                 {
                     "New-RscMutationAws -Op ValidateAndInitiateOutpostAccount",
@@ -47265,6 +48355,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "AirUpdateMcpGatewayReply", new List<string> {
                         "airUpdateMcpGateway",
+                    }
+                },
+                {   "AllDevopsSaasExocomputeSupportedRegionsReply", new List<string> {
+                        "allDevopsSaasExocomputeSupportedRegions",
                     }
                 },
                 {   "AllEnabledFeaturesForAccountReply", new List<string> {
@@ -48041,6 +49135,7 @@ namespace RubrikSecurityCloud.Types
                         "startDisableAzureCloudAccountJob",
                         "startRefreshAwsNativeAccountsJob",
                         "startRefreshAzureNativeSubscriptionsJob",
+                        "takeOktaOnDemandSnapshot",
                         "takeSaasOnDemandSnapshot",
                     }
                 },
@@ -48132,6 +49227,7 @@ namespace RubrikSecurityCloud.Types
                         "deleteTotpConfig",
                         "deleteTotpConfigs",
                         "deleteUsersFromAccount",
+                        "doesAzureDevOpsRefreshTokenExist",
                         "doesAzureNativeResourceGroupExist",
                         "gcpBulkSetCloudAccountProperties",
                         "gcpCloudAccountAddManualAuthProject",
@@ -48669,6 +49765,14 @@ namespace RubrikSecurityCloud.Types
                         "validateClusterLicenseCapacity",
                     }
                 },
+                {   "ClusterMaintenanceModeStatusReply", new List<string> {
+                        "clusterMaintenanceModeStatus",
+                    }
+                },
+                {   "ClusterMaintenanceStateConnection", new List<string> {
+                        "clustersInMaintenanceMode",
+                    }
+                },
                 {   "ClusterNodesInstancePropertiesReply", new List<string> {
                         "cloudClusterNodesInstanceProperties",
                     }
@@ -49142,6 +50246,10 @@ namespace RubrikSecurityCloud.Types
                         "deleteCloudDirectCopySchedule",
                     }
                 },
+                {   "DeleteClusterMaintenanceStateReply", new List<string> {
+                        "deleteClusterMaintenanceState",
+                    }
+                },
                 {   "DeleteGlobalCertificateReply", new List<string> {
                         "deleteGlobalCertificate",
                     }
@@ -49327,6 +50435,10 @@ namespace RubrikSecurityCloud.Types
                         "endManagedVolumeSnapshot",
                     }
                 },
+                {   "EnterNodeMaintenanceModeReply", new List<string> {
+                        "enterNodeMaintenanceMode",
+                    }
+                },
                 {   "EscalateSupportCaseWithCommentReply", new List<string> {
                         "escalateSupportCaseWithComment",
                     }
@@ -49369,6 +50481,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "ExcludedContainerConnection", new List<string> {
                         "azureStorageAccountExcludedContainers",
+                    }
+                },
+                {   "ExitNodeMaintenanceModeReply", new List<string> {
+                        "exitNodeMaintenanceMode",
                     }
                 },
                 {   "ExocomputeClusterConnectReply", new List<string> {
@@ -49674,6 +50790,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "GenerateConfigProtectionRestoreFormReply", new List<string> {
                         "generateConfigProtectionRestoreForm",
+                    }
+                },
+                {   "GenerateEdgeRegistrationCodesReply", new List<string> {
+                        "generateEdgeRegistrationCodes",
                     }
                 },
                 {   "GeneratePresignedUrlForDownloadReply", new List<string> {
@@ -51124,12 +52244,36 @@ namespace RubrikSecurityCloud.Types
                         "objectTypeAccessSummary",
                     }
                 },
+                {   "OktaApplicationConnection", new List<string> {
+                        "oktaApplications",
+                    }
+                },
                 {   "OktaApplicationSchemaConnection", new List<string> {
                         "oktaApplicationSchemas",
                     }
                 },
+                {   "OktaAuthServerClaimConnection", new List<string> {
+                        "oktaAuthServerClaims",
+                    }
+                },
+                {   "OktaAuthServerPolicyConnection", new List<string> {
+                        "oktaAuthServerPolicies",
+                    }
+                },
+                {   "OktaAuthServerPolicyRuleConnection", new List<string> {
+                        "oktaAuthServerPolicyRules",
+                    }
+                },
+                {   "OktaAuthServerScopeConnection", new List<string> {
+                        "oktaAuthServerScopes",
+                    }
+                },
                 {   "OktaAuthenticatorConnection", new List<string> {
                         "oktaAuthenticators",
+                    }
+                },
+                {   "OktaAuthorizationServerConnection", new List<string> {
+                        "oktaAuthorizationServers",
                     }
                 },
                 {   "OktaBehaviorDetectionConnection", new List<string> {
@@ -51144,6 +52288,10 @@ namespace RubrikSecurityCloud.Types
                         "oktaConfigurationSettings",
                     }
                 },
+                {   "OktaDependentObjectConnection", new List<string> {
+                        "oktaDependentObjects",
+                    }
+                },
                 {   "OktaDeviceAssurancePolicyConditionConnection", new List<string> {
                         "oktaDeviceAssurancePolicyConditions",
                     }
@@ -51152,12 +52300,36 @@ namespace RubrikSecurityCloud.Types
                         "oktaDeviceAssurancePolicies",
                     }
                 },
+                {   "OktaEventHookConnection", new List<string> {
+                        "oktaEventHooks",
+                    }
+                },
                 {   "OktaGeneralSecuritySettingsResp", new List<string> {
                         "oktaGeneralSecuritySettings",
                     }
                 },
+                {   "OktaGroupConnection", new List<string> {
+                        "oktaGroups",
+                    }
+                },
+                {   "OktaGroupPushMappingConnection", new List<string> {
+                        "oktaGroupPushMappings",
+                    }
+                },
+                {   "OktaGroupRuleConnection", new List<string> {
+                        "oktaGroupRules",
+                    }
+                },
                 {   "OktaGroupSchemaConnection", new List<string> {
                         "oktaGroupSchemas",
+                    }
+                },
+                {   "OktaHookCustomHeaderConnection", new List<string> {
+                        "oktaHookCustomHeaders",
+                    }
+                },
+                {   "OktaHookSubscribedEventConnection", new List<string> {
+                        "oktaHookSubscribedEvents",
                     }
                 },
                 {   "OktaIdentityProviderConnection", new List<string> {
@@ -51168,8 +52340,70 @@ namespace RubrikSecurityCloud.Types
                         "oktaIdpRoutingRules",
                     }
                 },
+                {   "OktaInlineHookConnection", new List<string> {
+                        "oktaInlineHooks",
+                    }
+                },
+                {   "OktaNetworkZoneAsnConnection", new List<string> {
+                        "oktaNetworkZoneAsns",
+                    }
+                },
+                {   "OktaNetworkZoneConnection", new List<string> {
+                        "oktaNetworkZones",
+                    }
+                },
+                {   "OktaNetworkZoneIpAddressConnection", new List<string> {
+                        "oktaNetworkZoneGatewayIps",
+                        "oktaNetworkZoneTrustedProxyIps",
+                    }
+                },
+                {   "OktaNetworkZoneIpServiceCategoryConnection", new List<string> {
+                        "oktaNetworkZoneIpServiceCategories",
+                    }
+                },
+                {   "OktaNetworkZoneRegionConnection", new List<string> {
+                        "oktaNetworkZoneRegions",
+                    }
+                },
+                {   "OktaPolicyConnection", new List<string> {
+                        "oktaPolicies",
+                    }
+                },
+                {   "OktaPolicyRuleConnection", new List<string> {
+                        "oktaPolicyRules",
+                    }
+                },
+                {   "OktaProfileMappingAttributeConnection", new List<string> {
+                        "oktaProfileMappingAttributes",
+                    }
+                },
+                {   "OktaProfileMappingUserTypesResponse", new List<string> {
+                        "oktaProfileMappingUserTypes",
+                    }
+                },
+                {   "OktaProvisioningSettingsResp", new List<string> {
+                        "oktaProvisioningSettings",
+                    }
+                },
                 {   "OktaSchemaAttributeConnection", new List<string> {
                         "oktaSchemaAttributes",
+                    }
+                },
+                {   "OktaTenant", new List<string> {
+                        "oktaTenant",
+                    }
+                },
+                {   "OktaTenantConnection", new List<string> {
+                        "oktaTenants",
+                    }
+                },
+                {   "OktaTenantStatsNode", new List<string> {
+                        "oktaTenantStats",
+                    }
+                },
+                {   "OktaUserConnection", new List<string> {
+                        "oktaSelectedUsers",
+                        "oktaUsers",
                     }
                 },
                 {   "OktaUserSchemaConnection", new List<string> {
@@ -51622,6 +52856,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "RecoverGlueIcebergTableSnapshotReply", new List<string> {
                         "recoverGlueIcebergTableSnapshot",
+                    }
+                },
+                {   "RecoverOktaTenantReply", new List<string> {
+                        "recoverOktaTenant",
                     }
                 },
                 {   "RecoverS3TablesIcebergTableSnapshotReply", new List<string> {
@@ -52145,6 +53383,10 @@ namespace RubrikSecurityCloud.Types
                         "snapshotsSecurityInfo",
                     }
                 },
+                {   "SnapshotSummaryByObjectAndLocationConnection", new List<string> {
+                        "snapshotSummariesByLocationForObjects",
+                    }
+                },
                 {   "SnapshotSummaryConnection", new List<string> {
                         "snapshotsForUnmanagedObject",
                     }
@@ -52325,6 +53567,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "TaggedObjectConnection", new List<string> {
                         "taggedObjectsByTagId",
+                    }
+                },
+                {   "TakeOnDemandSaasSnapshotReply", new List<string> {
+                        "takeOnDemandSaasSnapshot",
                     }
                 },
                 {   "TakeOnDemandSnapshotReply", new List<string> {
@@ -52792,6 +54038,10 @@ namespace RubrikSecurityCloud.Types
                         "updateO365OrgCustomName",
                     }
                 },
+                {   "UpdateOktaOrganisationReply", new List<string> {
+                        "updateOktaOrganisation",
+                    }
+                },
                 {   "UpdateOrgReply", new List<string> {
                         "updateOrg",
                     }
@@ -53001,6 +54251,10 @@ namespace RubrikSecurityCloud.Types
                         "validateAndCreateAwsOrganization",
                     }
                 },
+                {   "ValidateAndCreateOktaOrgResponse", new List<string> {
+                        "validateAndCreateOktaOrg",
+                    }
+                },
                 {   "ValidateAndInitiateAwsOutpostAccountReply", new List<string> {
                         "validateAndInitiateAwsOutpostAccount",
                     }
@@ -53067,6 +54321,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "ValidateKmsConnectionReply", new List<string> {
                         "validateKmsConnection",
+                    }
+                },
+                {   "ValidateOktaCrossTenantTargetReply", new List<string> {
+                        "oktaCrossTenantTargetValidation",
                     }
                 },
                 {   "ValidateOracleAcoFileReply", new List<string> {
@@ -53237,12 +54495,14 @@ namespace RubrikSecurityCloud.Types
                         "deleteIpWhitelistEntries",
                         "deleteKmsInstance",
                         "deleteMvcProfiles",
+                        "deleteOktaSnapshot",
                         "deleteRecoveryScheduleV2",
                         "deleteReplicationPair",
                         "deleteRscTag",
                         "deleteScheduledReport",
                         "deleteSecurityPolicy",
                         "deleteSmbDomain",
+                        "deleteSnapshots",
                         "deleteSnapshotsOfObjects",
                         "deleteSyslogExportRule",
                         "deleteTarget",
@@ -55160,6 +56420,7 @@ namespace RubrikSecurityCloud.Types
                         "activeDirectoryForestCleanRecoverySnapshots",
                         "activeDirectoryObjectDiff",
                         "activities",
+                        "agentCloudPolicy",
                         "allArchivalPerObjectInfo",
                         "allAzureCloudAccountTenants",
                         "allClusterGlobalSlas",
@@ -55243,6 +56504,7 @@ namespace RubrikSecurityCloud.Types
                         "o365Sites",
                         "o365TeamChannels",
                         "objectTypeAccessSummary",
+                        "oktaCrossTenantTargetValidation",
                         "orgs",
                         "physicalHosts",
                         "policies",
@@ -56504,6 +57766,10 @@ namespace RubrikSecurityCloud.Types
                         "deleteCloudWorkloadSnapshot",
                     }
                 },
+                {   "DeleteClusterMaintenanceStateInput", new List<string> {
+                        "deleteClusterMaintenanceState",
+                    }
+                },
                 {   "DeleteClusterRouteInput", new List<string> {
                         "deleteClusterRoute",
                     }
@@ -56680,6 +57946,10 @@ namespace RubrikSecurityCloud.Types
                         "deleteNutanixSnapshots",
                     }
                 },
+                {   "DeleteOktaSnapshotInput", new List<string> {
+                        "deleteOktaSnapshot",
+                    }
+                },
                 {   "DeleteOracleMountInput", new List<string> {
                         "deleteOracleMount",
                     }
@@ -56734,6 +58004,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "DeleteSmbDomainInput", new List<string> {
                         "deleteSmbDomain",
+                    }
+                },
+                {   "DeleteSnapshotsInput", new List<string> {
+                        "deleteSnapshots",
                     }
                 },
                 {   "DeleteSnapshotsOfObjectsInput", new List<string> {
@@ -57185,6 +58459,10 @@ namespace RubrikSecurityCloud.Types
                         "endManagedVolumeSnapshot",
                     }
                 },
+                {   "EnterNodeMaintenanceModeInput", new List<string> {
+                        "enterNodeMaintenanceMode",
+                    }
+                },
                 {   "EscalateSupportCaseWithCommentInput", new List<string> {
                         "escalateSupportCaseWithComment",
                     }
@@ -57215,6 +58493,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "ExecuteTprRequestsInput", new List<string> {
                         "executeTprRequests",
+                    }
+                },
+                {   "ExitNodeMaintenanceModeInput", new List<string> {
+                        "exitNodeMaintenanceMode",
                     }
                 },
                 {   "ExocomputeClusterConnectInput", new List<string> {
@@ -57624,6 +58906,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "GenerateConfigProtectionRestoreFormInput", new List<string> {
                         "generateConfigProtectionRestoreForm",
+                    }
+                },
+                {   "GenerateEdgeRegistrationCodesInput", new List<string> {
+                        "generateEdgeRegistrationCodes",
                     }
                 },
                 {   "GenerateFilesetBackupReportInput", new List<string> {
@@ -58161,6 +59447,7 @@ namespace RubrikSecurityCloud.Types
                         "o365Sites",
                         "o365Teams",
                         "o365UserObjects",
+                        "oktaTenants",
                         "oracleDatabases",
                         "oracleTopLevelDescendants",
                         "physicalHosts",
@@ -58392,6 +59679,7 @@ namespace RubrikSecurityCloud.Types
                         "clusterRcvLocations",
                         "clusterRefs",
                         "clusterReportMigrationStatus",
+                        "clustersInMaintenanceMode",
                         "clusterSlaDomains",
                         "clusterWithUpgradesInfo",
                         "cnpArchivalGroupsEncryptionDetails",
@@ -58543,15 +59831,41 @@ namespace RubrikSecurityCloud.Types
                         "oauthCodesForEdgeReg",
                         "objectFiles",
                         "objectTypeAccessSummary",
+                        "oktaApplications",
                         "oktaApplicationSchemas",
                         "oktaAuthenticators",
+                        "oktaAuthorizationServers",
+                        "oktaAuthServerClaims",
+                        "oktaAuthServerPolicies",
+                        "oktaAuthServerPolicyRules",
+                        "oktaAuthServerScopes",
                         "oktaBehaviorDetections",
+                        "oktaDependentObjects",
                         "oktaDeviceAssurancePolicies",
                         "oktaDeviceAssurancePolicyConditions",
+                        "oktaEventHooks",
+                        "oktaGroupPushMappings",
+                        "oktaGroupRules",
+                        "oktaGroups",
                         "oktaGroupSchemas",
+                        "oktaHookCustomHeaders",
+                        "oktaHookSubscribedEvents",
                         "oktaIdentityProviders",
                         "oktaIdpRoutingRules",
+                        "oktaInlineHooks",
+                        "oktaNetworkZoneAsns",
+                        "oktaNetworkZoneGatewayIps",
+                        "oktaNetworkZoneIpServiceCategories",
+                        "oktaNetworkZoneRegions",
+                        "oktaNetworkZones",
+                        "oktaNetworkZoneTrustedProxyIps",
+                        "oktaPolicies",
+                        "oktaPolicyRules",
+                        "oktaProfileMappingAttributes",
                         "oktaSchemaAttributes",
+                        "oktaSelectedUsers",
+                        "oktaTenants",
+                        "oktaUsers",
                         "oktaUserSchemas",
                         "oracleDatabases",
                         "oracleLiveMounts",
@@ -58648,6 +59962,7 @@ namespace RubrikSecurityCloud.Types
                         "snapshotsOfCloudDirectBucket",
                         "snapshotsOfCloudDirectShare",
                         "snapshotsSecurityInfo",
+                        "snapshotSummariesByLocationForObjects",
                         "snoozedDirectories",
                         "sonarContentReport",
                         "sonarReport",
@@ -59179,8 +60494,32 @@ namespace RubrikSecurityCloud.Types
                         "oktaApplicationSchemas",
                     }
                 },
+                {   "OktaApplicationSortByField", new List<string> {
+                        "oktaApplications",
+                    }
+                },
+                {   "OktaAuthServerClaimSortByField", new List<string> {
+                        "oktaAuthServerClaims",
+                    }
+                },
+                {   "OktaAuthServerPolicyRuleSortByField", new List<string> {
+                        "oktaAuthServerPolicyRules",
+                    }
+                },
+                {   "OktaAuthServerPolicySortByField", new List<string> {
+                        "oktaAuthServerPolicies",
+                    }
+                },
+                {   "OktaAuthServerScopeSortByField", new List<string> {
+                        "oktaAuthServerScopes",
+                    }
+                },
                 {   "OktaAuthenticatorSortByField", new List<string> {
                         "oktaAuthenticators",
+                    }
+                },
+                {   "OktaAuthorizationServerSortByField", new List<string> {
+                        "oktaAuthorizationServers",
                     }
                 },
                 {   "OktaBehaviorDetectionSortByField", new List<string> {
@@ -59195,12 +60534,44 @@ namespace RubrikSecurityCloud.Types
                         "oktaConfigurationSettings",
                     }
                 },
+                {   "OktaCrossTenantRecoveryType", new List<string> {
+                        "oktaCrossTenantTargetValidation",
+                    }
+                },
+                {   "OktaDependentObjectSortByField", new List<string> {
+                        "oktaDependentObjects",
+                    }
+                },
                 {   "OktaDeviceAssurancePolicyConditionListSortByField", new List<string> {
                         "oktaDeviceAssurancePolicyConditions",
                     }
                 },
                 {   "OktaDeviceAssurancePolicySortByField", new List<string> {
                         "oktaDeviceAssurancePolicies",
+                    }
+                },
+                {   "OktaEventHookSortByField", new List<string> {
+                        "oktaEventHooks",
+                    }
+                },
+                {   "OktaGroupPushMappingSortByField", new List<string> {
+                        "oktaGroupPushMappings",
+                    }
+                },
+                {   "OktaGroupRuleSortByField", new List<string> {
+                        "oktaGroupRules",
+                    }
+                },
+                {   "OktaGroupSortByField", new List<string> {
+                        "oktaGroups",
+                    }
+                },
+                {   "OktaHookCustomHeaderListSortByField", new List<string> {
+                        "oktaHookCustomHeaders",
+                    }
+                },
+                {   "OktaHookSubscribedEventListSortByField", new List<string> {
+                        "oktaHookSubscribedEvents",
                     }
                 },
                 {   "OktaIdentityProviderSortByField", new List<string> {
@@ -59211,8 +60582,29 @@ namespace RubrikSecurityCloud.Types
                         "oktaIdpRoutingRules",
                     }
                 },
+                {   "OktaInlineHookSortByField", new List<string> {
+                        "oktaInlineHooks",
+                    }
+                },
+                {   "OktaNetworkZoneSortByField", new List<string> {
+                        "oktaNetworkZones",
+                    }
+                },
                 {   "OktaObjectType", new List<string> {
                         "oktaSchemaAttributes",
+                    }
+                },
+                {   "OktaPolicyRuleSortByField", new List<string> {
+                        "oktaPolicyRules",
+                    }
+                },
+                {   "OktaPolicySortByField", new List<string> {
+                        "oktaPolicies",
+                    }
+                },
+                {   "OktaProfileMappingDirection", new List<string> {
+                        "oktaProfileMappingAttributes",
+                        "oktaProfileMappingUserTypes",
                     }
                 },
                 {   "OktaSchemaAttributeSortByField", new List<string> {
@@ -59221,6 +60613,14 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "OktaUserSchemaSortByField", new List<string> {
                         "oktaUserSchemas",
+                    }
+                },
+                {   "OktaUserSortByField", new List<string> {
+                        "oktaUsers",
+                    }
+                },
+                {   "OktaUserStatusFilter", new List<string> {
+                        "oktaSelectedUsers",
                     }
                 },
                 {   "OnedriveSearchFilter", new List<string> {
@@ -59667,6 +61067,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "RecoverMongoSourceInput", new List<string> {
                         "recoverMongoSource",
+                    }
+                },
+                {   "RecoverOktaTenantInput", new List<string> {
+                        "recoverOktaTenant",
                     }
                 },
                 {   "RecoverOpsManagerManagedMongoSourceInput", new List<string> {
@@ -60619,14 +62023,33 @@ namespace RubrikSecurityCloud.Types
                         "o365Teams",
                         "o365UserObjects",
                         "objectTypeAccessSummary",
+                        "oktaApplications",
                         "oktaApplicationSchemas",
                         "oktaAuthenticators",
+                        "oktaAuthorizationServers",
+                        "oktaAuthServerClaims",
+                        "oktaAuthServerPolicies",
+                        "oktaAuthServerPolicyRules",
+                        "oktaAuthServerScopes",
                         "oktaBehaviorDetections",
+                        "oktaDependentObjects",
                         "oktaDeviceAssurancePolicies",
                         "oktaDeviceAssurancePolicyConditions",
+                        "oktaEventHooks",
+                        "oktaGroupPushMappings",
+                        "oktaGroupRules",
+                        "oktaGroups",
+                        "oktaHookCustomHeaders",
+                        "oktaHookSubscribedEvents",
                         "oktaIdentityProviders",
                         "oktaIdpRoutingRules",
+                        "oktaInlineHooks",
+                        "oktaNetworkZones",
+                        "oktaPolicies",
+                        "oktaPolicyRules",
                         "oktaSchemaAttributes",
+                        "oktaTenants",
+                        "oktaUsers",
                         "oktaUserSchemas",
                         "oracleDatabases",
                         "oracleTopLevelDescendants",
@@ -61097,6 +62520,7 @@ namespace RubrikSecurityCloud.Types
                         "clusterRcvLocations",
                         "clusterRefs",
                         "clusterReportMigrationStatus",
+                        "clustersInMaintenanceMode",
                         "clusterSlaDomains",
                         "clusterWithUpgradesInfo",
                         "cnpArchivalGroupsEncryptionDetails",
@@ -61131,6 +62555,7 @@ namespace RubrikSecurityCloud.Types
                         "diffFmd",
                         "discoverNodes",
                         "discoveryTimeline",
+                        "doesAzureDevOpsRefreshTokenExist",
                         "doesAzureNativeResourceGroupExist",
                         "downloadResultsCsv",
                         "downloadSnapshotResultsCsv",
@@ -61298,15 +62723,43 @@ namespace RubrikSecurityCloud.Types
                         "objectFiles",
                         "objectTagValues",
                         "objectTypeAccessSummary",
+                        "oktaApplications",
                         "oktaApplicationSchemas",
                         "oktaAuthenticators",
+                        "oktaAuthorizationServers",
+                        "oktaAuthServerClaims",
+                        "oktaAuthServerPolicies",
+                        "oktaAuthServerPolicyRules",
+                        "oktaAuthServerScopes",
                         "oktaBehaviorDetections",
+                        "oktaDependentObjects",
                         "oktaDeviceAssurancePolicies",
                         "oktaDeviceAssurancePolicyConditions",
+                        "oktaEventHooks",
+                        "oktaGroupPushMappings",
+                        "oktaGroupRules",
+                        "oktaGroups",
                         "oktaGroupSchemas",
+                        "oktaHookCustomHeaders",
+                        "oktaHookSubscribedEvents",
                         "oktaIdentityProviders",
                         "oktaIdpRoutingRules",
+                        "oktaInlineHooks",
+                        "oktaNetworkZoneAsns",
+                        "oktaNetworkZoneGatewayIps",
+                        "oktaNetworkZoneIpServiceCategories",
+                        "oktaNetworkZoneRegions",
+                        "oktaNetworkZones",
+                        "oktaNetworkZoneTrustedProxyIps",
+                        "oktaPolicies",
+                        "oktaPolicyRules",
+                        "oktaProfileMappingAttributes",
+                        "oktaProfileMappingUserTypes",
+                        "oktaProvisioningSettings",
                         "oktaSchemaAttributes",
+                        "oktaSelectedUsers",
+                        "oktaTenants",
+                        "oktaUsers",
                         "oktaUserSchemas",
                         "oracleDatabases",
                         "oracleLiveMounts",
@@ -61423,6 +62876,7 @@ namespace RubrikSecurityCloud.Types
                         "snapshotsOfCloudDirectBucket",
                         "snapshotsOfCloudDirectShare",
                         "snapshotsSecurityInfo",
+                        "snapshotSummariesByLocationForObjects",
                         "snoozedDirectories",
                         "sonarContentReport",
                         "sonarReport",
@@ -61439,6 +62893,7 @@ namespace RubrikSecurityCloud.Types
                         "supportCases",
                         "supportUserAccesses",
                         "taggedObjectsByTagId",
+                        "takeOktaOnDemandSnapshot",
                         "targets",
                         "taskchain",
                         "taskDetailConnection",
@@ -61487,6 +62942,7 @@ namespace RubrikSecurityCloud.Types
                         "userGroups",
                         "usersInCurrentAndDescendantOrganization",
                         "usersSummary",
+                        "validateAndCreateOktaOrg",
                         "validateAwsNativeDynamoDbTableNameForRecovery",
                         "validateAwsNativeRdsClusterNameForExport",
                         "validateAwsNativeRdsInstanceNameForExport",
@@ -61579,6 +63035,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "TakeOnDemandPostgreSQLDbClusterSnapshotInput", new List<string> {
                         "takeOnDemandPostgreSQLDbClusterSnapshot",
+                    }
+                },
+                {   "TakeOnDemandSaasSnapshotInput", new List<string> {
+                        "takeOnDemandSaasSnapshot",
                     }
                 },
                 {   "TakeOnDemandSnapshotInput", new List<string> {
@@ -61906,6 +63366,7 @@ namespace RubrikSecurityCloud.Types
                         "cloudNativeWorkloadVersionedFiles",
                         "cluster",
                         "clusterDns",
+                        "clusterMaintenanceModeStatus",
                         "clusterProxy",
                         "clusterRcvLocations",
                         "clusterReportMigrationCount",
@@ -62060,16 +63521,45 @@ namespace RubrikSecurityCloud.Types
                         "o365Teams",
                         "o365User",
                         "o365UserObjects",
+                        "oktaApplications",
                         "oktaApplicationSchemas",
                         "oktaAuthenticators",
+                        "oktaAuthorizationServers",
+                        "oktaAuthServerClaims",
+                        "oktaAuthServerPolicies",
+                        "oktaAuthServerPolicyRules",
+                        "oktaAuthServerScopes",
                         "oktaBehaviorDetections",
+                        "oktaCrossTenantTargetValidation",
+                        "oktaDependentObjects",
                         "oktaDeviceAssurancePolicies",
                         "oktaDeviceAssurancePolicyConditions",
+                        "oktaEventHooks",
                         "oktaGeneralSecuritySettings",
+                        "oktaGroupPushMappings",
+                        "oktaGroupRules",
+                        "oktaGroups",
                         "oktaGroupSchemas",
+                        "oktaHookCustomHeaders",
+                        "oktaHookSubscribedEvents",
                         "oktaIdentityProviders",
                         "oktaIdpRoutingRules",
+                        "oktaInlineHooks",
+                        "oktaNetworkZoneAsns",
+                        "oktaNetworkZoneGatewayIps",
+                        "oktaNetworkZoneIpServiceCategories",
+                        "oktaNetworkZoneRegions",
+                        "oktaNetworkZones",
+                        "oktaNetworkZoneTrustedProxyIps",
+                        "oktaPolicies",
+                        "oktaPolicyRules",
+                        "oktaProfileMappingAttributes",
+                        "oktaProfileMappingUserTypes",
+                        "oktaProvisioningSettings",
                         "oktaSchemaAttributes",
+                        "oktaSelectedUsers",
+                        "oktaTenant",
+                        "oktaUsers",
                         "oktaUserSchemas",
                         "oldestSnapshotForCloudDirectObject",
                         "oracleDatabase",
@@ -62646,6 +64136,10 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "UpdateO365OrgCustomNameInput", new List<string> {
                         "updateO365OrgCustomName",
+                    }
+                },
+                {   "UpdateOktaOrganisationInput", new List<string> {
+                        "updateOktaOrganisation",
                     }
                 },
                 {   "UpdateOracleDataGuardGroupInput", new List<string> {
@@ -63569,6 +65063,8 @@ namespace RubrikSecurityCloud.Types
                         "o365Sites",
                         "o365Teams",
                         "o365UserObjects",
+                        "oktaTenants",
+                        "oktaTenantStats",
                         "oracleDatabases",
                         "oracleTopLevelDescendants",
                         "physicalHosts",
@@ -63675,6 +65171,7 @@ namespace RubrikSecurityCloud.Types
                     }
                 },
                 {   "[IndicatorOfCompromiseKind]", new List<string> {
+                        "threatMonitoringMatchedFiles",
                         "threatMonitoringMatchedObjects",
                     }
                 },
@@ -63769,24 +65266,80 @@ namespace RubrikSecurityCloud.Types
                         "eventSeriesOfWorkloadGroup",
                     }
                 },
+                {   "[OktaApplicationFilter]", new List<string> {
+                        "oktaApplications",
+                    }
+                },
                 {   "[OktaApplicationSchemaFilter]", new List<string> {
                         "oktaApplicationSchemas",
+                    }
+                },
+                {   "[OktaAuthServerClaimFilter]", new List<string> {
+                        "oktaAuthServerClaims",
+                    }
+                },
+                {   "[OktaAuthServerPolicyFilter]", new List<string> {
+                        "oktaAuthServerPolicies",
+                    }
+                },
+                {   "[OktaAuthServerPolicyRuleFilter]", new List<string> {
+                        "oktaAuthServerPolicyRules",
+                    }
+                },
+                {   "[OktaAuthServerScopeFilter]", new List<string> {
+                        "oktaAuthServerScopes",
                     }
                 },
                 {   "[OktaAuthenticatorFilter]", new List<string> {
                         "oktaAuthenticators",
                     }
                 },
+                {   "[OktaAuthorizationServerFilter]", new List<string> {
+                        "oktaAuthorizationServers",
+                    }
+                },
                 {   "[OktaBehaviorDetectionFilter]", new List<string> {
                         "oktaBehaviorDetections",
+                    }
+                },
+                {   "[OktaDependentObjectFilter]", new List<string> {
+                        "oktaDependentObjects",
+                    }
+                },
+                {   "[OktaDependentObjectOriginalIdFilter]", new List<string> {
+                        "oktaDependentObjects",
                     }
                 },
                 {   "[OktaDeviceAssurancePolicyFilter]", new List<string> {
                         "oktaDeviceAssurancePolicies",
                     }
                 },
+                {   "[OktaEventHookFilter]", new List<string> {
+                        "oktaEventHooks",
+                    }
+                },
                 {   "[OktaGeneralSecuritySettingType]", new List<string> {
                         "oktaGeneralSecuritySettings",
+                    }
+                },
+                {   "[OktaGroupFilter]", new List<string> {
+                        "oktaGroups",
+                    }
+                },
+                {   "[OktaGroupPushMappingFilter]", new List<string> {
+                        "oktaGroupPushMappings",
+                    }
+                },
+                {   "[OktaGroupRuleFilter]", new List<string> {
+                        "oktaGroupRules",
+                    }
+                },
+                {   "[OktaHookCustomHeaderFilter]", new List<string> {
+                        "oktaHookCustomHeaders",
+                    }
+                },
+                {   "[OktaHookSubscribedEventFilter]", new List<string> {
+                        "oktaHookSubscribedEvents",
                     }
                 },
                 {   "[OktaIdentityProviderFilter]", new List<string> {
@@ -63795,6 +65348,22 @@ namespace RubrikSecurityCloud.Types
                 },
                 {   "[OktaIdpRoutingRuleFilter]", new List<string> {
                         "oktaIdpRoutingRules",
+                    }
+                },
+                {   "[OktaInlineHookFilter]", new List<string> {
+                        "oktaInlineHooks",
+                    }
+                },
+                {   "[OktaNetworkZoneFilter]", new List<string> {
+                        "oktaNetworkZones",
+                    }
+                },
+                {   "[OktaPolicyFilter]", new List<string> {
+                        "oktaPolicies",
+                    }
+                },
+                {   "[OktaUserFilter]", new List<string> {
+                        "oktaUsers",
                     }
                 },
                 {   "[OktaUserSchemaFilter]", new List<string> {
@@ -64066,6 +65635,7 @@ namespace RubrikSecurityCloud.Types
                         "mutateRole",
                         "o365SharepointObjectList",
                         "o365SharepointObjectsNew",
+                        "oktaSelectedUsers",
                         "policy",
                         "policyDetails",
                         "policyObjectUsages",
@@ -64083,6 +65653,7 @@ namespace RubrikSecurityCloud.Types
                         "rscPermsToCdmInfo",
                         "sidsPolicyHitsSummary",
                         "snapshotOfSnappablesConnection",
+                        "snapshotSummariesByLocationForObjects",
                         "sonarReport",
                         "sonarReportRow",
                         "startCrawl",
@@ -64145,6 +65716,10 @@ namespace RubrikSecurityCloud.Types
                         "threatHunts",
                     }
                 },
+                {   "[ThreatMonitoringMatchState]", new List<string> {
+                        "threatMonitoringMatchedFiles",
+                    }
+                },
                 {   "[TprPolicyRuleInput]", new List<string> {
                         "tprRulesMap",
                     }
@@ -64186,6 +65761,7 @@ namespace RubrikSecurityCloud.Types
                         "cdmHierarchySnappablesNew",
                         "cloudNativeCheckArchivedSnapshotsLocked",
                         "clusterEncryptionInfo",
+                        "clustersInMaintenanceMode",
                         "countOfObjectsProtectedBySlas",
                         "filesetTemplatesByFids",
                         "getAllRolesInOrgConnection",
@@ -64214,6 +65790,7 @@ namespace RubrikSecurityCloud.Types
                         "snapshotsSecurityInfo",
                         "startDownloadPackageBatchJob",
                         "startUpgradeBatchJob",
+                        "takeOktaOnDemandSnapshot",
                         "userGroups",
                         "vCenterHotAddProxyVmsV2",
                         "vSphereHostsByFids",
@@ -64346,6 +65923,7 @@ namespace RubrikSecurityCloud.Types
                 { "agentDeploymentSetting", "AgentDeploymentSettings"},
                 { "updateAgentDeploymentSetting", "AgentDeploymentSettings"},
                 { "airUpdateMcpGateway", "AirUpdateMcpGatewayReply"},
+                { "allDevopsSaasExocomputeSupportedRegions", "AllDevopsSaasExocomputeSupportedRegionsReply"},
                 { "allEnabledFeaturesForAccount", "AllEnabledFeaturesForAccountReply"},
                 { "allRcvAccountEntitlements", "AllRcvAccountEntitlements"},
                 { "allStorageArrays", "AllStorageArraysReply"},
@@ -64753,6 +66331,7 @@ namespace RubrikSecurityCloud.Types
                 { "startDisableAzureCloudAccountJob", "BatchAsyncJobStatus"},
                 { "startRefreshAwsNativeAccountsJob", "BatchAsyncJobStatus"},
                 { "startRefreshAzureNativeSubscriptionsJob", "BatchAsyncJobStatus"},
+                { "takeOktaOnDemandSnapshot", "BatchAsyncJobStatus"},
                 { "takeSaasOnDemandSnapshot", "BatchAsyncJobStatus"},
                 { "batchRefreshDomains", "BatchAsyncRequestStatus"},
                 { "bulkCreateFusionComputeVmBackup", "BatchAsyncRequestStatus"},
@@ -64799,6 +66378,7 @@ namespace RubrikSecurityCloud.Types
                 { "deleteTotpConfig", "Boolean"},
                 { "deleteTotpConfigs", "Boolean"},
                 { "deleteUsersFromAccount", "Boolean"},
+                { "doesAzureDevOpsRefreshTokenExist", "Boolean"},
                 { "doesAzureNativeResourceGroupExist", "Boolean"},
                 { "gcpBulkSetCloudAccountProperties", "Boolean"},
                 { "gcpCloudAccountAddManualAuthProject", "Boolean"},
@@ -64992,6 +66572,8 @@ namespace RubrikSecurityCloud.Types
                 { "clusterGroupByConnection", "ClusterGroupByConnection"},
                 { "clusterIpv6Mode", "ClusterIpv6ModeReply"},
                 { "validateClusterLicenseCapacity", "ClusterLicenseCapacityValidations"},
+                { "clusterMaintenanceModeStatus", "ClusterMaintenanceModeStatusReply"},
+                { "clustersInMaintenanceMode", "ClusterMaintenanceStateConnection"},
                 { "cloudClusterNodesInstanceProperties", "ClusterNodesInstancePropertiesReply"},
                 { "clusterOperationJobProgress", "ClusterOperationJobProgress"},
                 { "clusterProxy", "ClusterProxyReply"},
@@ -65123,6 +66705,7 @@ namespace RubrikSecurityCloud.Types
                 { "deleteAzureCloudAccount", "DeleteAzureCloudAccountReply"},
                 { "deleteAzureCloudAccountWithoutOauth", "DeleteAzureCloudAccountWithoutOauthReply"},
                 { "deleteCloudDirectCopySchedule", "DeleteCloudDirectCopyScheduleReply"},
+                { "deleteClusterMaintenanceState", "DeleteClusterMaintenanceStateReply"},
                 { "deleteGlobalCertificate", "DeleteGlobalCertificateReply"},
                 { "deleteKmipServer", "DeleteKmipServerReply"},
                 { "deleteManagedVolume", "DeleteManagedVolumeReply"},
@@ -65173,6 +66756,7 @@ namespace RubrikSecurityCloud.Types
                 { "enableDisableAppConsistency", "EnableDisableAppConsistencyReply"},
                 { "enableTarget", "EnableTargetReply"},
                 { "endManagedVolumeSnapshot", "EndManagedVolumeSnapshotReply"},
+                { "enterNodeMaintenanceMode", "EnterNodeMaintenanceModeReply"},
                 { "escalateSupportCaseWithComment", "EscalateSupportCaseWithCommentReply"},
                 { "distributionListDigest", "EventDigest"},
                 { "eventSeriesOfWorkloadGroup", "EventSeriesOfWorkloadGroupConnection"},
@@ -65184,6 +66768,7 @@ namespace RubrikSecurityCloud.Types
                 { "exchangeServer", "ExchangeServer"},
                 { "exchangeServers", "ExchangeServerConnection"},
                 { "azureStorageAccountExcludedContainers", "ExcludedContainerConnection"},
+                { "exitNodeMaintenanceMode", "ExitNodeMaintenanceModeReply"},
                 { "exocomputeClusterConnect", "ExocomputeClusterConnectReply"},
                 { "exocomputeGetClusterConnectionInfo", "ExocomputeGetClusterConnectionInfoReply"},
                 { "exocomputeGetSupportedHealthChecks", "ExocomputeGetSupportedHealthChecksReply"},
@@ -65264,6 +66849,7 @@ namespace RubrikSecurityCloud.Types
                 { "awsNativeCidrMappings", "GenerateCidrMappingsReply"},
                 { "generateCloudDirectTaskReport", "GenerateCloudDirectTaskReportReply"},
                 { "generateConfigProtectionRestoreForm", "GenerateConfigProtectionRestoreFormReply"},
+                { "generateEdgeRegistrationCodes", "GenerateEdgeRegistrationCodesReply"},
                 { "generatePresignedUrlForDownload", "GeneratePresignedUrlForDownloadReply"},
                 { "generatePresignedUrlForPartUpload", "GeneratePresignedUrlForPartUploadReply"},
                 { "generatePreviewMessageForWebhookTemplate", "GeneratePreviewMessageForWebhookTemplateReply"},
@@ -65665,18 +67251,48 @@ namespace RubrikSecurityCloud.Types
                 { "o365UserObjects", "O365UserDescendantMetadataConnection"},
                 { "oauthCodesForEdgeReg", "OauthCodesForEdgeRegReply"},
                 { "objectTypeAccessSummary", "ObjectTypeAccessSummaryConnection"},
+                { "oktaApplications", "OktaApplicationConnection"},
                 { "oktaApplicationSchemas", "OktaApplicationSchemaConnection"},
+                { "oktaAuthServerClaims", "OktaAuthServerClaimConnection"},
+                { "oktaAuthServerPolicies", "OktaAuthServerPolicyConnection"},
+                { "oktaAuthServerPolicyRules", "OktaAuthServerPolicyRuleConnection"},
+                { "oktaAuthServerScopes", "OktaAuthServerScopeConnection"},
                 { "oktaAuthenticators", "OktaAuthenticatorConnection"},
+                { "oktaAuthorizationServers", "OktaAuthorizationServerConnection"},
                 { "oktaBehaviorDetections", "OktaBehaviorDetectionConnection"},
                 { "oktaConfigurationRules", "OktaConfigurationRules"},
                 { "oktaConfigurationSettings", "OktaConfigurationSettings"},
+                { "oktaDependentObjects", "OktaDependentObjectConnection"},
                 { "oktaDeviceAssurancePolicyConditions", "OktaDeviceAssurancePolicyConditionConnection"},
                 { "oktaDeviceAssurancePolicies", "OktaDeviceAssurancePolicyConnection"},
+                { "oktaEventHooks", "OktaEventHookConnection"},
                 { "oktaGeneralSecuritySettings", "OktaGeneralSecuritySettingsResp"},
+                { "oktaGroups", "OktaGroupConnection"},
+                { "oktaGroupPushMappings", "OktaGroupPushMappingConnection"},
+                { "oktaGroupRules", "OktaGroupRuleConnection"},
                 { "oktaGroupSchemas", "OktaGroupSchemaConnection"},
+                { "oktaHookCustomHeaders", "OktaHookCustomHeaderConnection"},
+                { "oktaHookSubscribedEvents", "OktaHookSubscribedEventConnection"},
                 { "oktaIdentityProviders", "OktaIdentityProviderConnection"},
                 { "oktaIdpRoutingRules", "OktaIdpRoutingRuleConnection"},
+                { "oktaInlineHooks", "OktaInlineHookConnection"},
+                { "oktaNetworkZoneAsns", "OktaNetworkZoneAsnConnection"},
+                { "oktaNetworkZones", "OktaNetworkZoneConnection"},
+                { "oktaNetworkZoneGatewayIps", "OktaNetworkZoneIpAddressConnection"},
+                { "oktaNetworkZoneTrustedProxyIps", "OktaNetworkZoneIpAddressConnection"},
+                { "oktaNetworkZoneIpServiceCategories", "OktaNetworkZoneIpServiceCategoryConnection"},
+                { "oktaNetworkZoneRegions", "OktaNetworkZoneRegionConnection"},
+                { "oktaPolicies", "OktaPolicyConnection"},
+                { "oktaPolicyRules", "OktaPolicyRuleConnection"},
+                { "oktaProfileMappingAttributes", "OktaProfileMappingAttributeConnection"},
+                { "oktaProfileMappingUserTypes", "OktaProfileMappingUserTypesResponse"},
+                { "oktaProvisioningSettings", "OktaProvisioningSettingsResp"},
                 { "oktaSchemaAttributes", "OktaSchemaAttributeConnection"},
+                { "oktaTenant", "OktaTenant"},
+                { "oktaTenants", "OktaTenantConnection"},
+                { "oktaTenantStats", "OktaTenantStatsNode"},
+                { "oktaSelectedUsers", "OktaUserConnection"},
+                { "oktaUsers", "OktaUserConnection"},
                 { "oktaUserSchemas", "OktaUserSchemaConnection"},
                 { "m365OnboardingModeBackupStats", "OnboardingModeBackupStats"},
                 { "m365OnboardingModeStats", "OnboardingModeStats"},
@@ -65796,6 +67412,7 @@ namespace RubrikSecurityCloud.Types
                 { "recoverCloudNativeApplication", "RecoverCloudNativeApplicationReply"},
                 { "recoverDevOpsRepository", "RecoverDevOpsRepositoryReply"},
                 { "recoverGlueIcebergTableSnapshot", "RecoverGlueIcebergTableSnapshotReply"},
+                { "recoverOktaTenant", "RecoverOktaTenantReply"},
                 { "recoverS3TablesIcebergTableSnapshot", "RecoverS3TablesIcebergTableSnapshotReply"},
                 { "recoveries", "RecoveryConnection"},
                 { "recoveryPlansBasicInfo", "RecoveryPlanBasicInfoConnection"},
@@ -65972,6 +67589,7 @@ namespace RubrikSecurityCloud.Types
                 { "snapshotFilesDeltaV2", "SnapshotFileDeltaV2Connection"},
                 { "snapshotResults", "SnapshotResultConnection"},
                 { "snapshotsSecurityInfo", "SnapshotSecurityInfoConnection"},
+                { "snapshotSummariesByLocationForObjects", "SnapshotSummaryByObjectAndLocationConnection"},
                 { "snapshotsForUnmanagedObject", "SnapshotSummaryConnection"},
                 { "snmpConfigurations", "SnmpConfiguration"},
                 { "snoozedDirectories", "SnoozedDirectoryConnection"},
@@ -66028,6 +67646,7 @@ namespace RubrikSecurityCloud.Types
                 { "syslogExportRules", "SyslogExportRuleSummaryListResponse"},
                 { "tableFilters", "TableFilters"},
                 { "taggedObjectsByTagId", "TaggedObjectConnection"},
+                { "takeOnDemandSaasSnapshot", "TakeOnDemandSaasSnapshotReply"},
                 { "takeOnDemandSnapshot", "TakeOnDemandSnapshotReply"},
                 { "takeOnDemandSnapshotSync", "TakeOnDemandSnapshotSyncReply"},
                 { "createAwsReaderTarget", "Target"},
@@ -66172,6 +67791,7 @@ namespace RubrikSecurityCloud.Types
                 { "updateNutanixPrismCentral", "UpdateNutanixPrismCentralReply"},
                 { "updateO365AppAuthStatus", "UpdateO365AppAuthStatusReply"},
                 { "updateO365OrgCustomName", "UpdateO365OrgCustomNameReply"},
+                { "updateOktaOrganisation", "UpdateOktaOrganisationReply"},
                 { "updateOrg", "UpdateOrgReply"},
                 { "updatePredefinedDataType", "UpdatePredefinedDataTypeReply"},
                 { "updateProxmoxEnvironment", "UpdateProxmoxEnvironmentReply"},
@@ -66225,6 +67845,7 @@ namespace RubrikSecurityCloud.Types
                 { "validateAdForestTransition", "ValidateAdForestTransition"},
                 { "validateAndCreateAwsCloudAccount", "ValidateAndCreateAwsCloudAccountReply"},
                 { "validateAndCreateAwsOrganization", "ValidateAndCreateAwsOrganizationReply"},
+                { "validateAndCreateOktaOrg", "ValidateAndCreateOktaOrgResponse"},
                 { "validateAndInitiateAwsOutpostAccount", "ValidateAndInitiateAwsOutpostAccountReply"},
                 { "validateAndSaveCustomerKmsInfo", "ValidateAndSaveCustomerKmsInfoReply"},
                 { "validateAwsNativeDynamoDbTableNameForRecovery", "ValidateAwsNativeDynamoDbTableNameForRecoveryReply"},
@@ -66242,6 +67863,7 @@ namespace RubrikSecurityCloud.Types
                 { "validateGcpPcrServiceAccount", "ValidateGcpPcrServiceAccountReply"},
                 { "validateGitHubRepositoryName", "ValidateGitHubRepositoryNameReply"},
                 { "validateKmsConnection", "ValidateKmsConnectionReply"},
+                { "oktaCrossTenantTargetValidation", "ValidateOktaCrossTenantTargetReply"},
                 { "validateOracleAcoFile", "ValidateOracleAcoFileReply"},
                 { "validateOrgName", "ValidateOrgNameReply"},
                 { "validateOutpostAccountNetwork", "ValidateOutpostAccountNetworkReply"},
@@ -66331,12 +67953,14 @@ namespace RubrikSecurityCloud.Types
                 { "deleteIpWhitelistEntries", "Void"},
                 { "deleteKmsInstance", "Void"},
                 { "deleteMvcProfiles", "Void"},
+                { "deleteOktaSnapshot", "Void"},
                 { "deleteRecoveryScheduleV2", "Void"},
                 { "deleteReplicationPair", "Void"},
                 { "deleteRscTag", "Void"},
                 { "deleteScheduledReport", "Void"},
                 { "deleteSecurityPolicy", "Void"},
                 { "deleteSmbDomain", "Void"},
+                { "deleteSnapshots", "Void"},
                 { "deleteSnapshotsOfObjects", "Void"},
                 { "deleteSyslogExportRule", "Void"},
                 { "deleteTarget", "Void"},
@@ -67140,6 +68764,7 @@ namespace RubrikSecurityCloud.Types
                     "LocationLag",
                     "LocationsForFailoverGroup",
                     "Migration",
+                    "OktaCrossTenantTargetValidation",
                     "PauseResumeUploadJob",
                     "PauseTarget",
                     "PerObjectInfo",
@@ -67371,6 +68996,7 @@ namespace RubrikSecurityCloud.Types
                     "DevOpsRepository",
                     "DiskEncryptionSetsByRegion",
                     "DiskEncryptionSetsByRegionFromNativeId",
+                    "DoesDevOpsRefreshTokenExist",
                     "EncryptionKeys",
                     "ExcludeStorageAccountContainers",
                     "ExocomputeConfigsInAccount",
@@ -67669,6 +69295,7 @@ namespace RubrikSecurityCloud.Types
                     "Connected",
                     "Count",
                     "DefaultGateway",
+                    "DeleteClusterMaintenanceState",
                     "DeleteClusterRoute",
                     "DeletePostgreSqlDb",
                     "DeletePostgreSqlDbClusterLiveMount",
@@ -67688,6 +69315,7 @@ namespace RubrikSecurityCloud.Types
                     "GetGroupCountByCdmClusterStatus",
                     "GroupByList",
                     "ImageClassificationClusterConfigs",
+                    "InMaintenanceMode",
                     "Ipmi",
                     "Ipv6Mode",
                     "IsCloudClusterDiskUpgradeAvailable",
@@ -67695,6 +69323,7 @@ namespace RubrikSecurityCloud.Types
                     "IsTotpAckNecessary",
                     "LicensesForClusterProductSummary",
                     "List",
+                    "MaintenanceModeStatus",
                     "MigrateCloudClusterDisks",
                     "Missing",
                     "NetworkInterfaces",
@@ -68361,6 +69990,7 @@ namespace RubrikSecurityCloud.Types
                     "DevOpsBackupJobInformation",
                     "DevOpsObjectStatsSummary",
                     "DevOpsProtectedObjectCountSummary",
+                    "DevopsSaasExocomputeSupportedRegions",
                     "DhrcActiveRecommendations",
                     "DhrcLatestMetrics",
                     "DhrcScores",
@@ -68388,6 +70018,7 @@ namespace RubrikSecurityCloud.Types
                     "EnableEmailDomainAllowlist",
                     "EnableSupportUserAccess",
                     "EnableTprOrg",
+                    "EnterNodeMaintenanceMode",
                     "EntityInsights",
                     "EscalateSupportCaseWithComment",
                     "EventDigests",
@@ -68395,6 +70026,7 @@ namespace RubrikSecurityCloud.Types
                     "EventSeriesPermissionInfo",
                     "ExcludeVmDisks",
                     "ExecuteTprRequests",
+                    "ExitNodeMaintenanceMode",
                     "ExocomputeGetSupportedHealthChecks",
                     "ExocomputeHealthChecks",
                     "ExotaskImageBundle",
@@ -68427,6 +70059,7 @@ namespace RubrikSecurityCloud.Types
                     "FusionComputeVrms",
                     "GenerateCdmTotpSecret",
                     "GenerateConfigProtectionRestoreForm",
+                    "GenerateEdgeRegistrationCodes",
                     "GeneratePresignedUrlForDownload",
                     "GeneratePresignedUrlForPartUpload",
                     "GenerateSupportBundle",
@@ -68554,16 +70187,42 @@ namespace RubrikSecurityCloud.Types
                     "ObjectTypeAccessSummary",
                     "ObjectsAlreadyAssignedToOrgs",
                     "OktaApplicationSchemas",
+                    "OktaApplications",
+                    "OktaAuthServerClaims",
+                    "OktaAuthServerScopes",
                     "OktaAuthenticators",
+                    "OktaAuthorizationServers",
                     "OktaBehaviorDetections",
                     "OktaConfigurationRules",
                     "OktaConfigurationSettings",
+                    "OktaDependentObjects",
+                    "OktaEventHooks",
                     "OktaGeneralSecuritySettings",
+                    "OktaGroupPushMappings",
+                    "OktaGroupRules",
                     "OktaGroupSchemas",
+                    "OktaGroups",
+                    "OktaHookCustomHeaders",
+                    "OktaHookSubscribedEvents",
                     "OktaIdentityProviders",
                     "OktaIdpRoutingRules",
+                    "OktaInlineHooks",
+                    "OktaNetworkZoneAsns",
+                    "OktaNetworkZoneGatewayIps",
+                    "OktaNetworkZoneIpServiceCategories",
+                    "OktaNetworkZoneRegions",
+                    "OktaNetworkZoneTrustedProxyIps",
+                    "OktaNetworkZones",
+                    "OktaProfileMappingAttributes",
+                    "OktaProfileMappingUserTypes",
+                    "OktaProvisioningSettings",
                     "OktaSchemaAttributes",
+                    "OktaSelectedUsers",
+                    "OktaTenant",
+                    "OktaTenantStats",
+                    "OktaTenants",
                     "OktaUserSchemas",
+                    "OktaUsers",
                     "Org",
                     "Orgs",
                     "OrgsByIds",
@@ -68634,6 +70293,7 @@ namespace RubrikSecurityCloud.Types
                     "RecoverCloudDirectNasShare",
                     "RecoverCloudDirectPath",
                     "RecoverDevOpsRepository",
+                    "RecoverOktaTenant",
                     "Recoveries",
                     "RecoveryPlansBasicInfo",
                     "RecoverySpecs",
@@ -68831,6 +70491,7 @@ namespace RubrikSecurityCloud.Types
                     "UpdateManagedIdentitiesAsync",
                     "UpdateManualKmsMapping",
                     "UpdateNetworkThrottle",
+                    "UpdateOktaOrganisation",
                     "UpdatePatConfigurations",
                     "UpdatePredefinedDataType",
                     "UpdateProxmoxEnvironment",
@@ -68871,6 +70532,7 @@ namespace RubrikSecurityCloud.Types
                     "UsersSummary",
                     "ValidRegionsForDynamoDbRecovery",
                     "ValidateAdForestTransition",
+                    "ValidateAndCreateOktaOrg",
                     "ValidateAndSaveCustomerKmsInfo",
                     "ValidateGitHubRepositoryName",
                     "ValidateIocEntry",
@@ -69255,8 +70917,12 @@ namespace RubrikSecurityCloud.Types
                     "HaPolicies",
                     "HarmfulLifecyclePolicies",
                     "IsValidTprPolicyName",
+                    "OktaAuthServerPolicies",
+                    "OktaAuthServerPolicyRules",
                     "OktaDeviceAssurancePolicies",
                     "OktaDeviceAssurancePolicyConditions",
+                    "OktaPolicies",
+                    "OktaPolicyRules",
                     "OrgSecurityPolicy",
                     "PasswordComplexityPolicy",
                     "Policies",
@@ -69541,7 +71207,9 @@ namespace RubrikSecurityCloud.Types
                     "CreateVapps",
                     "DeleteCloudWorkloadSnapshot",
                     "DeleteFilesetSnapshots",
+                    "DeleteOkta",
                     "DeleteUnmanageds",
+                    "Deletes",
                     "DeletesOfObjects",
                     "DeletesOfUnmanagedObjects",
                     "DevOpsObjectsWithClosest",
@@ -69586,8 +71254,11 @@ namespace RubrikSecurityCloud.Types
                     "StartEc2InstanceExportJob",
                     "StartRecoverDynamoDbJob",
                     "StartRecoverS3Job",
+                    "SummariesByLocationForObjects",
                     "TakeCloudDirect",
+                    "TakeOktaOnDemand",
                     "TakeOnDemand",
+                    "TakeOnDemandSaas",
                     "TakeOnDemandSync",
                     "TakeSaasOnDemand",
                     "TotalCloudDirectObject",

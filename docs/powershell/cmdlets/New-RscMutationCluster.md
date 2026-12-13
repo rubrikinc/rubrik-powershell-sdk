@@ -37,6 +37,14 @@ returns its job ID and task chain ID. The target key type must be TPM or KMIP.
 
 - There is a single argument of type BulkRotateClusterEncryptionKeyInput.
 - Returns BulkRotateClusterEncryptionKeyReply.
+### deleteclustermaintenancestate
+Deletes the maintenance mode record RSC keeps for a Rubrik cluster. RSC never deletes the record on its own, so
+a finished session stays listed until this is called. Only a session that has ended can be deleted; deleting an
+active one fails. It only changes RSC and does not contact the cluster.
+Like the other maintenance mode APIs, it is available only while maintenance mode is enabled for the cluster.
+
+- There is a single argument of type DeleteClusterMaintenanceStateInput.
+- Returns DeleteClusterMaintenanceStateReply.
 ### deleteclusterroute
 Delete an existing route
 

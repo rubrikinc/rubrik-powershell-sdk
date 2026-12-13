@@ -1782,3 +1782,47 @@ account lacks the Critical Resource Protection entitlement.
 +mo:filter:db:index:seq=1
 +mo:filter:db:index:type=BTREE
 +mo:filter:db:index:unique=false
+- MSSQL_NETWORK_NAME - Filter SQL Server failover cluster (Windows cluster) objects by the
+Virtual Network Name (VNN) of their non-archived SQL Server instances.
+The VNN is the value SQL Server reports as @@SERVERNAME, which differs
+from the Windows cluster name. Matches a cluster when any of its
+instances' network names contains texts[0] as a substring.
++mo:filter:db:table=cdm_windows_cluster
++mo:filter:db:column=fid
++mo:filter:db:index:key=PRIMARY
++mo:filter:db:index:seq=1
++mo:filter:db:index:type=BTREE
++mo:filter:db:index:unique=true
++mo:filter:db:table=cdm_mssql_instance
++mo:filter:db:column=cluster_uuid
++mo:filter:db:index:key=cluster_mds_index_v2
++mo:filter:db:index:seq=1
++mo:filter:db:index:type=BTREE
++mo:filter:db:index:unique=false
++mo:filter:db:column=host_id
++mo:filter:db:column=network_name
++mo:filter:db:index:key=NULL
++reason: correlated EXISTS per cluster row, probed via the cluster_mds_index_v2 prefix (cluster_uuid). host_id and network_name are then checked on that cluster's instance rows only. The VNN is matched as a substring, the same way NAME matches, so a leading-wildcard LIKE is intended.
+- MSSQL_FAILOVER_CLUSTER_NAME_OR_NETWORK_NAME - Filter SQL Server failover cluster (Windows cluster) objects whose name
+or any non-archived instance's Virtual Network Name (VNN) contains
+texts[0] as a substring. Lets a single search box match either name.
+Clusters with no live instance still match by cluster name.
++mo:filter:db:table=managed_object
++mo:filter:db:column=name
++mo:filter:db:index:key=NULL
++mo:filter:db:table=cdm_windows_cluster
++mo:filter:db:column=fid
++mo:filter:db:index:key=PRIMARY
++mo:filter:db:index:seq=1
++mo:filter:db:index:type=BTREE
++mo:filter:db:index:unique=true
++mo:filter:db:table=cdm_mssql_instance
++mo:filter:db:column=cluster_uuid
++mo:filter:db:index:key=cluster_mds_index_v2
++mo:filter:db:index:seq=1
++mo:filter:db:index:type=BTREE
++mo:filter:db:index:unique=false
++mo:filter:db:column=host_id
++mo:filter:db:column=network_name
++mo:filter:db:index:key=NULL
++reason: name OR correlated EXISTS, evaluated per cluster row with no join fan-out or DISTINCT. The EXISTS probes cdm_mssql_instance via the cluster_mds_index_v2 prefix (cluster_uuid). Both terms are matched as substrings, the same way NAME matches, so a leading-wildcard LIKE is intended.

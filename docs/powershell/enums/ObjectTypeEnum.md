@@ -130,3 +130,6 @@ ObjectTypeEnum covering all Rubrik cluster and RSC workload types.
 - M365_CONFIGS_ONEDRIVE - M365 Configurations OneDrive settings.
 - M365_CONFIGS_TEAMS - M365 Configurations Teams settings.
 - SANGFOR_VIRTUAL_MACHINE - Sangfor virtual machine.
+- GCP_SPANNER_DATABASE - GCP Spanner database.
+- GITHUB_ORG_SETTINGS_FIXED_OBJECT - GitHub organization settings.
+- ENTRA_CONNECT_SERVER - Entra Connect server.

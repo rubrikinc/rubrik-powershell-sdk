@@ -51,3 +51,5 @@ tokens or SAML assertions issued for that app.
 - DEVICE_ASSURANCE_POLICY - A device assurance policy.
 - GROUP_SCHEMA - The org's group profile schema.
 - APPLICATION_SCHEMA - The user profile schema of an application or an identity provider.
+- APPLICATION_GRANT - An admin scope consent grant on an application, which lets an OAuth app
+call the Okta management API for the granted scope.

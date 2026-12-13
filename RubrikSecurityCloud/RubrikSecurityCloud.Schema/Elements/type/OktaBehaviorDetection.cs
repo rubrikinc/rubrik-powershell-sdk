@@ -16,7 +16,8 @@ using RubrikSecurityCloud;
 namespace RubrikSecurityCloud.Types
 {
     #region OktaBehaviorDetection
-    public class OktaBehaviorDetection: BaseType
+ 
+    public class OktaBehaviorDetection: BaseType, OktaUnifiedObjectUnion
     {
         #region members
 

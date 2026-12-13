@@ -266,6 +266,22 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 						$someString
     /// 					)
     /// 				}
+    /// 				# OPTIONAL
+    /// 				connections = @{
+    /// 					# REQUIRED
+    /// 					mode = $someAgentCloudScopeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudScopeMode]) for enum values.
+    /// 					# REQUIRED
+    /// 					ids = @(
+    /// 						$someString
+    /// 					)
+    /// 				}
+    /// 			}
+    /// 			# OPTIONAL
+    /// 			blockMessage = @{
+    /// 				# REQUIRED
+    /// 				disclosure = $someAgentCloudBlockMessageDisclosure # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudBlockMessageDisclosure]) for enum values.
+    /// 				# OPTIONAL
+    /// 				customMessage = $someString
     /// 			}
     /// 		}
     /// 	)
@@ -1454,6 +1470,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 						$someString
     /// 					)
     /// 				}
+    /// 				# OPTIONAL
+    /// 				connections = @{
+    /// 					# REQUIRED
+    /// 					mode = $someAgentCloudScopeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudScopeMode]) for enum values.
+    /// 					# REQUIRED
+    /// 					ids = @(
+    /// 						$someString
+    /// 					)
+    /// 				}
     /// 			}
     /// 			# OPTIONAL
     /// 			scopeEdit = @{
@@ -1480,8 +1505,20 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 					)
     /// 				}
     /// 			}
+    /// 			# OPTIONAL
+    /// 			blockMessage = @{
+    /// 				# OPTIONAL
+    /// 				value = @{
+    /// 					# REQUIRED
+    /// 					disclosure = $someAgentCloudBlockMessageDisclosure # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudBlockMessageDisclosure]) for enum values.
+    /// 					# OPTIONAL
+    /// 					customMessage = $someString
+    /// 				}
+    /// 			}
     /// 		}
     /// 	)
+    /// 	# OPTIONAL
+    /// 	shouldDismissMatchingAlerts = $someBoolean
     /// }
     /// 
     /// # Execute the query
@@ -2588,6 +2625,22 @@ $query.Var.input = @{
 						$someString
 					)
 				}
+				# OPTIONAL
+				connections = @{
+					# REQUIRED
+					mode = $someAgentCloudScopeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudScopeMode]) for enum values.
+					# REQUIRED
+					ids = @(
+						$someString
+					)
+				}
+			}
+			# OPTIONAL
+			blockMessage = @{
+				# REQUIRED
+				disclosure = $someAgentCloudBlockMessageDisclosure # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudBlockMessageDisclosure]) for enum values.
+				# OPTIONAL
+				customMessage = $someString
 			}
 		}
 	)
@@ -3651,6 +3704,15 @@ $query.Var.input = @{
 						$someString
 					)
 				}
+				# OPTIONAL
+				connections = @{
+					# REQUIRED
+					mode = $someAgentCloudScopeMode # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudScopeMode]) for enum values.
+					# REQUIRED
+					ids = @(
+						$someString
+					)
+				}
 			}
 			# OPTIONAL
 			scopeEdit = @{
@@ -3677,8 +3739,20 @@ $query.Var.input = @{
 					)
 				}
 			}
+			# OPTIONAL
+			blockMessage = @{
+				# OPTIONAL
+				value = @{
+					# REQUIRED
+					disclosure = $someAgentCloudBlockMessageDisclosure # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AgentCloudBlockMessageDisclosure]) for enum values.
+					# OPTIONAL
+					customMessage = $someString
+				}
+			}
 		}
 	)
+	# OPTIONAL
+	shouldDismissMatchingAlerts = $someBoolean
 }"
             );
         }

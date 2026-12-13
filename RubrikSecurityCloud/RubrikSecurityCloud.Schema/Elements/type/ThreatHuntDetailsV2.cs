@@ -40,6 +40,16 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("hashCatalogLimitExceeded")]
         public System.Boolean? HashCatalogLimitExceeded { get; set; }
 
+        //      C# -> System.Int64? HiddenObjectCount
+        // GraphQL -> hiddenObjectCount: Long! (scalar)
+        [JsonProperty("hiddenObjectCount")]
+        public System.Int64? HiddenObjectCount { get; set; }
+
+        //      C# -> List<System.String>? ObjectFids
+        // GraphQL -> objectFids: [String!]! (scalar)
+        [JsonProperty("objectFids")]
+        public List<System.String>? ObjectFids { get; set; }
+
         //      C# -> DateTime? StartTime
         // GraphQL -> startTime: DateTime (scalar)
         [JsonProperty("startTime")]
@@ -80,6 +90,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("clusters")]
         public List<Cluster>? Clusters { get; set; }
 
+        //      C# -> List<ThreatHuntScanTarget>? ScanTargets
+        // GraphQL -> scanTargets: [ThreatHuntScanTarget!]! (type)
+        [JsonProperty("scanTargets")]
+        public List<ThreatHuntScanTarget>? ScanTargets { get; set; }
+
 
         #endregion
 
@@ -94,6 +109,8 @@ namespace RubrikSecurityCloud.Types
         DateTime? EndTime = null,
         System.Boolean? HasFileVersionInfo = null,
         System.Boolean? HashCatalogLimitExceeded = null,
+        System.Int64? HiddenObjectCount = null,
+        List<System.String>? ObjectFids = null,
         DateTime? StartTime = null,
         System.Int64? TotalMatchedSnapshots = null,
         System.Int64? TotalObjectFids = null,
@@ -101,7 +118,8 @@ namespace RubrikSecurityCloud.Types
         System.Int64? TotalScannedSnapshots = null,
         System.Int64? TotalUniqueFileMatches = null,
         ThreatHuntBaseConfig? BaseConfig = null,
-        List<Cluster>? Clusters = null
+        List<Cluster>? Clusters = null,
+        List<ThreatHuntScanTarget>? ScanTargets = null
     ) 
     {
         if ( Status != null ) {
@@ -115,6 +133,12 @@ namespace RubrikSecurityCloud.Types
         }
         if ( HashCatalogLimitExceeded != null ) {
             this.HashCatalogLimitExceeded = HashCatalogLimitExceeded;
+        }
+        if ( HiddenObjectCount != null ) {
+            this.HiddenObjectCount = HiddenObjectCount;
+        }
+        if ( ObjectFids != null ) {
+            this.ObjectFids = ObjectFids;
         }
         if ( StartTime != null ) {
             this.StartTime = StartTime;
@@ -139,6 +163,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( Clusters != null ) {
             this.Clusters = Clusters;
+        }
+        if ( ScanTargets != null ) {
+            this.ScanTargets = ScanTargets;
         }
         return this;
     }
@@ -188,6 +215,24 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "hashCatalogLimitExceeded\n" ;
             } else {
                 s += ind + "hashCatalogLimitExceeded\n" ;
+            }
+        }
+        //      C# -> System.Int64? HiddenObjectCount
+        // GraphQL -> hiddenObjectCount: Long! (scalar)
+        if (this.HiddenObjectCount != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "hiddenObjectCount\n" ;
+            } else {
+                s += ind + "hiddenObjectCount\n" ;
+            }
+        }
+        //      C# -> List<System.String>? ObjectFids
+        // GraphQL -> objectFids: [String!]! (scalar)
+        if (this.ObjectFids != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "objectFids\n" ;
+            } else {
+                s += ind + "objectFids\n" ;
             }
         }
         //      C# -> DateTime? StartTime
@@ -268,6 +313,18 @@ namespace RubrikSecurityCloud.Types
                 }
             }
         }
+        //      C# -> List<ThreatHuntScanTarget>? ScanTargets
+        // GraphQL -> scanTargets: [ThreatHuntScanTarget!]! (type)
+        if (this.ScanTargets != null) {
+            var fspec = this.ScanTargets.AsFieldSpec(conf.Child("scanTargets"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "scanTargets" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
         return s;
     }
 
@@ -342,6 +399,40 @@ namespace RubrikSecurityCloud.Types
         else if (this.HashCatalogLimitExceeded != null && ec.Excludes("hashCatalogLimitExceeded",true))
         {
             this.HashCatalogLimitExceeded = null;
+        }
+        //      C# -> System.Int64? HiddenObjectCount
+        // GraphQL -> hiddenObjectCount: Long! (scalar)
+        if (ec.Includes("hiddenObjectCount",true))
+        {
+            if(this.HiddenObjectCount == null) {
+
+                this.HiddenObjectCount = new System.Int64();
+
+            } else {
+
+
+            }
+        }
+        else if (this.HiddenObjectCount != null && ec.Excludes("hiddenObjectCount",true))
+        {
+            this.HiddenObjectCount = null;
+        }
+        //      C# -> List<System.String>? ObjectFids
+        // GraphQL -> objectFids: [String!]! (scalar)
+        if (ec.Includes("objectFids",true))
+        {
+            if(this.ObjectFids == null) {
+
+                this.ObjectFids = new List<System.String>();
+
+            } else {
+
+
+            }
+        }
+        else if (this.ObjectFids != null && ec.Excludes("objectFids",true))
+        {
+            this.ObjectFids = null;
         }
         //      C# -> DateTime? StartTime
         // GraphQL -> startTime: DateTime (scalar)
@@ -482,6 +573,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.Clusters != null && ec.Excludes("clusters",false))
         {
             this.Clusters = null;
+        }
+        //      C# -> List<ThreatHuntScanTarget>? ScanTargets
+        // GraphQL -> scanTargets: [ThreatHuntScanTarget!]! (type)
+        if (ec.Includes("scanTargets",false))
+        {
+            if(this.ScanTargets == null) {
+
+                this.ScanTargets = new List<ThreatHuntScanTarget>();
+                this.ScanTargets.ApplyExploratoryFieldSpec(ec.NewChild("scanTargets"));
+
+            } else {
+
+                this.ScanTargets.ApplyExploratoryFieldSpec(ec.NewChild("scanTargets"));
+
+            }
+        }
+        else if (this.ScanTargets != null && ec.Excludes("scanTargets",false))
+        {
+            this.ScanTargets = null;
         }
     }
 

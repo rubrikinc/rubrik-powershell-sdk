@@ -13,3 +13,6 @@ Policy rule type to apply when validating a policy.
   - Policy rule that applies to agents.
 - mcpServerRule: AirMcpServerPolicyRule
   - Policy rule that targets MCP servers by content digest and/or name.
+- connectionRule: AirConnectionPolicyRule
+  - Policy rule that applies to the connection a request or session
+arrived through.

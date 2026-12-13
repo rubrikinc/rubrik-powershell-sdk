@@ -19,3 +19,8 @@ feature flag is not enabled for the snappable types.
 the archival group's template. Accepts a single value.
 - CLOUD_NATIVE_LOC_TEMPLATE_TYPE - Filter by the cloudNativeLocTemplateType of the archival group's
 template (SOURCE_REGION or SPECIFIC_REGION). Accepts a single value.
+- ENCRYPTION_TYPE - Filter by the encryption mode of the archival group's template.
+text_list values must be TargetEncryptionTypeEnum
+(datalocservice.enums.EncryptionType) names, e.g. "SSE_DEFAULT_PMK".
+A group matches when its template's encryption type is any of the
+values. Groups without a cloud template never match.

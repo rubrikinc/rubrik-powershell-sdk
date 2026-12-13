@@ -123,6 +123,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "Db2Database")]
         DB2_DATABASE,
 
+        [EnumMember(Value = "ENTRA_CONNECT_SERVER")]
+        ENTRA_CONNECT_SERVER,
+
         [EnumMember(Value = "Ec2Instance")]
         EC2_INSTANCE,
 
@@ -144,8 +147,14 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "GCP_GCS_BUCKET")]
         GCP_GCS_BUCKET,
 
+        [EnumMember(Value = "GCP_SPANNER_DATABASE")]
+        GCP_SPANNER_DATABASE,
+
         [EnumMember(Value = "GITHUB_ORG_PACKAGES_FIXED_OBJECT")]
         GITHUB_ORG_PACKAGES_FIXED_OBJECT,
+
+        [EnumMember(Value = "GITHUB_ORG_SETTINGS_FIXED_OBJECT")]
+        GITHUB_ORG_SETTINGS_FIXED_OBJECT,
 
         [EnumMember(Value = "GITHUB_REPOSITORY")]
         GITHUB_REPOSITORY,

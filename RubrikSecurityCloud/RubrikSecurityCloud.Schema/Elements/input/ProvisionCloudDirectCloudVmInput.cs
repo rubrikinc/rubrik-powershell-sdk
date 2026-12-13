@@ -43,6 +43,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("listRegions")]
         public System.Boolean? ListRegions { get; set; }
 
+        //      C# -> CloudDirectVmArchitecture? Architecture
+        // GraphQL -> architecture: CloudDirectVmArchitecture (enum)
+        [JsonProperty("architecture")]
+        public CloudDirectVmArchitecture? Architecture { get; set; }
+
 
         #endregion
 

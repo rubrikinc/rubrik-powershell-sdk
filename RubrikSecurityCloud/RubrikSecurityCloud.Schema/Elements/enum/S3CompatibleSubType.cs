@@ -96,6 +96,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "INFINIDAT_INFINIBOX")]
         INFINIDAT_INFINIBOX,
 
+        [EnumMember(Value = "IONOS_CLOUD")]
+        IONOS_CLOUD,
+
         [EnumMember(Value = "IRONCLOUD")]
         IRONCLOUD,
 

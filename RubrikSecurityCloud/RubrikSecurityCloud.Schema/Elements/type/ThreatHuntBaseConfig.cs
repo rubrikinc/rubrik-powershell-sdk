@@ -40,6 +40,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("notes")]
         public System.String? Notes { get; set; }
 
+        //      C# -> System.Boolean? ShouldIncludeArchive
+        // GraphQL -> shouldIncludeArchive: Boolean! (scalar)
+        [JsonProperty("shouldIncludeArchive")]
+        public System.Boolean? ShouldIncludeArchive { get; set; }
+
         //      C# -> HuntScanFileCriteria? FileScanCriteria
         // GraphQL -> fileScanCriteria: HuntScanFileCriteria (type)
         [JsonProperty("fileScanCriteria")]
@@ -74,6 +79,7 @@ namespace RubrikSecurityCloud.Types
         System.Int32? MaxMatchesPerSnapshot = null,
         System.String? Name = null,
         System.String? Notes = null,
+        System.Boolean? ShouldIncludeArchive = null,
         HuntScanFileCriteria? FileScanCriteria = null,
         Ioc? Ioc = null,
         List<RegistryPatternSpec>? RegistryPatterns = null,
@@ -91,6 +97,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( Notes != null ) {
             this.Notes = Notes;
+        }
+        if ( ShouldIncludeArchive != null ) {
+            this.ShouldIncludeArchive = ShouldIncludeArchive;
         }
         if ( FileScanCriteria != null ) {
             this.FileScanCriteria = FileScanCriteria;
@@ -152,6 +161,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "notes\n" ;
             } else {
                 s += ind + "notes\n" ;
+            }
+        }
+        //      C# -> System.Boolean? ShouldIncludeArchive
+        // GraphQL -> shouldIncludeArchive: Boolean! (scalar)
+        if (this.ShouldIncludeArchive != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "shouldIncludeArchive\n" ;
+            } else {
+                s += ind + "shouldIncludeArchive\n" ;
             }
         }
         //      C# -> HuntScanFileCriteria? FileScanCriteria
@@ -276,6 +294,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.Notes != null && ec.Excludes("notes",true))
         {
             this.Notes = null;
+        }
+        //      C# -> System.Boolean? ShouldIncludeArchive
+        // GraphQL -> shouldIncludeArchive: Boolean! (scalar)
+        if (ec.Includes("shouldIncludeArchive",true))
+        {
+            if(this.ShouldIncludeArchive == null) {
+
+                this.ShouldIncludeArchive = true;
+
+            } else {
+
+
+            }
+        }
+        else if (this.ShouldIncludeArchive != null && ec.Excludes("shouldIncludeArchive",true))
+        {
+            this.ShouldIncludeArchive = null;
         }
         //      C# -> HuntScanFileCriteria? FileScanCriteria
         // GraphQL -> fileScanCriteria: HuntScanFileCriteria (type)

@@ -18,6 +18,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "UNKNOWN")]
         UNKNOWN,
 
+        [EnumMember(Value = "NOT_APPLICABLE")]
+        NOT_APPLICABLE,
+
         [EnumMember(Value = "UPGRADED")]
         UPGRADED,
 

@@ -159,8 +159,23 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "RESTORE_AD_OBJECTS")]
         RESTORE_AD_OBJECTS,
 
+        [EnumMember(Value = "RESTORE_DOWNLOAD")]
+        RESTORE_DOWNLOAD,
+
+        [EnumMember(Value = "RESTORE_EXPORT")]
+        RESTORE_EXPORT,
+
+        [EnumMember(Value = "RESTORE_IN_PLACE")]
+        RESTORE_IN_PLACE,
+
+        [EnumMember(Value = "RESTORE_LIVE_MOUNT")]
+        RESTORE_LIVE_MOUNT,
+
         [EnumMember(Value = "RESTORE_SERVICE_ACCOUNT_TPR_EXEMPTION")]
         RESTORE_SERVICE_ACCOUNT_TPR_EXEMPTION,
+
+        [EnumMember(Value = "RESTORE_TO_NEW_LOCATION")]
+        RESTORE_TO_NEW_LOCATION,
 
         [EnumMember(Value = "RETENTION_LOCK_OBJECT")]
         RETENTION_LOCK_OBJECT,

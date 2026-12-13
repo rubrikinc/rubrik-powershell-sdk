@@ -275,6 +275,14 @@ List of all Azure Disk Encryption Sets in a region using Azure's native subscrip
     - azureSubscriptionNativeId - System.String: Azure's native subscription ID.
     - region - AzureNativeRegion: The azure region.
 - Returns list of AzureNativeDiskEncryptionSets.
+### doesdevopsrefreshtokenexist
+Checks whether RSC has an Azure DevOps OAuth refresh token stored for the
+current user and the specified Microsoft Entra ID tenant. Returns true when
+the token exists, so Azure DevOps operations such as recovery can run
+without asking the user to authenticate again.
+
+- There is a single argument of type System.String.
+- Returns System.Boolean.
 ### encryptionkeys
 Lists the encryption keys in an Azure Key Vault.
 

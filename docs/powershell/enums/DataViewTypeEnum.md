@@ -83,3 +83,4 @@ per-user licensing classification for a selected month.
 - IDENTITY_INVENTORY - Specifies the Identity Inventory report information.
 - MONITORING_PAUSED - Specifies the monitoring paused jobs report information.
 - LOG_TASKS_INSTANCE - Specifies the log tasks report data with one row per log task.
+- OBJECT_CAPACITY_BY_ARCHIVAL_LOCATION - Specifies the per-(object, archival location) report information.

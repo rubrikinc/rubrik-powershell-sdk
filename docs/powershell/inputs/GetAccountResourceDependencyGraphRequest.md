@@ -11,3 +11,7 @@ covering every entitled config and workload resource for an account+region.
 OR logic. The graph structure never depends on these tags.
 - cloudType: CloudServiceProvider
   - Cloud provider of the account. Only AWS is supported; unset means AWS.
+- serviceConfigured: ApplicationServiceConfigurationInput
+  - Service configuration of the application being built. The graph loads
+only the services it enables, as application sync does. Unset loads every
+entitled service.

@@ -402,6 +402,32 @@ the given workloads.
     - sortOrder - SortOrder: Sort order based on timestamp.
     - includeThreatHunts - System.Boolean: Include threat hunt information in results.
 - Returns SnapshotSecurityInfoConnection.
+### summariesbylocationforobjects
+Returns the snapshot summary (which is the count of unexpired
+snapshots only, for now) for each (object, location) pair in the
+cross product of input objectIds and locationIds. Pairs with no
+snapshots are returned with snapshotCount=0. Currently implemented
+for CDM objects only; non-CDM objects in the input are rejected.
+
+Companion to possibleSnapshotLocationsForObjects, which returns a
+deduplicated list of locations aggregated across input objects.
+
+- There are 7 arguments.
+    - first - System.Int32: Returns the first n elements from the list.
+    - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    - last - System.Int32: Returns the last n elements from the list.
+    - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    - objectIds - list of System.Strings: Object IDs to retrieve per-location snapshot
+summaries for. Maximum 100 IDs per request.
+    - locationIds - list of System.Strings: Location IDs to include in the per-object
+breakdown. Maximum 50 IDs per request. Each ID uses the same form
+returned by possibleSnapshotLocationsForObjects and accepted by
+deleteSnapshotsOfObjects, so callers can round-trip these IDs
+directly between the list, summary, and delete operations.
+    - objectNameFilter - System.String: Optional case-insensitive substring matched
+against the resolved object name. When non-empty, the response only
+includes the input objectIds whose name contains this substring.
+- Returns SnapshotSummaryByObjectAndLocationConnection.
 ### totalclouddirectobject
 Retrieves the total count of snapshots for a Cloud Direct object.
 The results can be filtered optionally by target ID.

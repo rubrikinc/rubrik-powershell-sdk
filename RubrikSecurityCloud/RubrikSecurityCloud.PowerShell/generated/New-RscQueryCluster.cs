@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 60
+    /// Create a new RscQuery object for any of the 62
     /// operations in the 'Cluster' API domain:
-    /// AreClusterAlertsPaused, CanIgnoreClusterRemovalPrechecks, CdmClusterConfigNamespaces, CdmClusterGlobalConfigParams, CdmClusterLocalConfigParams, CdmClusterNodes, CheckClusterRuSupport, CloudClusterInstanceProperties, CloudClusterNodesInstanceProperties, CloudClusterRecoveryValidation, CloudDirectClusterEndpoints, CloudDirectClusterLambdaConfig, Cluster, ClusterList, ComputeClusterStatus, Connected, Count, DefaultGateway, Dns, EncryptionInfo, ExocomputeGetClusterConnectionInfo, FloatingIps, FusionCompute, FusionComputeClusters, FusionComputeClustersAndHosts, FusionComputeRecoverableClustersAndHosts, GetCdmReleaseDetailsForClusterFromSupportPortal, GetGroupCountByCdmClusterStatus, GroupByList, ImageClassificationClusterConfigs, Ipmi, Ipv6Mode, IsCloudClusterDiskUpgradeAvailable, IsRemoveClusterTprConfigured, IsTotpAckNecessary, LicensesForClusterProductSummary, List, Missing, NetworkInterfaces, Nodes, NtpServers, OperationJobProgress, PostgreSqlDb, PostgreSqlDbClusters, PostgresDbClusterAsyncRequestStatus, PostgresDbClusterLiveMounts, Proxy, RadarClusterList, ReclaimableClusterStats, Refs, RegistrationProductInfo, ReplicationTargets, Routes, TotpAckStatus, TypeList, ValidateClusterLicenseCapacity, Vlans, WebCertsAndIpmis, Windows, or WithUpgradesInfo.
+    /// AreClusterAlertsPaused, CanIgnoreClusterRemovalPrechecks, CdmClusterConfigNamespaces, CdmClusterGlobalConfigParams, CdmClusterLocalConfigParams, CdmClusterNodes, CheckClusterRuSupport, CloudClusterInstanceProperties, CloudClusterNodesInstanceProperties, CloudClusterRecoveryValidation, CloudDirectClusterEndpoints, CloudDirectClusterLambdaConfig, Cluster, ClusterList, ComputeClusterStatus, Connected, Count, DefaultGateway, Dns, EncryptionInfo, ExocomputeGetClusterConnectionInfo, FloatingIps, FusionCompute, FusionComputeClusters, FusionComputeClustersAndHosts, FusionComputeRecoverableClustersAndHosts, GetCdmReleaseDetailsForClusterFromSupportPortal, GetGroupCountByCdmClusterStatus, GroupByList, ImageClassificationClusterConfigs, InMaintenanceMode, Ipmi, Ipv6Mode, IsCloudClusterDiskUpgradeAvailable, IsRemoveClusterTprConfigured, IsTotpAckNecessary, LicensesForClusterProductSummary, List, MaintenanceModeStatus, Missing, NetworkInterfaces, Nodes, NtpServers, OperationJobProgress, PostgreSqlDb, PostgreSqlDbClusters, PostgresDbClusterAsyncRequestStatus, PostgresDbClusterLiveMounts, Proxy, RadarClusterList, ReclaimableClusterStats, Refs, RegistrationProductInfo, ReplicationTargets, Routes, TotpAckStatus, TypeList, ValidateClusterLicenseCapacity, Vlans, WebCertsAndIpmis, Windows, or WithUpgradesInfo.
     /// </summary>
     /// <description>
     /// New-RscQueryCluster creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 60 operations
+    /// There are 62 operations
     /// in the 'Cluster' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AreClusterAlertsPaused, CanIgnoreClusterRemovalPrechecks, CdmClusterConfigNamespaces, CdmClusterGlobalConfigParams, CdmClusterLocalConfigParams, CdmClusterNodes, CheckClusterRuSupport, CloudClusterInstanceProperties, CloudClusterNodesInstanceProperties, CloudClusterRecoveryValidation, CloudDirectClusterEndpoints, CloudDirectClusterLambdaConfig, Cluster, ClusterList, ComputeClusterStatus, Connected, Count, DefaultGateway, Dns, EncryptionInfo, ExocomputeGetClusterConnectionInfo, FloatingIps, FusionCompute, FusionComputeClusters, FusionComputeClustersAndHosts, FusionComputeRecoverableClustersAndHosts, GetCdmReleaseDetailsForClusterFromSupportPortal, GetGroupCountByCdmClusterStatus, GroupByList, ImageClassificationClusterConfigs, Ipmi, Ipv6Mode, IsCloudClusterDiskUpgradeAvailable, IsRemoveClusterTprConfigured, IsTotpAckNecessary, LicensesForClusterProductSummary, List, Missing, NetworkInterfaces, Nodes, NtpServers, OperationJobProgress, PostgreSqlDb, PostgreSqlDbClusters, PostgresDbClusterAsyncRequestStatus, PostgresDbClusterLiveMounts, Proxy, RadarClusterList, ReclaimableClusterStats, Refs, RegistrationProductInfo, ReplicationTargets, Routes, TotpAckStatus, TypeList, ValidateClusterLicenseCapacity, Vlans, WebCertsAndIpmis, Windows, or WithUpgradesInfo.
+    /// one of: AreClusterAlertsPaused, CanIgnoreClusterRemovalPrechecks, CdmClusterConfigNamespaces, CdmClusterGlobalConfigParams, CdmClusterLocalConfigParams, CdmClusterNodes, CheckClusterRuSupport, CloudClusterInstanceProperties, CloudClusterNodesInstanceProperties, CloudClusterRecoveryValidation, CloudDirectClusterEndpoints, CloudDirectClusterLambdaConfig, Cluster, ClusterList, ComputeClusterStatus, Connected, Count, DefaultGateway, Dns, EncryptionInfo, ExocomputeGetClusterConnectionInfo, FloatingIps, FusionCompute, FusionComputeClusters, FusionComputeClustersAndHosts, FusionComputeRecoverableClustersAndHosts, GetCdmReleaseDetailsForClusterFromSupportPortal, GetGroupCountByCdmClusterStatus, GroupByList, ImageClassificationClusterConfigs, InMaintenanceMode, Ipmi, Ipv6Mode, IsCloudClusterDiskUpgradeAvailable, IsRemoveClusterTprConfigured, IsTotpAckNecessary, LicensesForClusterProductSummary, List, MaintenanceModeStatus, Missing, NetworkInterfaces, Nodes, NtpServers, OperationJobProgress, PostgreSqlDb, PostgreSqlDbClusters, PostgresDbClusterAsyncRequestStatus, PostgresDbClusterLiveMounts, Proxy, RadarClusterList, ReclaimableClusterStats, Refs, RegistrationProductInfo, ReplicationTargets, Routes, TotpAckStatus, TypeList, ValidateClusterLicenseCapacity, Vlans, WebCertsAndIpmis, Windows, or WithUpgradesInfo.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -1610,6 +1610,44 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the InMaintenanceMode operation
+    /// of the 'Cluster' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Cluster
+    /// # API Operation: InMaintenanceMode
+    /// 
+    /// $query = New-RscQueryCluster -Operation InMaintenanceMode
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # OPTIONAL
+    /// $query.Var.clusterUuids = @(
+    /// 	$someString
+    /// )
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ClusterMaintenanceStateConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the Ipmi operation
     /// of the 'Cluster' API domain.
     /// <code>
@@ -1921,6 +1959,34 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: ClusterConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the MaintenanceModeStatus operation
+    /// of the 'Cluster' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Cluster
+    /// # API Operation: MaintenanceModeStatus
+    /// 
+    /// $query = New-RscQueryCluster -Operation MaintenanceModeStatus
+    /// 
+    /// # REQUIRED
+    /// $query.Var.clusterUuid = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: ClusterMaintenanceModeStatusReply
     /// 
     /// 
     /// 
@@ -2967,6 +3033,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "GetGroupCountByCdmClusterStatus",
                 "GroupByList",
                 "ImageClassificationClusterConfigs",
+                "InMaintenanceMode",
                 "Ipmi",
                 "Ipv6Mode",
                 "IsCloudClusterDiskUpgradeAvailable",
@@ -2974,6 +3041,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "IsTotpAckNecessary",
                 "LicensesForClusterProductSummary",
                 "List",
+                "MaintenanceModeStatus",
                 "Missing",
                 "NetworkInterfaces",
                 "Nodes",
@@ -3102,6 +3170,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "ImageClassificationClusterConfigs":
                         this.ProcessRecord_ImageClassificationClusterConfigs();
                         break;
+                    case "InMaintenanceMode":
+                        this.ProcessRecord_InMaintenanceMode();
+                        break;
                     case "Ipmi":
                         this.ProcessRecord_Ipmi();
                         break;
@@ -3122,6 +3193,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "List":
                         this.ProcessRecord_List();
+                        break;
+                    case "MaintenanceModeStatus":
+                        this.ProcessRecord_MaintenanceModeStatus();
                         break;
                     case "Missing":
                         this.ProcessRecord_Missing();
@@ -3473,6 +3547,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // clustersInMaintenanceMode.
+        internal void ProcessRecord_InMaintenanceMode()
+        {
+            this._logger.name += " -InMaintenanceMode";
+            // Create new graphql operation clustersInMaintenanceMode
+            InitQueryClustersInMaintenanceMode();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // clusterIpmi.
         internal void ProcessRecord_Ipmi()
         {
@@ -3533,6 +3616,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -List";
             // Create new graphql operation clusterConnection
             InitQueryClusterConnection();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // clusterMaintenanceModeStatus.
+        internal void ProcessRecord_MaintenanceModeStatus()
+        {
+            this._logger.name += " -MaintenanceModeStatus";
+            // Create new graphql operation clusterMaintenanceModeStatus
+            InitQueryClusterMaintenanceModeStatus();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -5195,6 +5287,46 @@ $query.Var.clusterUuids = @(
         }
 
         // Create new GraphQL Query:
+        // clustersInMaintenanceMode(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     clusterUuids: [UUID!]
+        //   ): ClusterMaintenanceStateConnection!
+        internal void InitQueryClustersInMaintenanceMode()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("clusterUuids", "[UUID!]"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryClustersInMaintenanceMode",
+                "($first: Int,$after: String,$last: Int,$before: String,$clusterUuids: [UUID!])",
+                "ClusterMaintenanceStateConnection",
+                Query.ClustersInMaintenanceMode,
+                Query.ClustersInMaintenanceModeFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# OPTIONAL
+$query.Var.clusterUuids = @(
+	$someString
+)"
+            );
+        }
+
+        // Create new GraphQL Query:
         // clusterIpmi(input: GetIpmiInput!): ModifyIpmiReply!
         internal void InitQueryClusterIpmi()
         {
@@ -5468,6 +5600,26 @@ $query.Var.filter = @{
 $query.Var.sortOrder = $someSortOrder # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SortOrder]) for enum values.
 # OPTIONAL
 $query.Var.sortBy = $someClusterSortByEnum # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ClusterSortByEnum]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // clusterMaintenanceModeStatus(clusterUuid: UUID!): ClusterMaintenanceModeStatusReply!
+        internal void InitQueryClusterMaintenanceModeStatus()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("clusterUuid", "UUID!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryClusterMaintenanceModeStatus",
+                "($clusterUuid: UUID!)",
+                "ClusterMaintenanceModeStatusReply",
+                Query.ClusterMaintenanceModeStatus,
+                Query.ClusterMaintenanceModeStatusFieldSpec,
+                @"# REQUIRED
+$query.Var.clusterUuid = $someString"
             );
         }
 

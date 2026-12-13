@@ -163,6 +163,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("amiRegionId")]
         public AwsNativeRegion? AmiRegionId { get; set; }
 
+        //      C# -> AwsNativeEc2InstancePropertiesInput? InstanceProperties
+        // GraphQL -> instanceProperties: AwsNativeEc2InstancePropertiesInput (input)
+        [JsonProperty("instanceProperties")]
+        public AwsNativeEc2InstancePropertiesInput? InstanceProperties { get; set; }
+
 
         #endregion
 

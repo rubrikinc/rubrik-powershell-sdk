@@ -27,6 +27,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "ADMINISTRATIVE_UNIT")]
         ADMINISTRATIVE_UNIT,
 
+        [EnumMember(Value = "ADMIN_CONSENT_REQUEST_POLICY")]
+        ADMIN_CONSENT_REQUEST_POLICY,
+
         [EnumMember(Value = "ANTIVIRUS")]
         ANTIVIRUS,
 
@@ -35,6 +38,12 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "APP_CONTROL")]
         APP_CONTROL,
+
+        [EnumMember(Value = "APP_MANAGEMENT_POLICY_SETTING")]
+        APP_MANAGEMENT_POLICY_SETTING,
+
+        [EnumMember(Value = "APP_MANAGEMENT_POLICY_SETTING_OVERRIDE")]
+        APP_MANAGEMENT_POLICY_SETTING_OVERRIDE,
 
         [EnumMember(Value = "APP_PROTECTION_POLICY")]
         APP_PROTECTION_POLICY,
@@ -54,6 +63,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "AUTHENTICATION_STRENGTH")]
         AUTHENTICATION_STRENGTH,
 
+        [EnumMember(Value = "AUTHORIZATION_POLICY")]
+        AUTHORIZATION_POLICY,
+
         [EnumMember(Value = "AUTOPILOT_DEPLOYMENT_PROFILE")]
         AUTOPILOT_DEPLOYMENT_PROFILE,
 
@@ -62,6 +74,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "BIT_LOCKER_KEY")]
         BIT_LOCKER_KEY,
+
+        [EnumMember(Value = "CERTIFICATE_BASED_APPLICATION_CONFIGURATION")]
+        CERTIFICATE_BASED_APPLICATION_CONFIGURATION,
 
         [EnumMember(Value = "CLAIMS_MAPPING_POLICY")]
         CLAIMS_MAPPING_POLICY,
@@ -80,6 +95,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "CONDITIONAL_ACCESS_POLICY")]
         CONDITIONAL_ACCESS_POLICY,
+
+        [EnumMember(Value = "CONSENT_POLICY_ASSIGNMENT")]
+        CONSENT_POLICY_ASSIGNMENT,
 
         [EnumMember(Value = "DEVICE")]
         DEVICE,
@@ -167,6 +185,15 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "NOTIFICATION_TEMPLATE")]
         NOTIFICATION_TEMPLATE,
+
+        [EnumMember(Value = "OAUTH2_PERMISSION_GRANT")]
+        OAUTH2_PERMISSION_GRANT,
+
+        [EnumMember(Value = "PERMISSION_GRANT_POLICY")]
+        PERMISSION_GRANT_POLICY,
+
+        [EnumMember(Value = "PERMISSION_GRANT_POLICY_CONDITION")]
+        PERMISSION_GRANT_POLICY_CONDITION,
 
         [EnumMember(Value = "REUSABLE_POLICY_SETTING")]
         REUSABLE_POLICY_SETTING,

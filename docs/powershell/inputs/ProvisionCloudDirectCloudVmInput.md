@@ -10,3 +10,7 @@ Input for provisioning a NAS Cloud Direct virtual machine.
 - listRegions: System.Boolean
   - Indicates whether to include image IDs for all available regions.
 Mutually exclusive with the cloud_region argument.
+- architecture: CloudDirectVmArchitecture
+  - CPU architecture of the virtual machine image. When unspecified, the
+AMD64 image is provisioned. ARM64 is accepted only for AWS, and only
+when cloudDirectArm64Enabled reports awsEnabled as true for the cluster.

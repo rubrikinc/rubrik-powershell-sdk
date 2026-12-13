@@ -1,4 +1,4 @@
-# v20261130-26
+# v20261207-40
 type Query {
   # Retrieves a list of AWS Key Management Service (AWS KMS) keys in the specified cloud account and region.
   AwsCloudAccountListKMSKeys(
@@ -1189,7 +1189,10 @@ type Query {
     sortOrder: SortOrder = DESC,
 
     # Sort clusters by field.
-    sortBy: ClusterSortByEnum = ClusterType): ClusterConnection!
+    sortBy: ClusterSortByEnum = ClusterType,
+
+    # When true, a Primary account in an MSP deployment also gets the dedicated clusters of its tenant accounts.
+    includeDedicatedTenantClusters: Boolean): ClusterConnection!
 
   # Retrieve global SLA Domains associated with the specified Rubrik cluster. By default, only SLA Domains protecting at least one object are returned.
   allClusterGlobalSlas(
@@ -2002,6 +2005,9 @@ type Query {
   allS3BucketsFromAws(
     # Rubrik ID for AWS account.
     awsAccountRubrikId: UUID!): [String!]!
+
+  # Get SailPoint ingestion status.
+  allSailPointIngestionStatuses: [SailPointIngestionStatus!]!
 
   # Returns the managed object types a Data Threat Analytics product
   # supports, so a client can decide whether to render that product's
@@ -4284,6 +4290,17 @@ type Query {
     # Azure region name.
     regionName: String!): VnetConnection!
 
+  # Lists the hosts of an enrollment credential with their onboarding state.
+  baasManualEnrollStatus(
+    # The enrollment credential.
+    credentialId: UUID!): ListBaasManualEnrollStatusReply!
+
+  # Get the BaaS workload selections for a cloud account.
+  baasWorkloadSelections(
+    # Rubrik ID of the cloud account whose workload
+    # selections to read.
+    cloudAccountId: UUID!): GetBaasWorkloadSelectionsReply!
+
   # Returns backup window information for the specified managed objects.
   # The optional `scope` argument selects which layer to return per object:
   # OBJECT_LEVEL (the override only) or SLA_LEVEL (the SLA's window only).
@@ -5953,7 +5970,10 @@ type Query {
     # When true and the MSP multi-account registration feature flag is
     # enabled, clusters assigned by a parent account are counted in assignedByParentAccountClusters
     # instead of the health-status buckets.
-    separateSharedClusters: Boolean): CountClustersReply!
+    separateSharedClusters: Boolean,
+
+    # When true, a Primary account in an MSP deployment also counts the dedicated clusters of its tenant accounts.
+    includeDedicatedTenantClusters: Boolean): CountClustersReply!
 
   # The number of objects protected by the SLA Domains.
   countOfObjectsProtectedBySlas(
@@ -7947,6 +7967,13 @@ type Query {
     # represents the hierarchy of a specific workload
     # type for RBAC and SLA Domain assignments.
     workloadHierarchy: WorkloadLevelHierarchy): GithubOrganizationConnection!
+
+  # Reports whether a personal access token (classic) is set for the specified
+  # GitHub organization, who owns it, and when it expires. The token itself is
+  # never returned.
+  gitHubPersonalAccessTokenStatus(
+    # Input for reading the GitHub personal access token status.
+    input: GetGitHubPersonalAccessTokenStatusReq!): GetGitHubPersonalAccessTokenStatusReply!
 
   # Query GitHub repository objects.
   gitHubRepositories(
@@ -10069,13 +10096,19 @@ type Query {
     # number for each hop.
     shouldIncludeFullVersionName: Boolean): MultiHopUpgradePathReply!
 
-  # Returns the details of a single MySQL database identified by its
-  # unique identifier.
+  # Returns the details of a single MySQL database.
   mysqlDatabase(
-    # Rubrik UUID for the object.
+    # The ID of the MySQL database.
     fid: UUID!): MysqldbDatabase!
 
-  # Returns a paginated connection of MySQL databases visible to the caller.
+  # Returns the time ranges in which all of the given MySQL databases can be
+  # recovered to the same point in time, each with a start and end time.
+  mysqlDatabaseBulkRecoverableRanges(
+    # The IDs (fids) of the MySQL databases to compare, all from the
+    # same MySQL instance.
+    input: GetMysqlDatabaseBulkRecoverableRangesReq!): MysqlBulkRecoverableRangesReply!
+
+  # Returns a paginated list of the MySQL databases the caller can see.
   mysqlDatabases(
     # Returns the first n elements from the list.
     first: Int,
@@ -10089,22 +10122,22 @@ type Query {
     # An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
     before: String,
 
-    # Sort hierarchy objects according to the hierarchy field.
+    # Field to sort the databases by.
     sortBy: HierarchySortByField,
 
-    # Sorts the order of results.
+    # Sort order (ascending or descending).
     sortOrder: SortOrder,
 
-    # Hierarchy object filter.
+    # Filters to apply to the list.
     filter: [Filter!]): MysqldbDatabaseConnection!
 
-  # Returns the details of a single MySQL instance identified by its
-  # unique identifier.
+  # Returns the details of a single MySQL instance, including its Rubrik
+  # cluster.
   mysqlInstance(
-    # Rubrik UUID for the object.
+    # The ID of the MySQL instance.
     fid: UUID!): MysqldbInstance!
 
-  # Returns Live Mounts for MySQL database instances.
+  # Returns a paginated list of Live Mounts of MySQL instances.
   mysqlInstanceLiveMounts(
     # Returns the first n elements from the list.
     first: Int,
@@ -10118,13 +10151,14 @@ type Query {
     # An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
     before: String,
 
-    # Optional client-supplied filters.
+    # Filters on the Live Mount list. The object type is set to
+    # MySQL by the server; do not pass it.
     filters: [KosmosWorkloadLiveMountFilterInput!],
 
-    # Optional sort parameters.
+    # Field and order to sort the Live Mounts by.
     sortBy: KosmosWorkloadLiveMountSortByInput): KosmosWorkloadLiveMountConnection!
 
-  # Returns a paginated list of MySQL instances visible to the caller.
+  # Returns a paginated list of the MySQL instances the caller can see.
   mysqlInstances(
     # Returns the first n elements from the list.
     first: Int,
@@ -10138,13 +10172,13 @@ type Query {
     # An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
     before: String,
 
-    # Sort hierarchy objects according to the hierarchy field.
+    # Field to sort the instances by.
     sortBy: HierarchySortByField,
 
-    # Sorts the order of results.
+    # Sort order (ascending or descending).
     sortOrder: SortOrder,
 
-    # Hierarchy object filter.
+    # Filters to apply to the list.
     filter: [Filter!]): MysqldbInstanceConnection!
 
   # Returns one NAS fileset, a protected set of files on a NAS share, by its ID.
@@ -11881,6 +11915,10 @@ type Query {
     # Sort order options.
     sortOrder: SortOrder): OktaInlineHookConnection!
 
+  # Returns the account's Okta ITP alert settings. min_severity is LOW when
+  # the Okta ITP policy or its settings are missing.
+  oktaItpAlertSettings: OktaItpAlertSettings
+
   # OktaNetworkZoneAsns returns the ASNs for a network zone in a paginated
   # format.
   oktaNetworkZoneAsns(
@@ -13581,7 +13619,7 @@ type Query {
     # Sorts the order of results.
     sortOrder: SortOrder): ProtectedObjectsConnection!
 
-  # Total number of protected volumes across all hosts.
+  # Deprecated. Returns the total number of volumes in all Windows volume groups that you are allowed to see, optionally narrowed by filter. The count does not check protection status, so it can include volumes that are not protected. No replacement is available.
   protectedVolumesCount(
     # Hierarchy object filter.
     filter: [Filter!]): Int! @deprecated(reason: "This functionality is incorrect and deprecated.")
@@ -17622,6 +17660,14 @@ type Query {
     # token.
     input: ValidateGcpPcrServiceAccountInput!): ValidateGcpPcrServiceAccountReply!
 
+  # Checks whether a personal access token (classic) can be used to protect
+  # GitHub Packages for the specified GitHub organization, without storing
+  # it. A token that cannot be used is reported in the reply with the reason,
+  # not as an error.
+  validateGitHubPersonalAccessToken(
+    # Input for validating a GitHub personal access token.
+    input: ValidateGitHubPersonalAccessTokenReq!): ValidateGitHubPersonalAccessTokenReply!
+
   # ValidateGitHubRepositoryName validates the name of the GitHub repository.
   validateGitHubRepositoryName(
     # The ID of the organization.
@@ -17844,7 +17890,21 @@ type Query {
     # Input for V1GetVmwareRecoverableRanges.
     input: VmwareRecoverableRangesInput!): VmwareRecoverableRangeListResponse!
 
-  # Volume Group Live Mount Connection.
+  # Returns one Windows volume group, the set of volumes on a Windows host that Rubrik protects
+  # together, with its Rubrik cluster, SLA Domain, and snapshots. To find volume group IDs, list a
+  # Windows host's children: physicalHosts(hostRoot: WINDOWS_HOST_ROOT) { nodes {
+  # physicalChildConnection(typeFilter: [VolumeGroup]) { nodes { id } } } }.
+  volumeGroup(
+    # The volume group ID.
+    fid: UUID!): VolumeGroup!
+
+  # Returns the status, progress, and any error of an asynchronous volume group job on a Rubrik cluster, such as a backup, live mount, or file restore. The AsyncRequestStatus reply of the mutation that started the job does not include the cluster UUID; read it from volumeGroup(fid) { cluster { id } }, a cdmSnapshots node's clusterUuid, a snapshotConnection node's cluster { id }, or a live mount's cluster { id }. Requires CDM 5.0 or later.
+  volumeGroupAsyncRequestStatus(
+    # The UUID of the Rubrik cluster running the job (clusterUuid) and the request id returned by the mutation that started it (id).
+    input: GetVolumeGroupAsyncRequestStatusInput!): AsyncRequestStatus!
+
+  # Lists the volume group live mounts the caller can view, with each mount's Rubrik cluster, mounted
+  # volumes, mount path, and whether it is ready. Page forward with first and after.
   volumeGroupMounts(
     # Returns the first n elements from the list.
     first: Int,
@@ -17858,10 +17918,10 @@ type Query {
     # An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
     before: String,
 
-    # Filter for volume group live mounts.
+    # Filters by mount name, cluster UUID, source host ID, or organization ID.
     filters: [VolumeGroupLiveMountFilterInput!],
 
-    # Sort by argument for volume group live mounts.
+    # Sorts by mount name, creation date, or cluster name.
     sortBy: VolumeGroupLiveMountSortByInput): VolumeGroupLiveMountConnection!
 
   # Returns the recoverable ranges for a set of CDP-enabled virtual machines
@@ -18294,12 +18354,9 @@ type Mutation {
     # Input for V1BulkRegisterHostAsync.
     input: BulkRegisterHostAsyncInput!): BulkRegisterHostAsyncReply!
 
-  # Create a MySQL database instance
-  # 
-  # Supported in v9.3+
-  # Start an asynchronous job to create an instance of MySQL database.
+  # Starts a job that adds an existing MySQL instance to a Rubrik cluster for protection and returns the new instance ID and the job status. Track the job with jobInfo, type MYSQLDB_INSTANCE.
   addMysqlInstance(
-    # Input for V1AddMysqldbInstance.
+    # The target cluster UUID and the instance configuration, with discovery details (required) plus optional connection, advanced, and high-availability settings.
     input: AddMysqldbInstanceInput!): AddMysqldbInstanceResponse!
 
   # Add nodes to cloud cluster.
@@ -19240,9 +19297,9 @@ type Mutation {
     # The policies to create.
     input: CreateAgentCloudPoliciesInput!): CreateAgentCloudPoliciesReply!
 
-  # Initiates a job to restore the MySQL instance on the given target MySQL instance. Supported in v9.5.
+  # Starts a job that restores a MySQL instance onto a target MySQL instance, on Rubrik clusters running version 9.5 or later, and returns the job status. Track the job with jobInfo, type MYSQLDB_INSTANCE.
   createAutomatedRestoreMysqldbInstance(
-    # Input for V1AutomatedRestoreMysqldbInstance.
+    # The source instance ID and a restore configuration with the target instance ID (targetMysqldbInstanceId) and the restore point (restoreInfo).
     input: CreateAutomatedRestoreMysqldbInstanceInput!): CreateAutomatedRestoreMysqldbInstanceReply!
 
   # Creates an automatic AWS archival group.
@@ -19308,6 +19365,14 @@ type Mutation {
   createAzureTarget(
     # Request for creating a new Azure target.
     input: CreateAzureTargetInput!): Target!
+
+  # Creates an enrollment credential and the enroll package an admin copies to
+  # EC2 instances that cannot use SSM, for CCES BaaS manual host onboarding. The
+  # package zip holds the credential, so it is bearer material.
+  createBaasManualEnrollPackage(
+    # The cloud account, cluster and VPC to enroll, the most hosts
+    # the credential may enroll and its lifetime in hours.
+    input: CreateBaasManualEnrollPackageInput!): CreateBaasManualEnrollPackageReply!
 
   # CreateCloudDirectCopySchedule creates a copy schedule on the NCD cluster.
   # The destination (a NAS share or a cloud target) must be set at creation.
@@ -19394,12 +19459,9 @@ type Mutation {
     # Input for V1TakeOnDemandSnapshotOfDomainController.
     input: CreateDomainControllerSnapshotInput!): AsyncRequestStatus!
 
-  # Creates a download from archival request
-  # 
-  # Supported in v5.0+
-  # Download a snapshot from archival.
+  # Starts a job that downloads an archived volume group snapshot back to its Rubrik cluster. Returns an asynchronous request; poll volumeGroupAsyncRequestStatus with the request id and the cluster UUID (from clusterUuid on a cdmSnapshots node, or cluster { id } on a snapshotConnection node) to follow the job. Requires CDM 5.0 or later.
   createDownloadSnapshotForVolumeGroup(
-    # Input for InternalCreateDownloadSnapshotForVolumeGroup.
+    # The ID of the archived snapshot to download.
     input: CreateDownloadSnapshotForVolumeGroupInput!): AsyncRequestStatus!
 
   # Creates one event digest, a periodic email summary of events, per entry in the batch.
@@ -19610,12 +19672,9 @@ type Mutation {
     # Input for V1CreateOnDemandMssqlBackup.
     input: CreateOnDemandMssqlBackupInput!): AsyncRequestStatus!
 
-  # Create an on-demand snapshot for the MySQL instance
-  # 
-  # Supported in v9.5+
-  # Initiates a job to take an on-demand snapshot of a specified MySQL instance. You can use the GET /mysqldb/instance/request/{id} endpoint to monitor the progress of the job.
+  # Starts an on-demand backup of a MySQL instance and returns the job status. Track the job with jobInfo, type MYSQLDB_INSTANCE.
   createOnDemandMysqldbInstanceSnapshot(
-    # Input for V1CreateOnDemandMysqldbInstanceSnapshotV2.
+    # The instance ID, an optional snapshot configuration with the snapshot type, and an optional note for the audit log.
     input: CreateOnDemandMysqldbInstanceSnapshotV2Input!): AsyncRequestStatus!
 
   # v5.0-v8.0: Create on-demand VM snapshot
@@ -19650,12 +19709,9 @@ type Mutation {
     # The system ID and an optional SLA Domain ID for the snapshot.
     input: CreateOnDemandSapHanaStorageSnapshotInput!): AsyncRequestStatus!
 
-  # Create on-demand snapshot for the Volume Group
-  # 
-  # Supported in v5.3+
-  # Create an on-demand snapshot for the given Volume Group ID.
+  # Starts an on-demand snapshot of a Windows volume group, optionally limited to chosen volumes and kept under a given SLA Domain. Returns an asynchronous request; unless its status is DEFERRED (the backup is deferred and has no job yet, and the id is the volume group's CDM ID, VolumeGroup.cdmId), poll volumeGroupAsyncRequestStatus with the request id and the cluster UUID (read it from the volume group's cluster { id }) to follow the job. Requires CDM 5.3 or later.
   createOnDemandVolumeGroupBackup(
-    # Input for V1CreateOnDemandVolumeGroupBackup.
+    # The volume group ID, optional config with the volume IDs to include and the SLA Domain for the snapshot, and an optional note for the audit log.
     input: CreateOnDemandVolumeGroupBackupInput!): AsyncRequestStatus!
 
   # Take an on-demand snapshot of a MongoDB source managed by Ops Manager
@@ -20327,20 +20383,14 @@ type Mutation {
     # Input for archiving the minimum viable company profiles.
     input: DeleteMvcProfilesInput!): Void
 
-  # Delete a MySQL instance
-  # 
-  # Supported in v9.3+
-  # Initiates a job to delete a MySQL instance. GET /mysqldb/instance/request/{id} endpoint can be used to monitor the progress of the job.
+  # Starts a job that deletes a MySQL instance from its Rubrik cluster and returns the job status. Track the job with jobInfo, type MYSQLDB_INSTANCE.
   deleteMysqlInstance(
-    # Input for V1DeleteMysqldbInstance.
+    # The instance ID and an optional note for the audit log.
     input: DeleteMysqldbInstanceInput!): AsyncRequestStatus!
 
-  # Delete a Live Mount of a MySQL instance
-  # 
-  # Supported in v9.4+
-  # Deletes the Live Mount of a MySQL instance associated with the specified ID.
+  # Starts a job that deletes a Live Mount of a MySQL instance and returns the job status.
   deleteMysqldbInstanceLiveMount(
-    # Input for V1DeleteMysqldbInstanceLiveMount.
+    # The ID of the Live Mount, from mysqlInstanceLiveMounts.
     input: DeleteMysqldbInstanceLiveMountInput!): AsyncRequestStatus!
 
   # Starts deletion of a registered NAS system and returns the status of the asynchronous delete request.
@@ -20595,12 +20645,9 @@ type Mutation {
     # IDs of the users to delete.
     ids: [String!]!): Boolean!
 
-  # Request to delete a mount
-  # 
-  # Supported in v5.0+
-  # Create a request to delete a mount. If there are volumes mounted on a target host, this will use best-effort to unmount those volumes from the host, and proceed to unmount storage on Rubrik.
+  # Starts a job that removes a volume group live mount, unmounting its volumes from the target host on a best-effort basis before removing the storage on the Rubrik cluster. Returns an asynchronous request; poll volumeGroupAsyncRequestStatus with the request id and the cluster UUID (read it from the live mount's cluster { id }) to follow the job. Requires CDM 5.0 or later.
   deleteVolumeGroupMount(
-    # Input for InternalDeleteVolumeGroupSnapshotMount.
+    # The ID of the live mount to remove, from volumeGroupMounts.
     input: DeleteVolumeGroupMountInput!): AsyncRequestStatus!
 
   # Remove the multi-tag filter
@@ -21038,20 +21085,17 @@ type Mutation {
     # Request for scheduling a download CSV job for a user activity on a specific file.
     input: DownloadUserFileActivityCsvInput!): DownloadCsvReply!
 
-  # Download files from Volume Group snapshot
-  # 
-  # Supported in v5.0+
-  # Create a download files request.
+  # Starts a job that prepares chosen files and folders from a volume group snapshot as a download
+  # from the Rubrik cluster. Returns an asynchronous request; poll volumeGroupAsyncRequestStatus with
+  # the request id and the cluster UUID (read it from the snapshot's cluster { id }) to follow the
+  # job. Requires CDM 5.0 or later.
   downloadVolumeGroupSnapshotFiles(
-    # Input for downloadVolumeGroupSnapshotFiles.
+    # The snapshot ID and config.paths, the full paths of the files and folders to download.
     input: DownloadVolumeGroupSnapshotFilesInput!): AsyncRequestStatus!
 
-  # Download a snapshot from a replication target
-  # 
-  # Supported in v7.0+
-  # Initiates a job to download a snapshot from the specified location when the snapshot does not exist locally. The specified location has to be a replication target connected to this Rubrik cluster. If an SLA Domain is not provided, the snapshot will be retained forever.
+  # Starts a job that copies a volume group snapshot to this Rubrik cluster from a connected replication target, when the snapshot is not on the cluster; without an SLA Domain it is kept forever. Returns an asynchronous request, but volumeGroupAsyncRequestStatus does not support this job type and returns not found for it. Requires CDM 7.0 or later.
   downloadVolumeGroupSnapshotFromLocation(
-    # Input for V1DownloadVolumeGroupSnapshotFromLocation.
+    # The snapshot ID, the replication location ID, and an optional SLA Domain to apply after the download.
     input: DownloadVolumeGroupSnapshotFromLocationInput!): AsyncRequestStatus!
 
   # Download Virtual Machine files from a snapshot
@@ -21222,7 +21266,7 @@ type Mutation {
 
   # Create a request to export a Microsoft Exchange database
   # 
-  # Supported in v9.7
+  # Supported in v9.7+
   # Create a request to export (restore to an alternate target host and database name) a Microsoft Exchange database from a snapshot.
   exportExchangeDatabase(
     # Input for V1CreateExportExchangeDb.
@@ -22002,12 +22046,9 @@ type Mutation {
     # Input for V1PatchMongoSource.
     input: PatchMongoSourceInput!): AsyncRequestStatus!
 
-  # Update properties of the MySQL instance
-  # 
-  # Supported in v9.3+
-  # Start an asynchronous job to update the properties of the MySQL Instance.
+  # Starts a job that updates a MySQL instance's discovery, connection, advanced, or high-availability settings and returns the job status. Track the job with jobInfo, type MYSQLDB_INSTANCE.
   patchMysqlInstance(
-    # Input for V1PatchMysqldbInstance.
+    # The instance ID, the instance configuration (discovery details required; connection, advanced, and high-availability settings optional), and an optional note for the audit log.
     input: PatchMysqldbInstanceInput!): PatchMysqldbInstanceResponse!
 
   # Change Nutanix Live Mount power status
@@ -22064,12 +22105,9 @@ type Mutation {
     # Request for pausing an Archival Location.
     input: PauseTargetInput!): PauseTargetReply!
 
-  # Point-in-time recovery of the specified MySQL instance to host
-  # 
-  # Supported in v9.4+
-  # Initiates a job to export the data and log snapshot to the given host. The GET /mysqldb/instance/request/{id} endpoint can be used to monitor the progress of the job.
+  # Starts a job that restores a MySQL instance to a point in time by exporting its data and log snapshots to a host, and returns the job status. Track the job with jobInfo, type MYSQLDB_INSTANCE.
   pitRestoreMysqlInstance(
-    # Input for V1PitRestoreMysqldbInstance.
+    # The instance ID and a point-in-time restore configuration; pitRestoreInfo (the point in time) is required.
     input: PitRestoreMysqldbInstanceInput!): PitRestoreMysqldbInstanceResponse!
 
   # Point-in-time recovery of the specified PostgreSQL database cluster to host
@@ -22135,6 +22173,18 @@ type Mutation {
   quarantineThreatHuntMatches(
     # Configuration used to quarantine threat hunt matches.
     input: QuarantineThreatHuntMatchesInput!): QuarantineThreatHuntMatchesReply!
+
+  # Checks whether an enrollment credential's manually onboarded hosts have
+  # registered. Each host in INSTALLING or INSTALL_FAILED gets one
+  # registration attempt with its Rubrik cluster: it becomes REGISTERED when
+  # its backup agent is online, stays as it is when the agent is not online
+  # yet, and moves to INSTALL_FAILED when the cluster refuses it. A host still
+  # INSTALLING 24 hours after its upload moves to INSTALL_FAILED. A call
+  # checks at most 300 hosts. Call it after installing, again while has_more
+  # is true, and again a minute or two later for hosts not yet registered.
+  recheckBaasManualHost(
+    # The credential, and optionally the hosts, to check.
+    input: RecheckBaasManualHostInput!): RecheckBaasManualHostReply!
 
   # Recover a Rubrik Cloud Cluster.
   recoverCloudCluster(
@@ -22300,12 +22350,9 @@ type Mutation {
     # Input for V1RefreshCluster.
     input: RefreshK8sV2ClusterInput!): AsyncRequestStatus!
 
-  # Refresh MySQL instance metadata
-  # 
-  # Supported in v9.3+
-  # Initiates a job to refresh metadata of a MySQL instance object. The GET /mysqldb/instance/request/{id} endpoint can be used to monitor the progress of the job.
+  # Starts a job that refreshes the metadata Rubrik holds for a MySQL instance and returns the job status. Track the job with jobInfo, type MYSQLDB_INSTANCE.
   refreshMysqlInstance(
-    # Input for V1RefreshMysqldbInstance.
+    # The instance ID.
     input: RefreshMysqldbInstanceInput!): AsyncRequestStatus!
 
   # Starts rediscovery of the given NAS systems and returns the status of each discovery job.
@@ -22766,12 +22813,12 @@ type Mutation {
     # The system ID and the storage snapshot ID.
     input: RestoreSapHanaSystemStorageInput!): AsyncRequestStatus!
 
-  # Restore files from the Volume Group snapshot
-  # 
-  # Supported in v5.0+
-  # Restore files to the original host.
+  # Starts a job that restores chosen files and folders from a volume group snapshot to a Windows
+  # host, the volume group's own host unless config.targetHostId is set. Returns an asynchronous
+  # request; poll volumeGroupAsyncRequestStatus with the request id and the cluster UUID (read it from
+  # the snapshot's cluster { id }) to follow the job. Requires CDM 5.0 or later.
   restoreVolumeGroupSnapshotFiles(
-    # Input for restoreVolumeGroupSnapshotFiles.
+    # The snapshot ID and config: for each file or folder its source path and restorePath target folder, and an optional targetHostId to restore to another Windows host.
     input: RestoreVolumeGroupSnapshotFilesInput!): AsyncRequestStatus!
 
   # Resumes a paused recovery and returns nothing. Follow the recovery with
@@ -22821,6 +22868,11 @@ type Mutation {
   revokeAllOrgRoles(
     # Input required for revoking all roles of the current organization from the specified users and groups.
     input: RevokeAllOrgRolesInput!): Void
+
+  # Revokes an enrollment credential so it can enroll no more hosts.
+  revokeBaasManualEnrollCredential(
+    # The credential to revoke.
+    input: RevokeBaasManualEnrollCredentialInput!): RevokeBaasManualEnrollCredentialReply!
 
   # Issues a new client secret for a service account and ends sessions that used the old one. When quorum
   # authorization protects the account, the reply also lists the quorum authorization policies whose exemptions for
@@ -22987,6 +23039,14 @@ type Mutation {
   setGcpExocomputeConfigs(
     # Input to upsert exocompute configuration for a GCP project.
     input: SetGcpExocomputeConfigsInput!): Void
+
+  # Sets the personal access token (classic) used to protect GitHub Packages
+  # for the specified GitHub organization. The token must be a classic token
+  # with the read:packages scope. When a token is already set, it is replaced
+  # only if the new token passes validation.
+  setGitHubPersonalAccessToken(
+    # Input for setting a GitHub personal access token.
+    input: SetGitHubPersonalAccessTokenInput!): SetGitHubPersonalAccessTokenReply!
 
   # Set RBS network throttle limits for hosts.
   setHostRbsNetworkLimit(
@@ -23537,12 +23597,12 @@ type Mutation {
     # Specifies the Context tag.
     context_tag: String = "{\"client\": \"polaris\"}"): [UpgradeJobReplyWithUuid!]!
 
-  # Initiate a live mount for a given Volume Group snapshot
-  # 
-  # Supported in v5.0+
-  # Create a live mount request for a Volume Group snapshot.
+  # Starts a job that live mounts a volume group snapshot as one SMB share; when a target Windows host
+  # is set, only that host can reach it and each volume gets a mount path. Returns an asynchronous
+  # request; poll volumeGroupAsyncRequestStatus with the request id and the cluster UUID (read it from
+  # the snapshot's cluster { id }) to follow the job. Requires CDM 5.0 or later.
   startVolumeGroupMount(
-    # Input for InternalCreateVolumeGroupMount.
+    # The snapshot ID and mount config: the volumes to mount, an optional target host, and optional SMB access and exclude-path settings; exclude paths need CDM 9.6.1 or later.
     input: StartVolumeGroupMountInput!): AsyncRequestStatus!
 
   # Send a request to stop a job instance with the event series ID. If
@@ -24432,6 +24492,12 @@ type Mutation {
     # Input for updating the custom display name for an O365 organization.
     input: UpdateO365OrgCustomNameInput!): UpdateO365OrgCustomNameReply!
 
+  # Saves the account's Okta ITP alert settings, seeding the Okta ITP policy
+  # when it is missing.
+  updateOktaItpAlertSettings(
+    # Okta ITP alert settings to save.
+    input: UpdateOktaItpAlertSettingsInput!): UpdateOktaItpAlertSettingsReply!
+
   # Update Okta organization details and OAuth app credentials.
   updateOktaOrganisation(
     # Input for updating Okta organization details.
@@ -24661,7 +24727,7 @@ type Mutation {
   # 
   # Supported in v9.6+
   # v9.6: Update the properties of a specified storage array object. At least one of isVolumeProtectionEnabled or isSnapshotOffloadingEnabled must be true. When isSnapshotOffloadingEnabled is true, username and password must either be provided in the request or already stored on the array. When isVolumeProtectionEnabled is true, apiToken must either be provided in the request or already stored on the array.
-  # v9.7: Update the properties of a specified storage array object. At least one of isVolumeProtectionEnabled, isSnapshotOffloadingEnabled, or isIrisdbProtectionEnabled must be true. When isSnapshotOffloadingEnabled is true, username and password must either be provided in the request or already stored on the array. When isVolumeProtectionEnabled or isIrisdbProtectionEnabled is true, apiToken must either be provided in the request or already stored on the array.
+  # v9.7+: Update the properties of a specified storage array object. At least one of isVolumeProtectionEnabled, isSnapshotOffloadingEnabled, or isIrisdbProtectionEnabled must be true. When isSnapshotOffloadingEnabled is true, username and password must either be provided in the request or already stored on the array. When isVolumeProtectionEnabled or isIrisdbProtectionEnabled is true, apiToken must either be provided in the request or already stored on the array.
   updateStorageArrayV1(
     # Input for UpdateStorageArrayV1.
     input: UpdateStorageArrayV1Input!): UpdateStorageArrayV1Reply!
@@ -24749,12 +24815,9 @@ type Mutation {
     # Input for InternalUpdateVlan.
     input: UpdateVlanInput!): Void
 
-  # Update Volume Group properties
-  # 
-  # Supported in v5.3+
-  # Patch Volume Group with specified properties.
+  # Changes a volume group's paused state, the volumes included in its snapshots, or whether its next snapshot is a full, and returns the updated volume group. To change its SLA Domain, use assignSla; a configuredSlaDomainId value here is rejected. Requires CDM 5.3 or later.
   updateVolumeGroup(
-    # Input for V1PatchVolumeGroup.
+    # The volume group ID and patchProperties, any of isPaused, volumeIdsIncludedInSnapshots and forceFull. Leave configuredSlaDomainId unset; a value is rejected.
     input: UpdateVolumeGroupInput!): UpdateVolumeGroupReply!
 
   # Update the multi-tag filter
@@ -24875,6 +24938,15 @@ type Mutation {
 
   # Converts a legacy account to a Rubrik Security Cloud (RSC) account.
   upgradeToRsc: Void
+
+  # Verifies uploaded enroll records, issues each accepted host's certificate,
+  # starts waiting up to 24 hours for each accepted host to register, and
+  # returns the download list (downloads.json) of each accepted host's bundle
+  # and the agent packages.
+  uploadBaasManualEnrollRecords(
+    # The upload: the credential token, the records and the
+    # instances the admin confirmed re-issuing.
+    input: UploadBaasManualEnrollRecordsInput!): UploadBaasManualEnrollRecordsReply!
 
   # Starts a job that uploads a database snapshot to a storage target, such
   # as an Azure storage container or an S3 bucket, creating the target first
@@ -27539,6 +27611,9 @@ input ActiveDirectoryForestRestoreConfigInput {
   # Snapshot ID of the Active Directory Domain Controller to be used for recovery.
   snapshotId: String!
 
+  # Paths on the target host to restore the NTDS database, NTDS logs and SYSVOL to. Used only for application-only forest recovery. Any path that is not set, or is empty, defaults to the path recorded in the snapshot.
+  targetPaths: ActiveDirectoryTargetPathsInput
+
   # Supported in v9.2+
   # Secret to be used to reset inter domain trusts.
   trustSecret: String
@@ -27555,11 +27630,14 @@ input ActiveDirectoryForestRestoreConfigInput {
   # List of hostnames or IP addresses of the time servers.
   winTimeServers: [String!] = []
 }
+# Supported in v9.7+
 # Data a host promotion job reports about what it restored. Intended for use by Rubrik; not meant for direct use. Each field is set only when the job has the value.
 type ActiveDirectoryForestRestoreInfo {
+  # Supported in v9.7+
   # Status of registering and verifying the promoted domain controller's DNS records (A, CNAME and SRV) after host promotion. InProgress while the records are being registered and verified. Completed when the records are registered. Failed when they are not registered within the timeout. Absent until registration starts.
   dnsRegistrationStatus: ForestRecoveryStepStatus
 
+  # Supported in v9.7+
   # FQDN of the domain controller the host became after host promotion.
   promotedDcFqdn: String
 }
@@ -27573,6 +27651,7 @@ type ActiveDirectoryForestRestoreStatus {
   # Current phase of the job.
   phase: ForestRecoveryJobPhase!
 
+  # Supported in v9.7+
   # Optional data the job reports about what it restored. Intended for use by Rubrik; not meant for direct use.
   restoreInfo: ActiveDirectoryForestRestoreInfo
 
@@ -27630,7 +27709,7 @@ type ActiveDirectoryForestRestoreStepProgress {
 type ActiveDirectoryGpoSettingsData {
   # Required. Supported in v9.4+
   # v9.4-v9.6: GPO settings data in html or xml format.
-  # v9.7: GPO settings data in html or xml format. This may be a partial chunk of the full settings data, starting at the offset.
+  # v9.7+: GPO settings data in html or xml format. This may be a partial chunk of the full settings data, starting at the offset. When is_compressed is true, this is a chunk of the base64 encoding of the gzip-compressed settings.
   data: String!
 
   # Required. Supported in v9.4+
@@ -27641,10 +27720,16 @@ type ActiveDirectoryGpoSettingsData {
   # ID of the GPO for which settings needs to be retrieved.
   gpoId: String!
 
-  # Specifies whether more GPO settings data is available after the returned chunk. When true, request the next chunk with offset set to the sum of the returned offset and the length of the returned data.
+  # Supported in v9.7+
+  # Specifies whether more GPO settings data is available after the returned chunk. When true, request the next chunk with offset set to the sum of the returned offset and the length of the returned data, counted in UTF-16 code units. When is_compressed is true, concatenate data from all chunks before decoding it.
   hasMore: Boolean
 
-  # Character offset within the full GPO settings data at which the returned data starts.
+  # Supported in v9.7+
+  # Specifies whether data is a chunk of the base64-encoded, gzip-compressed settings. The settings are compressed before they are split into chunks, so offset, limit, and has_more refer to the base64 text, and a single chunk cannot be decompressed on its own.
+  isCompressed: Boolean
+
+  # Supported in v9.7+
+  # Character offset within the full GPO settings data at which the returned data starts. When is_compressed is true, the offset is within the base64-encoded compressed settings.
   offset: Int
 
   # Required. Supported in v9.4+
@@ -28260,6 +28345,17 @@ type ActiveDirectorySnapshotStats {
 
   # The number of used inodes.
   usedInodes: Long!
+}
+# Paths on the target host for the NTDS database, NTDS logs and SYSVOL.
+input ActiveDirectoryTargetPathsInput {
+  # Directory to restore the NTDS database (ntds.dit) to, or the ntds.dit file in it.
+  ntdsDbDir: String
+
+  # Directory to restore the NTDS log files to.
+  ntdsLogDir: String
+
+  # SYSVOL root directory to restore SYSVOL to.
+  sysvolDir: String
 }
 # Supported in v9.0+
 # Recovery options for users.
@@ -32149,6 +32245,9 @@ input AddSyslogExportRuleInput {
 
   # Syslog export rule.
   syslogExportRuleV97: SyslogExportRuleFullInput
+
+  # Syslog export rule.
+  syslogExportRuleV98: SyslogExportRuleFullInput
 }
 # Reply Object for AddSyslogExportRule.
 type AddSyslogExportRuleReply {
@@ -37125,11 +37224,17 @@ enum ArchivalLocationIneligibilityReason {
   # No matching reader location on the secondary cluster.
   ARCHIVAL_LOCATION_INELIGIBILITY_REASON_NO_READER_LOCATION
 
-  # Primary location is already in a failover group.
+  # Primary location is already in an HA policy.
   ARCHIVAL_LOCATION_INELIGIBILITY_REASON_PRIMARY_IN_FAILOVER_GROUP
 
-  # Secondary location is already in a failover group.
+  # Primary location is already in a migration group.
+  ARCHIVAL_LOCATION_INELIGIBILITY_REASON_PRIMARY_IN_MIGRATION_GROUP
+
+  # Secondary location is already in an HA policy.
   ARCHIVAL_LOCATION_INELIGIBILITY_REASON_SECONDARY_IN_FAILOVER_GROUP
+
+  # Secondary location is already in a migration group.
+  ARCHIVAL_LOCATION_INELIGIBILITY_REASON_SECONDARY_IN_MIGRATION_GROUP
 
   # Unspecified (proto3 default zero value).
   ARCHIVAL_LOCATION_INELIGIBILITY_REASON_UNSPECIFIED
@@ -38347,8 +38452,9 @@ enum AttributeRecoveryMode {
 
   # Does not modify objects that already exist in the target environment.
   # Missing objects are created from the snapshot. Relationships are
-  # established only between newly created objects.
-  # NOTE: Not yet supported. Using this value will return an error.
+  # established only between newly created objects, except access package
+  # assignment policies and resource role scopes, which are always restored
+  # from the snapshot.
   ATTRIBUTE_RECOVERY_MODE_SKIP
 
   # Attribute recovery mode is unspecified.
@@ -39724,6 +39830,9 @@ enum AuthorizedOperation {
   # Manage user access.
   MANAGE_ACCESS
 
+  # Create, edit, refresh and delete identity investigations.
+  MANAGE_ACTIVITY_INVESTIGATIONS
+
   # Manage Agent Cloud policies, violations, alerts, and insights.
   MANAGE_AGENT_CLOUD_POLICIES
 
@@ -39747,6 +39856,9 @@ enum AuthorizedOperation {
 
   # Manage CDM users.
   MANAGE_CDM_USER
+
+  # Change the NFS security, Standard or Kerberos, that a vCenter's Live Mounts use.
+  MANAGE_CDM_VCENTER_NFS_SECURITY
 
   # The operation to manage CDP IO Filter.
   MANAGE_CDP_IO_FILTER
@@ -39979,6 +40091,9 @@ enum AuthorizedOperation {
   # Provision on infrastructure.
   PROVISION_ON_INFRASTRUCTURE
 
+  # Reboot a node or all nodes of the cluster.
+  REBOOT_CLUSTER_NODES
+
   # Recover Cloud Cluster from object store data.
   RECOVER_CLUSTER
 
@@ -40059,6 +40174,9 @@ enum AuthorizedOperation {
 
   # View user access.
   VIEW_ACCESS
+
+  # View identity investigations.
+  VIEW_ACTIVITY_INVESTIGATIONS
 
   # View Agent Cloud session timelines and summaries.
   VIEW_AGENT_CLOUD_SESSIONS
@@ -41201,6 +41319,10 @@ input AwsCloudAccountsWithFeaturesInput {
 
   # Filter by the operation defined in the RBAC system.
   operation: Operation
+
+  # Include only AWS accounts with these permissions groups onboarded for the
+  # feature.
+  permissionsGroupFilters: [FeatureWithPermissionsGroups!] = []
 
   # Filter accounts by BaaS or non-BaaS service type.
   serviceTypeFilter: [AwsCloudAccountServiceType!] = []
@@ -47809,6 +47931,9 @@ input AwsNativeRdsInstanceFilters {
   # Filter workloads based on their eligibility for protection.
   isEligibleForProtection: Boolean
 
+  # Filter by name prefix.
+  namePrefixFilter: NamePrefixFilter
+
   # Filter by name substring.
   nameSubstringFilter: NameSubstringFilter
 
@@ -52271,8 +52396,9 @@ enum AzureAdRelationshipRestoreModeEnumType {
   SKIP
 
   # Restore only creates relationships between newly restored objects.
-  # Relationships to or from objects that already exist are skipped.
-  # Not yet supported.
+  # Relationships to or from objects that already exist are skipped, except
+  # access package assignment policies and resource role scopes, which are
+  # always restored from the snapshot.
   SKIP_EXISTING
 }
 # Reverse Relationships of an Azure Active Directory object.
@@ -53839,7 +53965,13 @@ type AzureCosmosNosqlAccount implements PolarisHierarchyObject , HierarchyObject
   # for the derived networkAccessMode.
   publicNetworkAccess: String!
 
-  # Azure region where the Azure Cosmos NoSQL account is located.
+  # Azure regions the Azure Cosmos NoSQL account serves reads from, in
+  # failover priority order. Updated by each inventory refresh, so a failover
+  # shows here once the next refresh runs.
+  readRegions: [AzureNativeRegion!]!
+
+  # Home region of the Azure Cosmos NoSQL account: the Azure region the account
+  # was created in. A failover does not change it.
   region: AzureNativeRegion!
 
   # SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
@@ -53862,6 +53994,12 @@ type AzureCosmosNosqlAccount implements PolarisHierarchyObject , HierarchyObject
 
   # List of tags associated with the Azure Cosmos NoSQL account.
   tags: [AzureTag!]!
+
+  # Azure regions where the Azure Cosmos NoSQL account accepts writes, in
+  # failover priority order. Lists one region unless the account allows writes
+  # in multiple regions. Updated by each inventory refresh, so a failover
+  # shows here once the next refresh runs.
+  writeRegions: [AzureNativeRegion!]!
 }
 # SLA Domain configuration for Azure Cosmos DB for NoSQL.
 type AzureCosmosNosqlConfig {
@@ -55951,6 +56089,14 @@ type AzureLocalResourceGroupsResponse {
   # Resource groups in the destination subscription.
   resourceGroups: [AzureLocalResourceGroup!]!
 }
+# The Azure subscription an Azure tag belongs to.
+type AzureLocalTagSubscription {
+  # Azure subscription display name.
+  name: String!
+
+  # Azure subscription ID.
+  nativeId: String!
+}
 # Azure region detail, including name and availability zones.
 type AzureLocationDetailType {
   # Name of the azure location.
@@ -57929,6 +58075,9 @@ type AzureNativeStorageAccountSpecificSnapshot implements PolarisSpecificSnapsho
 
   # ID of the snapshot.
   snapshotId: UUID!
+
+  # Specifies the start time of the Azure storage account backup.
+  snapshotStartTime: DateTime
 }
 # An Azure subnet. Subnets allow you to choose IP address range of your choice. For more information, see https://docs.microsoft.com/en-us/azure/virtual-network/network-overview#virtual-network-and-subnets.
 type AzureNativeSubnet {
@@ -59397,6 +59546,9 @@ input AzurePostgresFlexibleServerFilters {
   # Filter by effective SLA Domain.
   effectiveSlaFilter: EffectiveSlaFilter
 
+  # Filter by name prefix.
+  namePrefixFilter: NamePrefixFilter
+
   # Filter by name substring.
   nameSubstringFilter: NameSubstringFilter
 
@@ -60222,6 +60374,9 @@ input AzureSqlDatabaseFilters {
   # Filter workloads based on their eligibility for protection.
   isEligibleForProtection: Boolean
 
+  # Filter by name prefix.
+  namePrefixFilter: NamePrefixFilter
+
   # Filter by name substring.
   nameSubstringFilter: NameSubstringFilter
 
@@ -60843,6 +60998,9 @@ input AzureSqlManagedInstanceDatabaseFilters {
 
   # Filter workloads based on their eligibility for protection.
   isEligibleForProtection: Boolean
+
+  # Filter by name prefix.
+  namePrefixFilter: NamePrefixFilter
 
   # Filter by name substring.
   nameSubstringFilter: NameSubstringFilter
@@ -61931,6 +62089,142 @@ input AzureVnetReq {
 
   # VNet resource group.
   resourceGroup: String
+}
+# One host of an enrollment credential.
+type BaasManualEnrollHostStatus {
+  # EC2 instance id.
+  cloudInstanceId: String!
+
+  # RSC host id.
+  hostId: String!
+
+  # Onboarding state, such as DISCOVERED, CERT_ISSUED, INSTALLING,
+  # INSTALL_FAILED or REGISTERED.
+  state: String!
+
+  # Customer-facing sentence about the state, such as what to do after a
+  # failure; empty when there is none.
+  stateMessage: String!
+
+  # When the state last changed.
+  stateUpdatedAt: DateTime
+}
+# One record's outcome in an upload.
+type BaasManualEnrollRecordResult {
+  # True when the host's certificate was issued.
+  accepted: Boolean!
+
+  # RSC host id the record named; empty when the record could not be read.
+  hostId: String!
+
+  # EC2 instance id the record named; empty when the record could not be read.
+  instanceId: String!
+
+  # Sentence that explains reject_reason further, such as what to change in AWS;
+  # empty when there is nothing to add.
+  rejectDetail: String!
+
+  # Stable customer-safe code for why the record was rejected; empty when
+  # accepted.
+  rejectReason: String!
+
+  # True when uploading the same record again later may succeed.
+  retryable: Boolean!
+}
+# One host's outcome in RecheckBaasManualHost.
+type BaasManualHostCheck {
+  # RSC host id.
+  hostId: String!
+
+  # EC2 instance id.
+  instanceId: String!
+
+  # The host's onboarding state after the check, such as REGISTERED,
+  # INSTALLING or INSTALL_FAILED.
+  state: String!
+
+  # Sentence that explains the state; empty when there is nothing to add.
+  stateMessage: String!
+}
+# An inclusive port range for one protocol.
+type BaasPortRange {
+  # First port of the range.
+  fromPort: Int!
+
+  # Transport protocol, e.g. "tcp".
+  protocol: String!
+
+  # Last port of the range, inclusive.
+  toPort: Int!
+}
+# The ACTIVE BaaS cluster serving one region of a cloud account.
+type BaasRegionCluster {
+  # UUID of the cluster.
+  uuid: String!
+
+  # What a customer needs to create their own interface VPC endpoint to the
+  # cluster. Null until the cluster's endpoint service exists.
+  vpcEndpoint: BaasVpcEndpointInfo
+}
+# The endpoint service of a BaaS cluster and the traffic a customer-created
+# interface VPC endpoint to it must allow.
+type BaasVpcEndpointInfo {
+  # Port ranges the endpoint's security groups must allow inbound from the
+  # hosts.
+  ingressPortRanges: [BaasPortRange!]!
+
+  # AWS endpoint service name, e.g. "com.amazonaws.vpce.us-east-1.vpce-svc-0abc".
+  serviceName: String!
+}
+# DB workload a customer can select for a BaaS region.
+enum BaasWorkload {
+  # MSSQL database workload.
+  BAAS_WORKLOAD_MSSQL
+
+  # Oracle database workload.
+  BAAS_WORKLOAD_ORACLE
+}
+# A persisted workload selection for a single region of the queried cloud
+# account.
+type BaasWorkloadSelectionInfo {
+  # The ACTIVE Rubrik-hosted BaaS cluster serving this region of the cloud
+  # account. Null while the region has none.
+  cluster: BaasRegionCluster
+
+  # UUID of the Rubrik-hosted BaaS cluster serving this region of the cloud
+  # account. Null until a cluster is provisioned for the region, and again
+  # after it is torn down.
+  clusterUuid: String
+
+  # The cloud region, e.g. "us-east-1".
+  region: CloudRegion!
+
+  # One entry per persisted customer tag pair. Oracle tags may also carry the
+  # OS-auth backup users; non-Oracle tags leave the user fields empty.
+  tags: [BaasWorkloadTagInfo!]!
+
+  # The database workloads enabled for this region.
+  workloads: [BaasWorkload!]!
+}
+# A single persisted customer tag pair applied to a workload, with optional
+# Oracle OS-auth backup users (bare usernames, no password).
+type BaasWorkloadTagInfo {
+  # Least-privilege OS-auth discovery username. Oracle tags only. Null when
+  # unset, distinct from an empty string.
+  discoveryUser: String
+
+  # SYSDBA/SYSBACKUP OS-auth username for RMAN. Oracle tags only. Null when
+  # unset, distinct from an empty string.
+  sysdbaUser: String
+
+  # The tag key from the customer cloud resource tags.
+  tagKey: String!
+
+  # The tag value from the customer cloud resource tags.
+  tagValue: String!
+
+  # The database workload type this tag applies to.
+  workload: BaasWorkload!
 }
 # Configuration for Azure AD Directory backup.
 input BackupAzureAdDirectoryInput {
@@ -65119,6 +65413,9 @@ enum CdmFeatureFlagType {
   # Support for choosing the retrieval tier of an archival snapshot download.
   CLOUD_REHYDRATION_SPEED_FOR_CDM_ARCHIVAL_SNAPSHOT_DOWNLOAD
 
+  # Support for rebooting a node or the whole cluster from RSC.
+  CLUSTER_REBOOT
+
   # Download snapshot from replication target.
   DOWNLOAD_REPLICATED_SNAPSHOT
 
@@ -65928,7 +66225,7 @@ enum CdmKeyRotationState {
 }
 # Supported in v9.6+
 # v9.6: A Kubernetes-style label selector for entry-point workload filtering.
-# v9.7: A Kubernetes-style label selector, evaluated against namespace labels.
+# v9.7+: A Kubernetes-style label selector, evaluated against namespace labels.
 type CdmLabelSelector {
   # List of label selector requirements. All requirements must be satisfied for a match.
   matchExpressions: [CdmLabelSelectorRequirement!]!
@@ -65939,7 +66236,7 @@ type CdmLabelSelector {
 }
 # Supported in v9.6+
 # v9.6: A Kubernetes-style label selector for entry-point workload filtering.
-# v9.7: A Kubernetes-style label selector, evaluated against namespace labels.
+# v9.7+: A Kubernetes-style label selector, evaluated against namespace labels.
 input CdmLabelSelectorInput {
   # List of label selector requirements. All requirements must be satisfied for a match.
   matchExpressions: [LabelSelectorRequirementInput!] = []
@@ -65950,7 +66247,7 @@ input CdmLabelSelectorInput {
 }
 # Supported in v9.6+
 # v9.6: A label selector requirement for matching workloads by key, operator, and values.
-# v9.7: A label selector requirement on a namespace label.
+# v9.7+: A label selector requirement on a namespace label.
 type CdmLabelSelectorRequirement {
   # Required. Supported in v9.6+
   # The label key.
@@ -66108,6 +66405,9 @@ type CdmManagedAwsTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -66116,6 +66416,9 @@ type CdmManagedAwsTarget implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -66182,6 +66485,9 @@ type CdmManagedAzureTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -66190,6 +66496,9 @@ type CdmManagedAzureTarget implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -66241,6 +66550,9 @@ type CdmManagedDcaTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -66249,6 +66561,9 @@ type CdmManagedDcaTarget implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -66306,6 +66621,9 @@ type CdmManagedGcpTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -66314,6 +66632,9 @@ type CdmManagedGcpTarget implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -66368,6 +66689,9 @@ type CdmManagedGlacierTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -66376,6 +66700,9 @@ type CdmManagedGlacierTarget implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -66430,6 +66757,9 @@ type CdmManagedLckTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -66438,6 +66768,9 @@ type CdmManagedLckTarget implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -66495,6 +66828,9 @@ type CdmManagedNfsTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -66503,6 +66839,9 @@ type CdmManagedNfsTarget implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -66557,6 +66896,9 @@ type CdmManagedS3CompatibleTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -66565,6 +66907,9 @@ type CdmManagedS3CompatibleTarget implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -66619,6 +66964,9 @@ type CdmManagedTapeTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -66627,6 +66975,9 @@ type CdmManagedTapeTarget implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -67466,6 +67817,9 @@ type CdmTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -67474,6 +67828,9 @@ type CdmTarget implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -68887,10 +69244,14 @@ type ChildRecoverySpecMapV2 {
   # Post-failover SLA Domain identifier.
   postFailoverSlaId: UUID
 
-  # Recovery point timestamp for the workload.
+  # Recovery point for the workload, in milliseconds since the Unix epoch.
+  # Required to start a recovery. When recovering from a snapshot, set it to
+  # the snapshot's date.
   recoveryPoint: Long!
 
-  # Snapshot identifier.
+  # Snapshot to recover from. Its date must match recoveryPoint to the
+  # second. Leave it out when recovering to a point in time that does not
+  # match a snapshot, for workloads that support it.
   snapshotId: UUID
 
   # Unique identifier for the workload.
@@ -68907,10 +69268,14 @@ input ChildRecoverySpecMapV2Input {
   # Post-failover SLA Domain identifier.
   postFailoverSlaId: UUID
 
-  # Recovery point timestamp for the workload.
+  # Recovery point for the workload, in milliseconds since the Unix epoch.
+  # Required to start a recovery. When recovering from a snapshot, set it to
+  # the snapshot's date.
   recoveryPoint: Long
 
-  # Snapshot identifier.
+  # Snapshot to recover from. Its date must match recoveryPoint to the
+  # second. Leave it out when recovering to a point in time that does not
+  # match a snapshot, for workloads that support it.
   snapshotId: UUID
 
   # Unique identifier for the workload.
@@ -69475,6 +69840,11 @@ enum CloudAccountFeature {
 
   # Cloud account feature is DSPM Metadata.
   DSPM_METADATA
+
+  # Cloud account feature is Entra ID Event Hub ingestion. Auto-enabled
+  # alongside Entra ID protection; not a customer-selectable feature. It is
+  # listed on an Azure subscription's feature details when present.
+  EVENT_HUB_INGESTION
 
   # Cloud account feature is Exocompute.
   EXOCOMPUTE
@@ -80016,6 +80386,39 @@ input CreateAzureTargetInput {
   # Storage account name of the Azure archival target.
   storageAccountName: String!
 }
+# Request for CreateBaasManualEnrollPackage.
+input CreateBaasManualEnrollPackageInput {
+  # Cloud account UUID in RSC.
+  cloudAccountId: UUID!
+
+  # UUID of the CCES cluster the hosts join.
+  clusterUuid: UUID!
+
+  # Most hosts the credential may enroll, 1 to 2000.
+  maxHosts: Int!
+
+  # Credential lifetime in hours, 1 to 720; 24 when 0.
+  ttlHours: Int
+
+  # VPC whose tagged instances are enrolled.
+  vpcId: String!
+}
+# Reply for CreateBaasManualEnrollPackage.
+type CreateBaasManualEnrollPackageReply {
+  # Instances in the VPC that were not enrolled because they are already being
+  # onboarded over SSM.
+  alreadyOnboardingOverSsm: [String!]!
+
+  # The new enrollment credential.
+  credentialId: String!
+
+  # When the credential expires.
+  expiresAt: DateTime
+
+  # The enroll package zip, named baas-enroll-<cluster>.zip, base64-encoded.
+  # It holds the credential token.
+  packageZipBase64: String!
+}
 # CreateCopyScheduleReq is the request for CreateCloudDirectCopySchedule.
 # The destination is a oneof, so exactly one of the NAS share target or the
 # cloud target is set.
@@ -85255,6 +85658,21 @@ enum Db2ConfigureRestoreResponseStatus {
   DB2_CONFIGURE_RESTORE_RESPONSE_STATUS_UNKNOWN
   DB2_CONFIGURE_RESTORE_RESPONSE_STATUS_WARNING
 }
+enum Db2ContainerOverrideContainerType {
+  DB2_CONTAINER_OVERRIDE_CONTAINER_TYPE_DEVICE
+  DB2_CONTAINER_OVERRIDE_CONTAINER_TYPE_FILE
+  DB2_CONTAINER_OVERRIDE_CONTAINER_TYPE_PATH
+}
+input Db2ContainerOverrideInput {
+  # Required. The type of the container. A system managed space table space takes only PATH. A database managed space table space takes FILE or DEVICE.
+  containerType: Db2ContainerOverrideContainerType!
+
+  # Required. The path of the container.
+  path: String!
+
+  # The size of a FILE or DEVICE container, in pages. It is required for those and must not be given for PATH.
+  sizeInPages: Long
+}
 # Details of a target host configured for Db2 cross host recovery.
 type Db2CrossHostRecoveryInfo {
   # Cluster UUID of the host.
@@ -86335,6 +86753,7 @@ type Db2InstanceSummary {
   # SLA Domain ID assigned to the Db2 instance.
   slaDomainId: String!
 
+  # Supported in v9.7+
   # How the Db2 instance is protected, computed by the Rubrik cluster from the SLA Domain assigned to the instance. A Db2 instance has no parent to inherit an SLA Domain from, so the status is NO_SLA when no SLA Domain is assigned. Use this, not slaDomainId, to display the protection of the instance.
   slaProtection: SlaProtection
 
@@ -86610,6 +87029,23 @@ enum Db2Status {
 
   # Db2 Instance is connected with warnings.
   WARNING
+}
+input Db2StorageGroupPathOverrideInput {
+  # Required. The paths the storage group uses after the restore.
+  paths: [String!]!
+
+  # Required. The name of the storage group, as in the recorded storage layout of the snapshot.
+  storageGroupName: String!
+}
+input Db2TablespaceContainerOverrideInput {
+  # Required. The containers the table space has on the partition after the restore.
+  containers: [Db2ContainerOverrideInput!]!
+
+  # Required. The database partition the containers are for.
+  partitionNumber: Int!
+
+  # Required. The ID of the table space.
+  tablespaceId: Int!
 }
 # Db2 information that is not already available in DBDataBackupFile.
 type Db2WorkloadDataBackupFile {
@@ -91662,6 +92098,10 @@ type EntraConnectServer implements CdmHierarchyObject , HierarchyObject , Hierar
   # cluster. Null when the source cluster is unknown.
   isReplica: Boolean
 
+  # Specifies whether the ADSync database is on a SQL Server outside the
+  # server's host.
+  isSqlServerRemote: Boolean!
+
   # Latest user note information.
   latestUserNote: LatestUserNote
 
@@ -91871,8 +92311,15 @@ type EntraConnectServer implements CdmHierarchyObject , HierarchyObject , Hierar
     # Groups snapshots by field.
     groupBy: CdmSnapshotGroupByEnum!): CdmSnapshotGroupBySummaryConnection
 
+  # Addresses of the remote SQL Server hosting the ADSync database. Empty
+  # when the database is on the server's host.
+  sqlServerAddresses: [String!]!
+
   # Remote SQL Server host. Null when SQL Server is local, the host is not in RSC, or the user cannot view it.
   sqlServerHost: PhysicalHost
+
+  # Kind of the ADSync database, such as LocalDB or SQLServer.
+  sqlServerType: String
 
   # Sync configuration read from the server. Set only on the single-server
   # query.
@@ -94245,6 +94692,7 @@ type ExchangeDagSummary {
   # Name of the Exchange DAG.
   name: String!
 
+  # Supported in v9.7+
   # How the Exchange DAG is protected, computed by the Rubrik cluster from the SLA Domain assigned to the DAG. An Exchange DAG has no parent to inherit an SLA Domain from, so the status is NO_SLA when no SLA Domain is assigned. Use this, not configuredSlaDomainId or configuredSlaDomainName, to display the protection of the DAG.
   slaProtection: SlaProtection
 }
@@ -96097,18 +96545,23 @@ input ExportExchangeDatabaseInput {
 }
 # Configuration for an Exchange database export job.
 input ExportExchangeDbJobConfigInput {
-  # Required. ID of the snapshot to export. Must belong to the source Exchange database identified in the request path.
+  # Required. Supported in v9.7+
+  # ID of the snapshot to export. Must belong to the source Exchange database identified in the request path.
   snapshotId: String!
 
-  # Required. Name of the database to create on the target Exchange host.
+  # Required. Supported in v9.7+
+  # Name of the database to create on the target Exchange host.
   targetDatabaseName: String!
 
+  # Supported in v9.7+
   # Optional absolute directory on the target Exchange host where the database (EDB) file is placed. Defaults to the source database EDB directory when omitted.
   targetEdbFilePath: String
 
-  # Required. ID of the Exchange host that will receive the exported database.
+  # Required. Supported in v9.7+
+  # ID of the Exchange host that will receive the exported database.
   targetHostId: String!
 
+  # Supported in v9.7+
   # Optional absolute directory on the target Exchange host for the transaction log files. Defaults to the source database log directory when omitted.
   targetLogFolderPath: String
 }
@@ -96320,6 +96773,7 @@ input ExportOracleDbConfigInput {
   # When true, applies Zero RPO redo logs after RMAN recovery to achieve maximum data recovery up to the latest streamed transaction. Requires Zero RPO to be enabled on the source database.
   shouldRecoverToLatestFromRedo: Boolean
 
+  # Supported in v9.7+
   # Clone (RMAN DUPLICATE) only. When true, the cloned database is restored in the physical standby role and left open read only. Requires db_unique_name, differing from the source database, set either in the advanced recovery options or in the custom pfile. Constraints: cannot be combined with cloneDbName (a standby must keep the source DB_NAME), pdbsToClone (a standby requires all PDBs), shouldRestoreFilesOnly (files-only export runs no DUPLICATE), or a same-host target.
   shouldRestoreAsStandby: Boolean
 
@@ -97602,6 +98056,7 @@ type FailoverClusterSummary {
   # SLA Domain assignment for failover cluster.
   slaAssignment: SlaAssignment
 
+  # Supported in v9.7+
   # How the failover cluster is protected, computed by the Rubrik cluster from the SLA Domain assigned to the failover cluster. A failover cluster has no parent to inherit an SLA Domain from. A retention SLA Domain reports DO_NOT_PROTECT. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the failover cluster.
   slaProtection: SlaProtection
 }
@@ -99287,6 +99742,10 @@ enum FileTypeEnumType {
   # CLOUD_DIRECT_TASK_REPORT is a filetype for NAS Cloud Direct task reports.
   CLOUD_DIRECT_TASK_REPORT
 
+  # DB_RECOVERY_SCRIPT is a filetype for scripts that a customer runs on a
+  # database after a recovery.
+  DB_RECOVERY_SCRIPT
+
   # DEVOPS_RECOVERY_REPORT is a filetype for the report naming references a
   # DevOps repository recovery could not restore.
   DEVOPS_RECOVERY_REPORT
@@ -99482,7 +99941,7 @@ type FilesetDetail {
   # Supported in v5.0+
   protectionDate: DateTime
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # How the fileset is protected, computed by the Rubrik cluster from the effective SLA Domain of the fileset. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the fileset.
   slaProtection: SlaProtection
 
@@ -106037,6 +106496,9 @@ input GcpBigQueryDatasetFilters {
   # Filter by name or ID substring.
   nameOrIdSubstringFilter: GcpBigQueryDatasetNameOrIdSubstringFilter
 
+  # Filter by name prefix. Matches the name only, not the native ID.
+  namePrefixFilter: NamePrefixFilter
+
   # Filter by GCP project ID.
   projectFilter: GcpNativeProjectFilter
 
@@ -107064,6 +107526,9 @@ input GcpCloudSqlInstanceFilters {
 
   # Filter by name or ID substring.
   nameOrIdSubstringFilter: GcpCloudSqlInstanceNameOrIdSubstringFilter
+
+  # Filter by name prefix. Matches the name only, not the native ID.
+  namePrefixFilter: NamePrefixFilter
 
   # Filter by GCP project ID.
   projectFilter: GcpNativeProjectFilter
@@ -108921,6 +109386,9 @@ input GcpNativeGceInstanceFilters {
 
   # Filter by name or ID substring.
   nameOrIdSubstringFilter: GcpNativeInstanceNameOrIdSubstringFilter
+
+  # Filter by name prefix. Matches the name only, not the native ID.
+  namePrefixFilter: NamePrefixFilter
 
   # Filter by GCP instance network name.
   networkFilter: GcpNativeNetworkFilter
@@ -110858,11 +111326,20 @@ enum GcpStorageClass {
   # Coldline GCP storage class.
   COLDLINE_GCP
 
-  # Durable reduced Availability GCP storage class.
-  DURABLE_REDUCED_AVAILABILITY_GCP @deprecated(reason: "Use STANDARD_GCP instead.")
+  # Durable Reduced Availability, a legacy GCS storage class.
+  DURABLE_REDUCED_AVAILABILITY_GCP
+
+  # Multi-Regional, a legacy GCS storage class.
+  MULTI_REGIONAL_GCP
 
   # Nearline GCP storage class.
   NEARLINE_GCP
+
+  # Rapid, the GCS storage class of zonal buckets.
+  RAPID_GCP
+
+  # Regional, a legacy GCS storage class.
+  REGIONAL_GCP
 
   # Standard GCP storage class.
   STANDARD_GCP
@@ -111666,6 +112143,12 @@ type GetAzureO365ExocomputeResp {
   # The Exocompute cluster details.
   cluster: AzureO365ExocomputeCluster
 }
+# Reply for GetBaasWorkloadSelections: the persisted selections for the cloud
+# account, one entry per region that has at least one selection.
+type GetBaasWorkloadSelectionsReply {
+  # The workload selections, one per region.
+  selections: [BaasWorkloadSelectionInfo!]!
+}
 # Brand logo for an account.
 type GetBrandLogoReply {
   # Brand logo file name.
@@ -112065,6 +112548,34 @@ type GetGcpExocomputePrivateContainerRegistryReply {
 
   # PCR registered for the Exocompute project, unset when none is registered.
   pcrDetail: GcpPrivateContainerRegistryDetail
+}
+# Reply message for GetGitHubPersonalAccessTokenStatus.
+type GetGitHubPersonalAccessTokenStatusReply {
+  # Expiry of the token. Unset when the token does not expire or is_set is
+  # false.
+  expiresAt: DateTime
+
+  # True if the token has passed its expiry. False when is_set is false or
+  # the token does not expire.
+  isExpired: Boolean!
+
+  # True if the organization has an active personal access token.
+  isSet: Boolean!
+
+  # Outcome of the latest check of the token. Unset when is_set is false.
+  status: GitHubPersonalAccessTokenStatus!
+
+  # GitHub login of the user who owns the token. Unset when is_set is false.
+  tokenOwnerLogin: String
+}
+# Request message for GetGitHubPersonalAccessTokenStatus.
+input GetGitHubPersonalAccessTokenStatusReq {
+  # The name of the GitHub organization (e.g., "my-org").
+  orgName: String!
+
+  # Optional canonical URL of the GitHub organization, for organizations on
+  # a *.ghe.com domain (e.g., "https://acme.ghe.com/my-org").
+  organizationUrl: String
 }
 # GetHealthCheckErrorReportReply contains the detailed failure
 # information for a specific health check type.
@@ -112476,6 +112987,11 @@ input GetMssqlDbRecoverableRangesInput {
 
   # Required. ID of the Microsoft SQL database.
   id: String!
+}
+# Request for GetMysqlDatabaseBulkRecoverableRanges.
+input GetMysqlDatabaseBulkRecoverableRangesReq {
+  # FIDs of the MySQL databases to compute intersected recoverable ranges for.
+  fids: [String!]
 }
 input GetNetworkInterfaceInput {
   # Required. ID of the Rubrik cluster or *me* for self.
@@ -113400,6 +113916,13 @@ input GetVmwareHostInput {
   # Required. ID of the VMWare host.
   id: String!
 }
+input GetVolumeGroupAsyncRequestStatusInput {
+  # Required. UUID used to identify the cluster the request goes to.
+  clusterUuid: String!
+
+  # Required. ID of the request.
+  id: String!
+}
 # Get IP whitelist configuration.
 type GetWhitelistReply {
   # Specifies whether the IP allowlist is enabled.
@@ -113521,6 +114044,53 @@ type GitHubAppStatusInfo {
 type GitHubConnectionStatusSummaryReply {
   # List of connection status counts.
   connectionStatusCounts: [ConnectionStatusCount!]!
+}
+# Outcome of the latest check of a GitHub organization's personal access
+# token for GitHub Packages protection.
+enum GitHubPersonalAccessTokenStatus {
+  # The token can be used for GitHub Packages protection.
+  GITHUB_PAT_STATUS_ACTIVE
+
+  # The token has passed its expiry.
+  GITHUB_PAT_STATUS_EXPIRED
+
+  # GitHub rejects the token, for example because it was deleted or revoked.
+  GITHUB_PAT_STATUS_INVALID
+
+  # The token lacks scopes that GitHub Packages protection requires.
+  GITHUB_PAT_STATUS_MISSING_SCOPES
+
+  # The organization enforces SAML single sign-on and the token is not
+  # authorized for it.
+  GITHUB_PAT_STATUS_SSO_NOT_AUTHORIZED
+
+  # No personal access token is set for the organization.
+  GITHUB_PAT_STATUS_UNSPECIFIED
+}
+# Reason a GitHub personal access token cannot be used to protect GitHub
+# Packages.
+enum GitHubPersonalAccessTokenValidationFailure {
+  # The token expires more than 366 days from today, or never expires.
+  GITHUB_PAT_EXPIRES_TOO_LATE
+
+  # The token expires in fewer than 90 days.
+  GITHUB_PAT_EXPIRES_TOO_SOON
+
+  # The token is a fine-grained personal access token, not a classic one.
+  GITHUB_PAT_FINE_GRAINED
+
+  # GitHub rejected the token because it is incorrect, expired, or revoked.
+  GITHUB_PAT_INVALID
+
+  # The token lacks scopes that GitHub Packages protection requires.
+  GITHUB_PAT_MISSING_SCOPES
+
+  # The organization enforces SAML single sign-on, and the token is not
+  # authorized for it.
+  GITHUB_PAT_SSO_NOT_AUTHORIZED
+
+  # The token has scopes beyond what GitHub Packages protection requires.
+  GITHUB_PAT_UNNEEDED_SCOPES
 }
 # GitHub Organization.
 type GithubOrganization implements PolarisHierarchyObject , HierarchyObject {
@@ -118400,6 +118970,12 @@ enum HierarchyFilterField {
   # Workload must not be a member of any active Blueprint.
   IS_NOT_BLUEPRINT_CHILD
 
+  # Filter OpenStack domains by whether a proxy virtual machine policy is
+  # assigned directly to them. Use texts param with value "true" (assigned)
+  # or "false" (unassigned). An archived domain counts as unassigned.
+  # Objects that are not OpenStack domains never match either way.
+  IS_OPENSTACK_DOMAIN_PROXY_VM_POLICY_ASSIGNED
+
   # Filter by whether object is protected by an SLA Domain.
   IS_PROTECTED
 
@@ -120983,7 +121559,7 @@ type HostDetail {
   # Specifies the status of VFD-based volume backups on Windows hosts. The value is 'Enabled' when VFD-based volume backups are enabled. The value is 'Disabled' when VFD-based volume backups are disabled.
   hostVfdEnabled: HostVfdInstallConfig
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # Indicates whether a host with this identity was already registered on the Rubrik cluster before this registration request. When true, the returned host is the pre-existing host and no new host object was created. Only populated on host registration responses; null on other host detail responses.
   isDuplicateRegistration: Boolean
 
@@ -121640,14 +122216,28 @@ enum HostIneligibilityReason {
   # Host does not have a Rubrik Backup Agent installed.
   HOST_INELIGIBILITY_REASON_NO_AGENT
 
+  # Neither the host on the primary cluster nor the matching host on the
+  # secondary cluster has a Rubrik Backup Agent.
+  HOST_INELIGIBILITY_REASON_NO_AGENT_ON_BOTH
+
+  # Host has a Rubrik Backup Agent on the primary cluster, but the matching
+  # host on the secondary cluster does not.
+  HOST_INELIGIBILITY_REASON_NO_SECONDARY_AGENT
+
   # No matching secondary host found on the secondary cluster.
   HOST_INELIGIBILITY_REASON_NO_SECONDARY_HOST
 
-  # Primary host is already part of an existing failover group.
+  # Primary host is already part of an existing HA policy.
   HOST_INELIGIBILITY_REASON_PRIMARY_IN_FAILOVER_GROUP
 
-  # Secondary host is already part of an existing failover group.
+  # Primary host is already part of an existing migration group.
+  HOST_INELIGIBILITY_REASON_PRIMARY_IN_MIGRATION_GROUP
+
+  # Secondary host is already part of an existing HA policy.
   HOST_INELIGIBILITY_REASON_SECONDARY_IN_FAILOVER_GROUP
+
+  # Secondary host is already part of an existing migration group.
+  HOST_INELIGIBILITY_REASON_SECONDARY_IN_MIGRATION_GROUP
 
   # Indicates an error while trying to determine the host's
   # eligibility.
@@ -125135,6 +125725,124 @@ input HypervAzureLocalNicSpecInput {
   # source NIC order.
   sourceNicIndex: Int
 }
+# One Azure tag (key:value) within one Azure subscription. Assigning an SLA
+# Domain to a tag applies it to every Azure Local virtual machine that carries
+# the tag, unless the virtual machine has a direct assignment.
+type HypervAzureLocalTag implements PolarisHierarchyObject , HierarchyObject {
+  # Organizations to which this hierarchy object belongs.
+  allOrgs: [Org!]!
+
+  # RSC tags to which this hierarchy object is assigned.
+  allTags: [AssignedRscTag!]!
+
+  # SLA Domain configured for the hierarchy object.
+  configuredSlaDomain: SlaDomain!
+
+  # Effective retention of the SLA Domain of the hierarchy object.
+  effectiveRetentionSlaDomain: SlaDomain
+
+  # Effective SLA Domain of the hierarchy object.
+  effectiveSlaDomain: SlaDomain!
+
+  # Path node of the effective SLA Domain source.
+  effectiveSlaSourceObject: PathNode
+
+  # Future legal hold rule configured for this object, if any.
+  futureLegalHoldInfo: FutureLegalHoldInfo
+
+  # ID of the hierarchy object.
+  id: UUID!
+
+  # Tag key, for example "Environment".
+  key: String!
+
+  # Time of the last successful discovery of the tag.
+  lastRefreshedAt: DateTime
+
+  # Number of snapshots on legal hold for this object.
+  legallyHeldSnapshotCount: Int
+
+  # Sequential list of the logical ancestors of this object.
+  logicalPath: [PathNode!]!
+
+  # Name of the hierarchy object.
+  name: String!
+
+  # Number of descendant workloads of this object.
+  numWorkloadDescendants(
+    # Returns the first n elements from the list.
+    first: Int,
+
+    # Returns the elements in the list that occur after the specified cursor.
+    after: String,
+
+    # Returns the last n elements from the list.
+    last: Int,
+
+    # Returns the elements in the list that occur before the specified cursor.
+    before: String,
+
+    # Types of objects to limit the results. If absent, all object types are returned.
+    objectTypes: [ManagedObjectType!]): Int!
+
+  # Object-level backup window status of the hierarchy object.
+  objectBackupWindow: ObjectBackupWindowStatus
+
+  # Pause status of the hierarchy object.
+  objectPauseStatus: ObjectPauseStatus
+
+  # Type of this object.
+  objectType: HierarchyObjectTypeEnum!
+
+  # SLA Domain assignment in flight on the tag. Null when no assignment is in
+  # progress.
+  pendingSla: SlaDomain
+
+  # Sequential list of the physical ancestors of this object.
+  physicalPath: [PathNode!]!
+
+  # Refresh state of the tag.
+  refreshStatus: HypervAzureLocalTagRefreshStatus!
+
+  # SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
+  rscNativeObjectPendingSla: CompactSlaDomain
+
+  # Pending pause or unpause assignment for RSC-native objects.
+  rscPendingObjectPauseAssignment: PendingObjectPauseAssignmentStatus
+
+  # Security posture metadata.
+  securityMetadata: SecurityMetadata
+
+  # SLA Domain assignment type for this object.
+  slaAssignment: SlaAssignmentTypeEnum!
+
+  # Pause status of the effective SLA Domain of the hierarchy object.
+  slaPauseStatus: Boolean!
+
+  # Distribution of the snapshots of the hierarchy object.
+  snapshotDistribution: SnapshotDistribution!
+
+  # Azure subscription the tag belongs to.
+  subscription: AzureLocalTagSubscription!
+
+  # Tag value, for example "Production".
+  value: String!
+
+  # Number of virtual machines carrying the tag.
+  vmCount: Int!
+}
+# Refresh state of an Azure tag.
+enum HypervAzureLocalTagRefreshStatus {
+  # The subscription was removed from Rubrik. The SLA Domain assignment is kept
+  # until it is cleared.
+  DISCONNECTED
+
+  # The last refresh failed.
+  FAILED
+
+  # The last refresh succeeded.
+  SUCCEEDED
+}
 # Recovery target representing an Azure Local cluster (Arc virtual machine
 # export path).
 # See SPARK-914317.
@@ -126693,9 +127401,11 @@ type HypervVirtualMachineSummary {
   # Describes any pending SLA Domain assignment on this object.
   pendingSlaDomain: ManagedObjectPendingSlaInfo
 
+  # Supported in v9.7+
   # UTC timestamp for when the Hyper-V virtual machine became protected by its current SLA Domain. Omitted if no SLA Domain has been assigned. The value resets every time the SLA Domain changes, including a reassignment to Unprotected.
   protectionDate: DateTime
 
+  # Supported in v9.7+
   # How the Hyper-V virtual machine is protected, computed by the Rubrik cluster from the effective SLA Domain of the virtual machine, including an SLA Domain inherited from a parent object. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the virtual machine.
   slaProtection: SlaProtection
   snappable: CdmWorkload
@@ -128917,6 +129627,10 @@ enum InsecureReason {
 }
 # Details of the customer-owned O365 app to insert.
 input InsertCustomerO365AppInput {
+  # Permission mode of the app. When unset, defaults to full permissions for
+  # a new app and to the current mode when updating an app's credentials.
+  accessMode: M365AccessMode
+
   # Expiration date of the app certificate.
   appCertificateExpiry: DateTime
 
@@ -129292,6 +130006,9 @@ enum IntegrationType {
 
   # Represents a SailPoint ISC (IGA) integration.
   SAIL_POINT
+
+  # Represents a Saviynt Identity Cloud (IGA) integration.
+  SAVIYNT
 
   # Represents a ServiceNow ITSM integration.
   SERVICENOW_ITSM
@@ -130128,6 +130845,9 @@ type IntuneNotificationTemplate {
 type IntuneObjectDetails {
   # The type of the Intune object.
   objectType: IntuneObjectType!
+
+  # The source of the Intune object: the Entra ID domain it belongs to.
+  source: EntitySource
 }
 # IntuneObjectType specifies the type of an Intune object. The provider
 # reports many fine-grained type names (e.g. "Windows10CompliancePolicy"),
@@ -131039,6 +131759,26 @@ enum IpAllocationMethod {
   # Static automatic IP allocation. Specific to Azure Local. See SPARK-914317.
   STATIC_AUTOMATIC
 }
+# Identity types an IP allowlist entry applies to. LDAP users follow the
+# entries that apply to local users.
+input IpAllowlistApplicabilityInput {
+  # Whether the entry applies to local users.
+  appliesToLocalUsers: Boolean!
+
+  # Whether the entry applies to service accounts.
+  appliesToServiceAccounts: Boolean!
+
+  # Whether the entry applies to SSO users.
+  appliesToSsoUsers: Boolean!
+
+  # IDs of the SSO domains the entry applies to when ssoScope is
+  # SPECIFIC_SSO_DOMAINS.
+  ssoAuthDomainIds: [String!]
+
+  # SSO domains the entry applies to. Used only when appliesToSsoUsers is
+  # true.
+  ssoScope: SsoIpAllowlistScope!
+}
 # Details of IP configuration.
 input IpConfigInput {
   # IP address.
@@ -131146,7 +131886,8 @@ type IpWhitelistSettings {
   # Whether IP allowlist is inherited from the global organization.
   isInheritedFromGlobal: Boolean!
 
-  # Mode of the IP allowlist.
+  # Mode of the IP allowlist. Deprecated: ignored when identityTypeStatus is
+  # set.
   mode: WhitelistModeEnum!
 }
 # Supported in v5.0+
@@ -133011,6 +133752,7 @@ input K8sClusterAddInput {
   # The transport type used for the RBA data movers. Defaults to the control-plane transport when unset. Set to pernodeproxy to route data movers through the per-node backup proxy.
   dataPathTransport: String
 
+  # Supported in v9.7+
   # Limits discovery and protection for this CDM to a subset of namespaces and/or label selectors.
   discoveryScope: K8sDiscoveryScopeInput
 
@@ -133037,6 +133779,7 @@ input K8sClusterAddInput {
   # Specifies whether to enable automatic protection set creation for the Kubernetes cluster.
   isAutoPsCreationEnabled: Boolean
 
+  # Supported in v9.7+
   # UID of the kube-system namespace, the stable identifier of the physical Kubernetes cluster. For manifest and Helm onboarding the api-handler reads it from the in-cluster Kubernetes API and passes it here. For kubeconfig onboarding CDM reads it itself and ignores this field. Omit if unavailable; CDM populates it on the first refresh.
   kubeSystemUid: String
 
@@ -133305,6 +134048,7 @@ type K8sClusterSummary {
   # Transport type used for RBA data movers. Set to pernodeproxy when the per-node backup proxy DaemonSet routes data traffic. Null for clusters without per-node-proxy configured.
   dataPathTransport: String
 
+  # Supported in v9.7+
   # Limits discovery and protection for this CDM to a subset of namespaces and/or label selectors.
   discoveryScope: K8sDiscoveryScope
 
@@ -133335,6 +134079,14 @@ type K8sClusterSummary {
   # Required. Supported in v9.0+
   # ID of the Kubernetes cluster.
   id: String!
+
+  # Supported in v9.7+
+  # Protection sets that conflict with the discovery scope, for example after the scope was narrowed. A cluster-level protection set fails its backups while a scope is set; a namespace or application protection set backs up only in-scope namespaces. Namespaces and patterns are checked against the namespace patterns of the scope only, so a scope with label selectors reports no namespace conflicts. Returned only when getting a single Kubernetes cluster, and empty when there is no scope.
+  incompatibleProtectionSets: [K8sDiscoveryScopeIncompatibleProtectionSet!]!
+
+  # Supported in v9.7+
+  # Virtual machines whose namespace is outside the discovery scope. A backup of such a virtual machine fails. Checked against the namespace patterns of the scope only, so a scope with label selectors reports none. Returned only when getting a single Kubernetes cluster, and empty when there is no scope.
+  incompatibleVirtualMachines: [K8sDiscoveryScopeIncompatibleVirtualMachine!]!
 
   # Supported in v9.6+
   # Kubernetes server version reported by the cluster API.
@@ -133420,6 +134172,7 @@ type K8sClusterSummary {
   # Container registry URL for storing Rubrik container images.
   registry: String
 
+  # Supported in v9.7+
   # How the Kubernetes cluster is protected, computed by the Rubrik cluster. Use this, not effectiveSlaId, to display the protection of the cluster.
   slaProtection: SlaProtection
 
@@ -133476,7 +134229,8 @@ input K8sClusterUpdateConfigInput {
   # The transport type used for the RBA data movers. Defaults to the control-plane transport when unset. Set to pernodeproxy to route data movers through the per-node backup proxy. An empty string clears the field.
   dataPathTransport: String
 
-  # Limits discovery and protection for this CDM to a subset of namespaces and/or label selectors.
+  # Supported in v9.7+
+  # Limits discovery and protection for this CDM to a subset of namespaces and/or label selectors. Replaces the current scope. Send an object with no namespaces and no label selectors to clear the scope, so that all namespaces are discovered again. Omit to leave the scope unchanged.
   discoveryScope: K8sDiscoveryScopeInput
 
   # Supported in v9.2+
@@ -133553,19 +134307,83 @@ input K8sDiagnosticsParametersInput {
   # Enable restore check for the on-demand diagnostic tests.
   isRestoreCheckEnabled: Boolean!
 }
+# Supported in v9.7+
 # Limits discovery and protection to a subset of namespaces and/or label selectors. When omitted, all namespaces in the cluster are discovered.
 type K8sDiscoveryScope {
+  # Supported in v9.7+
   # Label selectors used to filter namespaces or workloads.
   labelSelectors: [K8sLabelSelector!]!
 
+  # Supported in v9.7+
   # List of Kubernetes namespace names to discover and protect.
   namespaces: [String!]!
 }
+# Supported in v9.7+
+# A protection set that conflicts with the discovery scope of its Kubernetes cluster.
+type K8sDiscoveryScopeIncompatibleProtectionSet {
+  # Required. Supported in v9.7+
+  # ID of the protection set.
+  id: String!
+
+  # Required. Supported in v9.7+
+  # Name of the protection set.
+  name: String!
+
+  # Supported in v9.7+
+  # The namespace outside the scope, for NamespaceOutsideScope.
+  namespace: String
+
+  # Supported in v9.7+
+  # The namespace patterns that match no namespace in the scope, for NamespacePatternsOutsideScope.
+  namespacePatterns: [String!]!
+
+  # Required. Supported in v9.7+
+  # Description of the conflict, for display only. Use reasonCode to tell conflicts apart.
+  reason: String!
+
+  # Required. Supported in v9.7+
+  # Why the protection set conflicts with the discovery scope. ClusterProtectionSetNotAllowed is a cluster-level protection set, NamespaceOutsideScope is a namespace protection set whose namespace is outside the scope, and NamespacePatternsOutsideScope is an application protection set with namespace patterns that match no namespace in the scope.
+  reasonCode: K8sDiscoveryScopeIncompatibleProtectionSetReasonCode!
+}
+enum K8sDiscoveryScopeIncompatibleProtectionSetReasonCode {
+  K8S_DISCOVERY_SCOPE_INCOMPATIBLE_PROTECTION_SET_REASON_CODE_CLUSTER_PROTECTION_SET_NOT_ALLOWED
+  K8S_DISCOVERY_SCOPE_INCOMPATIBLE_PROTECTION_SET_REASON_CODE_NAMESPACE_OUTSIDE_SCOPE
+  K8S_DISCOVERY_SCOPE_INCOMPATIBLE_PROTECTION_SET_REASON_CODE_NAMESPACE_PATTERNS_OUTSIDE_SCOPE
+}
+# Supported in v9.7+
+# A virtual machine whose namespace is outside the discovery scope of its Kubernetes cluster.
+type K8sDiscoveryScopeIncompatibleVirtualMachine {
+  # Required. Supported in v9.7+
+  # ID of the virtual machine.
+  id: String!
+
+  # Required. Supported in v9.7+
+  # Name of the virtual machine.
+  name: String!
+
+  # Required. Supported in v9.7+
+  # Namespace of the virtual machine.
+  namespace: String!
+
+  # Required. Supported in v9.7+
+  # Description of the conflict, for display only. Use reasonCode to tell conflicts apart.
+  reason: String!
+
+  # Required. Supported in v9.7+
+  # Why the virtual machine conflicts with the discovery scope.
+  reasonCode: K8sDiscoveryScopeIncompatibleVirtualMachineReasonCode!
+}
+enum K8sDiscoveryScopeIncompatibleVirtualMachineReasonCode {
+  K8S_DISCOVERY_SCOPE_INCOMPATIBLE_VIRTUAL_MACHINE_REASON_CODE_NAMESPACE_OUTSIDE_SCOPE
+}
+# Supported in v9.7+
 # Limits discovery and protection to a subset of namespaces and/or label selectors. When omitted, all namespaces in the cluster are discovered.
 input K8sDiscoveryScopeInput {
+  # Supported in v9.7+
   # Label selectors used to filter namespaces or workloads.
   labelSelectors: [K8sLabelSelectorInput!] = []
 
+  # Supported in v9.7+
   # List of Kubernetes namespace names to discover and protect.
   namespaces: [String!] = []
 }
@@ -133621,20 +134439,26 @@ input K8sExportParametersInput {
   # Specifies the run strategy of the exported virtual machine.
   virtualMachineRunStrategy: String
 }
+# Supported in v9.7+
 # Label key and value pair used for Kubernetes discovery scoping.
 type K8sLabelSelector {
-  # Required. The Kubernetes label key.
+  # Required. Supported in v9.7+
+  # The Kubernetes label key.
   key: String!
 
-  # Required. The Kubernetes label value.
+  # Required. Supported in v9.7+
+  # The Kubernetes label value.
   value: String!
 }
+# Supported in v9.7+
 # Label key and value pair used for Kubernetes discovery scoping.
 input K8sLabelSelectorInput {
-  # Required. The Kubernetes label key.
+  # Required. Supported in v9.7+
+  # The Kubernetes label key.
   key: String!
 
-  # Required. The Kubernetes label value.
+  # Required. Supported in v9.7+
+  # The Kubernetes label value.
   value: String!
 }
 # Supported in v9.2+
@@ -134573,7 +135397,7 @@ input K8sProtectionSetAddInput {
 
   # Supported in v9.6+
   # v9.6: Label selector for entry-point workload filtering. Only valid when rsType is "application".
-  # v9.7: Namespace label selector. Namespaces whose labels match are included, in addition to namespaceIncludePatterns. Only valid when rsType is "application".
+  # v9.7+: Namespace label selector. Namespaces whose labels match are included, in addition to namespaceIncludePatterns. Only valid when rsType is "application".
   labelSelector: CdmLabelSelectorInput
 
   # Required. Supported in v9.1+
@@ -134586,7 +135410,7 @@ input K8sProtectionSetAddInput {
 
   # Supported in v9.6+
   # v9.6: Namespace names to include. Required when rsType is "application". Use ["*"] for wildcard or ["regex:^..."] for patterns.
-  # v9.7: Namespace names or patterns to include. At least one of namespaceIncludePatterns or labelSelector is required when rsType is "application". Use ["*"] for wildcard or ["regex:^..."] for patterns.
+  # v9.7+: Namespace names or patterns to include. At least one of namespaceIncludePatterns or labelSelector is required when rsType is "application". Use ["*"] for wildcard or ["regex:^..."] for patterns.
   namespaceIncludePatterns: [String!] = []
 
   # Required. Supported in v9.1+
@@ -134612,6 +135436,7 @@ type K8sProtectionSetSummary {
   # ID of the Kubernetes protection set.
   id: String!
 
+  # Supported in v9.7+
   # Whether the Kubernetes protection set has been deleted and is kept by the Rubrik cluster only for its existing snapshots.
   isArchived: Boolean
 
@@ -134626,7 +135451,7 @@ type K8sProtectionSetSummary {
 
   # Supported in v9.6+
   # v9.6: Label selector for entry-point workload filtering. Present for rsType "application" only.
-  # v9.7: Namespace label selector. Present for rsType "application" only.
+  # v9.7+: Namespace label selector. Present for rsType "application" only.
   labelSelector: CdmLabelSelector
 
   # Required. Supported in v9.1+
@@ -134646,6 +135471,7 @@ type K8sProtectionSetSummary {
   # v9.6+: Type of the Kubernetes protection set. One of: namespace, cluster, application.
   rsType: String!
 
+  # Supported in v9.7+
   # How the Kubernetes protection set is protected, computed by the Rubrik cluster from the stored effective SLA Domain of the protection set, including an SLA Domain inherited from the cluster. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the protection set.
   slaProtection: SlaProtection
 }
@@ -134665,7 +135491,7 @@ input K8sProtectionSetUpdateConfigInput {
 
   # Supported in v9.6+
   # v9.6: Label selector for entry-point workload filtering. Only valid when rsType is "application".
-  # v9.7: Namespace label selector. Namespaces whose labels match are included, in addition to namespaceIncludePatterns. Only valid when rsType is "application". An empty selector (no matchLabels, no matchExpressions) clears it. After the update, the protection set must still have include patterns, a label selector, or both.
+  # v9.7+: Namespace label selector. Namespaces whose labels match are included, in addition to namespaceIncludePatterns. Only valid when rsType is "application". An empty selector (no matchLabels, no matchExpressions) clears it. After the update, the protection set must still have include patterns, a label selector, or both.
   labelSelector: CdmLabelSelectorInput
 
   # Supported in v9.6+
@@ -134674,7 +135500,7 @@ input K8sProtectionSetUpdateConfigInput {
 
   # Supported in v9.6+
   # v9.6: Namespace names to include. Required when rsType is "application". Use ["*"] for wildcard or ["regex:^..."] for patterns.
-  # v9.7: Namespace names or patterns to include. At least one of namespaceIncludePatterns or labelSelector is required when rsType is "application". Use ["*"] for wildcard or ["regex:^..."] for patterns. An empty list leaves the stored value unchanged.
+  # v9.7+: Namespace names or patterns to include. At least one of namespaceIncludePatterns or labelSelector is required when rsType is "application". Use ["*"] for wildcard or ["regex:^..."] for patterns. An empty list leaves the stored value unchanged.
   namespaceIncludePatterns: [String!] = []
 }
 # Deprecated. Use KuprClusterPortsInfoType instead.
@@ -134935,6 +135761,7 @@ input K8sVmMountParametersInput {
   # Determines whether the MAC addresses of the network interfaces on the source virtual machine are assigned to the new virtual machine. Set to 'true' to keep the MAC addresses of the new virtual machine the same as the original virtual machine. Set to 'false' to assign new MAC addresses. The default is 'false'.
   shouldKeepMacAddresses: Boolean
 
+  # Supported in v9.7+
   # Specifies whether to migrate the storage of the Live Mount off Rubrik storage onto cluster-native storage as soon as the mount succeeds. The migration runs as a separate job and does not change the power state of the virtual machine. When the migration completes, the Live Mount is removed and the virtual machine stays on its new storage. If the migration cannot start, the Live Mount is kept. Default value is false.
   shouldMigrateImmediately: Boolean
 
@@ -134942,6 +135769,7 @@ input K8sVmMountParametersInput {
   # Specifies whether to remove network configuration on the new virtual machine. Default value is false.
   shouldRemoveNetwork: Boolean
 
+  # Supported in v9.7+
   # Destination of the storage migration that shouldMigrateImmediately starts. Used only when shouldMigrateImmediately is true. When omitted, every volume served by Rubrik storage moves to the cluster's default storage class, and the cluster chooses the volume and access modes.
   storageMigrationConfig: K8sVmStorageMigrationConfigInput
 
@@ -134963,9 +135791,11 @@ type K8sVmSnapshotSummary {
   # The base snapshot summary for Kubernetes virtual machine snapshot.
   baseSnapshotSummary: BaseSnapshotSummary
 
+  # Supported in v9.7+
   # Whether the Kubernetes virtual machine the snapshot belongs to has been deleted.
   isVmArchived: Boolean
 
+  # Supported in v9.7+
   # UUID of the Kubernetes cluster of the virtual machine the snapshot belongs to.
   k8SClusterUuid: String
 
@@ -134977,9 +135807,11 @@ type K8sVmSnapshotSummary {
   # Name of the Kubernetes Virtual Machine.
   name: String!
 
+  # Supported in v9.7+
   # Managed ID of the Kubernetes virtual machine the snapshot belongs to.
   vmId: String
 
+  # Supported in v9.7+
   # Name of the Kubernetes namespace of the virtual machine the snapshot belongs to.
   vmNamespaceName: String
 }
@@ -134997,17 +135829,22 @@ enum K8sVmStorageMigrationAccessMode {
   # The volume can be mounted read-write by a single node.
   K8S_VM_STORAGE_MIGRATION_CONFIG_ACCESS_MODE_READ_WRITE_ONCE
 }
+# Supported in v9.7+
 # Configuration for migrating a Kubernetes virtual machine Live Mount onto cluster-native storage. Provide exactly one of storageClassName, to move every volume served by Rubrik storage to one storage class, or volumeStorageClassMappings, to choose the destination of each such volume.
 input K8sVmStorageMigrationConfigInput {
+  # Supported in v9.7+
   # Access mode for every destination volume. Allowed only with storageClassName. When omitted or 'Auto', the target storage class's storage profile decides, which keeps the virtual machine live-migratable wherever the class supports a shared mode.
   accessMode: K8sVmStorageMigrationAccessMode
 
+  # Supported in v9.7+
   # Target storage class for every volume served by Rubrik storage. Required unless volumeStorageClassMappings is provided, and must not be combined with it.
   storageClassName: String
 
+  # Supported in v9.7+
   # Volume mode for every destination volume. Allowed only with storageClassName. When omitted, 'Filesystem'. 'Auto' takes the mode from the target storage class's storage profile.
   volumeMode: K8sVmStorageMigrationVolumeMode
 
+  # Supported in v9.7+
   # Destination of each volume served by Rubrik storage, one entry per volume. Required unless storageClassName is provided, and must not be combined with it, volumeMode or accessMode. Every volume served by Rubrik storage must have an entry.
   volumeStorageClassMappings: [K8sVmVolumeToStorageClassInput!] = []
 }
@@ -135036,20 +135873,26 @@ enum K8sVmVolumeToStorageClassAccessMode {
   # The volume can be mounted read-write by a single node.
   K8S_VM_VOLUME_TO_STORAGE_CLASS_ACCESS_MODE_READ_WRITE_ONCE
 }
+# Supported in v9.7+
 # Destination settings for one virtual machine volume of a Kubernetes virtual machine Live Mount storage migration.
 input K8sVmVolumeToStorageClassInput {
+  # Supported in v9.7+
   # Access mode for this destination volume. When omitted or 'Auto', the target storage class's storage profile decides.
   accessMode: K8sVmVolumeToStorageClassAccessMode
 
+  # Supported in v9.7+
   # Name for the destination PersistentVolumeClaim. When omitted, the migration controller names it after the source claim with a '-mig-xxxx' suffix. Supply it only when the name has to be pinned; nothing in the migration depends on knowing it in advance.
   destinationPvcName: String
 
-  # Required. Name of the virtual machine volume to migrate, as listed in the virtual machine's volumes, not the PersistentVolumeClaim name.
+  # Required. Supported in v9.7+
+  # Name of the virtual machine volume to migrate, as listed in the virtual machine's volumes, not the PersistentVolumeClaim name.
   sourceVolumeName: String!
 
-  # Required. Target storage class for this volume.
+  # Required. Supported in v9.7+
+  # Target storage class for this volume.
   storageClassName: String!
 
+  # Supported in v9.7+
   # Volume mode for this destination volume. When omitted, 'Filesystem'. 'Auto' takes the mode from the target storage class's storage profile.
   volumeMode: K8sVmVolumeToStorageClassVolumeMode
 }
@@ -137843,6 +138686,9 @@ enum KubernetesOnboardingType {
 
   # The onboarding is done using manifest.
   MANIFEST
+
+  # The onboarding is done using the OpenShift Operator.
+  OPERATOR
 }
 # A Kubernetes Protection Set (workload) protected by Rubrik.
 type KubernetesProtectionSet implements CdmHierarchyObject , HierarchyObject , HierarchySnappable , CdmHierarchySnappableNew , KubernetesClusterDescendant {
@@ -138572,6 +139418,9 @@ type KubernetesVirtualMachineDisk {
   # Specifies whether or not the Kubernetes virtual machine disk is archived.
   isArchived: Boolean!
 
+  # Specifies whether or not the Kubernetes virtual machine disk is the boot disk of the virtual machine.
+  isBootDisk: Boolean
+
   # Specifies whether or not the Kubernetes virtual machine disk is full needed.
   isFullNeeded: Boolean!
 
@@ -138773,7 +139622,7 @@ input LabelSelectorRequirement {
 }
 # Supported in v9.6+
 # v9.6: A label selector requirement for matching workloads by key, operator, and values.
-# v9.7: A label selector requirement on a namespace label.
+# v9.7+: A label selector requirement on a namespace label.
 input LabelSelectorRequirementInput {
   # Required. Supported in v9.6+
   # The label key.
@@ -140117,6 +140966,17 @@ input ListAwsOrgChildrenInput {
 
   # String used to perform prefix search in the children
   searchPrefix: String
+}
+# Reply for ListBaasManualEnrollStatus.
+type ListBaasManualEnrollStatusReply {
+  # When the credential expires.
+  expiresAt: DateTime
+
+  # The credential's hosts.
+  hosts: [BaasManualEnrollHostStatus!]!
+
+  # True once the credential is revoked.
+  isRevoked: Boolean!
 }
 # Reply for ListCaseAttachments.
 type ListCaseAttachmentsReply {
@@ -145848,7 +146708,7 @@ type ManagedVolumeSnapshotSummary {
 
   # Supported in v9.6+
   # v9.6: Read-only. Whether the NFSv4 TLS option was active on the Managed Volume when this snapshot was taken. Captured at the start of the snapshot write window. Read-only by placement (this field appears only on the snapshot read model, never on a request model). Absent for snapshots taken before this field existed or when the option was never set.
-  # v9.7: Read-only. Whether the NFSv4 TLS option was active on the Managed Volume when this snapshot was taken. Captured at the start of the snapshot write window. Read-only by placement (this field appears only on the snapshot read model, never on a request model). The value is 'false' for an NFS Managed Volume without the option. Absent for SMB Managed Volumes, where the option does not apply, and when the state is unknown, such as for snapshots taken before this field was recorded.
+  # v9.7+: Read-only. Whether the NFSv4 TLS option was active on the Managed Volume when this snapshot was taken. Captured at the start of the snapshot write window. Read-only by placement (this field appears only on the snapshot read model, never on a request model). The value is 'false' for an NFS Managed Volume without the option. Absent for SMB Managed Volumes, where the option does not apply, and when the state is unknown, such as for snapshots taken before this field was recorded.
   isTlsEnabledAtSnapshot: Boolean
 
   # Required. Supported in v5.0+
@@ -150201,6 +151061,7 @@ enum MongoManagementType {
   # Ops Manager (physical backup) based management type.
   OPSMANAGER
 }
+# Supported in v9.7+
 # Node-role preference per replica set for MongoDB backups.
 enum MongoNodePreference {
   MONGO_NODE_PREFERENCE_NO_PREFERENCE
@@ -151010,6 +151871,7 @@ input MongoSourceAddRequestConfigInput {
   # v9.3+: Type of the MongoDB deployment.
   mongoType: MongoType!
 
+  # Supported in v9.7+
   # Node-role preference for selecting replica-set nodes during logical backup. Defaults to NoPreference (current behavior) when omitted.
   nodePreference: MongoNodePreference
 
@@ -151229,6 +152091,7 @@ input MongoSourcePatchRequestConfigInput {
   # List of mongos details hosting the MongoDB deployment. For an existing sharded deployment protected using config server seed nodes, provide the mongos seed nodes for at least one node after installing RBS. This enables the transition to use the recommended approach of protecting the MongoDB workload with a mongos type node.
   mongoClientHosts: [MongoClientHostInput!] = []
 
+  # Supported in v9.7+
   # Node-role preference for selecting replica-set nodes during logical backup. Defaults to NoPreference (current behavior) when omitted.
   nodePreference: MongoNodePreference
 
@@ -153256,6 +154119,10 @@ input MssqlDatabaseRecoverySpecInput {
 }
 # Recovery specification for restoring a SQL Server database.
 input MssqlDatabaseRestoreRecoverySpecInput {
+  # Leaves the recovered database in the RESTORING state so further log
+  # backups can be applied. Default false: the database is brought online.
+  keepInRestoringState: Boolean
+
   # Directory for the recovered data files. Empty means the source path.
   targetDataFilePath: String
 
@@ -153347,6 +154214,7 @@ type MssqlDbDetail {
   latestRecoveryPointV95: DateTime
   latestRecoveryPointV96: DateTime
   latestRecoveryPointV97: DateTime
+  latestRecoveryPointV98: DateTime
 
   # Supported in v5.0+
   localStorage: Long
@@ -153370,6 +154238,7 @@ type MssqlDbDetail {
   oldestRecoveryPointV95: DateTime
   oldestRecoveryPointV96: DateTime
   oldestRecoveryPointV97: DateTime
+  oldestRecoveryPointV98: DateTime
 
   # Supported in v5.0+
   postBackupScript: MssqlScriptDetail
@@ -153392,6 +154261,7 @@ type MssqlDbDetail {
   protectionDateV95: DateTime
   protectionDateV96: DateTime
   protectionDateV97: DateTime
+  protectionDateV98: DateTime
 
   # Supported in v5.0+
   # This field is deprecated. Use the recoveryForkGuid field on the replicas list instead. This field will continue to work for non-availability databases, but it is meaningless for availability databases.
@@ -153586,7 +154456,7 @@ type MssqlDbSummary {
   # Required. Supported in v5.0+
   rootProperties: MssqlRootProperties
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # How the database is protected, computed by the Rubrik cluster from the effective SLA Domain of the database, including an SLA Domain inherited from an availability group or an instance. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the database.
   slaProtection: SlaProtection
   snappable: CdmWorkload
@@ -153642,6 +154512,9 @@ type MssqlDbSummary {
 
   # A list of reasons that a SQL Server database cannot be protected by the Rubrik CDM.
   unprotectableReasonsV97: [String!]!
+
+  # A list of reasons that a SQL Server database cannot be protected by the Rubrik CDM.
+  unprotectableReasonsV98: [String!]!
 }
 enum MssqlDbSummaryRecoveryModel {
   MSSQL_DB_SUMMARY_RECOVERY_MODEL_BULK_LOGGED
@@ -153976,6 +154849,7 @@ type MssqlHostConfiguration {
   # Enables SQL Server DB backup and restore using VDI.
   enableVdiDb: HostConfigurationPropertyEnabled
 
+  # Supported in v9.7+
   # Specifies whether the VMware-accelerated snapshot data path is enabled for MSSQL databases running on VMware VMs on this host.
   enableVmwareAcceleratedMssqlSnapshot: HostConfigurationPropertyEnabled
 
@@ -154885,6 +155759,7 @@ type MssqlInstanceSummary {
   protectionDateV95: DateTime
   protectionDateV96: DateTime
   protectionDateV97: DateTime
+  protectionDateV98: DateTime
 
   # Required. Supported in v5.0+
   rootProperties: MssqlRootProperties
@@ -154936,6 +155811,9 @@ type MssqlInstanceSummary {
 
   # A list of reasons that all the SQL Server databases in a SQL Server instance cannot be protected by the Rubrik CDM.
   unprotectableReasonsV97: [String!]!
+
+  # A list of reasons that all the SQL Server databases in a SQL Server instance cannot be protected by the Rubrik CDM.
+  unprotectableReasonsV98: [String!]!
 
   # Supported in v5.0+
   version: String
@@ -155938,6 +156816,12 @@ type MysqlBackupNodePreference {
   # Strategy used to select the backup node from the available replicas.
   strategy: BackupNodePreferenceStrategy!
 }
+# Response for GetMysqlDatabaseBulkRecoverableRanges. Contains the intersected
+# recoverable ranges where all requested databases are recoverable.
+type MysqlBulkRecoverableRangesReply {
+  # The intersected recoverable ranges.
+  recoverableRanges: [MysqlRecoverableRange!]!
+}
 # HA cluster configuration and replica topology for a MySQL instance.
 type MysqlHaClusterInfo {
   # ID of the currently active (primary data source) replica. Null when the active replica cannot be determined.
@@ -155948,6 +156832,14 @@ type MysqlHaClusterInfo {
 
   # Topology replicas in this HA cluster. Might be empty prior to the first discovery run.
   replicas: [MysqlTopologyReplicaInfo!]!
+}
+# A single recoverable time range for MySQL bulk recovery.
+type MysqlRecoverableRange {
+  # The end time of the recoverable range.
+  endTime: DateTime
+
+  # The start time of the recoverable range.
+  startTime: DateTime
 }
 # Per-replica details for a MySQL HA topology.
 type MysqlTopologyReplicaInfo {
@@ -159199,6 +160091,7 @@ input NasSystemRegisterInput {
   # Required. Supported in v7.0+
   nasVendorType: NasVendorType!
 
+  # Supported in v9.7+
   # Default NFS authentication mode for all namespaces on this NAS system. Applies to NetApp NAS systems only. STANDARD uses sec=sys (default). KERBEROS_PREFERRED tries sec=krb5 first and falls back to sec=sys on auth failure. KERBEROS_ONLY enforces sec=krb5 and fails the job with no fallback. Per-namespace overrides set via bulkUpdateNasNamespaces take precedence over this system-level default.
   nfsAuthMode: String
 
@@ -159217,6 +160110,7 @@ input NasSystemRegisterInput {
   # Optional parameter that specifies whether to grant root user access to SMB shares on Isilon NAS systems. The root user access is granted on first fileset creation for the SMB share. The default value is true. This setting is applicable only when system-generated credentials are used.
   shouldGrantSmbShareRootAccess: Boolean
 
+  # Supported in v9.7+
   # SMB authentication mode for all namespaces on this NAS system. STANDARD uses NTLM only (default for existing sources). KERBEROS_PREFERRED tries Kerberos first and falls back to NTLM. KERBEROS_ONLY enforces Kerberos and fails closed with no NTLM fallback.
   smbAuthMode: String
 
@@ -159260,6 +160154,7 @@ input NasSystemUpdateInput {
   # Supported in v8.1+
   nasFlashBladeApiCredentials: FlashBladeSystemParametersInput
 
+  # Supported in v9.7+
   # Default NFS authentication mode for all namespaces on this NAS system. Applies to NetApp NAS systems only. Updating this propagates to all namespaces on next discovery unless overridden at the namespace level.
   nfsAuthMode: String
 
@@ -159282,6 +160177,7 @@ input NasSystemUpdateInput {
   # Optional parameter that specifies whether to remove the system-generated (not user-supplied) SMB credentials in namespaces and recreate them. If this parameter is true, the system-generated SMB credentials in all namespaces are removed. In addition, when the NAS system does not have user-supplied (system level) SMB credentials, new SMB credentials are generated in each namespace that does not have user-supplied (namespace level) SMB credentials. The API credentials must be provided when this parameter is true.
   shouldResetGeneratedNamespaceSmbCredentials: Boolean
 
+  # Supported in v9.7+
   # SMB authentication mode for all namespaces on this NAS system. Updating this propagates to all namespaces on next discovery unless overridden at the namespace level.
   smbAuthMode: String
 
@@ -160393,6 +161289,7 @@ type NetworkInterface {
   # Including both primary Ips and floating Ips.
   ipAddresses: [String!]!
 
+  # Supported in v9.7+
   # MAC address of the interface, when available.
   macAddress: String
 
@@ -161503,6 +162400,9 @@ enum NotificationResourceType {
 
   # License dashboard resource.
   LICENSE
+
+  # M365 Exchange journal search.
+  M365_EXCHANGE_JOURNAL_SEARCH
 
   # A SQL Server workload activity.
   MSSQL
@@ -164351,19 +165251,19 @@ input NutanixRestoreFileConfigInput {
 }
 # Supported in v5.0+
 input NutanixRestoreFilesConfigInput {
-  # Supported in v9.7
+  # Supported in v9.7+
   # ID of a stored guest OS credential for Nutanix Guest Tools to sign in with. When this ID is specified, the 'guestUsername', 'guestPassword', and 'shouldSaveCredentials' fields are ignored. Applies only when 'shouldUseNgtPath' is 'true'.
   guestCredentialId: String
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # Optional label for the guest OS credential saved in 'guestUsername'. Applies only when 'shouldUseNgtPath' is 'true' and 'shouldSaveCredentials' is 'true'.
   guestDescription: String
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # Password for 'guestUsername'. Applies only when 'shouldUseNgtPath' is 'true'.
   guestPassword: String
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # Guest OS user name for Nutanix Guest Tools to sign in with. Include the domain in this value when the account is domain-qualified. Applies only when 'shouldUseNgtPath' is 'true'.
   guestUsername: String
 
@@ -164375,11 +165275,11 @@ input NutanixRestoreFilesConfigInput {
   # Directory of folder to copy files into.
   restoreConfig: [NutanixRestoreFileConfigInput!]!
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # Whether to save the guest OS credential given in 'guestUsername' and 'guestPassword' for future recoveries. When 'true', the credential is saved when the recovery starts, before any file is transferred, so a later failure does not require entering it again. A saved credential that does not work can be updated or deleted afterwards. The default value is 'false'. Applies only when 'shouldUseNgtPath' is 'true'.
   shouldSaveCredentials: Boolean
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # Whether to recover the files through Nutanix Guest Tools instead of the Rubrik Backup Service. When 'true', the recovery does not need an agent inside the guest or network access to it. The default value is 'false' and the Rubrik Backup Service is used.
   shouldUseNgtPath: Boolean
 
@@ -165014,6 +165914,7 @@ type NutanixVmDetail {
   # A list of virtual disk IDs to exclude from the backup for this virtual machine.
   excludedDiskIds: [String!]!
 
+  # Supported in v9.7+
   # The ID of the guest OS credential last used to recover files into this virtual machine with Nutanix Guest Tools. Returned only when the caller can view that credential, which requires the `ViewGuestCredentials` privilege in the credential's organization.
   guestCredentialId: String
 
@@ -165526,9 +166427,11 @@ type NutanixVmSummary {
   # Describes any pending SLA Domain assignment on this object.
   pendingSlaDomain: ManagedObjectPendingSlaInfo
 
+  # Supported in v9.7+
   # UTC timestamp for when the Nutanix virtual machine became protected by its current SLA Domain. Omitted if no SLA Domain has been assigned. The value resets every time the SLA Domain changes, including a reassignment to Unprotected.
   protectionDate: DateTime
 
+  # Supported in v9.7+
   # How the Nutanix virtual machine is protected, computed by the Rubrik cluster from the effective SLA Domain of the virtual machine, including an SLA Domain inherited from a parent object. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the virtual machine.
   slaProtection: SlaProtection
   snappable: CdmWorkload
@@ -172652,7 +173555,8 @@ enum OktaGroupDirectIdFilterType {
   # Filter by application ID.
   OKTA_GROUP_APPLICATION_ID
 
-  # Filter by resource set ID. Returns the groups the resource set names.
+  # Filter by resource set ID. Returns the groups the resource set names as
+  # group objects.
   OKTA_GROUP_RESOURCE_SET_ID
 
   # Filter by standard role assignment ID. Returns the groups the assignment
@@ -173544,6 +174448,28 @@ type OktaItpAlertMetadata {
 
   # Target identity privilege type.
   targetPrivilegeType: PrivilegeType!
+}
+# Per-account settings of the Okta ITP alert integration.
+type OktaItpAlertSettings {
+  # Minimum severity of ingested alerts.
+  minSeverity: OktaItpAlertSeverity!
+}
+# Per-account settings of the Okta ITP alert integration.
+input OktaItpAlertSettingsInput {
+  # Minimum severity of ingested alerts.
+  minSeverity: OktaItpAlertSeverity
+}
+# Minimum severity of the Okta ITP alerts RSC ingests. Alerts below it are
+# not created.
+enum OktaItpAlertSeverity {
+  # Ingest High alerts only.
+  OKTA_ITP_ALERT_SEVERITY_HIGH
+
+  # Ingest Low, Medium and High alerts.
+  OKTA_ITP_ALERT_SEVERITY_LOW
+
+  # Ingest Medium and High alerts.
+  OKTA_ITP_ALERT_SEVERITY_MEDIUM
 }
 # Okta Identity Threat Protection (ITP) alert violation details. One
 # violation is stored per Okta System Log event.
@@ -178196,7 +179122,7 @@ type OpenstackCephSetting {
 
   # Supported in v9.5+
   # v9.5-v9.6: The Ceph keyring for authentication (optional).
-  # v9.7: The Ceph keyring for authentication (optional). Responses carry "<SECRET REDACTED>" when a keyring is stored. When an existing setting is updated, "<SECRET REDACTED>" keeps the stored keyring and an absent keyring removes it.
+  # v9.7+: The Ceph keyring for authentication (optional). Responses carry "<SECRET REDACTED>" when a keyring is stored. When an existing setting is updated, "<SECRET REDACTED>" keeps the stored keyring and an absent keyring removes it.
   keyring: String
 
   # Required. Supported in v9.5+
@@ -178231,7 +179157,7 @@ input OpenstackCephSettingInput {
 
   # Supported in v9.5+
   # v9.5-v9.6: The Ceph keyring for authentication (optional).
-  # v9.7: The Ceph keyring for authentication (optional). Responses carry "<SECRET REDACTED>" when a keyring is stored. When an existing setting is updated, "<SECRET REDACTED>" keeps the stored keyring and an absent keyring removes it.
+  # v9.7+: The Ceph keyring for authentication (optional). Responses carry "<SECRET REDACTED>" when a keyring is stored. When an existing setting is updated, "<SECRET REDACTED>" keeps the stored keyring and an absent keyring removes it.
   keyring: String
 
   # Required. Supported in v9.5+
@@ -181307,6 +182233,9 @@ enum Operation {
   # Manage user access.
   MANAGE_ACCESS
 
+  # Create, edit, refresh and delete identity investigations.
+  MANAGE_ACTIVITY_INVESTIGATIONS
+
   # Manage Agent Cloud policies, violations, alerts, and insights.
   MANAGE_AGENT_CLOUD_POLICIES
 
@@ -181330,6 +182259,9 @@ enum Operation {
 
   # Manage CDM users.
   MANAGE_CDM_USER
+
+  # Change the NFS security, Standard or Kerberos, that a vCenter's Live Mounts use.
+  MANAGE_CDM_VCENTER_NFS_SECURITY
 
   # The operation to manage CDP IO Filter.
   MANAGE_CDP_IO_FILTER
@@ -181562,6 +182494,9 @@ enum Operation {
   # Provision on infrastructure.
   PROVISION_ON_INFRASTRUCTURE
 
+  # Reboot a node or all nodes of the cluster.
+  REBOOT_CLUSTER_NODES
+
   # Recover Cloud Cluster from object store data.
   RECOVER_CLUSTER
 
@@ -181648,6 +182583,9 @@ enum Operation {
 
   # View user access.
   VIEW_ACCESS
+
+  # View identity investigations.
+  VIEW_ACTIVITY_INVESTIGATIONS
 
   # View Agent Cloud session timelines and summaries.
   VIEW_AGENT_CLOUD_SESSIONS
@@ -183240,6 +184178,9 @@ type OracleDbDetail {
   # The time stamp of the most recent recovery point for this database.
   latestRecoveryPointV97: DateTime
 
+  # The time stamp of the most recent recovery point for this database.
+  latestRecoveryPointV98: DateTime
+
   # Supported in v9.5+
   # v9.5: Specifies the RMAN RATE parameter in megabytes per second to limit log backup throughput per channel.
   # v9.6+: The RMAN RATE parameter, in megabytes per second, to limit log backup throughput per channel.
@@ -183292,6 +184233,9 @@ type OracleDbDetail {
 
   # The time stamp of the earliest recovery point for this database.
   oldestRecoveryPointV97: DateTime
+
+  # The time stamp of the earliest recovery point for this database.
+  oldestRecoveryPointV98: DateTime
   oracleDbSummary: OracleDbSummary
 
   # Supported in v5.0+
@@ -183474,7 +184418,7 @@ type OracleDbSummary {
   # Required. Supported in v5.0+
   primaryClusterId: String!
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # UTC timestamp for when the Oracle database became protected by its current SLA Domain. Omitted if no SLA Domain has been assigned. The value resets every time the SLA Domain changes, including a reassignment to Unprotected.
   protectionDate: DateTime
 
@@ -183495,7 +184439,7 @@ type OracleDbSummary {
   # System identifier (SID) of the Oracle database.
   sid: String
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # How the Oracle database or Data Guard group is protected, computed by the Rubrik cluster from the effective SLA Domain of the object, including an SLA Domain inherited from a parent object. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the object.
   slaProtection: SlaProtection
   snappable: CdmWorkload
@@ -185418,6 +186362,7 @@ type OracleRecoverableRange {
   # Required. Supported in v5.0+
   status: String!
 
+  # Supported in v9.7+
   # End of the Zero RPO tail that continues this range. Set only on the last range while Zero RPO protection is active.
   zeroRpoEndTime: DateTime
 }
@@ -191598,11 +192543,14 @@ type PostgreSQLDbClusterUserDetails {
   # The PostgreSQL host system user name.
   postgreSQLSystemUserName: String!
 }
+# Supported in v9.7+
 # PostgreSQL database-level restore configuration. Applies only when restoreInfo.restoreEntities names PostgreSQL databases rather than the cluster.
 input PostgresAutomatedRestoreDatabaseDetailsInput {
+  # Supported in v9.7+
   # Prefix prepended to every restored database name, for example 'restored_'.
   databasePrefixName: String
 
+  # Supported in v9.7+
   # Specifies whether each database is restored in place, overwriting the existing database of the same name. The database is created first if it does not exist.
   shouldAllowInPlaceOverwrite: Boolean
 }
@@ -191632,7 +192580,7 @@ input PostgresDBClusterConfigInput {
 
   # Supported in v9.2+
   # v9.2-v9.6: Username for accessing the OS user.
-  # v9.7: OS user that runs PostgreSQL. Required when adding a cluster on a Linux host, unless every HA replica sets its own username. Not used for Windows hosts, where the agent authenticates with the database role in loginInfo. Omitting it on update keeps the stored value.
+  # v9.7+: OS user that runs PostgreSQL. Required when adding a cluster on a Linux host, unless every HA replica sets its own username. Not used for Windows hosts, where the agent authenticates with the database role in loginInfo. Omitting it on update keeps the stored value.
   systemUsername: String
 }
 # Supported in v9.2+
@@ -191667,6 +192615,10 @@ type PostgresDbClusterAppMetadata {
 # Supported in v9.4+
 # PostgreSQL database cluster restore configuration.
 input PostgresDbClusterAutomatedRestoreConfigInput {
+  # Supported in v9.7+
+  # HA manager settings for the whole restore, which are the HA manager that controls the PostgreSQL cluster and whether the customer already paused it. The per-host settings are in haManagerHostConfig of each target host's restore settings. Requires the postgresHaManagersEnabled configuration for the PostgreSQL database cluster, and is not supported on Windows hosts or for database-level restores. PATRONI and EFM cannot be combined with shouldUseCustomRestartScript.
+  haManagerConfig: PostgresHaManagerSettingsInput
+
   # Supported in v9.6+
   # Per-host restore settings. Required for multi-host targets; takes precedence over postgresRestoreSettings. Must list every entry in hostRestoreTargets exactly once.
   multiPostgresRestoreSettings: [PerObjectPostgresRestoreSettingsInput!] = []
@@ -191740,6 +192692,43 @@ type PostgresHaClusterInfo {
   # Topology replicas in this HA cluster. Might be empty prior to the first discovery run.
   replicas: [PostgresTopologyReplicaInfo!]!
 }
+# Supported in v9.7+
+# HA manager settings of one target host of a PostgreSQL restore. They can differ between target hosts. The restore request must also set haManagerConfig, which names the HA manager.
+input PostgresHaManagerHostConfigInput {
+  # Supported in v9.7+
+  # Absolute path on the target host to the script that pauses the HA manager. Required for CUSTOM, unless isGlobalPauseAcknowledged is true; must not be set for PATRONI and EFM. Rubrik runs it as root before the restore changes the host. The path must begin with the trusted script directory of the Rubrik cluster (by default /usr/local/rubrik/scripts/), and the script and its parent directories must be owned by root and not writable by group or other. Requires the enableApiCustomRestartScripts configuration.
+  customHaPauseScriptFile: String
+
+  # Supported in v9.7+
+  # Absolute path on the target host to the script that resumes the HA manager. Required for CUSTOM, unless isGlobalPauseAcknowledged is true; must not be set for PATRONI and EFM. Rubrik runs it as root after the restore. The same path rules and requirements as customHaPauseScriptFile apply.
+  customHaResumeScriptFile: String
+
+  # Supported in v9.7+
+  # Operating system user on the target host that runs the HA manager's command line tool (patronictl for PATRONI, efm for EFM). Rubrik runs only those commands as this user; every other step of the HA manager scripts runs as root, and PostgreSQL commands run as the PostgreSQL user. Optional; by default, the owner of the Patroni configuration file for PATRONI, and the db.service.owner property of the EFM properties file for EFM. Can contain only letters, digits, dots, underscores, and hyphens, and cannot start with a dot or a hyphen. Must not be set for CUSTOM, whose scripts always run as root.
+  haOsUser: String
+
+  # Supported in v9.7+
+  # Absolute path to the HA manager's own configuration file on the target host. Required for PATRONI and EFM. For PATRONI, the Patroni YAML configuration file. For EFM, the EFM cluster properties file, and the EFM cluster name is the file name without the .properties extension. Must not be set for CUSTOM.
+  propertiesPath: String
+}
+# Supported in v9.7+
+# HA manager settings that apply to the whole PostgreSQL restore. Rubrik pauses the HA manager before the restore changes the target hosts and resumes it after the restore. Per-host settings, such as the path of the HA manager's configuration file, are set in haManagerHostConfig of each target host's restore settings.
+input PostgresHaManagerSettingsInput {
+  # Required. Supported in v9.7+
+  # HA manager that controls the PostgreSQL cluster on the target hosts.
+  haManagerType: PostgresHaManagerType!
+
+  # Supported in v9.7+
+  # Specifies whether the HA manager is already paused by the customer. When true, Rubrik does not pause or resume the HA manager. For PATRONI and EFM, it still checks the HA manager configuration and that the HA manager is paused on every target host, and fails the restore when it is not.
+  isGlobalPauseAcknowledged: Boolean
+}
+# Supported in v9.7+
+# High-availability manager that controls the PostgreSQL cluster on the target hosts. PATRONI and EFM use the scripts that Rubrik provides. CUSTOM runs the customer's pause and resume scripts, set in customHaPauseScriptFile and customHaResumeScriptFile.
+enum PostgresHaManagerType {
+  POSTGRES_HA_MANAGER_TYPE_CUSTOM
+  POSTGRES_HA_MANAGER_TYPE_EFM
+  POSTGRES_HA_MANAGER_TYPE_PATRONI
+}
 # Supported in v9.6+
 # Per-replica configuration for a PostgreSQL HA cluster.
 input PostgresHaReplicaConfigInput {
@@ -191805,9 +192794,14 @@ input PostgresRestoreSettingsInput {
 
   # Supported in v9.5+
   # v9.5-v9.6: PostgreSQL database role name for psql connections during restore. Use when peer authentication with ident maps requires a different DB role than the OS username.
-  # v9.7: PostgreSQL database role name for psql connections during restore. Required for a Windows target host, where the agent authenticates with the database role only. On a Linux target host, use it when peer authentication with ident maps requires a different DB role than the OS username.
+  # v9.7+: PostgreSQL database role name for psql connections during restore. Required for a Windows target host, where the agent authenticates with the database role only. On a Linux target host, use it when peer authentication with ident maps requires a different DB role than the OS username.
   dbUsername: String
 
+  # Supported in v9.7+
+  # HA manager settings of this target host. Used only when the restore request sets haManagerConfig, which names the HA manager.
+  haManagerHostConfig: PostgresHaManagerHostConfigInput
+
+  # Supported in v9.7+
   # Database-level restore options. Omit for cluster-level restores.
   postgresAutomatedRestoreDatabaseDetails: PostgresAutomatedRestoreDatabaseDetailsInput
 
@@ -191829,7 +192823,7 @@ input PostgresRestoreSettingsInput {
 
   # Supported in v9.4+
   # v9.4-v9.6: Username for accessing the host machine.
-  # v9.7: OS user that runs PostgreSQL on the target host. Required for a Linux target host; not used for a Windows target host.
+  # v9.7+: OS user that runs PostgreSQL on the target host. Required for a Linux target host; not used for a Windows target host.
   systemUsername: String
 }
 # Replica details for a PostgreSQL HA cluster, including the Postgres engine version and listen port.
@@ -194193,6 +195187,9 @@ enum ProductName {
   # Microsoft 365 Backup Storage feature.
   M365_BACKUP_STORAGE
 
+  # Microsoft 365 tenant configurations protection.
+  M365_CONFIGS
+
   # Rubrik-hosted NAS Cloud Direct (NASCD BaaS).
   NASCD_BAAS
 
@@ -194288,6 +195285,9 @@ enum ProductName {
 
   # Salesforce DevOps Add-on.
   SALESFORCE_DEVOPS_ADD_ON
+
+  # Salesforce Realtime Protection (high-frequency backup).
+  SALESFORCE_REALTIME_PROTECTION
 
   # Saphana.
   SAPHANA
@@ -194462,6 +195462,9 @@ input PromoteHostConfigInput {
   # Supported in v9.4+
   # Snapshot ID of the Active Directory Domain Controller to be used for preparing IFM media.
   snapshotId: String
+
+  # Paths on the host to place the NTDS database, NTDS logs and SYSVOL in when promoting. Any path that is not set, or is empty, uses the Active Directory default.
+  targetPaths: ActiveDirectoryTargetPathsInput
 
   # Required. Supported in v9.4+
   # User with domain admin level privileges on the specified domain to perform host promotion.
@@ -197154,9 +198157,11 @@ input ProxmoxVmExportSnapshotJobConfigInput {
   # Specifies whether the virtual machine should be powered on after export. The default value is false.
   powerOn: Boolean
 
+  # Supported in v9.7+
   # Restore each disk's settings (discard, SSD emulation, IO thread, cache, I/O limits, serial number, WWN and similar) from the snapshot. Settings the target cannot accept are skipped with a warning event. Default is false.
   shouldRestoreDiskSettings: Boolean
 
+  # Supported in v9.7+
   # Restore the virtual machine's firewall options, rules, IPSets and aliases from the snapshot. Requires nicNetworkMappings. The recovery fails if the snapshot has no firewall configuration, the target datacenter firewall is turned off, a referenced datacenter security group, IPSet or alias is missing, or the configuration cannot be applied. Default is false.
   shouldRestoreFirewallConfig: Boolean
 
@@ -200758,6 +201763,62 @@ enum ReaderLocationRefreshState {
   # Unknown Refresh state.
   READER_REFRESH_STATE_UNKNOWN
 }
+# Refresh schedule and refresh status of an active RSC-managed reader archival
+# location.
+type ReaderRefreshDetails {
+  # Number of workloads that failed in the last refresh. Set when the last
+  # refresh succeeded or partially succeeded and the Rubrik cluster records
+  # the outcome.
+  failedWorkloadCount: Int
+
+  # Whether the reader location has a refresh schedule. Unset when scheduled
+  # reader refresh is not enabled for the account.
+  hasRefreshSchedule: Boolean
+
+  # Whether a refresh of the reader location is pending in Rubrik Security
+  # Cloud or running on the Rubrik cluster.
+  isRefreshing: Boolean!
+
+  # Time the last refresh of the reader location ended, whatever its
+  # result. Unset when it is not known.
+  lastRefreshEndedAt: DateTime
+
+  # How the last refresh of the reader location ended. On Rubrik cluster
+  # releases that record the outcome, a refresh that is running does not
+  # change it until it ends. On releases that do not, it is derived from the
+  # refresh times: while a refresh runs it reflects the last successful
+  # refresh, and a refresh with failed workloads reads as succeeded.
+  lastRefreshResult: ReaderRefreshResult!
+
+  # Time the last successful refresh of the reader location completed.
+  # Unset when the reader location has never completed a refresh.
+  lastRefreshedAt: DateTime
+}
+# How the last refresh of a reader location ended.
+enum ReaderRefreshResult {
+  # The refresh was canceled.
+  READER_REFRESH_RESULT_CANCELED
+
+  # The refresh failed.
+  READER_REFRESH_RESULT_FAILED
+
+  # The reader location has never finished a refresh.
+  READER_REFRESH_RESULT_NEVER_REFRESHED
+
+  # The refresh finished, but some workloads failed to refresh.
+  READER_REFRESH_RESULT_PARTIALLY_SUCCEEDED
+
+  # Every workload was refreshed.
+  READER_REFRESH_RESULT_SUCCEEDED
+
+  # The Rubrik cluster reported an outcome this release does not recognize.
+  READER_REFRESH_RESULT_UNKNOWN
+
+  # The outcome is not reported. This release of data-location-service
+  # always reports one, so a consumer reads this only from a release that
+  # does not know the field yet, as during a rolling upgrade.
+  READER_REFRESH_RESULT_UNSPECIFIED
+}
 # ReaderRefreshStatus contains information about the refresh status of a reader location.
 type ReaderRefreshStatus {
   # Timestamp when refresh was completed (optional).
@@ -200789,6 +201850,30 @@ input ReauthRequestInput {
   # Required. Supported in v9.4+
   # String containing a one time password for the time-based one time password (TOTP) authentication method.
   reauthCode: String!
+}
+# Request for RecheckBaasManualHost.
+input RecheckBaasManualHostInput {
+  # UUID of the CCES cluster the credential was created for. Refused unless
+  # it matches the credential.
+  clusterUuid: UUID!
+
+  # The enrollment credential whose hosts are checked.
+  credentialId: UUID!
+
+  # RSC host ids to check, at most 300. Empty checks the manual hosts waiting
+  # to register in the credential's cloud account, cluster and VPC, at most
+  # 300 per call, the hosts whose state changed most recently first; has_more
+  # in the reply says whether more remain.
+  hostIds: [String!]
+}
+# Reply for RecheckBaasManualHost.
+type RecheckBaasManualHostReply {
+  # True when host_ids was empty and more INSTALLING or INSTALL_FAILED hosts
+  # remain than one call checks.
+  hasMore: Boolean!
+
+  # One entry per host checked.
+  hosts: [BaasManualHostCheck!]!
 }
 # Reclaimable cluster stats data for a single cluster.
 type ReclaimableClusterStatsData {
@@ -201362,6 +202447,12 @@ input RecoverToEndOfBackupDb2DbConfigInput {
   # The database ID that you want to recover. The source instance and host information will be derived from this database ID.
   sourceDbId: String!
 
+  # New paths for storage groups of the snapshot, by storage group name. Supported only for snapshots that have a recorded storage layout and only when storage configuration is enabled on the cluster.
+  storageGroupPathOverrides: [Db2StorageGroupPathOverrideInput!] = []
+
+  # New containers for system managed and database managed space table spaces, by partition number and table space ID. Supported only for snapshots that have a recorded storage layout and only when storage configuration is enabled on the cluster.
+  tablespaceContainerOverrides: [Db2TablespaceContainerOverrideInput!] = []
+
   # Supported in v9.5+
   # This is required when creating a new database and is optional during recovery to existing database.
   targetDatabaseDirectoryPath: String
@@ -201416,6 +202507,12 @@ input RecoverToPointInTimeDb2DbConfigInput {
   # Required. Supported in v9.5+
   # The database ID that you want to recover. The source instance and host information will be derived from this database ID.
   sourceDbId: String!
+
+  # New paths for storage groups of the snapshot, by storage group name. Supported only for snapshots that have a recorded storage layout and only when storage configuration is enabled on the cluster.
+  storageGroupPathOverrides: [Db2StorageGroupPathOverrideInput!] = []
+
+  # New containers for system managed and database managed space table spaces, by partition number and table space ID. Supported only for snapshots that have a recorded storage layout and only when storage configuration is enabled on the cluster.
+  tablespaceContainerOverrides: [Db2TablespaceContainerOverrideInput!] = []
 
   # Supported in v9.5+
   # This is required when creating a new database and is optional during recovery to existing database.
@@ -207534,6 +208631,20 @@ input RevokeAllOrgRolesInput {
   # List of user IDs.
   userIds: [String!]
 }
+# Request for RevokeBaasManualEnrollCredential.
+input RevokeBaasManualEnrollCredentialInput {
+  # UUID of the CCES cluster the credential was created for. Refused unless
+  # it matches the credential.
+  clusterUuid: UUID!
+
+  # The enrollment credential to revoke.
+  credentialId: UUID!
+}
+# Reply for RevokeBaasManualEnrollCredential.
+type RevokeBaasManualEnrollCredentialReply {
+  # When the credential was revoked.
+  revokedAt: DateTime
+}
 # Represents risk assigned to each analyzer.
 input RiskInput {
   # Represents analyzer ID.
@@ -208385,6 +209496,9 @@ type RubrikManagedAwsTarget implements Target {
   # Flag to check if consolidation is enabled or not in this target.
   isConsolidationEnabled: Boolean!
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Optional field of the KMS server endpoint when using KMS-based encryption.
   kmsEndpoint: String
 
@@ -208402,6 +209516,9 @@ type RubrikManagedAwsTarget implements Target {
 
   # Proxy settings of the AWS target.
   proxySettings: ProxySettings
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -208504,6 +209621,9 @@ type RubrikManagedAzureTarget implements Target {
   # Flag to check if consolidation is enabled or not in this target.
   isConsolidationEnabled: Boolean!
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -208515,6 +209635,9 @@ type RubrikManagedAzureTarget implements Target {
 
   # Proxy settings of the Azure target.
   proxySettings: ProxySettings
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -208599,6 +209722,9 @@ type RubrikManagedDcaTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # KMS master key provided for the DCA target.
   kmsMasterKeyId: String!
 
@@ -208613,6 +209739,9 @@ type RubrikManagedDcaTarget implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -208709,6 +209838,9 @@ type RubrikManagedGcpTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -208717,6 +209849,9 @@ type RubrikManagedGcpTarget implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -208786,6 +209921,9 @@ type RubrikManagedGlacierTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -208794,6 +209932,9 @@ type RubrikManagedGlacierTarget implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -208884,6 +210025,9 @@ type RubrikManagedLckTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # KMS master key provided for the LCK target.
   kmsMasterKeyId: String!
 
@@ -208895,6 +210039,9 @@ type RubrikManagedLckTarget implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -208988,6 +210135,9 @@ type RubrikManagedNfsTarget implements Target {
   # Flag to check if consolidation is enabled or not in this target.
   isConsolidationEnabled: Boolean!
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -209005,6 +210155,9 @@ type RubrikManagedNfsTarget implements Target {
 
   # Other NFS options.
   otherNfsOptions: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -209077,6 +210230,9 @@ type RubrikManagedRcsTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Specifies whether blob immutability is enabled for the RCV Azure archival target.
   isVersionLevelImmutabilityEnabled: Boolean!
 
@@ -209108,6 +210264,9 @@ type RubrikManagedRcsTarget implements Target {
   # Indicates the provisioning state of the cloud resources for this Rubrik
   # Cloud Vault (RCV) archival target.
   rcvResourceCreationReadiness: RcvResourceCreationReadiness!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -209208,6 +210367,9 @@ type RubrikManagedRcvAwsTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -209230,6 +210392,9 @@ type RubrikManagedRcvAwsTarget implements Target {
   # Indicates the provisioning state of the cloud resources for this Rubrik
   # Cloud Vault (RCV) archival target.
   rcvResourceCreationReadiness: RcvResourceCreationReadiness!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -209312,6 +210477,9 @@ type RubrikManagedRcvGcpTarget implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -209328,6 +210496,9 @@ type RubrikManagedRcvGcpTarget implements Target {
   # Indicates the provisioning state of the cloud resources for this Rubrik
   # Cloud Vault (RCV) archival target.
   rcvResourceCreationReadiness: RcvResourceCreationReadiness!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -209430,6 +210601,9 @@ type RubrikManagedS3CompatibleTarget implements Target {
   # Flag to check if consolidation is enabled or not in this target.
   isConsolidationEnabled: Boolean!
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -209441,6 +210615,9 @@ type RubrikManagedS3CompatibleTarget implements Target {
 
   # Number of buckets in the S3Compatible target.
   numberOfBuckets: Int!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -209522,6 +210699,9 @@ type RubrikManagedTapeTargetType implements Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -209530,6 +210710,9 @@ type RubrikManagedTapeTargetType implements Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -211169,6 +212352,18 @@ type SaasWorkloadMetadataTypesReply {
 input SaasWorkloadMetadataTypesReq {
   # ID of the SaaS workload.
   workloadId: String
+}
+# Ingestion job status for a single SailPoint integration.
+type SailPointIngestionStatus {
+  # Unique identifier of the SailPoint integration this ingestion status
+  # belongs to.
+  integrationId: Long!
+
+  # Last time the job started running.
+  lastRunStartTime: DateTime
+
+  # Last successful ingestion time.
+  lastSuccessTime: DateTime
 }
 # Holds the configuration of the SailPoint integration.
 type SailPointIntegrationConfig {
@@ -214212,6 +215407,7 @@ type SapHanaSystemSummary {
   # Details of the SLA Domain assigned to the SAP HANA system.
   slaAssignable: SlaAssignable
 
+  # Supported in v9.7+
   # How the SAP HANA system is protected, computed by the Rubrik cluster from the SLA Domain assigned to the system. A SAP HANA system has no parent to inherit an SLA Domain from, so the status is NO_SLA when no SLA Domain is assigned. Use this, not configuredSlaDomainId or configuredSlaDomainName, to display the protection of the system.
   slaProtection: SlaProtection
 
@@ -215762,6 +216958,26 @@ input SetGcpExocomputeConfigsInput {
   # Flag to trigger health check.
   triggerHealthCheck: Boolean!
 }
+# Request message for SetGitHubPersonalAccessToken.
+input SetGitHubPersonalAccessTokenInput {
+  # The name of the GitHub organization (e.g., "my-org").
+  orgName: String!
+
+  # Optional canonical URL of the GitHub organization, for organizations on
+  # a *.ghe.com domain (e.g., "https://acme.ghe.com/my-org").
+  organizationUrl: String
+
+  # Personal access token (classic) with the read:packages scope.
+  personalAccessToken: String!
+}
+# Reply message for SetGitHubPersonalAccessToken.
+type SetGitHubPersonalAccessTokenReply {
+  # Expiry of the token. Unset when the token does not expire.
+  expiresAt: DateTime
+
+  # GitHub login of the user who owns the token.
+  tokenOwnerLogin: String!
+}
 # Request to set RBS network throttle limits for hosts.
 input SetHostRbsNetworkLimitInput {
   # Required. List of host IDs to set RBS network throttle limits for.
@@ -215787,7 +217003,8 @@ input SetIpWhitelistSettingInput {
   # Required. Specifies whether the IP allowlist is enabled.
   isIpWhitelistEnabled: Boolean!
 
-  # Required. Specifies the mode of the IP allowlist.
+  # Required. Specifies the mode of the IP allowlist. Deprecated: ignored for
+  # enforcement when applicability is enabled.
   mode: WhitelistModeEnum!
 }
 # MFA settings to update for a LDAP integration.
@@ -218118,22 +219335,22 @@ enum SlaObjectType {
   # VSphere object.
   VSPHERE_OBJECT_TYPE
 }
-# Supported in v9.7
+# Supported in v9.7+
 # How the Rubrik object is protected, computed by the Rubrik cluster from the stored effective SLA Domain of the object.
 type SlaProtection {
-  # Supported in v9.7
+  # Supported in v9.7+
   # The ID of the SLA Domain that protects the Rubrik object. Set only when the status is PROTECTED.
   effectiveSlaDomainId: String
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # The name of the SLA Domain that protects the Rubrik object. Set only when the status is PROTECTED.
   effectiveSlaDomainName: String
 
-  # Required. Supported in v9.7
+  # Required. Supported in v9.7+
   # The protection status of the Rubrik object.
   status: SlaProtectionStatus!
 }
-# Supported in v9.7
+# Supported in v9.7+
 # The protection status of a Rubrik object. PROTECTED means an SLA Domain protects the object, assigned directly or inherited. DO_NOT_PROTECT means the object is excluded from protection, or only a retention SLA Domain applies to it. NO_SLA means no SLA Domain is assigned to the object.
 enum SlaProtectionStatus {
   # The object is excluded from protection, or only a retention SLA Domain applies to it.
@@ -221512,6 +222729,17 @@ type SsoGroupAlreadyExistsReply {
   # Determines if the SSO group already exists in the account.
   doesExist: Boolean!
 }
+# SSO domains an IP allowlist entry applies to.
+enum SsoIpAllowlistScope {
+  # The entry applies to the users of every SSO domain.
+  ALL_SSO_DOMAINS
+
+  # The entry applies only to the users of the listed SSO domains.
+  SPECIFIC_SSO_DOMAINS
+
+  # No scope was given. Rejected when the entry applies to SSO users.
+  SSO_SCOPE_UNSPECIFIED
+}
 # SsoRecoveryOption controls recovery of the SSO objects linked to the
 # selected service principals and applications.
 input SsoRecoveryOptionInput {
@@ -222947,7 +224175,7 @@ enum StorageAccountTier {
   # Storage account configured with hot access tier.
   HOT
 }
-# Supported in v9.7
+# Supported in v9.7+
 # Where the certificate a storage array request pins comes from. Supplied means the request provides it in caCerts or certificateId. TrustOnFirstUse means Rubrik trusts the certificate the storage array presents when the request runs, which on an update re-onboards the storage array.
 enum StorageArrayCertificateSource {
   STORAGE_ARRAY_CERTIFICATE_SOURCE_SUPPLIED
@@ -222966,6 +224194,7 @@ input StorageArrayDefinitionInput {
   # The ID corresponding to the imported certificate.
   certificateId: String
 
+  # Supported in v9.7+
   # Where the certificate to trust comes from. Supplied means an administrator provided the certificate in caCerts or certificateId, and is the default when either is given. TrustOnFirstUse trusts the certificate the storage array presents now and takes neither caCerts nor certificateId. A registration with neither caCerts nor certificateId trusts on first use. An update with neither keeps the trusted certificate, unless certificateSource is TrustOnFirstUse, which re-onboards the storage array.
   certificateSource: StorageArrayCertificateSource
 
@@ -222988,7 +224217,7 @@ type StorageArrayDetail {
   # A digital certificate, or concatenated chain of digital certificates, that permits verification of the public key certificate of the storage array. Each certificate must be an X.509 certificate in Base64 encoded DER format and must start with -----BEGIN CERTIFICATE----- and end with -----END CERTIFICATE-----.
   caCerts: String
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # When operations on a storage array without a trusted certificate will start to fail unless an administrator re-onboards it or supplies its certificate. Absent unless Rubrik has flagged the storage array.
   certificateRequiredDeadline: DateTime
 
@@ -223003,7 +224232,7 @@ type StorageArrayDetail {
   # Required. Supported in v5.0+
   id: String!
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # Whether IrisDB Protection features are enabled for this storage array.
   isIrisdbProtectionEnabled: Boolean
 
@@ -223062,6 +224291,7 @@ input StorageArrayV1DefinitionInput {
   # The ID corresponding to the imported certificate.
   certificateId: String
 
+  # Supported in v9.7+
   # Where the certificate to trust comes from. Supplied means an administrator provided the certificate in caCerts or certificateId, and is the default when either is given. TrustOnFirstUse trusts the certificate the storage array presents at registration, takes neither caCerts nor certificateId, and is the default when neither is given.
   certificateSource: StorageArrayCertificateSource
 
@@ -223069,6 +224299,7 @@ input StorageArrayV1DefinitionInput {
   # Resolvable hostname or IPv4 address of the storage array.
   hostname: String!
 
+  # Supported in v9.7+
   # Whether IrisDB Protection is enabled for this storage array. When true, apiToken must be provided in the request.
   isIrisdbProtectionEnabled: Boolean
 
@@ -223105,6 +224336,7 @@ input StorageArrayV1UpdateDefinitionInput {
   # The ID corresponding to the imported certificate.
   certificateId: String
 
+  # Supported in v9.7+
   # Where the certificate to trust comes from. Supplied means an administrator provided the certificate in caCerts or certificateId, and is the default when either is given. TrustOnFirstUse re-onboards the storage array by trusting the certificate it presents now, and takes neither caCerts nor certificateId. When the request has none of caCerts, certificateId and TrustOnFirstUse, the trusted certificate is kept.
   certificateSource: StorageArrayCertificateSource
 
@@ -223112,6 +224344,7 @@ input StorageArrayV1UpdateDefinitionInput {
   # Resolvable hostname or IPv4 address of the storage array.
   hostname: String!
 
+  # Supported in v9.7+
   # Whether IrisDB Protection is enabled. When true, apiToken must either be provided or already stored on the array. If omitted, the currently stored value is kept.
   isIrisdbProtectionEnabled: Boolean
 
@@ -223163,6 +224396,14 @@ enum StorageLocationPurpose {
 
   # Location created by the CNP BaaS service for internal backup-as-a-service use.
   CNP_BAAS
+
+  # EDP BaaS primary (hot-tier) cluster store, provisioned by
+  # cces-cluster-manager for the EDP flavor of a CCES cluster. Behaves like
+  # CCES_PRIMARY everywhere except its creation gate (REL_ENABLE_EDP_BAAS).
+  EDP_BAAS_PRIMARY
+
+  # Location created for NCD BaaS purpose: RCV storage that Rubrik hosts for a NAS Cloud Direct account.
+  NCD_BAAS
 
   # User-created location (default for all existing locations).
   # Query RPCs default to this value when no LOCATION_PURPOSE filter is provided,
@@ -224922,6 +226163,9 @@ interface Target {
   # Specifies whether the archival location supports compliance immutability for retention locked snapshots.
   isComplianceImmutabilitySupported: Boolean! @deprecated(reason: "Compliance Retention Lock is no longer supported.")
 
+  # Whether a reader refresh is in progress on this target. Null on older servers.
+  isReaderRefreshInProgress: Boolean
+
   # Status of the target.
   locationConnectionStatus: ConnectionStatusType!
 
@@ -224930,6 +226174,9 @@ interface Target {
 
   # The name of the target.
   name: String!
+
+  # Refresh schedule and refresh status of the reader target. Null when the target is not an active reader target managed by Rubrik Security Cloud.
+  readerRefreshDetails: ReaderRefreshDetails
 
   # The retrieval method of the reader target.
   readerRetrievalMethod: ReaderRetrievalMethod
@@ -226108,6 +227355,9 @@ input TestSyslogExportRuleInput {
 
   # Syslog export rule.
   syslogExportRuleV97: SyslogExportRuleFullInput
+
+  # Syslog export rule.
+  syslogExportRuleV98: SyslogExportRuleFullInput
 }
 # Reply Object for TestSyslogExportRule.
 type TestSyslogExportRuleReply {
@@ -228310,6 +229560,9 @@ enum TprRule {
   # The TPR rule for converting an Azure Rubrik Cloud Vault (RCV) location's
   # backup tier to the archive tier.
   RCV_BACKUP_TO_ARCHIVE_CONVERSION
+
+  # Quorum authorization is required for rebooting every node of a Rubrik cluster.
+  REBOOT_CLUSTER
 
   # The TPR rule for removing a cluster.
   REMOVE_CLUSTER
@@ -231046,6 +232299,10 @@ input UpdateIocStatusInput {
 }
 # Values to update for an entry in the IP allowlist.
 input UpdateIpWhitelistEntryInput {
+  # New identity types the entry applies to. Unchanged when unset. Accepted
+  # only when applicability is enabled.
+  newApplicability: IpAllowlistApplicabilityInput
+
   # Required. New description of the entry.
   newDescription: String!
 
@@ -231223,7 +232480,7 @@ type UpdateManagedVolumeReply {
   # v7.0+: Combined total of in-progress and pending snapshots.
   pendingSnapshotCount: Int!
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # UTC timestamp for when the Managed Volume became protected by its current SLA Domain. Omitted if no SLA Domain has been assigned. The value resets every time the SLA Domain changes, including a reassignment to Unprotected.
   protectionDate: DateTime
 
@@ -231234,7 +232491,7 @@ type UpdateManagedVolumeReply {
   # The additional details specific to SLA Managed Volumes.
   slaManagedVolumeDetails: SlaManagedVolumeDetail
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # How the Managed Volume is protected, computed by the Rubrik cluster from the stored effective SLA Domain of the Managed Volume. A Managed Volume has no parent to inherit an SLA Domain from. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the Managed Volume.
   slaProtection: SlaProtection
 
@@ -231394,9 +232651,11 @@ input UpdateNasNamespaceInputInput {
   # ID of the NAS namespace that will be updated.
   id: String!
 
+  # Supported in v9.7+
   # NFS authentication mode for shares under this NAS namespace. UNSPECIFIED clears any namespace-level override and restores inheritance from the NAS system (equivalent to the key being absent). Kerberos modes (KERBEROS_PREFERRED and KERBEROS_ONLY) are accepted only for NetApp NAS namespaces and only while the NFS Kerberos feature (REL_ENABLE_NAS_NFS_KERBEROS) is enabled. STANDARD and UNSPECIFIED are always accepted regardless of discovery state or feature flag status.
   nfsAuthMode: String
 
+  # Supported in v9.7+
   # SMB authentication mode override for this specific namespace. When set, takes precedence over the NAS system-level setting and is preserved across discovery cycles.
   smbAuthMode: String
 
@@ -231653,6 +232912,16 @@ type UpdateO365OrgCustomNameReply {
 
   # Polaris ID for an O365 organization.
   orgUuid: UUID!
+}
+# Request for UpdateOktaItpAlertSettings.
+input UpdateOktaItpAlertSettingsInput {
+  # The settings to save. min_severity must be LOW, MEDIUM or HIGH.
+  settings: OktaItpAlertSettingsInput!
+}
+# Response for UpdateOktaItpAlertSettings.
+type UpdateOktaItpAlertSettingsReply {
+  # The saved settings.
+  settings: OktaItpAlertSettings
 }
 # Input for updating Okta organization details and OAuth app credentials.
 input UpdateOktaOrganisationInput {
@@ -232275,6 +233544,9 @@ input UpdateSnmpConfigInput {
 
   # SNMP configuration updates for the specified Rubrik cluster.
   snmpConfigV97: SnmpConfigurationPatchInput
+
+  # SNMP configuration updates for the specified Rubrik cluster.
+  snmpConfigV98: SnmpConfigurationPatchInput
 }
 # Reply Object for UpdateSnmpConfig.
 type UpdateSnmpConfigReply {
@@ -232429,6 +233701,9 @@ input UpdateSyslogExportRuleInput {
 
   # Syslog export rule.
   syslogSettingsV97: SyslogExportRulePartialInput
+
+  # Syslog export rule.
+  syslogSettingsV98: SyslogExportRulePartialInput
 }
 # Reply Object for UpdateSyslogExportRule.
 type UpdateSyslogExportRuleReply {
@@ -232643,6 +233918,9 @@ input UpdateVcenterInput {
 
   # Object containing updated vCenter Server information.
   updatePropertiesV97: VcenterUpdateConfigInput
+
+  # Object containing updated vCenter Server information.
+  updatePropertiesV98: VcenterUpdateConfigInput
 }
 # Reply Object for UpdateVcenter.
 type UpdateVcenterReply {
@@ -232707,6 +233985,7 @@ type UpdateVolumeGroupReply {
   # Describes any pending SLA Domain assignment on this object.
   pendingSlaDomain: ManagedObjectPendingSlaInfo
 
+  # Supported in v9.7+
   # How the Volume Group is protected, computed by the Rubrik cluster from the stored effective SLA Domain of the Volume Group. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the Volume Group.
   slaProtection: SlaProtection
 
@@ -233213,6 +234492,36 @@ enum UpgradeType {
 
   # Rolling Upgrade.
   ROLLING
+}
+# Request for UploadBaasManualEnrollRecords.
+input UploadBaasManualEnrollRecordsInput {
+  # Cloud account UUID in RSC.
+  cloudAccountId: UUID!
+
+  # UUID of the CCES cluster the credential was created for. Refused unless
+  # it matches the token's credential.
+  clusterUuid: UUID!
+
+  # Enrollment credential token, from the enroll package's credential file.
+  enrollToken: String
+
+  # The <instance-id>.enroll.json files, one per element, as text. At most 300.
+  # Each carries the credential token.
+  records: [String!]
+
+  # Instance ids the admin confirmed re-issuing a certificate for.
+  reissueInstanceIds: [String!]
+}
+# Reply for UploadBaasManualEnrollRecords.
+type UploadBaasManualEnrollRecordsReply {
+  # The downloads.json document the enroll package's download script reads:
+  # each accepted host's bundle link and each package link, with SHA-256s.
+  # The links are presigned S3 URLs valid for up to about 4 hours. Empty when
+  # no record was accepted.
+  downloadsJson: String!
+
+  # One result per record, in upload order.
+  results: [BaasManualEnrollRecordResult!]!
 }
 # Input required to upload a database snapshot to a target blobstore.
 input UploadDatabaseSnapshotToBlobstoreInput {
@@ -235528,6 +236837,43 @@ type ValidateGcpPcrServiceAccountReply {
 
   # Specifies whether the service account passed every check and can be registered.
   isValid: Boolean!
+}
+# Reply message for ValidateGitHubPersonalAccessToken.
+type ValidateGitHubPersonalAccessTokenReply {
+  # Expiry of the token. Unset when the token does not expire or GitHub
+  # does not accept the token.
+  expiresAt: DateTime
+
+  # Reason the token cannot be used. Unset when is_valid is true.
+  failureReason: GitHubPersonalAccessTokenValidationFailure
+
+  # True if the token can be used to protect GitHub Packages for the
+  # organization.
+  isValid: Boolean!
+
+  # Scopes the token lacks. Set only when failure_reason is
+  # GITHUB_PAT_MISSING_SCOPES.
+  missingScopes: [String!]!
+
+  # GitHub login of the user who owns the token. Unset when GitHub does not
+  # accept the token.
+  tokenOwnerLogin: String!
+
+  # Scopes the token has that are not needed. Set only when failure_reason is
+  # GITHUB_PAT_UNNEEDED_SCOPES.
+  unneededScopes: [String!]!
+}
+# Request message for ValidateGitHubPersonalAccessToken.
+input ValidateGitHubPersonalAccessTokenReq {
+  # The name of the GitHub organization (e.g., "my-org").
+  orgName: String!
+
+  # Optional canonical URL of the GitHub organization, for organizations on
+  # a *.ghe.com domain (e.g., "https://acme.ghe.com/my-org").
+  organizationUrl: String
+
+  # Personal access token (classic) to validate.
+  personalAccessToken: String!
 }
 # Reply message for the API returning validation result for GitHub
 # repository name.
@@ -238958,6 +240304,10 @@ input VcenterConfigV2Input {
   # A Boolean value that determines whether compute cluster visibility is disabled for this vCenter. When this value is `true`, no compute clusters, hosts, or virtual machines are visible to this Rubrik cluster from this vCenter. The vCenter registration and any configured compute visibility filter are preserved. Set to `true` for cross-site disaster recovery standby configurations. When this value is `false` or not specified, compute visibility behaves normally. Default value is `false`.
   isComputeVisibilityFilterDisabled: Boolean
 
+  # Supported in v9.7+
+  # A Boolean value that determines whether role-based access control (RBAC) grants made directly on a virtual machine are copied to the new active virtual machine when the Rubrik cluster links virtual machine objects of this vCenter Server. The Rubrik cluster only stores this value; Rubrik Security Cloud performs the copy. When this value is not specified, the vCenter Server is not opted in. Default value is `false`.
+  isRbacCopyOnLinkEnabled: Boolean
+
   # Supported in v9.2+
   # Specifies whether the API call is creating a standalone host or a virtual center.
   isStandaloneHost: Boolean
@@ -239134,6 +240484,10 @@ type VcenterSummaryV2 {
   # An optional field that specifies whether HotAdd transport mode is enabled for On-Premise vCenter. When this value is `true`, HotAdd transport mode is enabled for this vCenter. When this value is `false`, HotAdd transport mode is not enabled for this vCenter. If this value is not specified, it indicates that this is a VMware Cloud (VMC) vCenter.
   isHotAddProxyEnabledForOnPremVcenter: Boolean
 
+  # Supported in v9.7+
+  # A Boolean value that indicates whether role-based access control (RBAC) grants made directly on a virtual machine are copied to the new active virtual machine when the Rubrik cluster links virtual machine objects of this vCenter Server. The value is `false` when it was never set.
+  isRbacCopyOnLinkEnabled: Boolean
+
   # Details of the SLA Domain assigned to vSphere vCenter.
   slaAssignable: SlaAssignable
 
@@ -239182,6 +240536,10 @@ input VcenterUpdateConfigV2Input {
   # Supported in v9.6+
   # A Boolean value that determines whether compute cluster visibility is disabled for this vCenter. When this value is `true`, no compute clusters, hosts, or virtual machines are visible to this Rubrik cluster from this vCenter. The vCenter registration and any configured compute visibility filter are preserved. Set to `true` for cross-site disaster recovery standby configurations. When this value is `false` or not specified, compute visibility behaves normally. Default value is `false`.
   isComputeVisibilityFilterDisabled: Boolean
+
+  # Supported in v9.7+
+  # A Boolean value that determines whether role-based access control (RBAC) grants made directly on a virtual machine are copied to the new active virtual machine when the Rubrik cluster links virtual machine objects of this vCenter Server. The Rubrik cluster only stores this value; Rubrik Security Cloud performs the copy. When this value is not specified, the stored value is unchanged.
+  isRbacCopyOnLinkEnabled: Boolean
 
   # Required. Supported in v8.1+
   password: String!
@@ -240819,7 +242177,7 @@ type VirtualMachineSummary {
   # Supported in v5.0+
   protectionDate: DateTime
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # How the virtual machine is protected, computed by the Rubrik cluster from the effective SLA Domain of the virtual machine, including an SLA Domain inherited from a parent object. Use this, not effectiveSlaDomainId or configuredSlaDomainId, to display the protection of the virtual machine.
   slaProtection: SlaProtection
   snappable: CdmWorkload
@@ -242093,7 +243451,7 @@ type VolumeGroupDetailInfo {
   # Describes any pending SLA Domain assignment on this object.
   pendingSlaDomain: ManagedObjectPendingSlaInfo
 
-  # Supported in v9.7
+  # Supported in v9.7+
   # How the Volume Group is protected, computed by the Rubrik cluster from the stored effective SLA Domain of the Volume Group. Use this, not configuredSlaDomainId, to display the protection of the Volume Group.
   slaProtection: SlaProtection
 
@@ -242437,6 +243795,7 @@ type VolumeGroupSummary {
   # Operating system of the host. One of Windows, Linux, AIX, HPUX, or SunOS.
   operatingSystem: String
 
+  # Supported in v9.7+
   # UTC timestamp for when the Volume Group became protected by its current SLA Domain. Omitted if no SLA Domain has been assigned. The value resets every time the SLA Domain changes, including a reassignment to Unprotected.
   protectionDate: DateTime
 
@@ -251931,7 +253290,8 @@ input WeeklySnapshotScheduleInput {
   # List of days of the week on which we want snapshots to be taken for the weekly frequency.
   daysOfWeek: [WeeklyDaySpecInput!] = []
 }
-# The mode of the IP allowlist.
+# Org-wide mode of the IP allowlist. Deprecated: per-entry applicability
+# replaces the mode when IpWhitelistSettings.identityTypeStatus is set.
 enum WhitelistModeEnum {
   # All users are subject to the IP allowlist.
   ALL_USERS
@@ -253213,6 +254573,9 @@ enum WorkloadLevelHierarchy {
 
   # GCP Cloud Storage bucket.
   GCP_GCS_BUCKET
+
+  # GCP Cloud Spanner Database.
+  GCP_SPANNER_DATABASE
 
   # AWS Glue Iceberg Table.
   GLUE_ICEBERG_TABLE

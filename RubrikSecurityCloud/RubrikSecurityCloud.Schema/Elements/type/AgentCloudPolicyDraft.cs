@@ -60,6 +60,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("name")]
         public System.String? Name { get; set; }
 
+        //      C# -> AgentCloudBlockMessage? BlockMessage
+        // GraphQL -> blockMessage: AgentCloudBlockMessage (type)
+        [JsonProperty("blockMessage")]
+        public AgentCloudBlockMessage? BlockMessage { get; set; }
+
         //      C# -> AgentCloudNaturalLanguageRule? NaturalLanguageRule
         // GraphQL -> naturalLanguageRule: AgentCloudNaturalLanguageRule! (type)
         [JsonProperty("naturalLanguageRule")]
@@ -88,6 +93,7 @@ namespace RubrikSecurityCloud.Types
         List<System.String>? Categories = null,
         System.String? Description = null,
         System.String? Name = null,
+        AgentCloudBlockMessage? BlockMessage = null,
         AgentCloudNaturalLanguageRule? NaturalLanguageRule = null,
         AgentCloudPolicyScope? Scope = null
     ) 
@@ -115,6 +121,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( Name != null ) {
             this.Name = Name;
+        }
+        if ( BlockMessage != null ) {
+            this.BlockMessage = BlockMessage;
         }
         if ( NaturalLanguageRule != null ) {
             this.NaturalLanguageRule = NaturalLanguageRule;
@@ -206,6 +215,18 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "name\n" ;
             } else {
                 s += ind + "name\n" ;
+            }
+        }
+        //      C# -> AgentCloudBlockMessage? BlockMessage
+        // GraphQL -> blockMessage: AgentCloudBlockMessage (type)
+        if (this.BlockMessage != null) {
+            var fspec = this.BlockMessage.AsFieldSpec(conf.Child("blockMessage"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "blockMessage" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
             }
         }
         //      C# -> AgentCloudNaturalLanguageRule? NaturalLanguageRule
@@ -374,6 +395,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.Name != null && ec.Excludes("name",true))
         {
             this.Name = null;
+        }
+        //      C# -> AgentCloudBlockMessage? BlockMessage
+        // GraphQL -> blockMessage: AgentCloudBlockMessage (type)
+        if (ec.Includes("blockMessage",false))
+        {
+            if(this.BlockMessage == null) {
+
+                this.BlockMessage = new AgentCloudBlockMessage();
+                this.BlockMessage.ApplyExploratoryFieldSpec(ec.NewChild("blockMessage"));
+
+            } else {
+
+                this.BlockMessage.ApplyExploratoryFieldSpec(ec.NewChild("blockMessage"));
+
+            }
+        }
+        else if (this.BlockMessage != null && ec.Excludes("blockMessage",false))
+        {
+            this.BlockMessage = null;
         }
         //      C# -> AgentCloudNaturalLanguageRule? NaturalLanguageRule
         // GraphQL -> naturalLanguageRule: AgentCloudNaturalLanguageRule! (type)

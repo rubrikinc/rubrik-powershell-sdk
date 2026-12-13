@@ -1,0 +1,33 @@
+### EntraIdAuthorizationPolicy
+An authorization policy controls default user permissions, guest access, and app consent in an Entra ID tenant.
+
+- id: System.String
+  - Identifier of the authorization policy.
+- allowUserConsentForRiskyApps: System.Boolean
+  - Controls whether users can consent to apps that Entra ID identifies as risky.
+- allowInvitesFrom: EntraIdAllowInvitesFrom
+  - Controls who can invite guest users to the tenant.
+- guestUserRole: EntraIdGuestUserRole
+  - Controls the directory access that guest users receive by default.
+- allowEmailVerifiedUsersToJoinOrganization: System.Boolean
+  - Controls whether users who verify their email addresses can join the tenant.
+- allowedToSignUpEmailBasedSubscriptions: System.Boolean
+  - Controls whether users can sign up for email-based subscriptions.
+- allowedToCreateApps: System.Boolean
+  - Controls whether users can register applications in the tenant.
+- allowedToCreateTenants: System.Boolean
+  - Controls whether users without an administrator role can create Entra ID tenants.
+- allowedToCreateSecurityGroups: System.Boolean
+  - Controls whether users can create security groups in the tenant.
+- allowedToReadOtherUsers: System.Boolean
+  - Controls whether users can read the profiles of other users in the tenant.
+- allowedToUseSspr: System.Boolean
+  - Controls whether administrators can use self-service password reset.
+- blockMsolPowerShell: System.Boolean
+  - Controls whether the tenant blocks the legacy MSOnline PowerShell module.
+- userConsentPolicyCount: System.Int32
+  - Number of app consent policy assignments for user consent, including assignments whose policies cannot be found.
+- groupOwnerConsentPolicyCount: System.Int32
+  - Number of app consent policy assignments for group owner consent, including assignments whose policies cannot be found.
+- hasEnabledPreviewFeatures: System.Boolean
+  - Whether at least one Entra ID preview feature is enabled in the tenant.

@@ -95,3 +95,21 @@ Entra ID object.
   - Token lifetime policy object.
 - entraIdHomeRealmDiscoveryPolicy: EntraIdHomeRealmDiscoveryPolicy
   - Home realm discovery policy object.
+- entraIdAuthorizationPolicy: EntraIdAuthorizationPolicy
+  - Entra ID authorization policy object.
+- entraIdAdminConsentRequestPolicy: EntraIdAdminConsentRequestPolicy
+  - Entra ID admin consent request policy object.
+- entraIdPermissionGrantPolicy: EntraIdPermissionGrantPolicy
+  - Entra ID app consent policy object.
+- entraIdAppManagementPolicySetting: EntraIdAppManagementPolicySetting
+  - Entra ID application management policy setting object.
+- entraIdCertificateBasedApplicationConfiguration: EntraIdCertificateBasedApplicationConfiguration
+  - Entra ID certificate-based application configuration object.
+- entraIdPermissionGrantPolicyCondition: EntraIdPermissionGrantPolicyCondition
+  - Entra ID app consent policy rule object.
+- entraIdOauth2PermissionGrant: EntraIdOauth2PermissionGrant
+  - Entra ID OAuth 2.0 delegated permission grant object.
+- entraIdConsentPolicyAssignment: EntraIdConsentPolicyAssignment
+  - Entra ID consent policy assignment object.
+- entraIdAppManagementPolicySettingOverride: EntraIdAppManagementPolicySettingOverride
+  - Entra ID application management policy setting override object.

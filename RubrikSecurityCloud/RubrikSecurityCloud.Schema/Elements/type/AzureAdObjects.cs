@@ -160,15 +160,60 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("azureAdUser")]
         public AzureAdUser? AzureAdUser { get; set; }
 
+        //      C# -> EntraIdAdminConsentRequestPolicy? EntraIdAdminConsentRequestPolicy
+        // GraphQL -> entraIdAdminConsentRequestPolicy: EntraIdAdminConsentRequestPolicy (type)
+        [JsonProperty("entraIdAdminConsentRequestPolicy")]
+        public EntraIdAdminConsentRequestPolicy? EntraIdAdminConsentRequestPolicy { get; set; }
+
+        //      C# -> EntraIdAppManagementPolicySetting? EntraIdAppManagementPolicySetting
+        // GraphQL -> entraIdAppManagementPolicySetting: EntraIdAppManagementPolicySetting (type)
+        [JsonProperty("entraIdAppManagementPolicySetting")]
+        public EntraIdAppManagementPolicySetting? EntraIdAppManagementPolicySetting { get; set; }
+
+        //      C# -> EntraIdAppManagementPolicySettingOverride? EntraIdAppManagementPolicySettingOverride
+        // GraphQL -> entraIdAppManagementPolicySettingOverride: EntraIdAppManagementPolicySettingOverride (type)
+        [JsonProperty("entraIdAppManagementPolicySettingOverride")]
+        public EntraIdAppManagementPolicySettingOverride? EntraIdAppManagementPolicySettingOverride { get; set; }
+
+        //      C# -> EntraIdAuthorizationPolicy? EntraIdAuthorizationPolicy
+        // GraphQL -> entraIdAuthorizationPolicy: EntraIdAuthorizationPolicy (type)
+        [JsonProperty("entraIdAuthorizationPolicy")]
+        public EntraIdAuthorizationPolicy? EntraIdAuthorizationPolicy { get; set; }
+
+        //      C# -> EntraIdCertificateBasedApplicationConfiguration? EntraIdCertificateBasedApplicationConfiguration
+        // GraphQL -> entraIdCertificateBasedApplicationConfiguration: EntraIdCertificateBasedApplicationConfiguration (type)
+        [JsonProperty("entraIdCertificateBasedApplicationConfiguration")]
+        public EntraIdCertificateBasedApplicationConfiguration? EntraIdCertificateBasedApplicationConfiguration { get; set; }
+
         //      C# -> EntraIdClaimsMappingPolicy? EntraIdClaimsMappingPolicy
         // GraphQL -> entraIdClaimsMappingPolicy: EntraIdClaimsMappingPolicy (type)
         [JsonProperty("entraIdClaimsMappingPolicy")]
         public EntraIdClaimsMappingPolicy? EntraIdClaimsMappingPolicy { get; set; }
 
+        //      C# -> EntraIdConsentPolicyAssignment? EntraIdConsentPolicyAssignment
+        // GraphQL -> entraIdConsentPolicyAssignment: EntraIdConsentPolicyAssignment (type)
+        [JsonProperty("entraIdConsentPolicyAssignment")]
+        public EntraIdConsentPolicyAssignment? EntraIdConsentPolicyAssignment { get; set; }
+
         //      C# -> EntraIdHomeRealmDiscoveryPolicy? EntraIdHomeRealmDiscoveryPolicy
         // GraphQL -> entraIdHomeRealmDiscoveryPolicy: EntraIdHomeRealmDiscoveryPolicy (type)
         [JsonProperty("entraIdHomeRealmDiscoveryPolicy")]
         public EntraIdHomeRealmDiscoveryPolicy? EntraIdHomeRealmDiscoveryPolicy { get; set; }
+
+        //      C# -> EntraIdOauth2PermissionGrant? EntraIdOauth2PermissionGrant
+        // GraphQL -> entraIdOauth2PermissionGrant: EntraIdOauth2PermissionGrant (type)
+        [JsonProperty("entraIdOauth2PermissionGrant")]
+        public EntraIdOauth2PermissionGrant? EntraIdOauth2PermissionGrant { get; set; }
+
+        //      C# -> EntraIdPermissionGrantPolicy? EntraIdPermissionGrantPolicy
+        // GraphQL -> entraIdPermissionGrantPolicy: EntraIdPermissionGrantPolicy (type)
+        [JsonProperty("entraIdPermissionGrantPolicy")]
+        public EntraIdPermissionGrantPolicy? EntraIdPermissionGrantPolicy { get; set; }
+
+        //      C# -> EntraIdPermissionGrantPolicyCondition? EntraIdPermissionGrantPolicyCondition
+        // GraphQL -> entraIdPermissionGrantPolicyCondition: EntraIdPermissionGrantPolicyCondition (type)
+        [JsonProperty("entraIdPermissionGrantPolicyCondition")]
+        public EntraIdPermissionGrantPolicyCondition? EntraIdPermissionGrantPolicyCondition { get; set; }
 
         //      C# -> EntraIdTokenIssuancePolicy? EntraIdTokenIssuancePolicy
         // GraphQL -> entraIdTokenIssuancePolicy: EntraIdTokenIssuancePolicy (type)
@@ -293,8 +338,17 @@ namespace RubrikSecurityCloud.Types
         AzureAdServicePrincipal? AzureAdServicePrincipal = null,
         AzureAdTermsOfUse? AzureAdTermsOfUse = null,
         AzureAdUser? AzureAdUser = null,
+        EntraIdAdminConsentRequestPolicy? EntraIdAdminConsentRequestPolicy = null,
+        EntraIdAppManagementPolicySetting? EntraIdAppManagementPolicySetting = null,
+        EntraIdAppManagementPolicySettingOverride? EntraIdAppManagementPolicySettingOverride = null,
+        EntraIdAuthorizationPolicy? EntraIdAuthorizationPolicy = null,
+        EntraIdCertificateBasedApplicationConfiguration? EntraIdCertificateBasedApplicationConfiguration = null,
         EntraIdClaimsMappingPolicy? EntraIdClaimsMappingPolicy = null,
+        EntraIdConsentPolicyAssignment? EntraIdConsentPolicyAssignment = null,
         EntraIdHomeRealmDiscoveryPolicy? EntraIdHomeRealmDiscoveryPolicy = null,
+        EntraIdOauth2PermissionGrant? EntraIdOauth2PermissionGrant = null,
+        EntraIdPermissionGrantPolicy? EntraIdPermissionGrantPolicy = null,
+        EntraIdPermissionGrantPolicyCondition? EntraIdPermissionGrantPolicyCondition = null,
         EntraIdTokenIssuancePolicy? EntraIdTokenIssuancePolicy = null,
         EntraIdTokenLifetimePolicy? EntraIdTokenLifetimePolicy = null,
         IntuneAppProtectionPolicy? IntuneAppProtectionPolicy = null,
@@ -398,11 +452,38 @@ namespace RubrikSecurityCloud.Types
         if ( AzureAdUser != null ) {
             this.AzureAdUser = AzureAdUser;
         }
+        if ( EntraIdAdminConsentRequestPolicy != null ) {
+            this.EntraIdAdminConsentRequestPolicy = EntraIdAdminConsentRequestPolicy;
+        }
+        if ( EntraIdAppManagementPolicySetting != null ) {
+            this.EntraIdAppManagementPolicySetting = EntraIdAppManagementPolicySetting;
+        }
+        if ( EntraIdAppManagementPolicySettingOverride != null ) {
+            this.EntraIdAppManagementPolicySettingOverride = EntraIdAppManagementPolicySettingOverride;
+        }
+        if ( EntraIdAuthorizationPolicy != null ) {
+            this.EntraIdAuthorizationPolicy = EntraIdAuthorizationPolicy;
+        }
+        if ( EntraIdCertificateBasedApplicationConfiguration != null ) {
+            this.EntraIdCertificateBasedApplicationConfiguration = EntraIdCertificateBasedApplicationConfiguration;
+        }
         if ( EntraIdClaimsMappingPolicy != null ) {
             this.EntraIdClaimsMappingPolicy = EntraIdClaimsMappingPolicy;
         }
+        if ( EntraIdConsentPolicyAssignment != null ) {
+            this.EntraIdConsentPolicyAssignment = EntraIdConsentPolicyAssignment;
+        }
         if ( EntraIdHomeRealmDiscoveryPolicy != null ) {
             this.EntraIdHomeRealmDiscoveryPolicy = EntraIdHomeRealmDiscoveryPolicy;
+        }
+        if ( EntraIdOauth2PermissionGrant != null ) {
+            this.EntraIdOauth2PermissionGrant = EntraIdOauth2PermissionGrant;
+        }
+        if ( EntraIdPermissionGrantPolicy != null ) {
+            this.EntraIdPermissionGrantPolicy = EntraIdPermissionGrantPolicy;
+        }
+        if ( EntraIdPermissionGrantPolicyCondition != null ) {
+            this.EntraIdPermissionGrantPolicyCondition = EntraIdPermissionGrantPolicyCondition;
         }
         if ( EntraIdTokenIssuancePolicy != null ) {
             this.EntraIdTokenIssuancePolicy = EntraIdTokenIssuancePolicy;
@@ -805,6 +886,66 @@ namespace RubrikSecurityCloud.Types
                 }
             }
         }
+        //      C# -> EntraIdAdminConsentRequestPolicy? EntraIdAdminConsentRequestPolicy
+        // GraphQL -> entraIdAdminConsentRequestPolicy: EntraIdAdminConsentRequestPolicy (type)
+        if (this.EntraIdAdminConsentRequestPolicy != null) {
+            var fspec = this.EntraIdAdminConsentRequestPolicy.AsFieldSpec(conf.Child("entraIdAdminConsentRequestPolicy"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "entraIdAdminConsentRequestPolicy" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> EntraIdAppManagementPolicySetting? EntraIdAppManagementPolicySetting
+        // GraphQL -> entraIdAppManagementPolicySetting: EntraIdAppManagementPolicySetting (type)
+        if (this.EntraIdAppManagementPolicySetting != null) {
+            var fspec = this.EntraIdAppManagementPolicySetting.AsFieldSpec(conf.Child("entraIdAppManagementPolicySetting"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "entraIdAppManagementPolicySetting" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> EntraIdAppManagementPolicySettingOverride? EntraIdAppManagementPolicySettingOverride
+        // GraphQL -> entraIdAppManagementPolicySettingOverride: EntraIdAppManagementPolicySettingOverride (type)
+        if (this.EntraIdAppManagementPolicySettingOverride != null) {
+            var fspec = this.EntraIdAppManagementPolicySettingOverride.AsFieldSpec(conf.Child("entraIdAppManagementPolicySettingOverride"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "entraIdAppManagementPolicySettingOverride" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> EntraIdAuthorizationPolicy? EntraIdAuthorizationPolicy
+        // GraphQL -> entraIdAuthorizationPolicy: EntraIdAuthorizationPolicy (type)
+        if (this.EntraIdAuthorizationPolicy != null) {
+            var fspec = this.EntraIdAuthorizationPolicy.AsFieldSpec(conf.Child("entraIdAuthorizationPolicy"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "entraIdAuthorizationPolicy" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> EntraIdCertificateBasedApplicationConfiguration? EntraIdCertificateBasedApplicationConfiguration
+        // GraphQL -> entraIdCertificateBasedApplicationConfiguration: EntraIdCertificateBasedApplicationConfiguration (type)
+        if (this.EntraIdCertificateBasedApplicationConfiguration != null) {
+            var fspec = this.EntraIdCertificateBasedApplicationConfiguration.AsFieldSpec(conf.Child("entraIdCertificateBasedApplicationConfiguration"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "entraIdCertificateBasedApplicationConfiguration" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
         //      C# -> EntraIdClaimsMappingPolicy? EntraIdClaimsMappingPolicy
         // GraphQL -> entraIdClaimsMappingPolicy: EntraIdClaimsMappingPolicy (type)
         if (this.EntraIdClaimsMappingPolicy != null) {
@@ -817,6 +958,18 @@ namespace RubrikSecurityCloud.Types
                 }
             }
         }
+        //      C# -> EntraIdConsentPolicyAssignment? EntraIdConsentPolicyAssignment
+        // GraphQL -> entraIdConsentPolicyAssignment: EntraIdConsentPolicyAssignment (type)
+        if (this.EntraIdConsentPolicyAssignment != null) {
+            var fspec = this.EntraIdConsentPolicyAssignment.AsFieldSpec(conf.Child("entraIdConsentPolicyAssignment"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "entraIdConsentPolicyAssignment" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
         //      C# -> EntraIdHomeRealmDiscoveryPolicy? EntraIdHomeRealmDiscoveryPolicy
         // GraphQL -> entraIdHomeRealmDiscoveryPolicy: EntraIdHomeRealmDiscoveryPolicy (type)
         if (this.EntraIdHomeRealmDiscoveryPolicy != null) {
@@ -826,6 +979,42 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "entraIdHomeRealmDiscoveryPolicy" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> EntraIdOauth2PermissionGrant? EntraIdOauth2PermissionGrant
+        // GraphQL -> entraIdOauth2PermissionGrant: EntraIdOauth2PermissionGrant (type)
+        if (this.EntraIdOauth2PermissionGrant != null) {
+            var fspec = this.EntraIdOauth2PermissionGrant.AsFieldSpec(conf.Child("entraIdOauth2PermissionGrant"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "entraIdOauth2PermissionGrant" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> EntraIdPermissionGrantPolicy? EntraIdPermissionGrantPolicy
+        // GraphQL -> entraIdPermissionGrantPolicy: EntraIdPermissionGrantPolicy (type)
+        if (this.EntraIdPermissionGrantPolicy != null) {
+            var fspec = this.EntraIdPermissionGrantPolicy.AsFieldSpec(conf.Child("entraIdPermissionGrantPolicy"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "entraIdPermissionGrantPolicy" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> EntraIdPermissionGrantPolicyCondition? EntraIdPermissionGrantPolicyCondition
+        // GraphQL -> entraIdPermissionGrantPolicyCondition: EntraIdPermissionGrantPolicyCondition (type)
+        if (this.EntraIdPermissionGrantPolicyCondition != null) {
+            var fspec = this.EntraIdPermissionGrantPolicyCondition.AsFieldSpec(conf.Child("entraIdPermissionGrantPolicyCondition"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "entraIdPermissionGrantPolicyCondition" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -1572,6 +1761,101 @@ namespace RubrikSecurityCloud.Types
         {
             this.AzureAdUser = null;
         }
+        //      C# -> EntraIdAdminConsentRequestPolicy? EntraIdAdminConsentRequestPolicy
+        // GraphQL -> entraIdAdminConsentRequestPolicy: EntraIdAdminConsentRequestPolicy (type)
+        if (ec.Includes("entraIdAdminConsentRequestPolicy",false))
+        {
+            if(this.EntraIdAdminConsentRequestPolicy == null) {
+
+                this.EntraIdAdminConsentRequestPolicy = new EntraIdAdminConsentRequestPolicy();
+                this.EntraIdAdminConsentRequestPolicy.ApplyExploratoryFieldSpec(ec.NewChild("entraIdAdminConsentRequestPolicy"));
+
+            } else {
+
+                this.EntraIdAdminConsentRequestPolicy.ApplyExploratoryFieldSpec(ec.NewChild("entraIdAdminConsentRequestPolicy"));
+
+            }
+        }
+        else if (this.EntraIdAdminConsentRequestPolicy != null && ec.Excludes("entraIdAdminConsentRequestPolicy",false))
+        {
+            this.EntraIdAdminConsentRequestPolicy = null;
+        }
+        //      C# -> EntraIdAppManagementPolicySetting? EntraIdAppManagementPolicySetting
+        // GraphQL -> entraIdAppManagementPolicySetting: EntraIdAppManagementPolicySetting (type)
+        if (ec.Includes("entraIdAppManagementPolicySetting",false))
+        {
+            if(this.EntraIdAppManagementPolicySetting == null) {
+
+                this.EntraIdAppManagementPolicySetting = new EntraIdAppManagementPolicySetting();
+                this.EntraIdAppManagementPolicySetting.ApplyExploratoryFieldSpec(ec.NewChild("entraIdAppManagementPolicySetting"));
+
+            } else {
+
+                this.EntraIdAppManagementPolicySetting.ApplyExploratoryFieldSpec(ec.NewChild("entraIdAppManagementPolicySetting"));
+
+            }
+        }
+        else if (this.EntraIdAppManagementPolicySetting != null && ec.Excludes("entraIdAppManagementPolicySetting",false))
+        {
+            this.EntraIdAppManagementPolicySetting = null;
+        }
+        //      C# -> EntraIdAppManagementPolicySettingOverride? EntraIdAppManagementPolicySettingOverride
+        // GraphQL -> entraIdAppManagementPolicySettingOverride: EntraIdAppManagementPolicySettingOverride (type)
+        if (ec.Includes("entraIdAppManagementPolicySettingOverride",false))
+        {
+            if(this.EntraIdAppManagementPolicySettingOverride == null) {
+
+                this.EntraIdAppManagementPolicySettingOverride = new EntraIdAppManagementPolicySettingOverride();
+                this.EntraIdAppManagementPolicySettingOverride.ApplyExploratoryFieldSpec(ec.NewChild("entraIdAppManagementPolicySettingOverride"));
+
+            } else {
+
+                this.EntraIdAppManagementPolicySettingOverride.ApplyExploratoryFieldSpec(ec.NewChild("entraIdAppManagementPolicySettingOverride"));
+
+            }
+        }
+        else if (this.EntraIdAppManagementPolicySettingOverride != null && ec.Excludes("entraIdAppManagementPolicySettingOverride",false))
+        {
+            this.EntraIdAppManagementPolicySettingOverride = null;
+        }
+        //      C# -> EntraIdAuthorizationPolicy? EntraIdAuthorizationPolicy
+        // GraphQL -> entraIdAuthorizationPolicy: EntraIdAuthorizationPolicy (type)
+        if (ec.Includes("entraIdAuthorizationPolicy",false))
+        {
+            if(this.EntraIdAuthorizationPolicy == null) {
+
+                this.EntraIdAuthorizationPolicy = new EntraIdAuthorizationPolicy();
+                this.EntraIdAuthorizationPolicy.ApplyExploratoryFieldSpec(ec.NewChild("entraIdAuthorizationPolicy"));
+
+            } else {
+
+                this.EntraIdAuthorizationPolicy.ApplyExploratoryFieldSpec(ec.NewChild("entraIdAuthorizationPolicy"));
+
+            }
+        }
+        else if (this.EntraIdAuthorizationPolicy != null && ec.Excludes("entraIdAuthorizationPolicy",false))
+        {
+            this.EntraIdAuthorizationPolicy = null;
+        }
+        //      C# -> EntraIdCertificateBasedApplicationConfiguration? EntraIdCertificateBasedApplicationConfiguration
+        // GraphQL -> entraIdCertificateBasedApplicationConfiguration: EntraIdCertificateBasedApplicationConfiguration (type)
+        if (ec.Includes("entraIdCertificateBasedApplicationConfiguration",false))
+        {
+            if(this.EntraIdCertificateBasedApplicationConfiguration == null) {
+
+                this.EntraIdCertificateBasedApplicationConfiguration = new EntraIdCertificateBasedApplicationConfiguration();
+                this.EntraIdCertificateBasedApplicationConfiguration.ApplyExploratoryFieldSpec(ec.NewChild("entraIdCertificateBasedApplicationConfiguration"));
+
+            } else {
+
+                this.EntraIdCertificateBasedApplicationConfiguration.ApplyExploratoryFieldSpec(ec.NewChild("entraIdCertificateBasedApplicationConfiguration"));
+
+            }
+        }
+        else if (this.EntraIdCertificateBasedApplicationConfiguration != null && ec.Excludes("entraIdCertificateBasedApplicationConfiguration",false))
+        {
+            this.EntraIdCertificateBasedApplicationConfiguration = null;
+        }
         //      C# -> EntraIdClaimsMappingPolicy? EntraIdClaimsMappingPolicy
         // GraphQL -> entraIdClaimsMappingPolicy: EntraIdClaimsMappingPolicy (type)
         if (ec.Includes("entraIdClaimsMappingPolicy",false))
@@ -1591,6 +1875,25 @@ namespace RubrikSecurityCloud.Types
         {
             this.EntraIdClaimsMappingPolicy = null;
         }
+        //      C# -> EntraIdConsentPolicyAssignment? EntraIdConsentPolicyAssignment
+        // GraphQL -> entraIdConsentPolicyAssignment: EntraIdConsentPolicyAssignment (type)
+        if (ec.Includes("entraIdConsentPolicyAssignment",false))
+        {
+            if(this.EntraIdConsentPolicyAssignment == null) {
+
+                this.EntraIdConsentPolicyAssignment = new EntraIdConsentPolicyAssignment();
+                this.EntraIdConsentPolicyAssignment.ApplyExploratoryFieldSpec(ec.NewChild("entraIdConsentPolicyAssignment"));
+
+            } else {
+
+                this.EntraIdConsentPolicyAssignment.ApplyExploratoryFieldSpec(ec.NewChild("entraIdConsentPolicyAssignment"));
+
+            }
+        }
+        else if (this.EntraIdConsentPolicyAssignment != null && ec.Excludes("entraIdConsentPolicyAssignment",false))
+        {
+            this.EntraIdConsentPolicyAssignment = null;
+        }
         //      C# -> EntraIdHomeRealmDiscoveryPolicy? EntraIdHomeRealmDiscoveryPolicy
         // GraphQL -> entraIdHomeRealmDiscoveryPolicy: EntraIdHomeRealmDiscoveryPolicy (type)
         if (ec.Includes("entraIdHomeRealmDiscoveryPolicy",false))
@@ -1609,6 +1912,63 @@ namespace RubrikSecurityCloud.Types
         else if (this.EntraIdHomeRealmDiscoveryPolicy != null && ec.Excludes("entraIdHomeRealmDiscoveryPolicy",false))
         {
             this.EntraIdHomeRealmDiscoveryPolicy = null;
+        }
+        //      C# -> EntraIdOauth2PermissionGrant? EntraIdOauth2PermissionGrant
+        // GraphQL -> entraIdOauth2PermissionGrant: EntraIdOauth2PermissionGrant (type)
+        if (ec.Includes("entraIdOauth2PermissionGrant",false))
+        {
+            if(this.EntraIdOauth2PermissionGrant == null) {
+
+                this.EntraIdOauth2PermissionGrant = new EntraIdOauth2PermissionGrant();
+                this.EntraIdOauth2PermissionGrant.ApplyExploratoryFieldSpec(ec.NewChild("entraIdOauth2PermissionGrant"));
+
+            } else {
+
+                this.EntraIdOauth2PermissionGrant.ApplyExploratoryFieldSpec(ec.NewChild("entraIdOauth2PermissionGrant"));
+
+            }
+        }
+        else if (this.EntraIdOauth2PermissionGrant != null && ec.Excludes("entraIdOauth2PermissionGrant",false))
+        {
+            this.EntraIdOauth2PermissionGrant = null;
+        }
+        //      C# -> EntraIdPermissionGrantPolicy? EntraIdPermissionGrantPolicy
+        // GraphQL -> entraIdPermissionGrantPolicy: EntraIdPermissionGrantPolicy (type)
+        if (ec.Includes("entraIdPermissionGrantPolicy",false))
+        {
+            if(this.EntraIdPermissionGrantPolicy == null) {
+
+                this.EntraIdPermissionGrantPolicy = new EntraIdPermissionGrantPolicy();
+                this.EntraIdPermissionGrantPolicy.ApplyExploratoryFieldSpec(ec.NewChild("entraIdPermissionGrantPolicy"));
+
+            } else {
+
+                this.EntraIdPermissionGrantPolicy.ApplyExploratoryFieldSpec(ec.NewChild("entraIdPermissionGrantPolicy"));
+
+            }
+        }
+        else if (this.EntraIdPermissionGrantPolicy != null && ec.Excludes("entraIdPermissionGrantPolicy",false))
+        {
+            this.EntraIdPermissionGrantPolicy = null;
+        }
+        //      C# -> EntraIdPermissionGrantPolicyCondition? EntraIdPermissionGrantPolicyCondition
+        // GraphQL -> entraIdPermissionGrantPolicyCondition: EntraIdPermissionGrantPolicyCondition (type)
+        if (ec.Includes("entraIdPermissionGrantPolicyCondition",false))
+        {
+            if(this.EntraIdPermissionGrantPolicyCondition == null) {
+
+                this.EntraIdPermissionGrantPolicyCondition = new EntraIdPermissionGrantPolicyCondition();
+                this.EntraIdPermissionGrantPolicyCondition.ApplyExploratoryFieldSpec(ec.NewChild("entraIdPermissionGrantPolicyCondition"));
+
+            } else {
+
+                this.EntraIdPermissionGrantPolicyCondition.ApplyExploratoryFieldSpec(ec.NewChild("entraIdPermissionGrantPolicyCondition"));
+
+            }
+        }
+        else if (this.EntraIdPermissionGrantPolicyCondition != null && ec.Excludes("entraIdPermissionGrantPolicyCondition",false))
+        {
+            this.EntraIdPermissionGrantPolicyCondition = null;
         }
         //      C# -> EntraIdTokenIssuancePolicy? EntraIdTokenIssuancePolicy
         // GraphQL -> entraIdTokenIssuancePolicy: EntraIdTokenIssuancePolicy (type)

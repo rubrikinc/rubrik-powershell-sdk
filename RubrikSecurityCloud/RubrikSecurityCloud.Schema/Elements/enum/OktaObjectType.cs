@@ -30,6 +30,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "APPLICATION_CLAIM")]
         APPLICATION_CLAIM,
 
+        [EnumMember(Value = "APPLICATION_GRANT")]
+        APPLICATION_GRANT,
+
         [EnumMember(Value = "APPLICATION_SCHEMA")]
         APPLICATION_SCHEMA,
 

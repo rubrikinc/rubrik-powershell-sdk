@@ -25,6 +25,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("agentRule")]
         public AirAgentPolicyRule? AgentRule { get; set; }
 
+        //      C# -> AirConnectionPolicyRule? ConnectionRule
+        // GraphQL -> connectionRule: AirConnectionPolicyRule (type)
+        [JsonProperty("connectionRule")]
+        public AirConnectionPolicyRule? ConnectionRule { get; set; }
+
         //      C# -> AirEvaluationCodePolicyRule? EvaluationCodeRule
         // GraphQL -> evaluationCodeRule: AirEvaluationCodePolicyRule (type)
         [JsonProperty("evaluationCodeRule")]
@@ -61,6 +66,7 @@ namespace RubrikSecurityCloud.Types
 
     public AirPolicyRuleType Set(
         AirAgentPolicyRule? AgentRule = null,
+        AirConnectionPolicyRule? ConnectionRule = null,
         AirEvaluationCodePolicyRule? EvaluationCodeRule = null,
         AirMcpServerPolicyRule? McpServerRule = null,
         AirModelPolicyRule? ModelRule = null,
@@ -70,6 +76,9 @@ namespace RubrikSecurityCloud.Types
     {
         if ( AgentRule != null ) {
             this.AgentRule = AgentRule;
+        }
+        if ( ConnectionRule != null ) {
+            this.ConnectionRule = ConnectionRule;
         }
         if ( EvaluationCodeRule != null ) {
             this.EvaluationCodeRule = EvaluationCodeRule;
@@ -109,6 +118,18 @@ namespace RubrikSecurityCloud.Types
                     s += conf.Prefix + fspec;
                 } else {
                     s += ind + "agentRule" + " " + "{\n" + fspec + ind + "}\n" ;
+                }
+            }
+        }
+        //      C# -> AirConnectionPolicyRule? ConnectionRule
+        // GraphQL -> connectionRule: AirConnectionPolicyRule (type)
+        if (this.ConnectionRule != null) {
+            var fspec = this.ConnectionRule.AsFieldSpec(conf.Child("connectionRule"));
+            if(fspec.Replace(" ", "").Replace("\n", "").Length > 0) {
+                if (conf.Flat) {
+                    s += conf.Prefix + fspec;
+                } else {
+                    s += ind + "connectionRule" + " " + "{\n" + fspec + ind + "}\n" ;
                 }
             }
         }
@@ -197,6 +218,25 @@ namespace RubrikSecurityCloud.Types
         else if (this.AgentRule != null && ec.Excludes("agentRule",false))
         {
             this.AgentRule = null;
+        }
+        //      C# -> AirConnectionPolicyRule? ConnectionRule
+        // GraphQL -> connectionRule: AirConnectionPolicyRule (type)
+        if (ec.Includes("connectionRule",false))
+        {
+            if(this.ConnectionRule == null) {
+
+                this.ConnectionRule = new AirConnectionPolicyRule();
+                this.ConnectionRule.ApplyExploratoryFieldSpec(ec.NewChild("connectionRule"));
+
+            } else {
+
+                this.ConnectionRule.ApplyExploratoryFieldSpec(ec.NewChild("connectionRule"));
+
+            }
+        }
+        else if (this.ConnectionRule != null && ec.Excludes("connectionRule",false))
+        {
+            this.ConnectionRule = null;
         }
         //      C# -> AirEvaluationCodePolicyRule? EvaluationCodeRule
         // GraphQL -> evaluationCodeRule: AirEvaluationCodePolicyRule (type)

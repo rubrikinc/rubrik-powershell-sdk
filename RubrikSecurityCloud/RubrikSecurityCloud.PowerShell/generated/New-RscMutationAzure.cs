@@ -451,6 +451,37 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 	organizationNativeIds = @(
     /// 		$someString
     /// 	)
+    /// 	# OPTIONAL
+    /// 	encryptionKey = @{
+    /// 		# OPTIONAL
+    /// 		azureKeyVaultKey = @{
+    /// 			# REQUIRED
+    /// 			kmsKeyVaultId = $someString
+    /// 			# REQUIRED
+    /// 			keyName = $someString
+    /// 			# REQUIRED
+    /// 			keyVersion = $someString
+    /// 		}
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	perOrgEncryptionKeys = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			organizationNativeId = $someString
+    /// 			# REQUIRED
+    /// 			encryptionKey = @{
+    /// 				# OPTIONAL
+    /// 				azureKeyVaultKey = @{
+    /// 					# REQUIRED
+    /// 					kmsKeyVaultId = $someString
+    /// 					# REQUIRED
+    /// 					keyName = $someString
+    /// 					# REQUIRED
+    /// 					keyVersion = $someString
+    /// 				}
+    /// 			}
+    /// 		}
+    /// 	)
     /// }
     /// 
     /// # Execute the query
@@ -532,6 +563,37 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 	# OPTIONAL
     /// 	organizationNativeIds = @(
     /// 		$someString
+    /// 	)
+    /// 	# OPTIONAL
+    /// 	encryptionKey = @{
+    /// 		# OPTIONAL
+    /// 		azureKeyVaultKey = @{
+    /// 			# REQUIRED
+    /// 			kmsKeyVaultId = $someString
+    /// 			# REQUIRED
+    /// 			keyName = $someString
+    /// 			# REQUIRED
+    /// 			keyVersion = $someString
+    /// 		}
+    /// 	}
+    /// 	# OPTIONAL
+    /// 	perOrgEncryptionKeys = @(
+    /// 		@{
+    /// 			# REQUIRED
+    /// 			organizationNativeId = $someString
+    /// 			# REQUIRED
+    /// 			encryptionKey = @{
+    /// 				# OPTIONAL
+    /// 				azureKeyVaultKey = @{
+    /// 					# REQUIRED
+    /// 					kmsKeyVaultId = $someString
+    /// 					# REQUIRED
+    /// 					keyName = $someString
+    /// 					# REQUIRED
+    /// 					keyVersion = $someString
+    /// 				}
+    /// 			}
+    /// 		}
     /// 	)
     /// }
     /// 
@@ -5322,6 +5384,37 @@ $query.Var.input = @{
 	organizationNativeIds = @(
 		$someString
 	)
+	# OPTIONAL
+	encryptionKey = @{
+		# OPTIONAL
+		azureKeyVaultKey = @{
+			# REQUIRED
+			kmsKeyVaultId = $someString
+			# REQUIRED
+			keyName = $someString
+			# REQUIRED
+			keyVersion = $someString
+		}
+	}
+	# OPTIONAL
+	perOrgEncryptionKeys = @(
+		@{
+			# REQUIRED
+			organizationNativeId = $someString
+			# REQUIRED
+			encryptionKey = @{
+				# OPTIONAL
+				azureKeyVaultKey = @{
+					# REQUIRED
+					kmsKeyVaultId = $someString
+					# REQUIRED
+					keyName = $someString
+					# REQUIRED
+					keyVersion = $someString
+				}
+			}
+		}
+	)
 }"
             );
         }
@@ -5395,6 +5488,37 @@ $query.Var.input = @{
 	# OPTIONAL
 	organizationNativeIds = @(
 		$someString
+	)
+	# OPTIONAL
+	encryptionKey = @{
+		# OPTIONAL
+		azureKeyVaultKey = @{
+			# REQUIRED
+			kmsKeyVaultId = $someString
+			# REQUIRED
+			keyName = $someString
+			# REQUIRED
+			keyVersion = $someString
+		}
+	}
+	# OPTIONAL
+	perOrgEncryptionKeys = @(
+		@{
+			# REQUIRED
+			organizationNativeId = $someString
+			# REQUIRED
+			encryptionKey = @{
+				# OPTIONAL
+				azureKeyVaultKey = @{
+					# REQUIRED
+					kmsKeyVaultId = $someString
+					# REQUIRED
+					keyName = $someString
+					# REQUIRED
+					keyVersion = $someString
+				}
+			}
+		}
 	)
 }"
             );

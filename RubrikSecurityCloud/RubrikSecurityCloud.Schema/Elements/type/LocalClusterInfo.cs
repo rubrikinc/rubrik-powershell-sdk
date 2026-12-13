@@ -21,6 +21,11 @@ namespace RubrikSecurityCloud.Types
     {
         #region members
 
+        //      C# -> System.String? AccountName
+        // GraphQL -> accountName: String! (scalar)
+        [JsonProperty("accountName")]
+        public System.String? AccountName { get; set; }
+
         //      C# -> System.Boolean? IsAirGapped
         // GraphQL -> isAirGapped: Boolean! (scalar)
         [JsonProperty("isAirGapped")]
@@ -41,10 +46,14 @@ namespace RubrikSecurityCloud.Types
     }
 
     public LocalClusterInfo Set(
+        System.String? AccountName = null,
         System.Boolean? IsAirGapped = null,
         System.Boolean? IsConnected = null
     ) 
     {
+        if ( AccountName != null ) {
+            this.AccountName = AccountName;
+        }
         if ( IsAirGapped != null ) {
             this.IsAirGapped = IsAirGapped;
         }
@@ -65,6 +74,15 @@ namespace RubrikSecurityCloud.Types
         }
         string ind = conf.IndentStr();
         string s = "";
+        //      C# -> System.String? AccountName
+        // GraphQL -> accountName: String! (scalar)
+        if (this.AccountName != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "accountName\n" ;
+            } else {
+                s += ind + "accountName\n" ;
+            }
+        }
         //      C# -> System.Boolean? IsAirGapped
         // GraphQL -> isAirGapped: Boolean! (scalar)
         if (this.IsAirGapped != null) {
@@ -90,6 +108,23 @@ namespace RubrikSecurityCloud.Types
     
     public override void ApplyExploratoryFieldSpec(AutofieldContext ec)
     {
+        //      C# -> System.String? AccountName
+        // GraphQL -> accountName: String! (scalar)
+        if (ec.Includes("accountName",true))
+        {
+            if(this.AccountName == null) {
+
+                this.AccountName = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.AccountName != null && ec.Excludes("accountName",true))
+        {
+            this.AccountName = null;
+        }
         //      C# -> System.Boolean? IsAirGapped
         // GraphQL -> isAirGapped: Boolean! (scalar)
         if (ec.Includes("isAirGapped",true))

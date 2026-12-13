@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 84
+    /// Create a new RscQuery object for any of the 85
     /// operations in the 'Azure' API domain:
-    /// AdDirectories, AdDirectory, AdObjectsByType, ArmTemplatesByFeature, AzureRegions, AzureStorageAccounts, AzureVnets, BlobContainersByStorageAccount, CdmVersions, CheckPersistentStorageSubscriptionCanUnmap, CloudAccountDetailsForFeature, CloudAccountMissingPermissions, CloudAccountPermissionConfig, CloudAccountSubnetsByRegion, CloudAccountSubscriptionWithFeatures, CloudAccountSubscriptionsByFeature, CloudAccountTenant, CloudAccountTenantWithExoConfigs, CloudAccountTenants, ClusterStorageAccountRedundancy, CompareAdObjectAttributes, DevOpsCheckIfAuthenticationMechanismValidForOrg, DevOpsConnectionStatusSummary, DevOpsDevCollabSnapshotsByRepository, DevOpsOrganization, DevOpsOrganizations, DevOpsOrgsInTenant, DevOpsProject, DevOpsProjects, DevOpsRepositories, DevOpsRepository, DiskEncryptionSetsByRegion, DiskEncryptionSetsByRegionFromNativeId, EncryptionKeys, ExocomputeConfigsInAccount, ExocomputeNetworkSetupTemplate, GenerateDevOpsOnboardingScript, HasRelicAdSnapshot, HostedAzureRegions, IsStorageAccountNameAvailable, KeyNamesInKeyVault, KeyVaultsByRegion, KeyVersionsForKeyNameInKeyVault, ListManagementGroupHierarchy, ListManagementGroups, LocalExportTargetClusters, LocalLogicalNetworks, LocalResourceGroups, ManagedIdentities, MarketplaceTermsInfo, Nsgs, PostgresFlexibleServer, PostgresFlexibleServers, RcvBliMigrationDetails, Regions, RegionsWithAzDetails, ResourceGroups, ResourceGroupsFromAzure, SearchAdSnapshot, SqlDatabase, SqlDatabaseDbPointInTimeRestoreWindowFromAzure, SqlDatabaseServer, SqlDatabaseServerElasticPools, SqlDatabaseServers, SqlDatabases, SqlManagedInstanceDatabase, SqlManagedInstanceDatabases, SqlManagedInstanceDbPointInTimeRestoreWindowFromAzure, SqlManagedInstanceServer, SqlManagedInstanceServers, StorageAccountContainers, StorageAccountExcludedContainers, StorageAccounts, StorageAccountsByRegion, Subnets, SubscriptionWithExocomputeMappings, Subscriptions, SupportedAdRegions, VNets, ValidateBackupLocationUsableForDevOps, ValidateCloudAccountExocomputeConfigurations, ValidateCreateClusterInput, ValidateDevOpsProjectName, or ValidateDevOpsRepositoryName.
+    /// AdDirectories, AdDirectory, AdObjectsByType, ArmTemplatesByFeature, AzureRegions, AzureStorageAccounts, AzureVnets, BlobContainersByStorageAccount, CdmVersions, CheckPersistentStorageSubscriptionCanUnmap, CloudAccountDetailsForFeature, CloudAccountMissingPermissions, CloudAccountPermissionConfig, CloudAccountSubnetsByRegion, CloudAccountSubscriptionWithFeatures, CloudAccountSubscriptionsByFeature, CloudAccountTenant, CloudAccountTenantWithExoConfigs, CloudAccountTenants, ClusterStorageAccountRedundancy, CompareAdObjectAttributes, DevOpsCheckIfAuthenticationMechanismValidForOrg, DevOpsConnectionStatusSummary, DevOpsDevCollabSnapshotsByRepository, DevOpsOrganization, DevOpsOrganizations, DevOpsOrgsInTenant, DevOpsProject, DevOpsProjects, DevOpsRepositories, DevOpsRepository, DiskEncryptionSetsByRegion, DiskEncryptionSetsByRegionFromNativeId, DoesDevOpsRefreshTokenExist, EncryptionKeys, ExocomputeConfigsInAccount, ExocomputeNetworkSetupTemplate, GenerateDevOpsOnboardingScript, HasRelicAdSnapshot, HostedAzureRegions, IsStorageAccountNameAvailable, KeyNamesInKeyVault, KeyVaultsByRegion, KeyVersionsForKeyNameInKeyVault, ListManagementGroupHierarchy, ListManagementGroups, LocalExportTargetClusters, LocalLogicalNetworks, LocalResourceGroups, ManagedIdentities, MarketplaceTermsInfo, Nsgs, PostgresFlexibleServer, PostgresFlexibleServers, RcvBliMigrationDetails, Regions, RegionsWithAzDetails, ResourceGroups, ResourceGroupsFromAzure, SearchAdSnapshot, SqlDatabase, SqlDatabaseDbPointInTimeRestoreWindowFromAzure, SqlDatabaseServer, SqlDatabaseServerElasticPools, SqlDatabaseServers, SqlDatabases, SqlManagedInstanceDatabase, SqlManagedInstanceDatabases, SqlManagedInstanceDbPointInTimeRestoreWindowFromAzure, SqlManagedInstanceServer, SqlManagedInstanceServers, StorageAccountContainers, StorageAccountExcludedContainers, StorageAccounts, StorageAccountsByRegion, Subnets, SubscriptionWithExocomputeMappings, Subscriptions, SupportedAdRegions, VNets, ValidateBackupLocationUsableForDevOps, ValidateCloudAccountExocomputeConfigurations, ValidateCreateClusterInput, ValidateDevOpsProjectName, or ValidateDevOpsRepositoryName.
     /// </summary>
     /// <description>
     /// New-RscQueryAzure creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 84 operations
+    /// There are 85 operations
     /// in the 'Azure' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: AdDirectories, AdDirectory, AdObjectsByType, ArmTemplatesByFeature, AzureRegions, AzureStorageAccounts, AzureVnets, BlobContainersByStorageAccount, CdmVersions, CheckPersistentStorageSubscriptionCanUnmap, CloudAccountDetailsForFeature, CloudAccountMissingPermissions, CloudAccountPermissionConfig, CloudAccountSubnetsByRegion, CloudAccountSubscriptionWithFeatures, CloudAccountSubscriptionsByFeature, CloudAccountTenant, CloudAccountTenantWithExoConfigs, CloudAccountTenants, ClusterStorageAccountRedundancy, CompareAdObjectAttributes, DevOpsCheckIfAuthenticationMechanismValidForOrg, DevOpsConnectionStatusSummary, DevOpsDevCollabSnapshotsByRepository, DevOpsOrganization, DevOpsOrganizations, DevOpsOrgsInTenant, DevOpsProject, DevOpsProjects, DevOpsRepositories, DevOpsRepository, DiskEncryptionSetsByRegion, DiskEncryptionSetsByRegionFromNativeId, EncryptionKeys, ExocomputeConfigsInAccount, ExocomputeNetworkSetupTemplate, GenerateDevOpsOnboardingScript, HasRelicAdSnapshot, HostedAzureRegions, IsStorageAccountNameAvailable, KeyNamesInKeyVault, KeyVaultsByRegion, KeyVersionsForKeyNameInKeyVault, ListManagementGroupHierarchy, ListManagementGroups, LocalExportTargetClusters, LocalLogicalNetworks, LocalResourceGroups, ManagedIdentities, MarketplaceTermsInfo, Nsgs, PostgresFlexibleServer, PostgresFlexibleServers, RcvBliMigrationDetails, Regions, RegionsWithAzDetails, ResourceGroups, ResourceGroupsFromAzure, SearchAdSnapshot, SqlDatabase, SqlDatabaseDbPointInTimeRestoreWindowFromAzure, SqlDatabaseServer, SqlDatabaseServerElasticPools, SqlDatabaseServers, SqlDatabases, SqlManagedInstanceDatabase, SqlManagedInstanceDatabases, SqlManagedInstanceDbPointInTimeRestoreWindowFromAzure, SqlManagedInstanceServer, SqlManagedInstanceServers, StorageAccountContainers, StorageAccountExcludedContainers, StorageAccounts, StorageAccountsByRegion, Subnets, SubscriptionWithExocomputeMappings, Subscriptions, SupportedAdRegions, VNets, ValidateBackupLocationUsableForDevOps, ValidateCloudAccountExocomputeConfigurations, ValidateCreateClusterInput, ValidateDevOpsProjectName, or ValidateDevOpsRepositoryName.
+    /// one of: AdDirectories, AdDirectory, AdObjectsByType, ArmTemplatesByFeature, AzureRegions, AzureStorageAccounts, AzureVnets, BlobContainersByStorageAccount, CdmVersions, CheckPersistentStorageSubscriptionCanUnmap, CloudAccountDetailsForFeature, CloudAccountMissingPermissions, CloudAccountPermissionConfig, CloudAccountSubnetsByRegion, CloudAccountSubscriptionWithFeatures, CloudAccountSubscriptionsByFeature, CloudAccountTenant, CloudAccountTenantWithExoConfigs, CloudAccountTenants, ClusterStorageAccountRedundancy, CompareAdObjectAttributes, DevOpsCheckIfAuthenticationMechanismValidForOrg, DevOpsConnectionStatusSummary, DevOpsDevCollabSnapshotsByRepository, DevOpsOrganization, DevOpsOrganizations, DevOpsOrgsInTenant, DevOpsProject, DevOpsProjects, DevOpsRepositories, DevOpsRepository, DiskEncryptionSetsByRegion, DiskEncryptionSetsByRegionFromNativeId, DoesDevOpsRefreshTokenExist, EncryptionKeys, ExocomputeConfigsInAccount, ExocomputeNetworkSetupTemplate, GenerateDevOpsOnboardingScript, HasRelicAdSnapshot, HostedAzureRegions, IsStorageAccountNameAvailable, KeyNamesInKeyVault, KeyVaultsByRegion, KeyVersionsForKeyNameInKeyVault, ListManagementGroupHierarchy, ListManagementGroups, LocalExportTargetClusters, LocalLogicalNetworks, LocalResourceGroups, ManagedIdentities, MarketplaceTermsInfo, Nsgs, PostgresFlexibleServer, PostgresFlexibleServers, RcvBliMigrationDetails, Regions, RegionsWithAzDetails, ResourceGroups, ResourceGroupsFromAzure, SearchAdSnapshot, SqlDatabase, SqlDatabaseDbPointInTimeRestoreWindowFromAzure, SqlDatabaseServer, SqlDatabaseServerElasticPools, SqlDatabaseServers, SqlDatabases, SqlManagedInstanceDatabase, SqlManagedInstanceDatabases, SqlManagedInstanceDbPointInTimeRestoreWindowFromAzure, SqlManagedInstanceServer, SqlManagedInstanceServers, StorageAccountContainers, StorageAccountExcludedContainers, StorageAccounts, StorageAccountsByRegion, Subnets, SubscriptionWithExocomputeMappings, Subscriptions, SupportedAdRegions, VNets, ValidateBackupLocationUsableForDevOps, ValidateCloudAccountExocomputeConfigurations, ValidateCreateClusterInput, ValidateDevOpsProjectName, or ValidateDevOpsRepositoryName.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -1525,6 +1525,34 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: List&lt;AzureNativeDiskEncryptionSet&gt;
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the DoesDevOpsRefreshTokenExist operation
+    /// of the 'Azure' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Azure
+    /// # API Operation: DoesDevOpsRefreshTokenExist
+    /// 
+    /// $query = New-RscQueryAzure -Operation DoesDevOpsRefreshTokenExist
+    /// 
+    /// # REQUIRED
+    /// $query.Var.tenantDomainName = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.Boolean
     /// 
     /// 
     /// 
@@ -3946,6 +3974,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "DevOpsRepository",
                 "DiskEncryptionSetsByRegion",
                 "DiskEncryptionSetsByRegionFromNativeId",
+                "DoesDevOpsRefreshTokenExist",
                 "EncryptionKeys",
                 "ExocomputeConfigsInAccount",
                 "ExocomputeNetworkSetupTemplate",
@@ -4110,6 +4139,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "DiskEncryptionSetsByRegionFromNativeId":
                         this.ProcessRecord_DiskEncryptionSetsByRegionFromNativeId();
+                        break;
+                    case "DoesDevOpsRefreshTokenExist":
+                        this.ProcessRecord_DoesDevOpsRefreshTokenExist();
                         break;
                     case "EncryptionKeys":
                         this.ProcessRecord_EncryptionKeys();
@@ -4569,6 +4601,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -DiskEncryptionSetsByRegionFromNativeId";
             // Create new graphql operation allAzureDiskEncryptionSetsByRegionFromNativeId
             InitQueryAllAzureDiskEncryptionSetsByRegionFromNativeId();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // doesAzureDevOpsRefreshTokenExist.
+        internal void ProcessRecord_DoesDevOpsRefreshTokenExist()
+        {
+            this._logger.name += " -DoesDevOpsRefreshTokenExist";
+            // Create new graphql operation doesAzureDevOpsRefreshTokenExist
+            InitQueryDoesAzureDevOpsRefreshTokenExist();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -6384,6 +6425,26 @@ $query.Var.region = $someAzureNativeRegion # Call [Enum]::GetValues([RubrikSecur
 $query.Var.azureSubscriptionNativeId = $someString
 # REQUIRED
 $query.Var.region = $someAzureNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AzureNativeRegion]) for enum values."
+            );
+        }
+
+        // Create new GraphQL Query:
+        // doesAzureDevOpsRefreshTokenExist(tenantDomainName: String!): Boolean!
+        internal void InitQueryDoesAzureDevOpsRefreshTokenExist()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("tenantDomainName", "String!"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QueryDoesAzureDevOpsRefreshTokenExist",
+                "($tenantDomainName: String!)",
+                "System.Boolean",
+                Query.DoesAzureDevOpsRefreshTokenExist,
+                Query.DoesAzureDevOpsRefreshTokenExistFieldSpec,
+                @"# REQUIRED
+$query.Var.tenantDomainName = $someString"
             );
         }
 

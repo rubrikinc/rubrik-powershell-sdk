@@ -16,7 +16,8 @@ using RubrikSecurityCloud;
 namespace RubrikSecurityCloud.Types
 {
     #region OktaIdentityProvider
-    public class OktaIdentityProvider: BaseType
+ 
+    public class OktaIdentityProvider: BaseType, OktaUnifiedObjectUnion
     {
         #region members
 

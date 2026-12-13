@@ -80,6 +80,8 @@ be read.
   - AWS account of the Amazon Relational Database Service (RDS) instance.
 - awsAccount: AwsNativeAccount
   - AWS account of the Amazon Relational Database Service (RDS) instance.
+- dbObjectIndexingStatus: FileIndexingStatus
+  - Specifies the database object indexing status of the RDS instance. Indexed snapshots can be browsed and searched for their databases, schemas, and tables.
 - slaPauseStatus: System.Boolean
   - Pause status of the effective SLA Domain of the hierarchy object.
 - effectiveSlaDomain: SlaDomain

@@ -218,6 +218,22 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 	targetEdition = $someGcpCloudSqlEdition # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpCloudSqlEdition]) for enum values.
     /// 	# OPTIONAL
     /// 	targetDatabaseVersion = $someString
+    /// 	# OPTIONAL
+    /// 	encryptionKey = @{
+    /// 		# REQUIRED
+    /// 		type = $someGcpRecoveryEncryptionKeyType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpRecoveryEncryptionKeyType]) for enum values.
+    /// 		# OPTIONAL
+    /// 		specificCustomerManagedEncryptionKey = @{
+    /// 			# REQUIRED
+    /// 			key = $someString
+    /// 			# REQUIRED
+    /// 			keyRing = $someString
+    /// 			# REQUIRED
+    /// 			location = $someGcpKmsLocation # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpKmsLocation]) for enum values.
+    /// 			# REQUIRED
+    /// 			projectNativeId = $someString
+    /// 		}
+    /// 	}
     /// }
     /// 
     /// # Execute the query
@@ -825,6 +841,22 @@ $query.Var.input = @{
 	targetEdition = $someGcpCloudSqlEdition # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpCloudSqlEdition]) for enum values.
 	# OPTIONAL
 	targetDatabaseVersion = $someString
+	# OPTIONAL
+	encryptionKey = @{
+		# REQUIRED
+		type = $someGcpRecoveryEncryptionKeyType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpRecoveryEncryptionKeyType]) for enum values.
+		# OPTIONAL
+		specificCustomerManagedEncryptionKey = @{
+			# REQUIRED
+			key = $someString
+			# REQUIRED
+			keyRing = $someString
+			# REQUIRED
+			location = $someGcpKmsLocation # Call [Enum]::GetValues([RubrikSecurityCloud.Types.GcpKmsLocation]) for enum values.
+			# REQUIRED
+			projectNativeId = $someString
+		}
+	}
 }"
             );
         }

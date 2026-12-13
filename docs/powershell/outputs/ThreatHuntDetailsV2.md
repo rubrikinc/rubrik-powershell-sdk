@@ -26,5 +26,14 @@ hunts that the hunt is not conclusive.
   - The configuration of the threat hunt.
 - totalRegistryKeyMatches: System.Int64
   - Total number of Windows registry key matches.
+- hiddenObjectCount: System.Int64
+  - Number of hunt objects or targets hidden because the caller cannot view
+them. Populated only when selected.
+- objectFids: list of System.Strings
+  - Object FIDs the Deep hunt scanned that the caller can view, plus FIDs of
+objects that no longer exist. Populated only when selected.
+- scanTargets: list of ThreatHuntScanTargets
+  - Turbo hunt targets, filtered by the caller's ViewInventory permission.
+Populated only when selected.
 - clusters: list of Clusters
   - The Rubrik clusters associated with the threat hunt.

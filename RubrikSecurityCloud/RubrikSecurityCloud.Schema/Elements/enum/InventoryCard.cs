@@ -75,6 +75,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "DB2")]
         DB2,
 
+        [EnumMember(Value = "ENTRA_CONNECT_SERVER")]
+        ENTRA_CONNECT_SERVER,
+
         [EnumMember(Value = "EXCHANGE")]
         EXCHANGE,
 
@@ -92,6 +95,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "GCP_GCS")]
         GCP_GCS,
+
+        [EnumMember(Value = "GCP_SPANNER")]
+        GCP_SPANNER,
 
         [EnumMember(Value = "GITHUB")]
         GITHUB,

@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 38
+    /// Create a new RscQuery object for any of the 39
     /// operations in the 'Snapshot' API domain:
-    /// ApplicationConfigDownloadLink, BrowseFileList, ByIds, ClosestToPointInTime, CloudDirect, CloudDirectExclusions, CloudDirects, DevOpsObjectsWithClosest, EmailSearch, EventSearch, FilesDelta, FilesDeltaV2, Fileset, FilesetFiles, FusionComputeMisseds, FusionComputeResourceSpec, LegalHoldSnappable, ListDiffFilesFor, NewestForCloudDirectObject, OldestForCloudDirectObject, OnedriveSearch, Polaris, PossibleLocationsForObjects, Pvcs, QuarantinedDetails, QueryPureStorageProtectionGroup, Results, SOfCloudDirectBucket, SOfCloudDirectShare, SSecurityInfo, SnappableList, SnappablesList, SnappablesWithLegalHoldsSummary, Snapshot, TotalCloudDirectObject, UnmanagedObject, VappInstantRecoveryOptions, or VappTemplateExportOptions.
+    /// ApplicationConfigDownloadLink, BrowseFileList, ByIds, ClosestToPointInTime, CloudDirect, CloudDirectExclusions, CloudDirects, DevOpsObjectsWithClosest, EmailSearch, EventSearch, FilesDelta, FilesDeltaV2, Fileset, FilesetFiles, FusionComputeMisseds, FusionComputeResourceSpec, LegalHoldSnappable, ListDiffFilesFor, NewestForCloudDirectObject, OldestForCloudDirectObject, OnedriveSearch, Polaris, PossibleLocationsForObjects, Pvcs, QuarantinedDetails, QueryPureStorageProtectionGroup, Results, SOfCloudDirectBucket, SOfCloudDirectShare, SSecurityInfo, SnappableList, SnappablesList, SnappablesWithLegalHoldsSummary, Snapshot, SummariesByLocationForObjects, TotalCloudDirectObject, UnmanagedObject, VappInstantRecoveryOptions, or VappTemplateExportOptions.
     /// </summary>
     /// <description>
     /// New-RscQuerySnapshot creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 38 operations
+    /// There are 39 operations
     /// in the 'Snapshot' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: ApplicationConfigDownloadLink, BrowseFileList, ByIds, ClosestToPointInTime, CloudDirect, CloudDirectExclusions, CloudDirects, DevOpsObjectsWithClosest, EmailSearch, EventSearch, FilesDelta, FilesDeltaV2, Fileset, FilesetFiles, FusionComputeMisseds, FusionComputeResourceSpec, LegalHoldSnappable, ListDiffFilesFor, NewestForCloudDirectObject, OldestForCloudDirectObject, OnedriveSearch, Polaris, PossibleLocationsForObjects, Pvcs, QuarantinedDetails, QueryPureStorageProtectionGroup, Results, SOfCloudDirectBucket, SOfCloudDirectShare, SSecurityInfo, SnappableList, SnappablesList, SnappablesWithLegalHoldsSummary, Snapshot, TotalCloudDirectObject, UnmanagedObject, VappInstantRecoveryOptions, or VappTemplateExportOptions.
+    /// one of: ApplicationConfigDownloadLink, BrowseFileList, ByIds, ClosestToPointInTime, CloudDirect, CloudDirectExclusions, CloudDirects, DevOpsObjectsWithClosest, EmailSearch, EventSearch, FilesDelta, FilesDeltaV2, Fileset, FilesetFiles, FusionComputeMisseds, FusionComputeResourceSpec, LegalHoldSnappable, ListDiffFilesFor, NewestForCloudDirectObject, OldestForCloudDirectObject, OnedriveSearch, Polaris, PossibleLocationsForObjects, Pvcs, QuarantinedDetails, QueryPureStorageProtectionGroup, Results, SOfCloudDirectBucket, SOfCloudDirectShare, SSecurityInfo, SnappableList, SnappablesList, SnappablesWithLegalHoldsSummary, Snapshot, SummariesByLocationForObjects, TotalCloudDirectObject, UnmanagedObject, VappInstantRecoveryOptions, or VappTemplateExportOptions.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -1894,6 +1894,50 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the SummariesByLocationForObjects operation
+    /// of the 'Snapshot' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Snapshot
+    /// # API Operation: SummariesByLocationForObjects
+    /// 
+    /// $query = New-RscQuerySnapshot -Operation SummariesByLocationForObjects
+    /// 
+    /// # OPTIONAL
+    /// $query.Var.first = $someInt
+    /// # OPTIONAL
+    /// $query.Var.after = $someString
+    /// # OPTIONAL
+    /// $query.Var.last = $someInt
+    /// # OPTIONAL
+    /// $query.Var.before = $someString
+    /// # REQUIRED
+    /// $query.Var.objectIds = @(
+    /// 	$someString
+    /// )
+    /// # REQUIRED
+    /// $query.Var.locationIds = @(
+    /// 	$someString
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.objectNameFilter = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: SnapshotSummaryByObjectAndLocationConnection
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the TotalCloudDirectObject operation
     /// of the 'Snapshot' API domain.
     /// <code>
@@ -2101,6 +2145,7 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "SnappablesList",
                 "SnappablesWithLegalHoldsSummary",
                 "Snapshot",
+                "SummariesByLocationForObjects",
                 "TotalCloudDirectObject",
                 "UnmanagedObject",
                 "VappInstantRecoveryOptions",
@@ -2221,6 +2266,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                         break;
                     case "Snapshot":
                         this.ProcessRecord_Snapshot();
+                        break;
+                    case "SummariesByLocationForObjects":
+                        this.ProcessRecord_SummariesByLocationForObjects();
                         break;
                     case "TotalCloudDirectObject":
                         this.ProcessRecord_TotalCloudDirectObject();
@@ -2548,6 +2596,15 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
             this._logger.name += " -Snapshot";
             // Create new graphql operation snapshot
             InitQuerySnapshot();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // snapshotSummariesByLocationForObjects.
+        internal void ProcessRecord_SummariesByLocationForObjects()
+        {
+            this._logger.name += " -SummariesByLocationForObjects";
+            // Create new graphql operation snapshotSummariesByLocationForObjects
+            InitQuerySnapshotSummariesByLocationForObjects();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -4478,6 +4535,56 @@ $query.Var.input = @{
 $query.Var.snapshotFid = $someString
 # OPTIONAL
 $query.Var.clusterUuid = $someString"
+            );
+        }
+
+        // Create new GraphQL Query:
+        // snapshotSummariesByLocationForObjects(
+        //     first: Int
+        //     after: String
+        //     last: Int
+        //     before: String
+        //     objectIds: [String!]!
+        //     locationIds: [String!]!
+        //     objectNameFilter: String
+        //   ): SnapshotSummaryByObjectAndLocationConnection!
+        internal void InitQuerySnapshotSummariesByLocationForObjects()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("first", "Int"),
+                Tuple.Create("after", "String"),
+                Tuple.Create("last", "Int"),
+                Tuple.Create("before", "String"),
+                Tuple.Create("objectIds", "[String!]!"),
+                Tuple.Create("locationIds", "[String!]!"),
+                Tuple.Create("objectNameFilter", "String"),
+            };
+            Initialize(
+                argDefs,
+                "query",
+                "QuerySnapshotSummariesByLocationForObjects",
+                "($first: Int,$after: String,$last: Int,$before: String,$objectIds: [String!]!,$locationIds: [String!]!,$objectNameFilter: String)",
+                "SnapshotSummaryByObjectAndLocationConnection",
+                Query.SnapshotSummariesByLocationForObjects,
+                Query.SnapshotSummariesByLocationForObjectsFieldSpec,
+                @"# OPTIONAL
+$query.Var.first = $someInt
+# OPTIONAL
+$query.Var.after = $someString
+# OPTIONAL
+$query.Var.last = $someInt
+# OPTIONAL
+$query.Var.before = $someString
+# REQUIRED
+$query.Var.objectIds = @(
+	$someString
+)
+# REQUIRED
+$query.Var.locationIds = @(
+	$someString
+)
+# OPTIONAL
+$query.Var.objectNameFilter = $someString"
             );
         }
 

@@ -24,3 +24,4 @@ Describes the type of the remediation.
 - REMEDIATION_TYPE_TICKETING_JIRA - JIRA ticketing remediation type.
 - REMEDIATION_TYPE_IDP_EVENT_REVERT - Remediation type for reverting IdP events.
 - REMEDIATION_TYPE_GPO_ROLLBACK - GPO Rollback remediation type.
+- REMEDIATION_TYPE_M365_CONFIG_REVERT - Remediation type for reverting M365 Configs activities.

@@ -39,6 +39,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "COMPATIBLE_SNAPPABLE_TYPES")]
         COMPATIBLE_SNAPPABLE_TYPES,
 
+        [EnumMember(Value = "ENCRYPTION_TYPE")]
+        ENCRYPTION_TYPE,
+
         [EnumMember(Value = "EXCLUDE_ARCHIVAL_LOCATION_TYPE")]
         EXCLUDE_ARCHIVAL_LOCATION_TYPE,
 

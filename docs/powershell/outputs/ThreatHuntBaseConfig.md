@@ -17,3 +17,6 @@ Base config for a threat hunt.
   - Maximum number of matches per shapshot, per IOC.
 - registryPatterns: list of RegistryPatternSpecs
   - Windows registry key search patterns for this hunt.
+- shouldIncludeArchive: System.Boolean
+  - Whether archive-tier data is included when scanning object-store
+snapshots.

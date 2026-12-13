@@ -213,6 +213,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $query.Var.objectFid = $someString
     /// # OPTIONAL
     /// $query.Var.filenameSearchFilter = $someString
+    /// # OPTIONAL
+    /// $query.Var.matchTypeFilter = @(
+    /// 	$someIndicatorOfCompromiseKind # Call [Enum]::GetValues([RubrikSecurityCloud.Types.IndicatorOfCompromiseKind]) for enum values.
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.stateFilter = @(
+    /// 	$someThreatMonitoringMatchState # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ThreatMonitoringMatchState]) for enum values.
+    /// )
     /// 
     /// # Execute the query
     /// 
@@ -573,6 +581,8 @@ $query.Var.filepath = $someString"
         //     before: String
         //     objectFid: UUID!
         //     filenameSearchFilter: String
+        //     matchTypeFilter: [IndicatorOfCompromiseKind!]
+        //     stateFilter: [ThreatMonitoringMatchState!]
         //   ): FileMatchConnection!
         internal void InitQueryThreatMonitoringMatchedFiles()
         {
@@ -583,12 +593,14 @@ $query.Var.filepath = $someString"
                 Tuple.Create("before", "String"),
                 Tuple.Create("objectFid", "UUID!"),
                 Tuple.Create("filenameSearchFilter", "String"),
+                Tuple.Create("matchTypeFilter", "[IndicatorOfCompromiseKind!]"),
+                Tuple.Create("stateFilter", "[ThreatMonitoringMatchState!]"),
             };
             Initialize(
                 argDefs,
                 "query",
                 "QueryThreatMonitoringMatchedFiles",
-                "($first: Int,$after: String,$last: Int,$before: String,$objectFid: UUID!,$filenameSearchFilter: String)",
+                "($first: Int,$after: String,$last: Int,$before: String,$objectFid: UUID!,$filenameSearchFilter: String,$matchTypeFilter: [IndicatorOfCompromiseKind!],$stateFilter: [ThreatMonitoringMatchState!])",
                 "FileMatchConnection",
                 Query.ThreatMonitoringMatchedFiles,
                 Query.ThreatMonitoringMatchedFilesFieldSpec,
@@ -603,7 +615,15 @@ $query.Var.before = $someString
 # REQUIRED
 $query.Var.objectFid = $someString
 # OPTIONAL
-$query.Var.filenameSearchFilter = $someString"
+$query.Var.filenameSearchFilter = $someString
+# OPTIONAL
+$query.Var.matchTypeFilter = @(
+	$someIndicatorOfCompromiseKind # Call [Enum]::GetValues([RubrikSecurityCloud.Types.IndicatorOfCompromiseKind]) for enum values.
+)
+# OPTIONAL
+$query.Var.stateFilter = @(
+	$someThreatMonitoringMatchState # Call [Enum]::GetValues([RubrikSecurityCloud.Types.ThreatMonitoringMatchState]) for enum values.
+)"
             );
         }
 

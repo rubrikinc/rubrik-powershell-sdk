@@ -139,6 +139,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("azureCosmosNosqlConfigInput")]
         public AzureCosmosNosqlConfigInput? AzureCosmosNosqlConfigInput { get; set; }
 
+        //      C# -> K8sPostgresDbClusterSlaConfigInput? K8sPostgresDbClusterSlaConfigInput
+        // GraphQL -> k8sPostgresDbClusterSlaConfigInput: K8sPostgresDbClusterSlaConfigInput (input)
+        [JsonProperty("k8sPostgresDbClusterSlaConfigInput")]
+        public K8sPostgresDbClusterSlaConfigInput? K8sPostgresDbClusterSlaConfigInput { get; set; }
+
 
         #endregion
 

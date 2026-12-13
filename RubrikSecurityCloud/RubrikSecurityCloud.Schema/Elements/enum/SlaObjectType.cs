@@ -75,6 +75,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "DB2_OBJECT_TYPE")]
         DB2_OBJECT_TYPE,
 
+        [EnumMember(Value = "ENTRA_CONNECT_OBJECT_TYPE")]
+        ENTRA_CONNECT_OBJECT_TYPE,
+
         [EnumMember(Value = "EXCHANGE_OBJECT_TYPE")]
         EXCHANGE_OBJECT_TYPE,
 

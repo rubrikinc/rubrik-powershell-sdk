@@ -18,6 +18,8 @@ Disk to storage mapping.
 - snapshotId: System.String
   - Required. Supported in v9.5+
 The ID of the snapshot to export.
+- shouldRestoreFirewallConfig: System.Boolean
+  - Restore the virtual machine's firewall options, rules, IPSets and aliases from the snapshot. Requires nicNetworkMappings. The recovery fails if the snapshot has no firewall configuration, the target datacenter firewall is turned off, a referenced datacenter security group, IPSet or alias is missing, or the configuration cannot be applied. Default is false.
 - nodeId: System.String
   - Required. Supported in v9.5+
 The ID of the target Proxmox node for exporting the snapshot.

@@ -26,13 +26,17 @@ Details of the Threat Monitoring matched file.
 ### monitoringmatchedfiles
 List of matched files for an object for Threat Monitoring.
 
-- There are 6 arguments.
+- There are 8 arguments.
     - first - System.Int32: Returns the first n elements from the list.
     - after - System.String: An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
     - last - System.Int32: Returns the last n elements from the list.
     - before - System.String: An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
     - objectFid - System.String: FID of the object.
     - filenameSearchFilter - System.String: Optional filename search.
+    - matchTypeFilter - list of IndicatorOfCompromiseKinds: Optional match types to filter by. Empty returns all.
+Only IOC_HASH and IOC_YARA are valid.
+    - stateFilter - list of ThreatMonitoringMatchStates: Optional detection states to filter by. Empty returns
+all. Rejected when detection management is not enabled for the account.
 - Returns FileMatchConnection.
 ### monitoringmatchedobjects
 List of matched objects for Threat Monitoring.

@@ -150,6 +150,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "OBJECT_CAPACITY")]
         OBJECT_CAPACITY,
 
+        [EnumMember(Value = "OBJECT_CAPACITY_BY_ARCHIVAL_LOCATION")]
+        OBJECT_CAPACITY_BY_ARCHIVAL_LOCATION,
+
         [EnumMember(Value = "OBJECT_CAPACITY_OVER_TIME_DAILY")]
         OBJECT_CAPACITY_OVER_TIME_DAILY,
 

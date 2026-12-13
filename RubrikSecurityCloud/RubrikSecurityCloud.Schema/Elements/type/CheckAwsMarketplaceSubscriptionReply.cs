@@ -25,6 +25,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("isSubscribed")]
         public System.Boolean? IsSubscribed { get; set; }
 
+        //      C# -> System.Boolean? IsVerificationInconclusive
+        // GraphQL -> isVerificationInconclusive: Boolean! (scalar)
+        [JsonProperty("isVerificationInconclusive")]
+        public System.Boolean? IsVerificationInconclusive { get; set; }
+
         //      C# -> System.String? MarketplaceTermsLink
         // GraphQL -> marketplaceTermsLink: String! (scalar)
         [JsonProperty("marketplaceTermsLink")]
@@ -51,6 +56,7 @@ namespace RubrikSecurityCloud.Types
 
     public CheckAwsMarketplaceSubscriptionReply Set(
         System.Boolean? IsSubscribed = null,
+        System.Boolean? IsVerificationInconclusive = null,
         System.String? MarketplaceTermsLink = null,
         System.String? Message = null,
         System.String? ProductCode = null
@@ -58,6 +64,9 @@ namespace RubrikSecurityCloud.Types
     {
         if ( IsSubscribed != null ) {
             this.IsSubscribed = IsSubscribed;
+        }
+        if ( IsVerificationInconclusive != null ) {
+            this.IsVerificationInconclusive = IsVerificationInconclusive;
         }
         if ( MarketplaceTermsLink != null ) {
             this.MarketplaceTermsLink = MarketplaceTermsLink;
@@ -89,6 +98,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "isSubscribed\n" ;
             } else {
                 s += ind + "isSubscribed\n" ;
+            }
+        }
+        //      C# -> System.Boolean? IsVerificationInconclusive
+        // GraphQL -> isVerificationInconclusive: Boolean! (scalar)
+        if (this.IsVerificationInconclusive != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "isVerificationInconclusive\n" ;
+            } else {
+                s += ind + "isVerificationInconclusive\n" ;
             }
         }
         //      C# -> System.String? MarketplaceTermsLink
@@ -141,6 +159,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.IsSubscribed != null && ec.Excludes("isSubscribed",true))
         {
             this.IsSubscribed = null;
+        }
+        //      C# -> System.Boolean? IsVerificationInconclusive
+        // GraphQL -> isVerificationInconclusive: Boolean! (scalar)
+        if (ec.Includes("isVerificationInconclusive",true))
+        {
+            if(this.IsVerificationInconclusive == null) {
+
+                this.IsVerificationInconclusive = true;
+
+            } else {
+
+
+            }
+        }
+        else if (this.IsVerificationInconclusive != null && ec.Excludes("isVerificationInconclusive",true))
+        {
+            this.IsVerificationInconclusive = null;
         }
         //      C# -> System.String? MarketplaceTermsLink
         // GraphQL -> marketplaceTermsLink: String! (scalar)

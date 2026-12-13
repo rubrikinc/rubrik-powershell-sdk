@@ -20,6 +20,11 @@ namespace RubrikSecurityCloud.Types
     {
         #region members
 
+        //      C# -> System.Boolean? IsEnforcementPending
+        // GraphQL -> isEnforcementPending: Boolean! (scalar)
+        [JsonProperty("isEnforcementPending")]
+        public System.Boolean? IsEnforcementPending { get; set; }
+
         //      C# -> List<AgentCloudPolicyResult>? Results
         // GraphQL -> results: [AgentCloudPolicyResult!]! (type)
         [JsonProperty("results")]
@@ -35,9 +40,13 @@ namespace RubrikSecurityCloud.Types
     }
 
     public CreateAgentCloudPoliciesReply Set(
+        System.Boolean? IsEnforcementPending = null,
         List<AgentCloudPolicyResult>? Results = null
     ) 
     {
+        if ( IsEnforcementPending != null ) {
+            this.IsEnforcementPending = IsEnforcementPending;
+        }
         if ( Results != null ) {
             this.Results = Results;
         }
@@ -55,6 +64,15 @@ namespace RubrikSecurityCloud.Types
         }
         string ind = conf.IndentStr();
         string s = "";
+        //      C# -> System.Boolean? IsEnforcementPending
+        // GraphQL -> isEnforcementPending: Boolean! (scalar)
+        if (this.IsEnforcementPending != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "isEnforcementPending\n" ;
+            } else {
+                s += ind + "isEnforcementPending\n" ;
+            }
+        }
         //      C# -> List<AgentCloudPolicyResult>? Results
         // GraphQL -> results: [AgentCloudPolicyResult!]! (type)
         if (this.Results != null) {
@@ -74,6 +92,23 @@ namespace RubrikSecurityCloud.Types
     
     public override void ApplyExploratoryFieldSpec(AutofieldContext ec)
     {
+        //      C# -> System.Boolean? IsEnforcementPending
+        // GraphQL -> isEnforcementPending: Boolean! (scalar)
+        if (ec.Includes("isEnforcementPending",true))
+        {
+            if(this.IsEnforcementPending == null) {
+
+                this.IsEnforcementPending = true;
+
+            } else {
+
+
+            }
+        }
+        else if (this.IsEnforcementPending != null && ec.Excludes("isEnforcementPending",true))
+        {
+            this.IsEnforcementPending = null;
+        }
         //      C# -> List<AgentCloudPolicyResult>? Results
         // GraphQL -> results: [AgentCloudPolicyResult!]! (type)
         if (ec.Includes("results",false))

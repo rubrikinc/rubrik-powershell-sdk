@@ -24,6 +24,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "RESOURCE_TYPE_IDP")]
         RESOURCE_TYPE_IDP,
 
+        [EnumMember(Value = "RESOURCE_TYPE_M365_CONFIGS_ORG")]
+        RESOURCE_TYPE_M365_CONFIGS_ORG,
+
         [EnumMember(Value = "RESOURCE_TYPE_OBJECT")]
         RESOURCE_TYPE_OBJECT,
 

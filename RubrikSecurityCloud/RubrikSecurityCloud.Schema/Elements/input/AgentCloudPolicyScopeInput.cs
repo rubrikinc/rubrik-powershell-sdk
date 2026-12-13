@@ -29,6 +29,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("tools")]
         public AgentCloudToolScopeTargetInput? Tools { get; set; }
 
+        //      C# -> AgentCloudConnectionScopeTargetInput? Connections
+        // GraphQL -> connections: AgentCloudConnectionScopeTargetInput (input)
+        [JsonProperty("connections")]
+        public AgentCloudConnectionScopeTargetInput? Connections { get; set; }
+
 
         #endregion
 

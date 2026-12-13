@@ -55,6 +55,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("username")]
         public System.String? Username { get; set; }
 
+        //      C# -> System.String? Version
+        // GraphQL -> version: String (scalar)
+        [JsonProperty("version")]
+        public System.String? Version { get; set; }
+
         //      C# -> RefreshableObjectConnectionStatus? ConnectionStatus
         // GraphQL -> connectionStatus: RefreshableObjectConnectionStatus! (type)
         [JsonProperty("connectionStatus")]
@@ -77,6 +82,7 @@ namespace RubrikSecurityCloud.Types
         System.Int32? Port = null,
         System.String? SangforScpId = null,
         System.String? Username = null,
+        System.String? Version = null,
         RefreshableObjectConnectionStatus? ConnectionStatus = null
     ) 
     {
@@ -100,6 +106,9 @@ namespace RubrikSecurityCloud.Types
         }
         if ( Username != null ) {
             this.Username = Username;
+        }
+        if ( Version != null ) {
+            this.Version = Version;
         }
         if ( ConnectionStatus != null ) {
             this.ConnectionStatus = ConnectionStatus;
@@ -179,6 +188,15 @@ namespace RubrikSecurityCloud.Types
                 s += conf.Prefix + "username\n" ;
             } else {
                 s += ind + "username\n" ;
+            }
+        }
+        //      C# -> System.String? Version
+        // GraphQL -> version: String (scalar)
+        if (this.Version != null) {
+            if (conf.Flat) {
+                s += conf.Prefix + "version\n" ;
+            } else {
+                s += ind + "version\n" ;
             }
         }
         //      C# -> RefreshableObjectConnectionStatus? ConnectionStatus
@@ -318,6 +336,23 @@ namespace RubrikSecurityCloud.Types
         else if (this.Username != null && ec.Excludes("username",true))
         {
             this.Username = null;
+        }
+        //      C# -> System.String? Version
+        // GraphQL -> version: String (scalar)
+        if (ec.Includes("version",true))
+        {
+            if(this.Version == null) {
+
+                this.Version = "FETCH";
+
+            } else {
+
+
+            }
+        }
+        else if (this.Version != null && ec.Excludes("version",true))
+        {
+            this.Version = null;
         }
         //      C# -> RefreshableObjectConnectionStatus? ConnectionStatus
         // GraphQL -> connectionStatus: RefreshableObjectConnectionStatus! (type)

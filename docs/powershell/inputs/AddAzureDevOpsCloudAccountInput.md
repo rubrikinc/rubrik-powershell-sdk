@@ -43,3 +43,12 @@ set, each organization in this list is onboarded with the same tenant,
 OAuth session, feature set, and storage/exocompute configuration as
 organization_native_id. Callers use this for bulk onboarding flows and
 organization_native_id for single-org onboarding.
+- encryptionKey: DevOpsEncryptionKeyInput
+  - Customer-managed encryption key used for every organization in the
+request. Mutually exclusive with per_org_encryption_keys. Omit both to
+use a Rubrik-managed key. Requires the REL_ENABLE_DEVOPS_BYOK feature.
+- perOrgEncryptionKeys: list of DevOpsOrgEncryptionKeyInputs
+  - Customer-managed encryption key per organization. When set, it must hold
+exactly one entry for each organization in the request. Mutually
+exclusive with encryption_key. Requires the REL_ENABLE_DEVOPS_BYOK
+feature.

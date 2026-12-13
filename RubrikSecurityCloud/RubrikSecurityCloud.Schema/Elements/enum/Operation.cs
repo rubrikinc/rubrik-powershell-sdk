@@ -528,6 +528,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "PREVIEW_DATA_CLASSIFICATION_SAMPLES")]
         PREVIEW_DATA_CLASSIFICATION_SAMPLES,
 
+        [EnumMember(Value = "PRE_REGISTER_BAAS_HOST")]
+        PRE_REGISTER_BAAS_HOST,
+
         [EnumMember(Value = "PROVISION_ON_INFRASTRUCTURE")]
         PROVISION_ON_INFRASTRUCTURE,
 

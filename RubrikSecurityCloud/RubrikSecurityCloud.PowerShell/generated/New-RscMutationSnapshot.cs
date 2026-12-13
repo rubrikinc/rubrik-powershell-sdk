@@ -23,9 +23,9 @@ using RubrikSecurityCloud.PowerShell.Private;
 namespace RubrikSecurityCloud.PowerShell.Cmdlets
 {
     /// <summary>
-    /// Create a new RscQuery object for any of the 35
+    /// Create a new RscQuery object for any of the 39
     /// operations in the 'Snapshot' API domain:
-    /// BatchQuarantine, BatchReleaseFromQuarantine, BulkTierExistings, CreateDomainController, CreateDownloadForVolumeGroup, CreateFileset, CreateOnDemandMysqldbInstance, CreatePureStorageProtectionGroup, CreateVapps, DeleteCloudWorkloadSnapshot, DeleteFilesetSnapshots, DeleteUnmanageds, DeletesOfObjects, DeletesOfUnmanagedObjects, ExportFusionCompute, ExportProxmoxVm, ExportPureStorageProtectionGroup, FilesetDownloadFiles, FilesetExportFiles, RecoverGlueIcebergTable, RecoverS3TablesIcebergTable, RequestPureStorageProtectionGroupForceFull, RestoreDomainController, RestoreFilesFromFusionCompute, RestoreOpenstackVmFiles, RestoreVolumeGroupFiles, StartEc2InstanceExportJob, StartRecoverDynamoDbJob, StartRecoverS3Job, TakeCloudDirect, TakeOnDemand, TakeOnDemandSync, TakeSaasOnDemand, UploadDatabaseToBlobstore, or UploadOnDemand.
+    /// BatchQuarantine, BatchReleaseFromQuarantine, BulkTierExistings, CreateDomainController, CreateDownloadForVolumeGroup, CreateFileset, CreateOnDemandMysqldbInstance, CreatePureStorageProtectionGroup, CreateVapps, DeleteCloudWorkloadSnapshot, DeleteFilesetSnapshots, DeleteOkta, DeleteUnmanageds, Deletes, DeletesOfObjects, DeletesOfUnmanagedObjects, ExportFusionCompute, ExportProxmoxVm, ExportPureStorageProtectionGroup, FilesetDownloadFiles, FilesetExportFiles, RecoverGlueIcebergTable, RecoverS3TablesIcebergTable, RequestPureStorageProtectionGroupForceFull, RestoreDomainController, RestoreFilesFromFusionCompute, RestoreOpenstackVmFiles, RestoreVolumeGroupFiles, StartEc2InstanceExportJob, StartRecoverDynamoDbJob, StartRecoverS3Job, TakeCloudDirect, TakeOktaOnDemand, TakeOnDemand, TakeOnDemandSaas, TakeOnDemandSync, TakeSaasOnDemand, UploadDatabaseToBlobstore, or UploadOnDemand.
     /// </summary>
     /// <description>
     /// New-RscMutationSnapshot creates a new
@@ -35,11 +35,11 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// connection to run. To execute the operation, either call Invoke()
     /// on the object returned by this cmdlet, or pass the object to
     /// Invoke-Rsc.
-    /// There are 35 operations
+    /// There are 39 operations
     /// in the 'Snapshot' API domain. Select the operation this
     /// query is for by specifying the appropriate value for the
     /// -Operation parameter;
-    /// one of: BatchQuarantine, BatchReleaseFromQuarantine, BulkTierExistings, CreateDomainController, CreateDownloadForVolumeGroup, CreateFileset, CreateOnDemandMysqldbInstance, CreatePureStorageProtectionGroup, CreateVapps, DeleteCloudWorkloadSnapshot, DeleteFilesetSnapshots, DeleteUnmanageds, DeletesOfObjects, DeletesOfUnmanagedObjects, ExportFusionCompute, ExportProxmoxVm, ExportPureStorageProtectionGroup, FilesetDownloadFiles, FilesetExportFiles, RecoverGlueIcebergTable, RecoverS3TablesIcebergTable, RequestPureStorageProtectionGroupForceFull, RestoreDomainController, RestoreFilesFromFusionCompute, RestoreOpenstackVmFiles, RestoreVolumeGroupFiles, StartEc2InstanceExportJob, StartRecoverDynamoDbJob, StartRecoverS3Job, TakeCloudDirect, TakeOnDemand, TakeOnDemandSync, TakeSaasOnDemand, UploadDatabaseToBlobstore, or UploadOnDemand.
+    /// one of: BatchQuarantine, BatchReleaseFromQuarantine, BulkTierExistings, CreateDomainController, CreateDownloadForVolumeGroup, CreateFileset, CreateOnDemandMysqldbInstance, CreatePureStorageProtectionGroup, CreateVapps, DeleteCloudWorkloadSnapshot, DeleteFilesetSnapshots, DeleteOkta, DeleteUnmanageds, Deletes, DeletesOfObjects, DeletesOfUnmanagedObjects, ExportFusionCompute, ExportProxmoxVm, ExportPureStorageProtectionGroup, FilesetDownloadFiles, FilesetExportFiles, RecoverGlueIcebergTable, RecoverS3TablesIcebergTable, RequestPureStorageProtectionGroupForceFull, RestoreDomainController, RestoreFilesFromFusionCompute, RestoreOpenstackVmFiles, RestoreVolumeGroupFiles, StartEc2InstanceExportJob, StartRecoverDynamoDbJob, StartRecoverS3Job, TakeCloudDirect, TakeOktaOnDemand, TakeOnDemand, TakeOnDemandSaas, TakeOnDemandSync, TakeSaasOnDemand, UploadDatabaseToBlobstore, or UploadOnDemand.
     /// Each operation has its own set of variables that can be set with
     /// the -Var parameter. For more info about the variables, 
     /// call Info() on the object returned by this cmdlet, for example:
@@ -496,6 +496,37 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the DeleteOkta operation
+    /// of the 'Snapshot' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Snapshot
+    /// # API Operation: DeleteOkta
+    /// 
+    /// $query = New-RscMutationSnapshot -Operation DeleteOkta
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# OPTIONAL
+    /// 	snapshotId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the DeleteUnmanageds operation
     /// of the 'Snapshot' API domain.
     /// <code>
@@ -521,6 +552,43 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: RequestSuccess
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the Deletes operation
+    /// of the 'Snapshot' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Snapshot
+    /// # API Operation: Deletes
+    /// 
+    /// $query = New-RscMutationSnapshot -Operation Deletes
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	snapshotIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# REQUIRED
+    /// 	locationIds = @(
+    /// 		$someString
+    /// 	)
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: System.String
     /// 
     /// 
     /// 
@@ -700,6 +768,8 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 		)
     /// 		# REQUIRED
     /// 		snapshotId = $someString
+    /// 		# OPTIONAL
+    /// 		shouldRestoreFirewallConfig = $someBoolean
     /// 		# REQUIRED
     /// 		nodeId = $someString
     /// 		# OPTIONAL
@@ -1359,6 +1429,32 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// 	amiAccountId = $someString
     /// 	# OPTIONAL
     /// 	amiRegionId = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
+    /// 	# OPTIONAL
+    /// 	instanceProperties = @{
+    /// 		# OPTIONAL
+    /// 		imdsHttpTokens = $someEc2HttpTokensState # Call [Enum]::GetValues([RubrikSecurityCloud.Types.Ec2HttpTokensState]) for enum values.
+    /// 		# OPTIONAL
+    /// 		imdsHttpEndpoint = $someEc2InstanceMetadataEndpointState # Call [Enum]::GetValues([RubrikSecurityCloud.Types.Ec2InstanceMetadataEndpointState]) for enum values.
+    /// 		# OPTIONAL
+    /// 		imdsHttpPutResponseHopLimit = $someInt
+    /// 		# OPTIONAL
+    /// 		imdsInstanceMetadataTags = $someEc2InstanceMetadataTagsState # Call [Enum]::GetValues([RubrikSecurityCloud.Types.Ec2InstanceMetadataTagsState]) for enum values.
+    /// 		# OPTIONAL
+    /// 		terminationProtection = $someBoolean
+    /// 		# OPTIONAL
+    /// 		detailedMonitoring = $someBoolean
+    /// 		# OPTIONAL
+    /// 		volumes = @(
+    /// 			@{
+    /// 				# REQUIRED
+    /// 				devicePath = $someString
+    /// 				# OPTIONAL
+    /// 				sourceVolumeNativeId = $someString
+    /// 				# OPTIONAL
+    /// 				deleteOnTermination = $someBoolean
+    /// 			}
+    /// 		)
+    /// 	}
     /// }
     /// 
     /// # Execute the query
@@ -1574,6 +1670,38 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// </example>
     ///
     /// <example>
+    /// Runs the TakeOktaOnDemand operation
+    /// of the 'Snapshot' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Snapshot
+    /// # API Operation: TakeOktaOnDemand
+    /// 
+    /// $query = New-RscMutationSnapshot -Operation TakeOktaOnDemand
+    /// 
+    /// # REQUIRED
+    /// $query.Var.tenandIds = @(
+    /// 	$someString
+    /// )
+    /// # OPTIONAL
+    /// $query.Var.slaId = $someString
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: BatchAsyncJobStatus
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
     /// Runs the TakeOnDemand operation
     /// of the 'Snapshot' API domain.
     /// <code>
@@ -1601,6 +1729,43 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
     /// $result = $query | Invoke-Rsc
     /// 
     /// Write-Host $result.GetType().Name # prints: TakeOnDemandSnapshotReply
+    /// 
+    /// 
+    /// 
+    /// </code>
+    ///
+    /// </example>
+    ///
+    /// <example>
+    /// Runs the TakeOnDemandSaas operation
+    /// of the 'Snapshot' API domain.
+    /// <code>
+    /// PS &gt;
+    ///
+    /// 
+    /// # Create an RscQuery object for:
+    /// # API Domain:    Snapshot
+    /// # API Operation: TakeOnDemandSaas
+    /// 
+    /// $query = New-RscMutationSnapshot -Operation TakeOnDemandSaas
+    /// 
+    /// # REQUIRED
+    /// $query.Var.input = @{
+    /// 	# REQUIRED
+    /// 	workloadIds = @(
+    /// 		$someString
+    /// 	)
+    /// 	# REQUIRED
+    /// 	saasAppType = $someSaasApplicationType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SaasApplicationType]) for enum values.
+    /// 	# OPTIONAL
+    /// 	slaId = $someString
+    /// }
+    /// 
+    /// # Execute the query
+    /// 
+    /// $result = $query | Invoke-Rsc
+    /// 
+    /// Write-Host $result.GetType().Name # prints: TakeOnDemandSaasSnapshotReply
     /// 
     /// 
     /// 
@@ -1792,7 +1957,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "CreateVapps",
                 "DeleteCloudWorkloadSnapshot",
                 "DeleteFilesetSnapshots",
+                "DeleteOkta",
                 "DeleteUnmanageds",
+                "Deletes",
                 "DeletesOfObjects",
                 "DeletesOfUnmanagedObjects",
                 "ExportFusionCompute",
@@ -1811,7 +1978,9 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                 "StartRecoverDynamoDbJob",
                 "StartRecoverS3Job",
                 "TakeCloudDirect",
+                "TakeOktaOnDemand",
                 "TakeOnDemand",
+                "TakeOnDemandSaas",
                 "TakeOnDemandSync",
                 "TakeSaasOnDemand",
                 "UploadDatabaseToBlobstore",
@@ -1864,8 +2033,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "DeleteFilesetSnapshots":
                         this.ProcessRecord_DeleteFilesetSnapshots();
                         break;
+                    case "DeleteOkta":
+                        this.ProcessRecord_DeleteOkta();
+                        break;
                     case "DeleteUnmanageds":
                         this.ProcessRecord_DeleteUnmanageds();
+                        break;
+                    case "Deletes":
+                        this.ProcessRecord_Deletes();
                         break;
                     case "DeletesOfObjects":
                         this.ProcessRecord_DeletesOfObjects();
@@ -1921,8 +2096,14 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
                     case "TakeCloudDirect":
                         this.ProcessRecord_TakeCloudDirect();
                         break;
+                    case "TakeOktaOnDemand":
+                        this.ProcessRecord_TakeOktaOnDemand();
+                        break;
                     case "TakeOnDemand":
                         this.ProcessRecord_TakeOnDemand();
+                        break;
+                    case "TakeOnDemandSaas":
+                        this.ProcessRecord_TakeOnDemandSaas();
                         break;
                     case "TakeOnDemandSync":
                         this.ProcessRecord_TakeOnDemandSync();
@@ -2046,12 +2227,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // deleteOktaSnapshot.
+        internal void ProcessRecord_DeleteOkta()
+        {
+            this._logger.name += " -DeleteOkta";
+            // Create new graphql operation deleteOktaSnapshot
+            InitMutationDeleteOktaSnapshot();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // deleteUnmanagedSnapshots.
         internal void ProcessRecord_DeleteUnmanageds()
         {
             this._logger.name += " -DeleteUnmanageds";
             // Create new graphql operation deleteUnmanagedSnapshots
             InitMutationDeleteUnmanagedSnapshots();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // deleteSnapshots.
+        internal void ProcessRecord_Deletes()
+        {
+            this._logger.name += " -Deletes";
+            // Create new graphql operation deleteSnapshots
+            InitMutationDeleteSnapshots();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -2217,12 +2416,30 @@ namespace RubrikSecurityCloud.PowerShell.Cmdlets
         }
 
         // This parameter set invokes a single graphql operation:
+        // takeOktaOnDemandSnapshot.
+        internal void ProcessRecord_TakeOktaOnDemand()
+        {
+            this._logger.name += " -TakeOktaOnDemand";
+            // Create new graphql operation takeOktaOnDemandSnapshot
+            InitMutationTakeOktaOnDemandSnapshot();
+        }
+
+        // This parameter set invokes a single graphql operation:
         // takeOnDemandSnapshot.
         internal void ProcessRecord_TakeOnDemand()
         {
             this._logger.name += " -TakeOnDemand";
             // Create new graphql operation takeOnDemandSnapshot
             InitMutationTakeOnDemandSnapshot();
+        }
+
+        // This parameter set invokes a single graphql operation:
+        // takeOnDemandSaasSnapshot.
+        internal void ProcessRecord_TakeOnDemandSaas()
+        {
+            this._logger.name += " -TakeOnDemandSaas";
+            // Create new graphql operation takeOnDemandSaasSnapshot
+            InitMutationTakeOnDemandSaasSnapshot();
         }
 
         // This parameter set invokes a single graphql operation:
@@ -2594,6 +2811,29 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // deleteOktaSnapshot(input: DeleteOktaSnapshotInput!): Void
+        internal void InitMutationDeleteOktaSnapshot()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DeleteOktaSnapshotInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDeleteOktaSnapshot",
+                "($input: DeleteOktaSnapshotInput!)",
+                "System.String",
+                Mutation.DeleteOktaSnapshot,
+                Mutation.DeleteOktaSnapshotFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# OPTIONAL
+	snapshotId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // deleteUnmanagedSnapshots(input: DeleteUnmanagedSnapshotsInput!): RequestSuccess!
         internal void InitMutationDeleteUnmanagedSnapshots()
         {
@@ -2612,6 +2852,35 @@ $query.Var.input = @{
 $query.Var.input = @{
 	# REQUIRED
 	snapshotIds = @(
+		$someString
+	)
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // deleteSnapshots(input: DeleteSnapshotsInput!): Void
+        internal void InitMutationDeleteSnapshots()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "DeleteSnapshotsInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationDeleteSnapshots",
+                "($input: DeleteSnapshotsInput!)",
+                "System.String",
+                Mutation.DeleteSnapshots,
+                Mutation.DeleteSnapshotsFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	snapshotIds = @(
+		$someString
+	)
+	# REQUIRED
+	locationIds = @(
 		$someString
 	)
 }"
@@ -2768,6 +3037,8 @@ $query.Var.input = @{
 		)
 		# REQUIRED
 		snapshotId = $someString
+		# OPTIONAL
+		shouldRestoreFirewallConfig = $someBoolean
 		# REQUIRED
 		nodeId = $someString
 		# OPTIONAL
@@ -3339,6 +3610,32 @@ $query.Var.input = @{
 	amiAccountId = $someString
 	# OPTIONAL
 	amiRegionId = $someAwsNativeRegion # Call [Enum]::GetValues([RubrikSecurityCloud.Types.AwsNativeRegion]) for enum values.
+	# OPTIONAL
+	instanceProperties = @{
+		# OPTIONAL
+		imdsHttpTokens = $someEc2HttpTokensState # Call [Enum]::GetValues([RubrikSecurityCloud.Types.Ec2HttpTokensState]) for enum values.
+		# OPTIONAL
+		imdsHttpEndpoint = $someEc2InstanceMetadataEndpointState # Call [Enum]::GetValues([RubrikSecurityCloud.Types.Ec2InstanceMetadataEndpointState]) for enum values.
+		# OPTIONAL
+		imdsHttpPutResponseHopLimit = $someInt
+		# OPTIONAL
+		imdsInstanceMetadataTags = $someEc2InstanceMetadataTagsState # Call [Enum]::GetValues([RubrikSecurityCloud.Types.Ec2InstanceMetadataTagsState]) for enum values.
+		# OPTIONAL
+		terminationProtection = $someBoolean
+		# OPTIONAL
+		detailedMonitoring = $someBoolean
+		# OPTIONAL
+		volumes = @(
+			@{
+				# REQUIRED
+				devicePath = $someString
+				# OPTIONAL
+				sourceVolumeNativeId = $someString
+				# OPTIONAL
+				deleteOnTermination = $someBoolean
+			}
+		)
+	}
 }"
             );
         }
@@ -3520,6 +3817,31 @@ $query.Var.input = @{
         }
 
         // Create new GraphQL Mutation:
+        // takeOktaOnDemandSnapshot(tenandIds: [UUID!]!, slaId: String): BatchAsyncJobStatus!
+        internal void InitMutationTakeOktaOnDemandSnapshot()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("tenandIds", "[UUID!]!"),
+                Tuple.Create("slaId", "String"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationTakeOktaOnDemandSnapshot",
+                "($tenandIds: [UUID!]!,$slaId: String)",
+                "BatchAsyncJobStatus",
+                Mutation.TakeOktaOnDemandSnapshot,
+                Mutation.TakeOktaOnDemandSnapshotFieldSpec,
+                @"# REQUIRED
+$query.Var.tenandIds = @(
+	$someString
+)
+# OPTIONAL
+$query.Var.slaId = $someString"
+            );
+        }
+
+        // Create new GraphQL Mutation:
         // takeOnDemandSnapshot(input: TakeOnDemandSnapshotInput!): TakeOnDemandSnapshotReply!
         internal void InitMutationTakeOnDemandSnapshot()
         {
@@ -3541,6 +3863,35 @@ $query.Var.input = @{
 		$someString
 	)
 	# REQUIRED
+	slaId = $someString
+}"
+            );
+        }
+
+        // Create new GraphQL Mutation:
+        // takeOnDemandSaasSnapshot(input: TakeOnDemandSaasSnapshotInput!): TakeOnDemandSaasSnapshotReply!
+        internal void InitMutationTakeOnDemandSaasSnapshot()
+        {
+            Tuple<string, string>[] argDefs = {
+                Tuple.Create("input", "TakeOnDemandSaasSnapshotInput!"),
+            };
+            Initialize(
+                argDefs,
+                "mutation",
+                "MutationTakeOnDemandSaasSnapshot",
+                "($input: TakeOnDemandSaasSnapshotInput!)",
+                "TakeOnDemandSaasSnapshotReply",
+                Mutation.TakeOnDemandSaasSnapshot,
+                Mutation.TakeOnDemandSaasSnapshotFieldSpec,
+                @"# REQUIRED
+$query.Var.input = @{
+	# REQUIRED
+	workloadIds = @(
+		$someString
+	)
+	# REQUIRED
+	saasAppType = $someSaasApplicationType # Call [Enum]::GetValues([RubrikSecurityCloud.Types.SaasApplicationType]) for enum values.
+	# OPTIONAL
 	slaId = $someString
 }"
             );

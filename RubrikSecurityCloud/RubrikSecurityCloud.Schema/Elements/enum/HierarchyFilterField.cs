@@ -909,6 +909,9 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "MONGO_SOURCE_ID")]
         MONGO_SOURCE_ID,
 
+        [EnumMember(Value = "MSSQL_FAILOVER_CLUSTER_NAME_OR_NETWORK_NAME")]
+        MSSQL_FAILOVER_CLUSTER_NAME_OR_NETWORK_NAME,
+
         [EnumMember(Value = "MSSQL_HOST_BY_MSSQL_EFFECTIVE_SLA")]
         MSSQL_HOST_BY_MSSQL_EFFECTIVE_SLA,
 
@@ -926,6 +929,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "MSSQL_IS_HOST_PROTECTED")]
         MSSQL_IS_HOST_PROTECTED,
+
+        [EnumMember(Value = "MSSQL_NETWORK_NAME")]
+        MSSQL_NETWORK_NAME,
 
         [EnumMember(Value = "MYSQLDB_DATABASE_CDM_ID")]
         MYSQLDB_DATABASE_CDM_ID,

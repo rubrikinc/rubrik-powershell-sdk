@@ -2101,6 +2101,24 @@ namespace RubrikSecurityCloud.Types
             return "FETCH" ;
         }
 
+        //      C# -> System.String? DeleteOktaSnapshot
+        // GraphQL -> deleteOktaSnapshot: Void (scalar)
+        public static string DeleteOktaSnapshot(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deleteOktaSnapshot" + args + "\n";
+        }
+        public static object DeleteOktaSnapshotFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
         //      C# -> System.Boolean? DeleteOrg
         // GraphQL -> deleteOrg: Boolean! (scalar)
         public static string DeleteOrg(object fsObj)
@@ -2254,6 +2272,24 @@ namespace RubrikSecurityCloud.Types
             return "deleteSmbDomain" + args + "\n";
         }
         public static object DeleteSmbDomainFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            // there is no field spec for scalar types, but we still
+            // populate the fieldSpec so that caller can see the type 
+            return "FETCH" ;
+        }
+
+        //      C# -> System.String? DeleteSnapshots
+        // GraphQL -> deleteSnapshots: Void (scalar)
+        public static string DeleteSnapshots(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deleteSnapshots" + args + "\n";
+        }
+        public static object DeleteSnapshotsFieldSpec(AutofieldContext? ec=null)
         {
             if(ec==null) {
                 ec = new AutofieldContext();
@@ -9679,6 +9715,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> DeleteClusterMaintenanceStateReply? DeleteClusterMaintenanceState
+        // GraphQL -> deleteClusterMaintenanceState: DeleteClusterMaintenanceStateReply! (type)
+        public static string DeleteClusterMaintenanceState(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "deleteClusterMaintenanceState" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object DeleteClusterMaintenanceStateFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new DeleteClusterMaintenanceStateReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> AsyncRequestStatus? DeleteDb2Database
         // GraphQL -> deleteDb2Database: AsyncRequestStatus! (type)
         public static string DeleteDb2Database(object fsObj)
@@ -11749,6 +11803,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> EnterNodeMaintenanceModeReply? EnterNodeMaintenanceMode
+        // GraphQL -> enterNodeMaintenanceMode: EnterNodeMaintenanceModeReply! (type)
+        public static string EnterNodeMaintenanceMode(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "enterNodeMaintenanceMode" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object EnterNodeMaintenanceModeFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new EnterNodeMaintenanceModeReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> EscalateSupportCaseWithCommentReply? EscalateSupportCaseWithComment
         // GraphQL -> escalateSupportCaseWithComment: EscalateSupportCaseWithCommentReply! (type)
         public static string EscalateSupportCaseWithComment(object fsObj)
@@ -11781,6 +11853,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new RequestSuccess() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> ExitNodeMaintenanceModeReply? ExitNodeMaintenanceMode
+        // GraphQL -> exitNodeMaintenanceMode: ExitNodeMaintenanceModeReply! (type)
+        public static string ExitNodeMaintenanceMode(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "exitNodeMaintenanceMode" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object ExitNodeMaintenanceModeFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new ExitNodeMaintenanceModeReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -12735,6 +12825,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new Csr() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> GenerateEdgeRegistrationCodesReply? GenerateEdgeRegistrationCodes
+        // GraphQL -> generateEdgeRegistrationCodes: GenerateEdgeRegistrationCodesReply! (type)
+        public static string GenerateEdgeRegistrationCodes(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "generateEdgeRegistrationCodes" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object GenerateEdgeRegistrationCodesFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new GenerateEdgeRegistrationCodesReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -14121,6 +14229,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new AsyncRequestStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> RecoverOktaTenantReply? RecoverOktaTenant
+        // GraphQL -> recoverOktaTenant: RecoverOktaTenantReply! (type)
+        public static string RecoverOktaTenant(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "recoverOktaTenant" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object RecoverOktaTenantFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new RecoverOktaTenantReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -17095,6 +17221,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> BatchAsyncJobStatus? TakeOktaOnDemandSnapshot
+        // GraphQL -> takeOktaOnDemandSnapshot: BatchAsyncJobStatus! (type)
+        public static string TakeOktaOnDemandSnapshot(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ntenandIds: $tenandIds\nslaId: $slaId\n)";
+            return "takeOktaOnDemandSnapshot" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object TakeOktaOnDemandSnapshotFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new BatchAsyncJobStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> AsyncRequestStatus? TakeOnDemandOracleDatabaseSnapshot
         // GraphQL -> takeOnDemandOracleDatabaseSnapshot: AsyncRequestStatus! (type)
         public static string TakeOnDemandOracleDatabaseSnapshot(object fsObj)
@@ -17145,6 +17289,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new AsyncRequestStatus() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> TakeOnDemandSaasSnapshotReply? TakeOnDemandSaasSnapshot
+        // GraphQL -> takeOnDemandSaasSnapshot: TakeOnDemandSaasSnapshotReply! (type)
+        public static string TakeOnDemandSaasSnapshot(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "takeOnDemandSaasSnapshot" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object TakeOnDemandSaasSnapshotFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new TakeOnDemandSaasSnapshotReply() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }
@@ -18733,6 +18895,24 @@ namespace RubrikSecurityCloud.Types
             return fieldSpecObj;
         }
 
+        //      C# -> UpdateOktaOrganisationReply? UpdateOktaOrganisation
+        // GraphQL -> updateOktaOrganisation: UpdateOktaOrganisationReply! (type)
+        public static string UpdateOktaOrganisation(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ninput: $input\n)";
+            return "updateOktaOrganisation" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object UpdateOktaOrganisationFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new UpdateOktaOrganisationReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
         //      C# -> OracleDbDetail? UpdateOracleDataGuardGroup
         // GraphQL -> updateOracleDataGuardGroup: OracleDbDetail! (type)
         public static string UpdateOracleDataGuardGroup(object fsObj)
@@ -19557,6 +19737,24 @@ namespace RubrikSecurityCloud.Types
                 ec = new AutofieldContext();
             }
             var fieldSpecObj = new ValidateAndCreateAwsOrganizationReply() ;
+            fieldSpecObj.ApplyExploratoryFieldSpec(ec);
+            return fieldSpecObj;
+        }
+
+        //      C# -> ValidateAndCreateOktaOrgResponse? ValidateAndCreateOktaOrg
+        // GraphQL -> validateAndCreateOktaOrg: ValidateAndCreateOktaOrgResponse! (type)
+        public static string ValidateAndCreateOktaOrg(object fsObj)
+        {
+            var fs = ReflectionUtils.GetObjFieldSpec(fsObj);
+            string args = "\n(\ndomain: $domain\nclientId: $clientId\nclientSecret: $clientSecret\n)";
+            return "validateAndCreateOktaOrg" + args + "\n{\n" + fs + "}\n";
+        }
+        public static object ValidateAndCreateOktaOrgFieldSpec(AutofieldContext? ec=null)
+        {
+            if(ec==null) {
+                ec = new AutofieldContext();
+            }
+            var fieldSpecObj = new ValidateAndCreateOktaOrgResponse() ;
             fieldSpecObj.ApplyExploratoryFieldSpec(ec);
             return fieldSpecObj;
         }

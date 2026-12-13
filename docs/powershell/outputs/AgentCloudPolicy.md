@@ -27,7 +27,7 @@ also raises alerts. Never empty, so it can be written back as read.
   - Surfaces where the policy raises alerts, for every enforcement type.
 Never empty, so it can be written back as read.
 - scope: AgentCloudPolicyScope
-  - Agents and tools the policy applies to.
+  - Agents, tools and connections the policy applies to.
 - lastUpdatedAt: DateTime
   - When the policy was last changed.
 - isAddedToAccount: System.Boolean
@@ -53,3 +53,6 @@ policy from a pack the account has not added.
   - Whether each enforcement type can be set on the policy, with the reason
 when it cannot, so a client can avoid a rejected update. One entry for each
 of MONITOR, BLOCK, ASK_FALLBACK_TO_MONITOR and ASK_FALLBACK_TO_BLOCK.
+- blockMessage: AgentCloudBlockMessage
+  - The message shown to the user and the agent when the policy blocks or
+asks. Not set when the policy uses the account's default message.

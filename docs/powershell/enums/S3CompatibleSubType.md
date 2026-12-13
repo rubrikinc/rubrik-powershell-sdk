@@ -60,3 +60,4 @@ of a S3Compatible location.
 - HITACHI_VSP_ONE_OBJECT - Hitachi VSP One Object subtype.
 - SCALITY_RING - Scality RING subtype.
 - INFINIDAT_INFINIBOX - Infinidat InfiniBox subtype.
+- IONOS_CLOUD - IONOS Cloud Object Storage subtype.

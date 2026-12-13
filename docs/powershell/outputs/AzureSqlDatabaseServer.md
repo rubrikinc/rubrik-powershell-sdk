@@ -31,6 +31,8 @@ Retrieves an Azure SQL Database Server. Refers to the server the Azure SQL Datab
   - Azure native resource group and subscription details.
 - isProtectable: System.Boolean
   - Specifies whether the SQL database server is protectable. When the value is true, the SQL database server can be protected by assigning sla.
+- rscNativeObjectPendingSla: CompactSlaDomain
+  - SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
 - authorizedOperations: list of PolarisSnappableAuthorizedOperationsEnums
   - The authorized operations on the object.
 - azureNativeResourceGroup: AzureNativeResourceGroup
@@ -49,8 +51,6 @@ Retrieves an Azure SQL Database Server. Refers to the server the Azure SQL Datab
   - Effective retention of the SLA Domain of the hierarchy object.
 - configuredSlaDomain: SlaDomain
   - SLA Domain configured for the hierarchy object.
-- rscNativeObjectPendingSla: CompactSlaDomain
-  - SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
 - snapshotDistribution: SnapshotDistribution
   - Distribution of the snapshots of the hierarchy object.
 - numWorkloadDescendants: System.Int32

@@ -45,6 +45,10 @@ archive (e.g. zip) discovered via archive expansion.
 - archiveRelativePath: System.String
   - Path of this file relative to the root of its parent archive.
 Empty string when the matched file is not inside an archive.
+- detectionState: ThreatMonitoringMatchState
+  - Detection state of the match: FALSE_POSITIVE or INTERNAL_TESTING if
+classified, else QUARANTINED if the file version is quarantined, else
+NEW_MATCH.
 - isFirstObservedSnapshotExpired: System.Boolean
   - Specifies whether the first observed snapshot has expired.
 - isMatchedSnapshotExpired: System.Boolean

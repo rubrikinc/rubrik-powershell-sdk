@@ -17,3 +17,7 @@ The valid replication target Rubrik cluster-specific information.
   - Air-gap status of the Rubrik cluster.
 - isConnected: System.Boolean
   - Rubrik cluster connection with RSC.
+- isSharedCluster: System.Boolean
+  - Whether the Rubrik cluster is a shared cluster. Unset when the value is
+unknown: the account does not report it, the lookup failed, or the
+cluster is in another account, for which it is currently always unset.

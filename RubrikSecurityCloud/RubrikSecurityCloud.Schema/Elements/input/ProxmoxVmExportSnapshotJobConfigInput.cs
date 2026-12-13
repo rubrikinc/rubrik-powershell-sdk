@@ -51,6 +51,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("snapshotId")]
         public System.String? SnapshotId { get; set; }
 
+        //      C# -> System.Boolean? ShouldRestoreFirewallConfig
+        // GraphQL -> shouldRestoreFirewallConfig: Boolean (scalar)
+        [JsonProperty("shouldRestoreFirewallConfig")]
+        public System.Boolean? ShouldRestoreFirewallConfig { get; set; }
+
         //      C# -> System.String? NodeId
         // GraphQL -> nodeId: UUID! (scalar)
         [Required]

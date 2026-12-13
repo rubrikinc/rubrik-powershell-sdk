@@ -1,5 +1,5 @@
 ### AgentCloudApplicationRef
-An application an agent or tool belongs to.
+An application a tool belongs to.
 
 - id: System.String
   - ID of the application.

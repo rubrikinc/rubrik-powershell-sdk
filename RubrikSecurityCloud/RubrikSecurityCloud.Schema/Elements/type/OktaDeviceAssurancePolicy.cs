@@ -16,7 +16,8 @@ using RubrikSecurityCloud;
 namespace RubrikSecurityCloud.Types
 {
     #region OktaDeviceAssurancePolicy
-    public class OktaDeviceAssurancePolicy: BaseType
+ 
+    public class OktaDeviceAssurancePolicy: BaseType, OktaUnifiedObjectUnion
     {
         #region members
 

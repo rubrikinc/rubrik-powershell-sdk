@@ -22,3 +22,5 @@ Node id.
 - nodeName: System.String
   - Supported in v6.0+
 Hostname of the node.
+- macAddress: System.String
+  - MAC address of the interface, when available.

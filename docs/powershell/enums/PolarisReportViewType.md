@@ -84,3 +84,6 @@ conditional access policies).
 configured directly on connected CDM clusters.
 - BLAST_RADIUS_REPORT - Blast Radius report -- sensitive data exposure of selected objects
 as of a classification day.
+- OBJECT_CAPACITY_BY_ARCHIVAL_LOCATION_REPORT - Per-(object, archival location) report: archival storage, transferred,
+logical bytes and data reduction for each object at each archival
+location.

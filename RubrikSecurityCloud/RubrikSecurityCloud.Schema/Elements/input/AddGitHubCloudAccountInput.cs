@@ -56,6 +56,11 @@ namespace RubrikSecurityCloud.Types
         [JsonProperty("organizationUrl")]
         public System.String? OrganizationUrl { get; set; }
 
+        //      C# -> DevOpsEncryptionKeyInput? EncryptionKey
+        // GraphQL -> encryptionKey: DevOpsEncryptionKeyInput (input)
+        [JsonProperty("encryptionKey")]
+        public DevOpsEncryptionKeyInput? EncryptionKey { get; set; }
+
 
         #endregion
 

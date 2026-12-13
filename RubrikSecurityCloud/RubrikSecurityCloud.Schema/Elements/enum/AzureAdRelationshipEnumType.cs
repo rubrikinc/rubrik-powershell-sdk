@@ -21,6 +21,15 @@ namespace RubrikSecurityCloud.Types
         [EnumMember(Value = "ACCESS_PACKAGE_POLICY_PRINCIPAL")]
         ACCESS_PACKAGE_POLICY_PRINCIPAL,
 
+        [EnumMember(Value = "ADMIN_CONSENT_REVIEWER")]
+        ADMIN_CONSENT_REVIEWER,
+
+        [EnumMember(Value = "APP_MANAGEMENT_POLICY_SETTING_CSA_EXEMPTION")]
+        APP_MANAGEMENT_POLICY_SETTING_CSA_EXEMPTION,
+
+        [EnumMember(Value = "APP_MANAGEMENT_POLICY_SETTING_OVERRIDE")]
+        APP_MANAGEMENT_POLICY_SETTING_OVERRIDE,
+
         [EnumMember(Value = "APP_ROLE_ASSIGNED_TO")]
         APP_ROLE_ASSIGNED_TO,
 
@@ -29,6 +38,12 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "CONFIG_BINDING")]
         CONFIG_BINDING,
+
+        [EnumMember(Value = "CONSENT_POLICY_ASSIGNMENT")]
+        CONSENT_POLICY_ASSIGNMENT,
+
+        [EnumMember(Value = "DELEGATED_PERMISSION_GRANT")]
+        DELEGATED_PERMISSION_GRANT,
 
         [EnumMember(Value = "EM_CATALOG_ACCESS_PACKAGES")]
         EM_CATALOG_ACCESS_PACKAGES,
@@ -92,6 +107,9 @@ namespace RubrikSecurityCloud.Types
 
         [EnumMember(Value = "OWNER")]
         OWNER,
+
+        [EnumMember(Value = "PERMISSION_GRANT_POLICY_CONDITION")]
+        PERMISSION_GRANT_POLICY_CONDITION,
 
         [EnumMember(Value = "PIM_POLICY_APPROVER")]
         PIM_POLICY_APPROVER,

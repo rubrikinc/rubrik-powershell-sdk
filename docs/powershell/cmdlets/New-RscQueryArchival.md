@@ -128,6 +128,23 @@ details for a given source archival location.
 
 - There is a single argument of type System.String.
 - Returns ArchivalMigrationInfo.
+### oktacrosstenanttargetvalidation
+Reports the entity types in the source snapshot that the destination Okta
+tenant cannot accept because it lacks the required license. An empty result
+means the destination can accept everything in the snapshot.
+
+- There are 4 arguments.
+    - destinationOrgId - System.String: RSC org ID of the destination Okta tenant to check
+the restore against.
+    - snapshotId - System.String: ID of the source snapshot being validated for restore into
+the destination tenant.
+    - isWorkflowsRecovery - System.Boolean: When set, only the destination's credentials are
+verified; the snapshot-content and license-compatibility checks are
+skipped.
+    - recoveryType - OktaCrossTenantRecoveryType: The kind of recovery being validated for. It is
+accepted but not used yet, so validation behaves the same whatever
+it is set to.
+- Returns ValidateOktaCrossTenantTargetReply.
 ### perobjectinfo
 Get archival information for all objects with data archived to the specified location.
 

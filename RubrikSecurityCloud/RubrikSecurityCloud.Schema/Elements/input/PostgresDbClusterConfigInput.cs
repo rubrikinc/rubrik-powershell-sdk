@@ -20,9 +20,7 @@ namespace RubrikSecurityCloud.Types
         #region members
 
         //      C# -> System.String? SystemUsername
-        // GraphQL -> systemUsername: String! (scalar)
-        [Required]
-        [JsonRequired]
+        // GraphQL -> systemUsername: String (scalar)
         [JsonProperty("systemUsername")]
         public System.String? SystemUsername { get; set; }
 
