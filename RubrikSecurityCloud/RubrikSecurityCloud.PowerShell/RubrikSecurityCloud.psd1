@@ -8,7 +8,7 @@
 RootModule = 'LoadModule.psm1'
 
 # Version number of this module.
-ModuleVersion = '1.23.20261130'
+ModuleVersion = '1.24.20261207'
 
 # Supported PSEditions
 # CompatiblePSEditions = @()
