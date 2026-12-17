@@ -1,4 +1,4 @@
-# v20261207-40
+# v20261207-48
 type Query {
   # Retrieves a list of AWS Key Management Service (AWS KMS) keys in the specified cloud account and region.
   AwsCloudAccountListKMSKeys(
@@ -451,7 +451,8 @@ type Query {
     filter: AgentCloudAgentFilter): AgentCloudAgentConnection!
 
   # List the policies configured in the account. Archived policies are not
-  # included.
+  # included, and withdrawn built-in policies only when
+  # shouldIncludeDeprecated is set.
   agentCloudPolicies(
     # Returns the first n elements from the list.
     first: Int,
@@ -469,11 +470,15 @@ type Query {
     filter: AgentCloudPolicyFilter,
 
     # Sort direction by last update. Defaults to descending.
-    sortOrder: SortOrder): AgentCloudPolicyConnection!
+    sortOrder: SortOrder,
+
+    # Whether to also return withdrawn built-in policies, read-only and with status DEPRECATED.
+    shouldIncludeDeprecated: Boolean): AgentCloudPolicyConnection!
 
   # Get one policy by ID. A built-in policy from a pack the account has not
   # added is returned read-only, with isAddedToAccount set to false. A deleted
-  # policy is not found unless shouldIncludeArchived is set.
+  # policy is not found unless shouldIncludeArchived is set. A withdrawn
+  # built-in policy is not found.
   agentCloudPolicy(
     # ID of the policy.
     id: UUID!,
@@ -1264,6 +1269,13 @@ type Query {
     # Sorts the order of results.
     sortOrder: SortOrder): CrossAccountClusterConnection!
 
+  # Lists the crypto keys in the key ring associated with the specified KMS
+  # server instance, including the purpose of each key. Only keys with the
+  # ENCRYPT_DECRYPT purpose can be used for encryption.
+  allCryptoKeyIdsInGcpKms(
+    # The ID of the KMS server instance.
+    kmsKeyVaultId: UUID!): [GcpCryptoKey!]!
+
   # Current permissions are granted by the client to Rubrik. For Azure, permissions are retrieved for specified features and groups. If none are specified, all active features are included. For AWS and GCP, permissions for all active features are returned. Outdated permissions will trigger an Update Permissions state.
   allCurrentFeaturePermissionsForCloudAccounts(
     # Vendor of the cloud account.
@@ -1585,6 +1597,25 @@ type Query {
     # The FID of the workload.
     snappableId: UUID!): [ReplicatedSnapshotInfo!]! @deprecated(reason: "Legacy Kubernetes (V1) is end-of-life. Use the Kubernetes Protection (V2) APIs instead, e.g. kubernetesClusters and kubernetesNamespaces.")
 
+  # Lists the key rings available in a GCP Cloud KMS location for a given
+  # cloud account.
+  allKeyRingsInGcpProject(
+    # The ID of the GCP cloud account.
+    cloudAccountId: UUID!,
+
+    # The GCP location to list key rings in (e.g. "us-east1",
+    # "us", "global").
+    location: GcpKmsLocation!): [GcpKmsKeyRing!]!
+
+  # Lists the versions of a GCP Cloud KMS crypto key, including the state and
+  # algorithm of each version.
+  allKeyVersionsForCryptoKeyInGcpKms(
+    # The ID of the KMS server instance.
+    kmsKeyVaultId: UUID!,
+
+    # The name of the crypto key whose versions to list.
+    cryptoKeyName: String!): [GcpCryptoKeyVersion!]!
+
   # List of encryption keys in the specified region on the specified AWS Native account. All the encrytion keys listed are managed by AWS Key Management System (KMS). For more information, see https://aws.amazon.com/kms/.
   allKmsEncryptionKeysByRegionFromAws(
     # Rubrik ID for AWS account.
@@ -1713,6 +1744,38 @@ type Query {
 
     # The ID of the target organization to compare the rules of the current organization.
     targetOrgId: String): [ObjectIdsForHierarchyType!]!
+
+  # Details of the unexpired snapshot that was taken closest to the specified point in time for each provided workload ID. Additional filtering by workload type and target location is available. Use preferredLocationType to filter by snapshot location.
+  allOptimizedSnapshotsV2(
+    # Specifies the time at which or before which the snapshot was taken.
+    beforeTime: DateTime,
+
+    # Specifies the time at which or after which the snapshot was taken.
+    afterTime: DateTime,
+
+    # List of workload IDs.
+    workloadIDs: [UUID!],
+
+    # Specifies whether to exclude quarantined snapshots.
+    excludeQuarantined: Boolean,
+
+    # Specifies whether to exclude anomalous snapshots.
+    excludeAnomalous: Boolean,
+
+    # Specifies whether to only include quarantined snapshots.
+    quarantinedOnly: Boolean,
+
+    # Specifies whether to only include anomalous snapshots.
+    anomalousOnly: Boolean,
+
+    # Specifies the workload type.
+    workloadType: ManagedObjectType!,
+
+    # The ID of the intended remote target location.
+    targetLocationId: String!,
+
+    # Specifies the preferred location type of the snapshot. When RCV Premium is not enabled for Orchestrated Application Recovery on the account, only AUTOMATIC is accepted and snapshots are not filtered by location.
+    preferredLocationType: SnapshotLocationType): GetOptimizedSnapshotsRsp!
 
   # List of all RDS option groups in a given region. Refers to settings of how a particular option works for an
   # RDS Instance. For more information, see
@@ -5031,7 +5094,16 @@ type Query {
   # Validate if a Cloud Cluster can be recovered.
   cloudClusterRecoveryValidation(
     # Cloud Cluster UUID.
-    clusterUuid: String!): ValidationRecoveryReply!
+    clusterUuid: String!,
+
+    # Cloud account whose credentials list the recovery bucket.
+    cloudAccountId: UUID,
+
+    # AWS region of the recovery bucket.
+    awsRegion: String,
+
+    # Confirms that an unrecognized virtual machine on a cluster node IP address does not belong to the cluster.
+    acknowledgeNonRubrikVmsOnNodeIps: Boolean): ValidationRecoveryReply!
 
   # CloudDirectCheckSharePath validates if a share path is accessible on the specified host.
   cloudDirectCheckSharePath(
@@ -6598,6 +6670,11 @@ type Query {
     # Input for getting EC2 instance types from AWS by
     # availability zones.
     input: GetEc2InstanceTypesByAzReq!): GetEc2InstanceTypesByAzReply!
+
+  # Returns the EC2 instance properties captured with a snapshot, for the recovery wizards.
+  ec2SnapshotInstanceProperties(
+    # Snapshot to read.
+    input: GetEc2SnapshotInstancePropertiesInput!): GetEc2SnapshotInstancePropertiesReply!
 
   # Download link for Rubrik Edge Deployment Tool for Microsoft Windows.
   edgeWindowsToolLink: EdgeWindowsToolLink!
@@ -8871,7 +8948,9 @@ type Query {
 
   # Checks if any identity provider is set up.
   isIdPSetupComplete(
-    # Types of objects to limit the results. If absent, all object types are returned.
+    # Types of objects to limit the results. Accepted values are ACTIVE_DIRECTORY_DOMAIN_CONTROLLER,
+    # ACTIVE_DIRECTORY_DOMAIN, AZURE_AD_DIRECTORY, OKTA_TENANT, PING_FEDERATE_CLUSTER and ENTRA_CONNECT_SERVER.
+    # If absent, every accepted value except ENTRA_CONNECT_SERVER is counted.
     objectTypes: [ManagedObjectType!]): Boolean!
 
   # If IR room is configured.
@@ -11271,6 +11350,98 @@ type Query {
     # Field on which to perform the grouping operation.
     groupBy: ObjectTypeAccessSummaryGroupBy): ObjectTypeAccessSummaryConnection!
 
+  # OktaAdminRoleAssignmentAdmins returns the admins bound to a custom admin role on a resource set in a paginated format.
+  oktaAdminRoleAssignmentAdmins(
+    # Returns the first n elements from the list.
+    first: Int,
+
+    # An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    after: String,
+
+    # Returns the last n elements from the list.
+    last: Int,
+
+    # An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    before: String,
+
+    # ID of the snapshot to retrieve admins from.
+    snapshotId: UUID!,
+
+    # ID of the custom role.
+    roleId: String!,
+
+    # ID of the resource set.
+    resourceSetId: String!): OktaAdminRoleAdminConnection!
+
+  # OktaAdminRolePermissionCategories returns the permission categories of a custom admin role in a paginated format.
+  oktaAdminRolePermissionCategories(
+    # Returns the first n elements from the list.
+    first: Int,
+
+    # An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    after: String,
+
+    # Returns the last n elements from the list.
+    last: Int,
+
+    # An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    before: String,
+
+    # ID of the snapshot to retrieve categories from.
+    snapshotId: UUID!,
+
+    # ID of the custom role.
+    roleId: String!): OktaAdminRolePermissionCategoryConnection!
+
+  # OktaAdminRolePermissionsInCategory returns the permissions of a custom admin role in one category in a paginated format.
+  oktaAdminRolePermissionsInCategory(
+    # Returns the first n elements from the list.
+    first: Int,
+
+    # An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    after: String,
+
+    # Returns the last n elements from the list.
+    last: Int,
+
+    # An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    before: String,
+
+    # ID of the snapshot to retrieve permissions from.
+    snapshotId: UUID!,
+
+    # ID of the custom role.
+    roleId: String!,
+
+    # Permission category.
+    category: OktaAdminRolePermissionCategoryType!): OktaAdminRolePermissionConnection!
+
+  # OktaAdminRoles returns the admin roles in a snapshot in a paginated format.
+  oktaAdminRoles(
+    # Returns the first n elements from the list.
+    first: Int,
+
+    # An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    after: String,
+
+    # Returns the last n elements from the list.
+    last: Int,
+
+    # An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    before: String,
+
+    # ID of the snapshot to retrieve admin roles from.
+    snapshotId: UUID!,
+
+    # Filters to apply.
+    filters: [OktaAdminRoleFilter!],
+
+    # Sort options.
+    sortBy: OktaAdminRoleSortByField,
+
+    # Sort order options.
+    sortOrder: SortOrder): OktaAdminRoleConnection!
+
   # Retrieves a paginated list of the application and identity provider
   # schemas in an Okta tenant snapshot.
   oktaApplicationSchemas(
@@ -11549,6 +11720,26 @@ type Query {
     # accepted but not used yet, so validation behaves the same whatever
     # it is set to.
     recoveryType: OktaCrossTenantRecoveryType): ValidateOktaCrossTenantTargetReply!
+
+  # OktaCustomRoleAssignments returns the resource sets a custom admin role is bound to in a paginated format.
+  oktaCustomRoleAssignments(
+    # Returns the first n elements from the list.
+    first: Int,
+
+    # An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    after: String,
+
+    # Returns the last n elements from the list.
+    last: Int,
+
+    # An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    before: String,
+
+    # ID of the snapshot to retrieve assignments from.
+    snapshotId: UUID!,
+
+    # ID of the custom role.
+    roleId: String!): OktaCustomRoleAssignmentConnection!
 
   # OktaDependentObjects returns dependent objects related to originally
   # selected objects for Okta recovery.
@@ -12153,6 +12344,72 @@ type Query {
     # ID of the application.
     applicationId: String!): OktaProvisioningSettingsResp!
 
+  # OktaResourceSetAssignments returns the custom admin roles bound to a resource set in a paginated format.
+  oktaResourceSetAssignments(
+    # Returns the first n elements from the list.
+    first: Int,
+
+    # An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    after: String,
+
+    # Returns the last n elements from the list.
+    last: Int,
+
+    # An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    before: String,
+
+    # ID of the snapshot to retrieve assignments from.
+    snapshotId: UUID!,
+
+    # ID of the resource set.
+    resourceSetId: String!): OktaResourceSetAssignmentConnection!
+
+  # OktaResourceSets returns the custom resource sets in a snapshot in a paginated format.
+  oktaResourceSets(
+    # Returns the first n elements from the list.
+    first: Int,
+
+    # An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    after: String,
+
+    # Returns the last n elements from the list.
+    last: Int,
+
+    # An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    before: String,
+
+    # ID of the snapshot to retrieve resource sets from.
+    snapshotId: UUID!,
+
+    # Filters to apply.
+    filters: [OktaResourceSetFilter!],
+
+    # Sort options.
+    sortBy: OktaResourceSetSortByField,
+
+    # Sort order options.
+    sortOrder: SortOrder): OktaResourceSetConnection!
+
+  # OktaResourcesInResourceSet returns the resources a resource set names in a paginated format.
+  oktaResourcesInResourceSet(
+    # Returns the first n elements from the list.
+    first: Int,
+
+    # An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    after: String,
+
+    # Returns the last n elements from the list.
+    last: Int,
+
+    # An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    before: String,
+
+    # ID of the snapshot to retrieve resources from.
+    snapshotId: UUID!,
+
+    # ID of the resource set.
+    resourceSetId: String!): OktaResourceSetResourceConnection!
+
   # Retrieves a paginated list of the attributes of a user, group,
   # application or identity provider schema in an Okta tenant snapshot.
   oktaSchemaAttributes(
@@ -12210,6 +12467,26 @@ type Query {
 
     # Status filter to apply.
     statusFilter: OktaUserStatusFilter): OktaUserConnection!
+
+  # OktaStandardRoleAssignments returns the assignments of a standard admin role in a paginated format.
+  oktaStandardRoleAssignments(
+    # Returns the first n elements from the list.
+    first: Int,
+
+    # An opaque cursor returned from a previous query's endCursor field. Pass this value verbatim to retrieve the next page of results.
+    after: String,
+
+    # Returns the last n elements from the list.
+    last: Int,
+
+    # An opaque cursor returned from a previous query's startCursor field. Pass this value verbatim to retrieve the previous page of results.
+    before: String,
+
+    # ID of the snapshot to retrieve assignments from.
+    snapshotId: UUID!,
+
+    # ID of the standard role.
+    roleId: String!): OktaStandardRoleAssignmentConnection!
 
   # Details of a specific Okta tenant.
   oktaTenant(
@@ -14639,6 +14916,12 @@ type Query {
   scriptsForManualPermissionValidation(
     # Input for getting scripts for manual permission validation.
     input: GetScriptsForManualPermissionValidationReq!): GetScriptsForManualPermissionValidationReply!
+
+  # Get the stored sensitive data discovery schedules of one or more
+  # workloads. A workload with no schedule stored is omitted from the reply.
+  sddSchedules(
+    # The cluster and the workloads to read schedules for.
+    input: GetSddSchedulesInput!): GetSddSchedulesReply!
 
   # Search for azureAdObjects in a snapshot.
   searchAzureAdSnapshot(
@@ -18290,6 +18573,12 @@ type Mutation {
     # Input required to add a GCP cloud account manually.
     input: AddGcpCloudAccountManualAuthProjectInput!): AddGcpCloudAccountManualAuthProjectReply!
 
+  # Adds a GCP Cloud KMS Key Manager backed by an onboarded RSC GCP Cloud
+  # Account.
+  addGcpKmsWithCloudAccount(
+    # The details of the Cloud Account-provisioned GCP KMS connection.
+    input: AddGcpKmsWithCloudAccountInput!): AddGcpKmsWithCloudAccountReply!
+
   # Adds a GitHub cloud account for the specified organization.
   addGitHubCloudAccount(
     # Input for adding a GitHub cloud account.
@@ -19086,6 +19375,19 @@ type Mutation {
   cancelActivitySeries(
     # activitySeriesId and the clusterUuid of the Rubrik cluster running it; both are required.
     input: CancelActivitySeriesInput!): Boolean!
+
+  # Cancels the scheduled deletion of the original EBS volumes that
+  # in-place restores of an EC2 instance detached and replaced. Only
+  # deletions that have not run yet are cancelled; the volumes are kept.
+  cancelAwsNativeEc2OriginalVolumeDeletion(
+    # EC2 instance, and optionally the volumes, whose scheduled
+    # original volume deletions to cancel.
+    input: CancelAwsNativeEc2OriginalVolumeDeletionInput!): CancelAwsNativeEc2OriginalVolumeDeletionReply!
+
+  # Requests cancellation of an on-demand classification scan (a crawl) of cloud-native workloads.
+  cancelCrawl(
+    # Input required to cancel a crawl.
+    input: CancelCrawlInput!): CancelCrawlReply!
 
   # Cancels download package job of a cluster.
   cancelDownloadPackage(
@@ -20618,7 +20920,10 @@ type Mutation {
   # Reset TOTP configuration for a user. Return true when the operation succeeds.
   deleteTotpConfig(
     # The ID of the user whose TOTP configuration is being deleted.
-    userId: String!): Boolean!
+    userId: String!,
+
+    # Re-authentication proof. Required when step-up re-authentication applies to the caller, and ignored otherwise.
+    reauth: ReauthProof): Boolean!
 
   # Reset TOTP configuration for multiple users. Return true when the operation succeeds.
   deleteTotpConfigs(
@@ -21669,7 +21974,10 @@ type Mutation {
   # Generate TOTP secret for a user.
   generateTotpSecret(
     # Specifies the user ID.
-    userId: String!): GenerateTotpSecretReply!
+    userId: String!,
+
+    # Re-authentication proof. Required when step-up re-authentication applies to the caller, and ignored otherwise.
+    reauth: ReauthProof): GenerateTotpSecretReply!
 
   # Get the download URL for a user file.
   getDownloadUrl(
@@ -23132,6 +23440,12 @@ type Mutation {
     # Input to set PCR details.
     input: SetPrivateContainerRegistryInput!): Void
 
+  # Set the sensitive data discovery schedule of one or more workloads. Either
+  # every schedule is stored or none is.
+  setSddSchedules(
+    # The cluster, workload and schedule to store, per workload.
+    input: SetSddSchedulesInput!): SetSddSchedulesReply!
+
   # Sets the rolling upgrade enabled setting for the account.
   setSelfServeRollingUpgrade(
     # Input for setSelfServeRollingUpgrade.
@@ -24220,6 +24534,12 @@ type Mutation {
   updateFusionComputeVrm(
     # Input for updateFusionComputeVrm.
     input: UpdateFusionComputeVrmInput!): UpdateFusionComputeVrmReply!
+
+  # Updates a Cloud Account-provisioned GCP KMS Key Manager. Name and
+  # description are editable. The cloud account association is immutable.
+  updateGcpKmsWithCloudAccount(
+    # The details of the Cloud Account-provisioned GCP KMS to update.
+    input: UpdateGcpKmsWithCloudAccountInput!): Void
 
   # Edits a GCP archival location's mutable fields.
   updateGcpTarget(
@@ -26014,7 +26334,7 @@ enum ActiveDirectoryDiffObjectSearchField {
   OU_PATH
 }
 # Active Directory Domain.
-type ActiveDirectoryDomain implements CdmHierarchyObject , HierarchyObject {
+type ActiveDirectoryDomain implements CdmHierarchyObject , HierarchyObject , ActiveDirectoryForestDescendantType , ActiveDirectoryForestPhysicalChildType {
   # Organizations to which this hierarchy object belongs.
   allOrgs: [Org!]!
 
@@ -26229,7 +26549,7 @@ type ActiveDirectoryDomainConnection {
   pageInfo: PageInfo!
 }
 # Active Directory Domain Controller.
-type ActiveDirectoryDomainController implements CdmHierarchyObject , HierarchyObject , ActiveDirectoryDomainDescendantType , ActiveDirectoryDomainPhysicalChildType , HierarchySnappable , CdmHierarchySnappableNew {
+type ActiveDirectoryDomainController implements CdmHierarchyObject , HierarchyObject , ActiveDirectoryDomainDescendantType , ActiveDirectoryDomainPhysicalChildType , ActiveDirectoryForestDescendantType , HierarchySnappable , CdmHierarchySnappableNew {
   # Active Directory Domain to which this domain controller belongs to.
   activeDirectoryDomain: ActiveDirectoryDomain!
 
@@ -27602,6 +27922,9 @@ input ActiveDirectoryForestRestoreConfigInput {
   # Supported in v9.2+
   # Whether to rebuild global catalog or not.
   shouldRebuildGc: Boolean
+
+  # Whether to recover the DHCP Server role during application-only forest recovery. Applies only to domain controllers whose snapshot shows they hosted DHCP. Ignored for other recovery methods.
+  shouldRecoverDhcp: Boolean
 
   # Supported in v9.2+
   # Whether to reset kerberos tickets or not.
@@ -31795,6 +32118,16 @@ type AddGcpCloudAccountManualAuthProjectReply {
   # Cloud account ID of the added project.
   cloudAccountId: UUID!
 }
+# Input to add a new Cloud Account-provisioned GCP KMS Key Manager.
+input AddGcpKmsWithCloudAccountInput {
+  # Cloud Account-backed GCP KMS connection information.
+  gcpKms: GcpKmsWithCloudAccountDetails!
+}
+# Result of adding a new Cloud Account-provisioned GCP KMS.
+type AddGcpKmsWithCloudAccountReply {
+  # KMS ID of the GCP KMS added as a KMS instance.
+  kmsKeyVaultId: UUID!
+}
 # Request message for AddGitHubCloudAccount.
 input AddGitHubCloudAccountInput {
   # Archival group ID for storing GitHub backups. Required when storage_type
@@ -33233,6 +33566,12 @@ enum AgentCloudPolicyStatus {
   # by a get with shouldIncludeArchived, and rejected wherever a status is
   # sent.
   ARCHIVED
+
+  # The built-in policy was withdrawn from the catalog and is no longer
+  # evaluated. Its alerts are kept. Read only: returned only by a list with
+  # shouldIncludeDeprecated, never by a get, and rejected wherever a status is
+  # sent.
+  DEPRECATED
 
   # The policy is not evaluated.
   INACTIVE
@@ -37401,6 +37740,11 @@ input ArchivalLocationsForFailoverGroupFilter {
 
   # Filter by archival location type.
   locationType: [TargetType!]
+
+  # Filter by archival location name. Matches locations whose name
+  # contains this text, ignoring case. An empty value applies no
+  # name filter.
+  name: String
 }
 # Response containing archival migration details.
 type ArchivalMigrationInfo {
@@ -37651,7 +37995,10 @@ input ArchivalSpecInput {
   # Mapping between archival location and Rubrik cluster.
   archivalLocationToClusterMapping: [ArchivalLocationToClusterMappingInput!] = []
 
-  # Archival tiering specification.
+  # Archival tiering specification. Supersedes archivalTieringSpecInput.
+  archivalTieringSpec: ArchivalTieringSpecInput
+
+  # Archival tiering specification. Deprecated: use archivalTieringSpec instead.
   archivalTieringSpecInput: ArchivalTieringSpecInput
 
   # Per-workload database transaction log retention policy for this location.
@@ -40099,6 +40446,9 @@ enum AuthorizedOperation {
 
   # Recover quarantined files and snapshots.
   RECOVER_FROM_QUARANTINE
+
+  # Redeem an approved cross-account pairing.
+  REDEEM_CROSS_ACCOUNT_APPROVAL
 
   # Refresh data sources.
   REFRESH_DATA_SOURCE
@@ -44424,6 +44774,56 @@ input AwsNativeEc2InstanceNameOrIdSubstringFilter {
   # Name or ID substring.
   nameOrIdSubstring: String!
 }
+# EC2 instance properties captured with a snapshot and applied on export. In a
+# reply an unset field means the property was not captured; in an export input
+# an unset field means no override.
+type AwsNativeEc2InstanceProperties {
+  # Whether detailed monitoring is enabled.
+  detailedMonitoring: Boolean
+
+  # Whether the instance metadata endpoint is enabled.
+  imdsHttpEndpoint: Ec2InstanceMetadataEndpointState
+
+  # Hop limit for instance metadata PUT responses, from 1 to 64.
+  imdsHttpPutResponseHopLimit: Int
+
+  # HTTP tokens requirement of the instance metadata service.
+  imdsHttpTokens: Ec2HttpTokensState
+
+  # Whether instance tags are readable from instance metadata.
+  imdsInstanceMetadataTags: Ec2InstanceMetadataTagsState
+
+  # Whether termination protection is enabled.
+  terminationProtection: Boolean
+
+  # Per-volume properties, keyed by device path.
+  volumes: [AwsNativeEc2VolumeProperties!]!
+}
+# EC2 instance properties captured with a snapshot and applied on export. In a
+# reply an unset field means the property was not captured; in an export input
+# an unset field means no override.
+input AwsNativeEc2InstancePropertiesInput {
+  # Whether detailed monitoring is enabled.
+  detailedMonitoring: Boolean
+
+  # Whether the instance metadata endpoint is enabled.
+  imdsHttpEndpoint: Ec2InstanceMetadataEndpointState
+
+  # Hop limit for instance metadata PUT responses, from 1 to 64.
+  imdsHttpPutResponseHopLimit: Int
+
+  # HTTP tokens requirement of the instance metadata service.
+  imdsHttpTokens: Ec2HttpTokensState
+
+  # Whether instance tags are readable from instance metadata.
+  imdsInstanceMetadataTags: Ec2InstanceMetadataTagsState
+
+  # Whether termination protection is enabled.
+  terminationProtection: Boolean
+
+  # Per-volume properties, keyed by device path.
+  volumes: [AwsNativeEc2VolumePropertiesInput!]
+}
 # AWS native EC2 instance recovery specification.
 type AwsNativeEc2InstanceRecoverySpec implements RecoverySpec {
   # ID of the recovery plan.
@@ -44488,6 +44888,23 @@ type AwsNativeEc2InstanceResourceSpec implements ResourceSpec {
   # ID of snapshot.
   snapshotId: String!
 }
+# A volume captured in an AWS EC2 snapshot that can be recovered.
+type AwsNativeEc2InstanceSnapshotRecoverableVolume {
+  # Device path the volume was attached at.
+  devicePath: String!
+
+  # Whether this is the root volume of the instance.
+  isRootVolume: Boolean!
+
+  # Size of the volume in GiB. Unset when unknown.
+  sizeInGib: Int
+
+  # Native ID (vol-...) of the source volume at backup time.
+  volumeNativeId: String!
+
+  # Type of the volume, for example gp3.
+  volumeType: String!
+}
 # The field type used to sort the EC2 instances.
 enum AwsNativeEc2InstanceSortFields {
   # Use SLA Domain assignment for sorting.
@@ -44534,11 +44951,19 @@ type AwsNativeEc2InstanceSpecificSnapshot implements PolarisSpecificSnapshot {
   # Instance type of the EC2 snapshot.
   instanceType: String!
 
+  # Whether a recovery from this snapshot accepts a volume selection.
+  isVolumeSelectionSupported: Boolean!
+
   # Native ID of the EC2 snapshot.
   nativeId: String!
 
   # Native name of the EC2 snapshot.
   nativeName: String!
+
+  # Volumes captured in this snapshot that can be recovered. The volume native
+  # ID is the source volume at backup time; it may no longer exist or be
+  # attached.
+  recoverableVolumes: [AwsNativeEc2InstanceSnapshotRecoverableVolume!]!
 
   # Region native ID of the EC2 snapshot.
   region: String!
@@ -46822,6 +47247,32 @@ input AwsNativeEc2InstanceTypeFilter {
 type AwsNativeEc2InstanceTypeOffering {
   # Name of the instance type.
   name: String!
+}
+# EC2 per-volume properties, keyed by device path.
+type AwsNativeEc2VolumeProperties {
+  # Whether the volume is deleted when the instance terminates.
+  deleteOnTermination: Boolean
+
+  # Device path of the volume, for example /dev/xvda.
+  devicePath: String!
+
+  # Native ID of the source volume at this device path. Set in replies and
+  # ignored on input, because the recovered volumes do not exist yet when the
+  # export is requested.
+  sourceVolumeNativeId: String!
+}
+# EC2 per-volume properties, keyed by device path.
+input AwsNativeEc2VolumePropertiesInput {
+  # Whether the volume is deleted when the instance terminates.
+  deleteOnTermination: Boolean
+
+  # Device path of the volume, for example /dev/xvda.
+  devicePath: String!
+
+  # Native ID of the source volume at this device path. Set in replies and
+  # ignored on input, because the recovered volumes do not exist yet when the
+  # export is requested.
+  sourceVolumeNativeId: String
 }
 # Input to filter objects by connected status of the AWS native feature.
 input AwsNativeFeatureStatusFilter {
@@ -53893,6 +54344,12 @@ type AzureCosmosNosqlAccount implements PolarisHierarchyObject , HierarchyObject
   # ID of the hierarchy object.
   id: UUID!
 
+  # Specifies whether the change feed of the account serves all versions and
+  # deletes. When it does, backups capture every change and delete since the
+  # previous backup. Null when the value is not known: the account has not
+  # been refreshed since this field was added, or Azure did not report it.
+  isAllVersionsAndDeletesEnabled: Boolean
+
   # Specifies whether the account uses a continuous backup policy rather than a
   # periodic one.
   isContinuousBackupEnabled: Boolean!
@@ -54120,6 +54577,11 @@ type AzureCosmosNosqlContainer implements PolarisHierarchyObject , HierarchyObje
 
   # Indexing mode of the container. Examples: consistent, lazy, none.
   indexingMode: String!
+
+  # Specifies whether the change feed of the account that owns the container
+  # serves all versions and deletes. Null when the account's value is not
+  # known.
+  isAllVersionsAndDeletesEnabled: Boolean
 
   # Specifies whether exocompute is configured for the subscription and region of the Azure Cosmos NoSQL container.
   isExocomputeConfigured: Boolean!
@@ -56081,13 +56543,132 @@ input AzureLocalNicConfigInput {
 # An ARM resource group eligible as an export destination.
 type AzureLocalResourceGroup {
   # Resource group name. Uniquely identifies the resource group within the
-  # subscription that is derived from the caller's hypervClusterId.
+  # subscription the request listed.
   name: String!
 }
 # Reply for listing Azure Local resource groups.
 type AzureLocalResourceGroupsResponse {
-  # Resource groups in the destination subscription.
+  # Resource groups in the listed subscription: the target subscription when
+  # one is given, otherwise the destination cluster's.
   resourceGroups: [AzureLocalResourceGroup!]!
+}
+# One Azure tag (key:value) within one Azure subscription. Assigning an SLA
+# Domain to a tag applies it to every Azure Local virtual machine that carries
+# the tag, unless the virtual machine has a direct assignment.
+type AzureLocalTag implements PolarisHierarchyObject , HierarchyObject {
+  # Organizations to which this hierarchy object belongs.
+  allOrgs: [Org!]!
+
+  # RSC tags to which this hierarchy object is assigned.
+  allTags: [AssignedRscTag!]!
+
+  # SLA Domain configured for the hierarchy object.
+  configuredSlaDomain: SlaDomain!
+
+  # Effective retention of the SLA Domain of the hierarchy object.
+  effectiveRetentionSlaDomain: SlaDomain
+
+  # Effective SLA Domain of the hierarchy object.
+  effectiveSlaDomain: SlaDomain!
+
+  # Path node of the effective SLA Domain source.
+  effectiveSlaSourceObject: PathNode
+
+  # Future legal hold rule configured for this object, if any.
+  futureLegalHoldInfo: FutureLegalHoldInfo
+
+  # ID of the hierarchy object.
+  id: UUID!
+
+  # Tag key, for example "Environment".
+  key: String!
+
+  # Time of the last successful discovery of the tag.
+  lastRefreshedAt: DateTime
+
+  # Number of snapshots on legal hold for this object.
+  legallyHeldSnapshotCount: Int
+
+  # Sequential list of the logical ancestors of this object.
+  logicalPath: [PathNode!]!
+
+  # Name of the hierarchy object.
+  name: String!
+
+  # Number of descendant workloads of this object.
+  numWorkloadDescendants(
+    # Returns the first n elements from the list.
+    first: Int,
+
+    # Returns the elements in the list that occur after the specified cursor.
+    after: String,
+
+    # Returns the last n elements from the list.
+    last: Int,
+
+    # Returns the elements in the list that occur before the specified cursor.
+    before: String,
+
+    # Types of objects to limit the results. If absent, all object types are returned.
+    objectTypes: [ManagedObjectType!]): Int!
+
+  # Object-level backup window status of the hierarchy object.
+  objectBackupWindow: ObjectBackupWindowStatus
+
+  # Pause status of the hierarchy object.
+  objectPauseStatus: ObjectPauseStatus
+
+  # Type of this object.
+  objectType: HierarchyObjectTypeEnum!
+
+  # SLA Domain assignment in flight on the tag. Null when no assignment is in
+  # progress.
+  pendingSla: SlaDomain
+
+  # Sequential list of the physical ancestors of this object.
+  physicalPath: [PathNode!]!
+
+  # Refresh state of the tag.
+  refreshStatus: AzureLocalTagRefreshStatus!
+
+  # SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
+  rscNativeObjectPendingSla: CompactSlaDomain
+
+  # Pending pause or unpause assignment for RSC-native objects.
+  rscPendingObjectPauseAssignment: PendingObjectPauseAssignmentStatus
+
+  # Security posture metadata.
+  securityMetadata: SecurityMetadata
+
+  # SLA Domain assignment type for this object.
+  slaAssignment: SlaAssignmentTypeEnum!
+
+  # Pause status of the effective SLA Domain of the hierarchy object.
+  slaPauseStatus: Boolean!
+
+  # Distribution of the snapshots of the hierarchy object.
+  snapshotDistribution: SnapshotDistribution!
+
+  # Azure subscription the tag belongs to.
+  subscription: AzureLocalTagSubscription!
+
+  # Tag value, for example "Production".
+  value: String!
+
+  # Number of virtual machines carrying the tag.
+  vmCount: Int!
+}
+# Refresh state of an Azure tag.
+enum AzureLocalTagRefreshStatus {
+  # The subscription was removed from Rubrik. The SLA Domain assignment is kept
+  # until it is cleared.
+  DISCONNECTED
+
+  # The last refresh failed.
+  FAILED
+
+  # The last refresh succeeded.
+  SUCCEEDED
 }
 # The Azure subscription an Azure tag belongs to.
 type AzureLocalTagSubscription {
@@ -64589,6 +65170,32 @@ input CancelActivitySeriesInput {
   # The cluster UUID.
   clusterUuid: UUID!
 }
+# Input to cancel the scheduled deletion of the original EBS volumes of an
+# EC2 instance.
+input CancelAwsNativeEc2OriginalVolumeDeletionInput {
+  # Rubrik ID of the EC2 instance that was restored in place.
+  awsNativeEc2InstanceId: UUID!
+
+  # AWS IDs of the original volumes whose deletion to cancel. Empty cancels
+  # every scheduled original volume deletion of the instance.
+  volumeNativeIds: [String!]
+}
+# Reply of the CancelAwsNativeEc2OriginalVolumeDeletion RPC.
+type CancelAwsNativeEc2OriginalVolumeDeletionReply {
+  # AWS IDs of the original volumes whose scheduled deletion was cancelled.
+  # Volumes already deleted, or with no scheduled deletion, are not listed.
+  cancelledVolumeNativeIds: [String!]!
+}
+# Request to cancel a crawl.
+input CancelCrawlInput {
+  # Identifier of the crawl whose cloud-native objects should be cancelled.
+  crawlId: UUID!
+}
+# Reply for cancelling a crawl.
+type CancelCrawlReply {
+  # Identifier of the crawl, echoed back to the caller.
+  crawlId: UUID!
+}
 # Cancel job response.
 type CancelJobReply {
   # Cancel message.
@@ -64709,7 +65316,10 @@ input CascadingArchivalSpecInput {
   # Threshold after which the snapshot will be archived.
   archivalThreshold: SlaDurationInput
 
-  # Archival tiering specification input.
+  # Archival tiering specification. Supersedes archivalTieringSpecInput.
+  archivalTieringSpec: ArchivalTieringSpecInput
+
+  # Archival tiering specification input. Deprecated: use archivalTieringSpec instead.
   archivalTieringSpecInput: ArchivalTieringSpecInput
 
   # Frequencies that are associated with this cascaded archival location.
@@ -65066,6 +65676,9 @@ type CdmApiOperation {
 enum CdmCertificateUsage {
   # Secondary Agent.
   AGENT
+
+  # Archival location.
+  ARCHIVAL
 
   # KMIP Client.
   KMIP_CLIENT
@@ -65559,6 +66172,9 @@ enum CdmFeatureFlagType {
 
   # Support for disabling the vSphere compute visibility filter.
   VSPHERE_COMPUTE_VISIBILITY_DISABLED
+
+  # Support for copying RBAC grants to the new active vSphere virtual machine on linking.
+  VSPHERE_RBAC_COPY_ON_LINK
 }
 # Supported in v5.1+
 # Describes the result of running the find_bad_disk script.
@@ -68767,6 +69383,9 @@ enum CertificateUsage {
 
   # Rubrik Security Cloud Private - TLS Web certificate.
   ON_PREM_TLS_CERT
+
+  # S3 compatible archival location.
+  S3_COMPATIBLE_ARCHIVAL
 
   # SP encryption certificate.
   SSO_SP_ENCRYPTION
@@ -72389,6 +73008,9 @@ enum CloudDirectNasVendorType {
   # Isilon.
   ISILON
 
+  # OpenStack Manila.
+  MANILA
+
   # NetApp.
   NETAPP @deprecated(reason: "Use FSXN (AWS FSx for NetApp ONTAP) or other specific vendor types instead of NETAPP.")
 
@@ -74111,7 +74733,7 @@ type Cluster {
     before: String,
 
     # Sort activity series by field.
-    sortBy: ActivitySeriesSortField,
+    sortBy: ActivitySeriesSortField = LAST_UPDATED,
 
     # Filters for the activity series.
     filters: ActivitySeriesFilter): ActivitySeriesConnection!
@@ -75328,6 +75950,10 @@ type ClusterMaintenanceModeStatusReply {
 
   # Where the node currently in maintenance mode is in its maintenance cycle.
   inProgressNodeStage: MaintenanceModeNodeStage!
+
+  # Whether the last exit of the node currently in maintenance mode failed and
+  # the node is still in maintenance mode, so it can be exited again.
+  isExitFailed: Boolean!
 
   # Latest status message of the session, such as the step the node currently in
   # maintenance mode is on.
@@ -84717,6 +85343,9 @@ enum DataLocationType {
 
   # M365 exocluster location.
   M365_EXOCLUSTER
+
+  # Salesforce exocluster location.
+  SALESFORCE_EXOCLUSTER
 }
 # Information about data locations associated with the KMIP Server.
 type DataLocationsPerKmipServer {
@@ -91292,6 +91921,30 @@ enum DynamoDbTtlHandling {
   # Unspecified TTL handling. Treated as DYNAMODB_TTL_HANDLING_ORIGINAL.
   DYNAMODB_TTL_HANDLING_UNSPECIFIED
 }
+# HTTP tokens requirement of the EC2 instance metadata service (IMDS).
+enum Ec2HttpTokensState {
+  # IMDSv1 and IMDSv2 are both accepted.
+  EC2_HTTP_TOKENS_STATE_OPTIONAL
+
+  # IMDSv2 is required; IMDSv1 is not accepted.
+  EC2_HTTP_TOKENS_STATE_REQUIRED
+}
+# Whether the EC2 instance metadata endpoint is enabled.
+enum Ec2InstanceMetadataEndpointState {
+  # The instance metadata endpoint is not enabled.
+  EC2_INSTANCE_METADATA_ENDPOINT_STATE_DISABLED
+
+  # The instance metadata endpoint is enabled.
+  EC2_INSTANCE_METADATA_ENDPOINT_STATE_ENABLED
+}
+# Whether instance tags are readable from the EC2 instance metadata service.
+enum Ec2InstanceMetadataTagsState {
+  # Instance tags are not readable from instance metadata.
+  EC2_INSTANCE_METADATA_TAGS_STATE_DISABLED
+
+  # Instance tags are readable from instance metadata.
+  EC2_INSTANCE_METADATA_TAGS_STATE_ENABLED
+}
 # Response for the request to get a download link for Rubrik Edge Deployment Tool for Microsoft Windows.
 type EdgeWindowsToolLink {
   # Download link for Rubrik Edge Deployment Tool for Microsoft Windows.
@@ -92069,6 +92722,12 @@ type EntraConnectServer implements CdmHierarchyObject , HierarchyObject , Hierar
   # Cross-account objects either replicated by this object or related to this object by replication.
   crossAccountReplicatedObjectInfos: [CrossAccountReplicatedObjectInfo!]
 
+  # Host of the ADSync database, the same as host when the database is on the server's host. Null when the database host is unknown or not registered on the cluster, the host is not in RSC, or the user cannot view it.
+  dbHost: PhysicalHost
+
+  # Kind of the ADSync database, such as LocalDB or SQLServer.
+  dbType: String
+
   # Effective retention of the SLA Domain of the hierarchy object.
   effectiveRetentionSlaDomain: SlaDomain
 
@@ -92097,10 +92756,6 @@ type EntraConnectServer implements CdmHierarchyObject , HierarchyObject , Hierar
   # source (primary) cluster. False if the object resides on its source
   # cluster. Null when the source cluster is unknown.
   isReplica: Boolean
-
-  # Specifies whether the ADSync database is on a SQL Server outside the
-  # server's host.
-  isSqlServerRemote: Boolean!
 
   # Latest user note information.
   latestUserNote: LatestUserNote
@@ -92311,22 +92966,16 @@ type EntraConnectServer implements CdmHierarchyObject , HierarchyObject , Hierar
     # Groups snapshots by field.
     groupBy: CdmSnapshotGroupByEnum!): CdmSnapshotGroupBySummaryConnection
 
-  # Addresses of the remote SQL Server hosting the ADSync database. Empty
-  # when the database is on the server's host.
-  sqlServerAddresses: [String!]!
-
-  # Remote SQL Server host. Null when SQL Server is local, the host is not in RSC, or the user cannot view it.
-  sqlServerHost: PhysicalHost
-
-  # Kind of the ADSync database, such as LocalDB or SQLServer.
-  sqlServerType: String
-
   # Sync configuration read from the server. Set only on the single-server
   # query.
   syncInfo: EntraConnectSyncInfo
 }
 # Sync configuration of an Entra Connect server.
 type EntraConnectSyncInfo {
+  # Addresses of the remote SQL Server hosting the ADSync database. Empty
+  # when the database is on the server's host.
+  dbHostAddresses: [String!]!
+
   # Version of Microsoft Entra Connect installed on the server.
   ecVersion: String
 
@@ -100246,6 +100895,10 @@ input FilesetRestoreFilesJobConfigInput {
   # v6.0+: Absolute file path.. and restore path if not restored back to itself.
   restoreConfig: [FilesetRestorePathPairInput!]!
 
+  # Supported in v9.8
+  # Index of one partition of the previous restore job whose failed files are retried. Valid only with previousJobInstanceId. When omitted, the failed files of the whole previous job are retried. When a retry of failed files runs, the restore paths, destinations and options in this request are ignored and are taken from the previous job.
+  retryPartitionIndex: Int
+
   # Supported in v8.1+
   # Optional field that specifies whether to recreate directory structure when using the 'Restore to separate folder' option in the UI.
   shouldRecreateDirectoryStructure: Boolean
@@ -107257,9 +107910,6 @@ type GcpCloudSqlInstance implements PolarisHierarchyObject , HierarchyObject , P
   # Future legal hold rule configured for this object, if any.
   futureLegalHoldInfo: FutureLegalHoldInfo
 
-  # Project details of the Cloud SQL instance.
-  gcpNativeProjectDetails: GcpNativeProjectDetails @deprecated(reason: "Deprecated, use gcpProjectDetails instead.")
-
   # GCP Project of the Cloud SQL instance.
   gcpProject: GcpNativeProject
 
@@ -107588,6 +108238,58 @@ input GcpCmkInput {
 
   # Region of the customer managed key.
   region: GcpRegion
+}
+# A crypto key in a GCP Cloud KMS key ring, including the purpose it was
+# created for.
+type GcpCryptoKey {
+  # Short crypto key name, not the fully-qualified resource path.
+  cryptoKeyName: String!
+
+  # Bare version ID of the primary version of this key, e.g. "3". A customer
+  # rotation creates a new version and advances this pointer. Empty for keys
+  # whose purpose does not support a primary (e.g. ASYMMETRIC_SIGN).
+  primaryVersionId: String!
+
+  # Purpose of the crypto key, as reported by GCP Cloud KMS. Only keys with
+  # the ENCRYPT_DECRYPT purpose can be used for encryption. This is a string
+  # rather than an enum because GCP may report a purpose that is not yet
+  # known.
+  purpose: String!
+}
+# A single version of a GCP Cloud KMS crypto key.
+type GcpCryptoKeyVersion {
+  # Timestamp when this version was created.
+  createdAt: DateTime
+
+  # Bare version ID, e.g. "7", not the fully-qualified resource path.
+  cryptoKeyVersion: String!
+
+  # The current state of this crypto key version.
+  state: GcpCryptoKeyVersionState!
+}
+# State of a GCP Cloud KMS crypto key version. Only ENABLED versions can be
+# used for encryption.
+enum GcpCryptoKeyVersionState {
+  # The key material has been permanently destroyed and cannot be recovered.
+  DESTROYED
+
+  # The version is scheduled for destruction and can be restored until then.
+  DESTROY_SCHEDULED
+
+  # The version cannot be used for encryption, but can be enabled again.
+  DISABLED
+
+  # The version is available for encryption.
+  ENABLED
+
+  # Importing the key material failed, so the version cannot be used.
+  IMPORT_FAILED
+
+  # The key material is still being generated and cannot be used yet.
+  PENDING_GENERATION
+
+  # Imported key material is still being processed and cannot be used yet.
+  PENDING_IMPORT
 }
 # The two regions of a custom dual-region bucket.
 type GcpCustomPlacement {
@@ -108112,6 +108814,11 @@ input GcpKmsKeyIdentifierInput {
   # GCP Cloud KMS crypto key version.
   keyVersion: String!
 }
+# A key ring in a GCP Cloud KMS location.
+type GcpKmsKeyRing {
+  # Short key ring name, not the fully-qualified resource path.
+  keyRing: String!
+}
 # GCP KMS locations (multi-regions and regions).
 # See https://docs.cloud.google.com/kms/docs/locations.
 enum GcpKmsLocation {
@@ -108338,6 +109045,23 @@ enum GcpKmsLocation {
   # Las Vegas, Nevada.
   US_WEST4
 }
+# Details of a Cloud Account-provisioned GCP KMS connection.
+input GcpKmsWithCloudAccountDetails {
+  # The onboarded RSC GCP Cloud Account ID that backs this KMS Key Manager.
+  cloudAccountId: String!
+
+  # Description of the GCP KMS.
+  description: String
+
+  # Instance name of the GCP KMS.
+  instanceName: String!
+
+  # Name of the GCP KMS key ring.
+  keyRing: String!
+
+  # Cloud KMS location of the key ring. Immutable after creation.
+  location: GcpKmsLocation!
+}
 # Reply to the list GCP projects to onboard API call.
 type GcpListAllProjectsForOauthReply {
   # Indicates whether the list of projects has been truncated.
@@ -108498,12 +109222,6 @@ type GcpNativeDisk implements PolarisHierarchyObject , HierarchyObject , Polaris
 
   # Future legal hold rule configured for this object, if any.
   futureLegalHoldInfo: FutureLegalHoldInfo
-
-  # GCP Project of the disk.
-  gcpNativeProject: GcpNativeProject! @deprecated(reason: "Deprecated, use `gcpProject` instead.")
-
-  # Project details of the disk.
-  gcpNativeProjectDetails: GcpNativeProjectDetails @deprecated(reason: "Deprecated, use gcpProjectDetails instead.")
 
   # GCP Project of the disk.
   gcpProject: GcpNativeProject
@@ -109116,12 +109834,6 @@ type GcpNativeGceInstance implements PolarisHierarchyObject , HierarchyObject , 
 
   # Future legal hold rule configured for this object, if any.
   futureLegalHoldInfo: FutureLegalHoldInfo
-
-  # GCP Project of the GCE Instance.
-  gcpNativeProject: GcpNativeProject! @deprecated(reason: "Deprecated, use `gcpProject` instead.")
-
-  # Project details of the GCE instance.
-  gcpNativeProjectDetails: GcpNativeProjectDetails @deprecated(reason: "Deprecated, use gcpProjectDetails instead.")
 
   # GCP Project of the GCE Instance.
   gcpProject: GcpNativeProject
@@ -112468,6 +113180,22 @@ input GetEc2InstanceTypesByAzReq {
   # instance types.
   region: AwsNativeRegion!
 }
+# Input for reading the EC2 instance properties captured with a snapshot.
+input GetEc2SnapshotInstancePropertiesInput {
+  # ID of the archived snapshot. Used only when snapshotType is ARCHIVED.
+  archivedSnapshotId: UUID
+
+  # ID of the snapshot.
+  snapshotId: UUID!
+
+  # Type of the snapshot.
+  snapshotType: SnapshotType = SOURCE
+}
+# EC2 instance properties captured with a snapshot.
+type GetEc2SnapshotInstancePropertiesReply {
+  # Captured properties. Unset fields were not captured.
+  properties: AwsNativeEc2InstanceProperties
+}
 # Response containing effective session timeouts and per-org breakdown
 # for the authenticated user.
 type GetEffectiveSessionTimeoutsReply {
@@ -113119,6 +113847,12 @@ type GetObjectProtectionAndSensitivitySummaryReply {
   # Unaccessed object summary per workload type.
   unaccessedSummaryPerSnappableType: [UnaccessedSummaryPerSnappableType!]!
 }
+# Reply for GetOptimizedSnapshots.
+type GetOptimizedSnapshotsRsp {
+  # The optimized snapshot search result for each requested workload, keyed
+  # by workload ID. A workload with no snapshot carries NO_SNAPSHOT_FOUND.
+  optimizedSnapshotsMap: OptimizedSnapshotsMap!
+}
 # Response containing the Azure BYOK application details.
 type GetOrCreateByokAzureAppReply {
   # App ID of the created or retrieved Azure BYOK application.
@@ -113657,6 +114391,29 @@ input GetScriptsForManualPermissionValidationReq {
 
   # Cloud vendor for the manual validation.
   cloudVendor: CloudVendor
+}
+# One workload's stored sensitive data discovery schedule.
+type GetSddScheduleResult {
+  # Schedule stored for the workload.
+  schedule: SddSchedule!
+
+  # Workload the schedule is stored for, identified by its unique identifier.
+  workloadId: String!
+}
+# Workloads whose sensitive data discovery schedules to read.
+input GetSddSchedulesInput {
+  # Cluster the workloads are protected by.
+  clusterUuid: String!
+
+  # Workloads to read, at most 100, identified by their unique identifiers. A
+  # workload may appear only once.
+  workloadIds: [String!]!
+}
+# Schedules stored for the requested workloads.
+type GetSddSchedulesReply {
+  # One result per workload that has a schedule stored, in request order. A
+  # workload with none is omitted.
+  results: [GetSddScheduleResult!]!
 }
 # Response for GetSelfServeRollingUpgrade.
 type GetSelfServeRollingUpgradeReply {
@@ -114896,6 +115653,10 @@ enum GlobalSlaQueryFilterInputField {
 
   # Filter SLA Domains based on read-only status.
   IS_READ_ONLY
+
+  # Filter SLA Domains by whether Smart Tiering is enabled on any of
+  # their archival or cascaded archival policies. Specify 'true' or 'false'.
+  IS_SMART_TIERING_ENABLED
 
   # Filter by SLA Domain name.
   NAME
@@ -123231,6 +123992,11 @@ type HostVolumeSummary {
 }
 # Filter for hosts eligible for failover group query.
 input HostsForFailoverGroupFilter {
+  # Filter by host name. Matches hosts whose name contains this text,
+  # ignoring case and the whitespace around the text. An empty or
+  # whitespace-only value applies no name filter.
+  name: String
+
   # OS type filter.
   osType: [HostRegisterOsType!]
 
@@ -125724,124 +126490,6 @@ input HypervAzureLocalNicSpecInput {
   # Zero-based index of the source NIC on the original virtual machine, in
   # source NIC order.
   sourceNicIndex: Int
-}
-# One Azure tag (key:value) within one Azure subscription. Assigning an SLA
-# Domain to a tag applies it to every Azure Local virtual machine that carries
-# the tag, unless the virtual machine has a direct assignment.
-type HypervAzureLocalTag implements PolarisHierarchyObject , HierarchyObject {
-  # Organizations to which this hierarchy object belongs.
-  allOrgs: [Org!]!
-
-  # RSC tags to which this hierarchy object is assigned.
-  allTags: [AssignedRscTag!]!
-
-  # SLA Domain configured for the hierarchy object.
-  configuredSlaDomain: SlaDomain!
-
-  # Effective retention of the SLA Domain of the hierarchy object.
-  effectiveRetentionSlaDomain: SlaDomain
-
-  # Effective SLA Domain of the hierarchy object.
-  effectiveSlaDomain: SlaDomain!
-
-  # Path node of the effective SLA Domain source.
-  effectiveSlaSourceObject: PathNode
-
-  # Future legal hold rule configured for this object, if any.
-  futureLegalHoldInfo: FutureLegalHoldInfo
-
-  # ID of the hierarchy object.
-  id: UUID!
-
-  # Tag key, for example "Environment".
-  key: String!
-
-  # Time of the last successful discovery of the tag.
-  lastRefreshedAt: DateTime
-
-  # Number of snapshots on legal hold for this object.
-  legallyHeldSnapshotCount: Int
-
-  # Sequential list of the logical ancestors of this object.
-  logicalPath: [PathNode!]!
-
-  # Name of the hierarchy object.
-  name: String!
-
-  # Number of descendant workloads of this object.
-  numWorkloadDescendants(
-    # Returns the first n elements from the list.
-    first: Int,
-
-    # Returns the elements in the list that occur after the specified cursor.
-    after: String,
-
-    # Returns the last n elements from the list.
-    last: Int,
-
-    # Returns the elements in the list that occur before the specified cursor.
-    before: String,
-
-    # Types of objects to limit the results. If absent, all object types are returned.
-    objectTypes: [ManagedObjectType!]): Int!
-
-  # Object-level backup window status of the hierarchy object.
-  objectBackupWindow: ObjectBackupWindowStatus
-
-  # Pause status of the hierarchy object.
-  objectPauseStatus: ObjectPauseStatus
-
-  # Type of this object.
-  objectType: HierarchyObjectTypeEnum!
-
-  # SLA Domain assignment in flight on the tag. Null when no assignment is in
-  # progress.
-  pendingSla: SlaDomain
-
-  # Sequential list of the physical ancestors of this object.
-  physicalPath: [PathNode!]!
-
-  # Refresh state of the tag.
-  refreshStatus: HypervAzureLocalTagRefreshStatus!
-
-  # SLA Domain assignment which is pending on the Rubrik Security Cloud native objects.
-  rscNativeObjectPendingSla: CompactSlaDomain
-
-  # Pending pause or unpause assignment for RSC-native objects.
-  rscPendingObjectPauseAssignment: PendingObjectPauseAssignmentStatus
-
-  # Security posture metadata.
-  securityMetadata: SecurityMetadata
-
-  # SLA Domain assignment type for this object.
-  slaAssignment: SlaAssignmentTypeEnum!
-
-  # Pause status of the effective SLA Domain of the hierarchy object.
-  slaPauseStatus: Boolean!
-
-  # Distribution of the snapshots of the hierarchy object.
-  snapshotDistribution: SnapshotDistribution!
-
-  # Azure subscription the tag belongs to.
-  subscription: AzureLocalTagSubscription!
-
-  # Tag value, for example "Production".
-  value: String!
-
-  # Number of virtual machines carrying the tag.
-  vmCount: Int!
-}
-# Refresh state of an Azure tag.
-enum HypervAzureLocalTagRefreshStatus {
-  # The subscription was removed from Rubrik. The SLA Domain assignment is kept
-  # until it is cleared.
-  DISCONNECTED
-
-  # The last refresh failed.
-  FAILED
-
-  # The last refresh succeeded.
-  SUCCEEDED
 }
 # Recovery target representing an Azure Local cluster (Arc virtual machine
 # export path).
@@ -131759,8 +132407,7 @@ enum IpAllocationMethod {
   # Static automatic IP allocation. Specific to Azure Local. See SPARK-914317.
   STATIC_AUTOMATIC
 }
-# Identity types an IP allowlist entry applies to. LDAP users follow the
-# entries that apply to local users.
+# Identity types an IP allowlist entry applies to.
 input IpAllowlistApplicabilityInput {
   # Whether the entry applies to local users.
   appliesToLocalUsers: Boolean!
@@ -161055,8 +161702,29 @@ input NcdManagementInfo {
   # Filesystem ID of the AWS FSx NetApp system.
   fileSystemId: String
 
+  # Keystone login settings for an OpenStack Manila system.
+  manilaInfo: NcdManilaInfo
+
   # Private endpoint of the Azure Files System.
   privateEndpoint: String
+}
+# Keystone login settings for an OpenStack Manila system.
+input NcdManilaInfo {
+  # Keystone v3 auth URL of the OpenStack cloud.
+  authUrl: String
+
+  # Keystone project to scope the token to.
+  project: String
+
+  # Keystone domain of the project.
+  projectDomain: String
+
+  # Keystone region of the Manila endpoint. Empty uses the cloud's
+  # default region.
+  region: String
+
+  # Keystone domain of the user.
+  userDomain: String
 }
 # ObjectProtectionStatusReply is returned in response to a
 # ObjectProtectionStatusReq and holds the requested object protection statuses.
@@ -171838,6 +172506,324 @@ input OciEsConfigInput {
   # Secret key for OCI storage.
   secretKey: String = ""
 }
+# An admin role, either one of Okta's standard roles or a custom role.
+type OktaAdminRole {
+  # The number of rows in the role's assignments list: standard role
+  # assignments for a standard role, and bound resource sets for a custom
+  # role. This is not a count of admins.
+  assignmentCount: Int!
+
+  # The role's ID.
+  id: String!
+
+  # The role's name.
+  name: String!
+
+  # Whether the role is standard or custom.
+  roleType: OktaAdminRoleType!
+
+  # What the role's assignments are scoped to.
+  targetType: OktaAdminRoleTargetType!
+}
+# A user, group or application an admin role is assigned to.
+type OktaAdminRoleAdmin {
+  # Whether the admin is a user, a group or an application.
+  adminType: OktaAdminRoleAdminType!
+
+  # The admin's ID: the user ID, the group ID, or the OAuth client_id for an
+  # application.
+  id: String!
+
+  # The admin's display name.
+  name: String!
+}
+# Paginated list of OktaAdminRoleAdmin objects. Each page of the results includes at most 1000 entries. Query the `pageInfo.hasNextPage` field to know whether all objects were returned.
+type OktaAdminRoleAdminConnection {
+  # Total number of OktaAdminRoleAdmin objects matching the request arguments.
+  count: Int!
+
+  # List of OktaAdminRoleAdmin objects with additional pagination information. Use `nodes` if per-object cursors are not needed.
+  edges: [OktaAdminRoleAdminEdge!]!
+
+  # List of OktaAdminRoleAdmin objects.
+  nodes: [OktaAdminRoleAdmin!]!
+
+  # General information about this result page.
+  pageInfo: PageInfo!
+}
+# Wrapper around the OktaAdminRoleAdmin object. This wrapper is used for pagination.
+type OktaAdminRoleAdminEdge {
+  # String used to identify this edge.
+  cursor: String!
+
+  # The actual OktaAdminRoleAdmin object wrapped by this edge.
+  node: OktaAdminRoleAdmin!
+}
+# Admin filter for the admin role list. Returns the roles assigned directly
+# to the given users, groups or applications; roles a user holds through a
+# group are not matched.
+input OktaAdminRoleAdminIdFilter {
+  # The kind of admin the IDs in values refer to.
+  adminType: OktaAdminRoleAdminType!
+
+  # The admin IDs to filter by (OR relationship between values).
+  values: [String!]!
+}
+# The kind of principal an admin role is assigned to.
+enum OktaAdminRoleAdminType {
+  # An application.
+  ADMIN_ROLE_ADMIN_TYPE_APPLICATION
+
+  # A group.
+  ADMIN_ROLE_ADMIN_TYPE_GROUP
+
+  # Unspecified admin type.
+  ADMIN_ROLE_ADMIN_TYPE_UNSPECIFIED
+
+  # A user.
+  ADMIN_ROLE_ADMIN_TYPE_USER
+}
+# Paginated list of OktaAdminRole objects. Each page of the results includes at most 1000 entries. Query the `pageInfo.hasNextPage` field to know whether all objects were returned.
+type OktaAdminRoleConnection {
+  # Total number of OktaAdminRole objects matching the request arguments.
+  count: Int!
+
+  # List of OktaAdminRole objects with additional pagination information. Use `nodes` if per-object cursors are not needed.
+  edges: [OktaAdminRoleEdge!]!
+
+  # List of OktaAdminRole objects.
+  nodes: [OktaAdminRole!]!
+
+  # General information about this result page.
+  pageInfo: PageInfo!
+}
+# The target of a standard role assignment that names applications or groups
+# directly.
+type OktaAdminRoleDirectTarget {
+  # Whether the assignment targets every application or group in the org.
+  isAllTargets: Boolean!
+
+  # The number of applications or groups the assignment targets.
+  targetCount: Int!
+}
+# Wrapper around the OktaAdminRole object. This wrapper is used for pagination.
+type OktaAdminRoleEdge {
+  # String used to identify this edge.
+  cursor: String!
+
+  # The actual OktaAdminRole object wrapped by this edge.
+  node: OktaAdminRole!
+}
+# Filters for the admin role list.
+input OktaAdminRoleFilter {
+  # The type of filter to apply.
+  filterType: OktaAdminRoleFilterType!
+}
+# The type of filter to apply.
+input OktaAdminRoleFilterType {
+  # Filter by the admins the role is assigned to.
+  adminIdFilter: OktaAdminRoleAdminIdFilter
+
+  # Filter by role name.
+  searchFilter: OktaSearchFilter
+}
+# The target of a standard role assignment that is scoped to one of the
+# fixed resource sets of a standard role.
+type OktaAdminRoleFixedResourceSetTarget {
+  # The name of the fixed resource set.
+  resourceSetName: String!
+}
+# A single permission of a custom role.
+type OktaAdminRolePermission {
+  # The permission's ID, stable within a snapshot.
+  id: String!
+
+  # The permission's display label.
+  label: String!
+}
+# One permission category of a custom role.
+type OktaAdminRolePermissionCategory {
+  # The category.
+  category: OktaAdminRolePermissionCategoryType!
+
+  # The label of the first permission in the category.
+  firstPermissionLabel: String!
+
+  # The number of the role's permissions in the category.
+  permissionCount: Int!
+}
+# Paginated list of OktaAdminRolePermissionCategory objects. Each page of the results includes at most 1000 entries. Query the `pageInfo.hasNextPage` field to know whether all objects were returned.
+type OktaAdminRolePermissionCategoryConnection {
+  # Total number of OktaAdminRolePermissionCategory objects matching the request arguments.
+  count: Int!
+
+  # List of OktaAdminRolePermissionCategory objects with additional pagination information. Use `nodes` if per-object cursors are not needed.
+  edges: [OktaAdminRolePermissionCategoryEdge!]!
+
+  # List of OktaAdminRolePermissionCategory objects.
+  nodes: [OktaAdminRolePermissionCategory!]!
+
+  # General information about this result page.
+  pageInfo: PageInfo!
+}
+# Wrapper around the OktaAdminRolePermissionCategory object. This wrapper is used for pagination.
+type OktaAdminRolePermissionCategoryEdge {
+  # String used to identify this edge.
+  cursor: String!
+
+  # The actual OktaAdminRolePermissionCategory object wrapped by this edge.
+  node: OktaAdminRolePermissionCategory!
+}
+# The category a custom role permission is grouped under. Okta does not
+# return categories, so the backend defines them and maps each permission to
+# one. A permission without a mapping falls under OTHER.
+enum OktaAdminRolePermissionCategoryType {
+  # Agents.
+  ADMIN_ROLE_PERMISSION_CATEGORY_AGENTS
+
+  # Application.
+  ADMIN_ROLE_PERMISSION_CATEGORY_APPLICATION
+
+  # Authorization server.
+  ADMIN_ROLE_PERMISSION_CATEGORY_AUTHORIZATION_SERVER
+
+  # Bot protection.
+  ADMIN_ROLE_PERMISSION_CATEGORY_BOT_PROTECTION
+
+  # Breached credential protection.
+  ADMIN_ROLE_PERMISSION_CATEGORY_BREACHED_CREDENTIAL_PROTECTION
+
+  # Client authentication settings.
+  ADMIN_ROLE_PERMISSION_CATEGORY_CLIENT_AUTHENTICATION_SETTINGS
+
+  # Customizations.
+  ADMIN_ROLE_PERMISSION_CATEGORY_CUSTOMIZATIONS
+
+  # Directories.
+  ADMIN_ROLE_PERMISSION_CATEGORY_DIRECTORIES
+
+  # Event hooks.
+  ADMIN_ROLE_PERMISSION_CATEGORY_EVENT_HOOKS
+
+  # Governance settings.
+  ADMIN_ROLE_PERMISSION_CATEGORY_GOVERNANCE_SETTINGS
+
+  # Group.
+  ADMIN_ROLE_PERMISSION_CATEGORY_GROUP
+
+  # Identity and access management.
+  ADMIN_ROLE_PERMISSION_CATEGORY_IDENTITY_AND_ACCESS_MANAGEMENT
+
+  # Inline hooks.
+  ADMIN_ROLE_PERMISSION_CATEGORY_INLINE_HOOKS
+
+  # Labels.
+  ADMIN_ROLE_PERMISSION_CATEGORY_LABELS
+
+  # MCP agents.
+  ADMIN_ROLE_PERMISSION_CATEGORY_MCP_AGENTS
+
+  # Permissions that have no category of their own.
+  ADMIN_ROLE_PERMISSION_CATEGORY_OTHER
+
+  # Policies.
+  ADMIN_ROLE_PERMISSION_CATEGORY_POLICIES
+
+  # Profile source.
+  ADMIN_ROLE_PERMISSION_CATEGORY_PROFILE_SOURCE
+
+  # Realms.
+  ADMIN_ROLE_PERMISSION_CATEGORY_REALMS
+
+  # Resource collections.
+  ADMIN_ROLE_PERMISSION_CATEGORY_RESOURCE_COLLECTIONS
+
+  # Risk rules.
+  ADMIN_ROLE_PERMISSION_CATEGORY_RISK_RULES
+
+  # Security access reviews admin.
+  ADMIN_ROLE_PERMISSION_CATEGORY_SECURITY_ACCESS_REVIEWS_ADMIN
+
+  # Shared Signals Framework receiver.
+  ADMIN_ROLE_PERMISSION_CATEGORY_SHARED_SIGNALS_FRAMEWORK_RECEIVER
+
+  # Support.
+  ADMIN_ROLE_PERMISSION_CATEGORY_SUPPORT
+
+  # Third-party API servers.
+  ADMIN_ROLE_PERMISSION_CATEGORY_THIRD_PARTY_API_SERVERS
+
+  # Third-party MCP servers.
+  ADMIN_ROLE_PERMISSION_CATEGORY_THIRD_PARTY_MCP_SERVERS
+
+  # Unspecified category.
+  ADMIN_ROLE_PERMISSION_CATEGORY_UNSPECIFIED
+
+  # User.
+  ADMIN_ROLE_PERMISSION_CATEGORY_USER
+
+  # Workflow.
+  ADMIN_ROLE_PERMISSION_CATEGORY_WORKFLOW
+}
+# Paginated list of OktaAdminRolePermission objects. Each page of the results includes at most 1000 entries. Query the `pageInfo.hasNextPage` field to know whether all objects were returned.
+type OktaAdminRolePermissionConnection {
+  # Total number of OktaAdminRolePermission objects matching the request arguments.
+  count: Int!
+
+  # List of OktaAdminRolePermission objects with additional pagination information. Use `nodes` if per-object cursors are not needed.
+  edges: [OktaAdminRolePermissionEdge!]!
+
+  # List of OktaAdminRolePermission objects.
+  nodes: [OktaAdminRolePermission!]!
+
+  # General information about this result page.
+  pageInfo: PageInfo!
+}
+# Wrapper around the OktaAdminRolePermission object. This wrapper is used for pagination.
+type OktaAdminRolePermissionEdge {
+  # String used to identify this edge.
+  cursor: String!
+
+  # The actual OktaAdminRolePermission object wrapped by this edge.
+  node: OktaAdminRolePermission!
+}
+# Sortable fields for the admin role list.
+enum OktaAdminRoleSortByField {
+  # Sort by role name.
+  ADMIN_ROLE_SORT_BY_NAME
+
+  # Unspecified sort field.
+  ADMIN_ROLE_SORT_BY_UNSPECIFIED
+}
+# What the assignments of an admin role are scoped to. Every assignment of a
+# role shares the role's target type.
+enum OktaAdminRoleTargetType {
+  # Assignments target applications.
+  ADMIN_ROLE_TARGET_TYPE_APPLICATIONS
+
+  # Assignments target groups.
+  ADMIN_ROLE_TARGET_TYPE_GROUPS
+
+  # Assignments target a resource set.
+  ADMIN_ROLE_TARGET_TYPE_RESOURCE_SET
+
+  # Unspecified target type.
+  ADMIN_ROLE_TARGET_TYPE_UNSPECIFIED
+
+  # Assignments apply to the whole org.
+  ADMIN_ROLE_TARGET_TYPE_WHOLE_ORG
+}
+# Whether an admin role is one of Okta's standard roles or a custom role.
+enum OktaAdminRoleType {
+  # A custom role.
+  ADMIN_ROLE_TYPE_CUSTOM
+
+  # A standard role.
+  ADMIN_ROLE_TYPE_STANDARD
+
+  # Unspecified role type.
+  ADMIN_ROLE_TYPE_UNSPECIFIED
+}
 # Okta Application information.
 type OktaApplication {
   # The application's user profile schema in the snapshot. Null when the
@@ -171856,6 +172842,11 @@ type OktaApplication {
 
   # The application's ID.
   id: String!
+
+  # Whether this row stands for every instance of a catalog app that a
+  # standard role targets, rather than one application instance. Such a row
+  # carries only the catalog key as its ID and a label.
+  isCatalogTarget: Boolean!
 
   # The application's label.
   label: String!
@@ -173167,6 +174158,39 @@ enum OktaCrossTenantRecoveryType {
   # Unspecified recovery type.
   OKTA_CROSS_TENANT_RECOVERY_TYPE_UNSPECIFIED
 }
+# One resource set a custom role is bound to, with the admins bound to it.
+type OktaCustomRoleAssignment {
+  # The number of admins bound to the role on this resource set.
+  adminCount: Int!
+
+  # The first admin bound to the role on this resource set.
+  firstAdmin: OktaAdminRoleAdmin!
+
+  # The custom resource set the role is bound to.
+  resourceSet: OktaResourceSet!
+}
+# Paginated list of OktaCustomRoleAssignment objects. Each page of the results includes at most 1000 entries. Query the `pageInfo.hasNextPage` field to know whether all objects were returned.
+type OktaCustomRoleAssignmentConnection {
+  # Total number of OktaCustomRoleAssignment objects matching the request arguments.
+  count: Int!
+
+  # List of OktaCustomRoleAssignment objects with additional pagination information. Use `nodes` if per-object cursors are not needed.
+  edges: [OktaCustomRoleAssignmentEdge!]!
+
+  # List of OktaCustomRoleAssignment objects.
+  nodes: [OktaCustomRoleAssignment!]!
+
+  # General information about this result page.
+  pageInfo: PageInfo!
+}
+# Wrapper around the OktaCustomRoleAssignment object. This wrapper is used for pagination.
+type OktaCustomRoleAssignmentEdge {
+  # String used to identify this edge.
+  cursor: String!
+
+  # The actual OktaCustomRoleAssignment object wrapped by this edge.
+  node: OktaCustomRoleAssignment!
+}
 # Dependent object using only the common object pattern.
 type OktaDependentObject {
   # Common object information including ID, type, and unified data.
@@ -173554,6 +174578,10 @@ input OktaGroupDirectIdFilter {
 enum OktaGroupDirectIdFilterType {
   # Filter by application ID.
   OKTA_GROUP_APPLICATION_ID
+
+  # Filter by resource set ID. Returns the groups whose member users the
+  # resource set covers, not the groups themselves.
+  OKTA_GROUP_MEMBER_ACCESS_RESOURCE_SET_ID
 
   # Filter by resource set ID. Returns the groups the resource set names as
   # group objects.
@@ -175442,6 +176470,236 @@ enum OktaRecoveryType {
   # Recover selected objects and their relationships.
   RECOVER_SELECTED_WITH_RELATIONSHIPS
 }
+# A custom resource set. The fixed resource sets of standard roles are not
+# represented by this message.
+type OktaResourceSet {
+  # The number of rows in the resource set's assignments list, one per custom
+  # role bound to it. This is not a count of admins.
+  assignmentCount: Int!
+
+  # The resource set's ID.
+  id: String!
+
+  # The resource set's name.
+  name: String!
+}
+# Coverage of every resource of a type.
+type OktaResourceSetAllCoverage {
+  # Whether some resources of the type are excluded.
+  hasExceptions: Boolean!
+}
+# One custom role bound to a resource set, with the admins bound to it.
+type OktaResourceSetAssignment {
+  # The number of admins bound to the role on this resource set.
+  adminCount: Int!
+
+  # The first admin bound to the role on this resource set.
+  firstAdmin: OktaAdminRoleAdmin!
+
+  # The custom role bound to the resource set.
+  role: OktaAdminRole!
+}
+# Paginated list of OktaResourceSetAssignment objects. Each page of the results includes at most 1000 entries. Query the `pageInfo.hasNextPage` field to know whether all objects were returned.
+type OktaResourceSetAssignmentConnection {
+  # Total number of OktaResourceSetAssignment objects matching the request arguments.
+  count: Int!
+
+  # List of OktaResourceSetAssignment objects with additional pagination information. Use `nodes` if per-object cursors are not needed.
+  edges: [OktaResourceSetAssignmentEdge!]!
+
+  # List of OktaResourceSetAssignment objects.
+  nodes: [OktaResourceSetAssignment!]!
+
+  # General information about this result page.
+  pageInfo: PageInfo!
+}
+# Wrapper around the OktaResourceSetAssignment object. This wrapper is used for pagination.
+type OktaResourceSetAssignmentEdge {
+  # String used to identify this edge.
+  cursor: String!
+
+  # The actual OktaResourceSetAssignment object wrapped by this edge.
+  node: OktaResourceSetAssignment!
+}
+# Paginated list of OktaResourceSet objects. Each page of the results includes at most 1000 entries. Query the `pageInfo.hasNextPage` field to know whether all objects were returned.
+type OktaResourceSetConnection {
+  # Total number of OktaResourceSet objects matching the request arguments.
+  count: Int!
+
+  # List of OktaResourceSet objects with additional pagination information. Use `nodes` if per-object cursors are not needed.
+  edges: [OktaResourceSetEdge!]!
+
+  # List of OktaResourceSet objects.
+  nodes: [OktaResourceSet!]!
+
+  # General information about this result page.
+  pageInfo: PageInfo!
+}
+# Wrapper around the OktaResourceSet object. This wrapper is used for pagination.
+type OktaResourceSetEdge {
+  # String used to identify this edge.
+  cursor: String!
+
+  # The actual OktaResourceSet object wrapped by this edge.
+  node: OktaResourceSet!
+}
+# Filters for the resource set list.
+input OktaResourceSetFilter {
+  # The type of filter to apply.
+  filterType: OktaResourceSetFilterType!
+}
+# The type of filter to apply.
+input OktaResourceSetFilterType {
+  # Filter by resource set name.
+  searchFilter: OktaSearchFilter
+}
+# The policy type a resource set scopes its policies by.
+enum OktaResourceSetPolicyType {
+  # Authentication policies.
+  RESOURCE_SET_POLICY_TYPE_AUTHENTICATION
+
+  # End user account management policies.
+  RESOURCE_SET_POLICY_TYPE_END_USER_ACCOUNT_MANAGEMENT
+
+  # Entity risk policies.
+  RESOURCE_SET_POLICY_TYPE_ENTITY_RISK
+
+  # Global session policies.
+  RESOURCE_SET_POLICY_TYPE_GLOBAL_SESSION
+
+  # Session protection policies.
+  RESOURCE_SET_POLICY_TYPE_SESSION_PROTECTION
+
+  # Unspecified policy type.
+  RESOURCE_SET_POLICY_TYPE_UNSPECIFIED
+}
+# One resource type a resource set names, with how much of it is covered.
+type OktaResourceSetResource {
+  # How much of the resource type the resource set covers.
+  coverage: OktaResourceSetResourceCoverage!
+
+  # The type of resource.
+  resourceType: OktaResourceSetResourceType!
+}
+# Paginated list of OktaResourceSetResource objects. Each page of the results includes at most 1000 entries. Query the `pageInfo.hasNextPage` field to know whether all objects were returned.
+type OktaResourceSetResourceConnection {
+  # Total number of OktaResourceSetResource objects matching the request arguments.
+  count: Int!
+
+  # List of OktaResourceSetResource objects with additional pagination information. Use `nodes` if per-object cursors are not needed.
+  edges: [OktaResourceSetResourceEdge!]!
+
+  # List of OktaResourceSetResource objects.
+  nodes: [OktaResourceSetResource!]!
+
+  # General information about this result page.
+  pageInfo: PageInfo!
+}
+# How much of the resource type the resource set covers.
+union OktaResourceSetResourceCoverage = OktaResourceSetAllCoverage | OktaResourceSetSpecificResourcesCoverage | OktaResourceSetSpecificPolicyCoverage
+# Wrapper around the OktaResourceSetResource object. This wrapper is used for pagination.
+type OktaResourceSetResourceEdge {
+  # String used to identify this edge.
+  cursor: String!
+
+  # The actual OktaResourceSetResource object wrapped by this edge.
+  node: OktaResourceSetResource!
+}
+# The type of resource a resource set names.
+enum OktaResourceSetResourceType {
+  # Applications.
+  RESOURCE_SET_RESOURCE_TYPE_APPLICATIONS
+
+  # Authorization servers.
+  RESOURCE_SET_RESOURCE_TYPE_AUTHORIZATION_SERVERS
+
+  # Bot protection configurations, which backup does not save.
+  RESOURCE_SET_RESOURCE_TYPE_BOT_PROTECTION
+
+  # Customizations.
+  RESOURCE_SET_RESOURCE_TYPE_CUSTOMIZATIONS
+
+  # Event hooks.
+  RESOURCE_SET_RESOURCE_TYPE_EVENT_HOOKS
+
+  # Identity Governance settings, which backup does not save.
+  RESOURCE_SET_RESOURCE_TYPE_GOVERNANCE_SETTINGS
+
+  # Groups.
+  RESOURCE_SET_RESOURCE_TYPE_GROUPS
+
+  # Identity and access management.
+  RESOURCE_SET_RESOURCE_TYPE_IDENTITY_AND_ACCESS_MANAGEMENT
+
+  # Inline hooks.
+  RESOURCE_SET_RESOURCE_TYPE_INLINE_HOOKS
+
+  # Identity Governance labels, which backup does not save.
+  RESOURCE_SET_RESOURCE_TYPE_LABELS
+
+  # Policies.
+  RESOURCE_SET_RESOURCE_TYPE_POLICIES
+
+  # Realms, which backup does not save, so the tray shows all realms or a count.
+  RESOURCE_SET_RESOURCE_TYPE_REALMS
+
+  # Identity Governance resource collections, which backup does not save.
+  RESOURCE_SET_RESOURCE_TYPE_RESOURCE_COLLECTIONS
+
+  # Identity Governance risk rules, which backup does not save.
+  RESOURCE_SET_RESOURCE_TYPE_RISK_RULES
+
+  # SPIFFE trust domain registrations, which backup does not save.
+  RESOURCE_SET_RESOURCE_TYPE_SPIFFE_TRUST_DOMAINS
+
+  # Shared Signals Framework receivers, which backup does not save.
+  RESOURCE_SET_RESOURCE_TYPE_SSF_RECEIVERS
+
+  # Support cases.
+  RESOURCE_SET_RESOURCE_TYPE_SUPPORT_CASES
+
+  # API resource servers outside Okta, which backup does not save.
+  RESOURCE_SET_RESOURCE_TYPE_THIRD_PARTY_API_SERVERS
+
+  # MCP resource servers outside Okta, which backup does not save.
+  RESOURCE_SET_RESOURCE_TYPE_THIRD_PARTY_MCP_SERVERS
+
+  # Unspecified resource type.
+  RESOURCE_SET_RESOURCE_TYPE_UNSPECIFIED
+
+  # Users the resource set covers: every user, or the members of the groups
+  # it names.
+  RESOURCE_SET_RESOURCE_TYPE_USERS
+
+  # Workflows.
+  RESOURCE_SET_RESOURCE_TYPE_WORKFLOWS
+}
+# Sortable fields for the resource set list.
+enum OktaResourceSetSortByField {
+  # Sort by resource set name.
+  RESOURCE_SET_SORT_BY_NAME
+
+  # Unspecified sort field.
+  RESOURCE_SET_SORT_BY_UNSPECIFIED
+}
+# Coverage of the policies of one policy type. Only returned for the policies
+# resource type.
+type OktaResourceSetSpecificPolicyCoverage {
+  # The policy type covered.
+  policyType: OktaResourceSetPolicyType!
+}
+# Coverage of specific resources of a type.
+type OktaResourceSetSpecificResourcesCoverage {
+  # Whether the snapshot can name and list resources of this type. False for a
+  # type that backup does not save, so only the count can be shown.
+  canViewResources: Boolean!
+
+  # The name of the first resource covered.
+  firstResourceName: String!
+
+  # The number of resources covered.
+  resourceCount: Int!
+}
 # An attribute of a user, group, application or identity provider schema.
 type OktaSchemaAttribute {
   # Whether Okta defines the attribute or the org added it.
@@ -175561,6 +176819,45 @@ enum OktaStagedUserRecoveryStrategy {
   # Unspecified staged user recovery strategy.
   STAGED_USER_RECOVERY_STRATEGY_UNSPECIFIED
 }
+# One assignment of a standard role to a single admin.
+type OktaStandardRoleAssignment {
+  # The admin the role is assigned to.
+  admin: OktaAdminRoleAdmin!
+
+  # The assignment's ID. It names the admin and the role, so it is unique
+  # within the tenant and the same in every snapshot, and it is the value the
+  # standard role assignment filters on groups and applications take.
+  id: String!
+
+  # What the assignment targets. Unset when the assignment
+  # applies to the whole org.
+  target: OktaStandardRoleAssignmentTarget
+}
+# Paginated list of OktaStandardRoleAssignment objects. Each page of the results includes at most 1000 entries. Query the `pageInfo.hasNextPage` field to know whether all objects were returned.
+type OktaStandardRoleAssignmentConnection {
+  # Total number of OktaStandardRoleAssignment objects matching the request arguments.
+  count: Int!
+
+  # List of OktaStandardRoleAssignment objects with additional pagination information. Use `nodes` if per-object cursors are not needed.
+  edges: [OktaStandardRoleAssignmentEdge!]!
+
+  # List of OktaStandardRoleAssignment objects.
+  nodes: [OktaStandardRoleAssignment!]!
+
+  # General information about this result page.
+  pageInfo: PageInfo!
+}
+# Wrapper around the OktaStandardRoleAssignment object. This wrapper is used for pagination.
+type OktaStandardRoleAssignmentEdge {
+  # String used to identify this edge.
+  cursor: String!
+
+  # The actual OktaStandardRoleAssignment object wrapped by this edge.
+  node: OktaStandardRoleAssignment!
+}
+# What the assignment targets. Unset when the assignment applies to the
+# whole org.
+union OktaStandardRoleAssignmentTarget = OktaAdminRoleDirectTarget | OktaAdminRoleFixedResourceSetTarget
 # Okta tenant managed by Rubrik.
 type OktaTenant implements PolarisHierarchyObject , HierarchyObject , PolarisHierarchySnappable , HierarchySnappable {
   # Organizations to which this hierarchy object belongs.
@@ -175601,6 +176898,9 @@ type OktaTenant implements PolarisHierarchyObject , HierarchyObject , PolarisHie
 
   # Specifies whether the Okta tenant is a relic.
   isRelic: Boolean!
+
+  # Latest count of admin roles in the Okta tenant.
+  latestAdminRoleCount: Long
 
   # Latest count of applications in the Okta tenant.
   latestApplicationCount: Long
@@ -175651,6 +176951,9 @@ type OktaTenant implements PolarisHierarchyObject , HierarchyObject , PolarisHie
 
   # Latest count of policy rules in the Okta tenant.
   latestPolicyRuleCount: Long
+
+  # Latest count of custom resource sets in the Okta tenant.
+  latestResourceSetCount: Long
 
   # Latest count of universal directory schemas in the Okta tenant.
   latestUniversalDirectorySchemaCount: Long
@@ -182503,6 +183806,9 @@ enum Operation {
   # Recover quarantined files and snapshots.
   RECOVER_FROM_QUARANTINE
 
+  # Redeem an approved cross-account pairing.
+  REDEEM_CROSS_ACCOUNT_APPROVAL
+
   # Refresh data sources.
   REFRESH_DATA_SOURCE
 
@@ -182919,6 +184225,19 @@ enum Operator {
 
   # Operator is unspecified.
   OPERATOR_UNSPECIFIED
+}
+# The optimized snapshot search result for one workload.
+type OptimizedSnapshotEntry {
+  # The optimized snapshot search result for the workload.
+  result: ClosestSnapshotSearchResult!
+
+  # The workload ID.
+  workloadId: String!
+}
+# Map from workload IDs to optimized snapshot search results.
+type OptimizedSnapshotsMap {
+  # The optimized snapshot search results for the requested workloads.
+  entries: [OptimizedSnapshotEntry!]!
 }
 # Represents option group in AWS.
 type OptionGroup {
@@ -195169,6 +196488,9 @@ enum ProductName {
   # Edge virtual cluster deployment.
   EDGE
 
+  # Enterprise Data Protection Backup as a Service.
+  EDP_BAAS
+
   # Google Workspace protection.
   GOOGLE_WORKSPACE
 
@@ -201845,6 +203167,34 @@ enum ReaderRetrievalMethod {
   # Unknown retrieval method.
   UNKNOWN_RETRIEVAL_METHOD
 }
+# Method a user uses to re-authenticate before a sensitive operation.
+enum ReauthMethod {
+  # One of the user's passkeys.
+  REAUTH_METHOD_PASSKEY
+
+  # The user's password.
+  REAUTH_METHOD_PASSWORD
+
+  # A TOTP code from the user's authenticator app.
+  REAUTH_METHOD_TOTP
+
+  # No method.
+  REAUTH_METHOD_UNSPECIFIED
+}
+# Proof that the caller re-authenticated, sent with a sensitive operation.
+input ReauthProof {
+  # Passkey only. Signed passkey response to the challenge.
+  challengeRespJson: String
+
+  # Passkey only. Token returned by reauthPasskeyChallenge.
+  challengeToken: String
+
+  # Method that proves the re-authentication.
+  method: ReauthMethod
+
+  # Password or TOTP code. Unset for passkey.
+  value: String
+}
 # Supported in v9.4+
 input ReauthRequestInput {
   # Required. Supported in v9.4+
@@ -201882,6 +203232,10 @@ type ReclaimableClusterStatsData {
 
   # UUID of the cluster.
   clusterUuid: UUID!
+
+  # Connection state of the cluster. A cluster whose recorded state is not
+  # recognized is reported as disconnected.
+  connectionState: ClusterStatus!
 
   # Storage taken by downloaded snapshots (in bytes).
   downloadedSnapshotsStorage: Long!
@@ -201938,6 +203292,11 @@ input ReclaimableClusterStatsFilterInput {
   # or empty, returns all clusters (with RBAC filtering).
   clusterUuids: [UUID!]
 
+  # Returns only clusters whose connection state is one of the specified
+  # states. If not provided or empty, clusters in any connection state are
+  # returned.
+  connectionStates: [ClusterStatus!]
+
   # Returns clusters running software version equal to
   # or greater than the specified version.
   minSoftwareVersion: String
@@ -201960,6 +203319,13 @@ input RecordFilter {
 }
 # Recover a Rubrik Cloud Cluster.
 input RecoverCloudClusterInput {
+  # During the node state check, any unrecognized virtual machine detected on a
+  # cluster node IP address blocks recovery by default. If you confirm that the
+  # virtual machine does not belong to the cluster, the node state check allows
+  # recovery to continue. Virtual machines tagged as belonging to the cluster
+  # continue to block recovery regardless of this setting.
+  acknowledgeNonRubrikVmsOnNodeIps: Boolean = false
+
   # Cloud account password.
   adminPassword: String = ""
 
@@ -202342,6 +203708,11 @@ input RecoverOktaTenantInput {
 
   # Recovery strategy for handling staged users during recovery.
   stagedUserRecoveryStrategy: OktaStagedUserRecoveryStrategy
+
+  # Standard admin roles to recover, by role type, such as SUPER_ADMIN, which
+  # is the OktaAdminRole.id of a standard role. Each role is recovered for
+  # every holder the snapshot records for it.
+  standardAdminRoleTypes: [String!]
 
   # List of user IDs to recover. If empty, all users will be recovered.
   userIds: [String!]
@@ -202739,6 +204110,21 @@ enum RecoveryCheck {
 
   # The state of a cluster node could not be determined.
   NODE_STATE_UNKNOWN
+
+  # Warning only. Network interfaces that the deleted VMs of the cluster left
+  # behind hold original node IPs, and the recovery deletes them before it
+  # creates the VMs. Azure only.
+  ORIGINAL_IP_LEFTOVER_INTERFACES
+
+  # Warning only, never a blocker, and absent when reuse_original_node_ips is
+  # false. The request names no subnet (a dry run), so only what holds the IPs
+  # was checked.
+  ORIGINAL_IP_SUBNET_UNCHECKED
+
+  # Original node IP checks
+  # An original node IP cannot be reused: outside the subnet of its position,
+  # reserved, in use, or the nodes cannot be placed on their IPs.
+  ORIGINAL_IP_UNAVAILABLE
 
   # A shard in the cluster bucket is incomplete.
   SHARD_INCOMPLETE
@@ -208533,6 +209919,11 @@ input RestoreSettingsInput {
   # Supported in v9.4+
   # Specifies whether RSC should perform a data-snapshot-based restore.
   shouldRestoreOnlyDataSnapshot: Boolean
+}
+# TPR requested changes template for restore operations.
+type RestoreTprReqChangesTemplate implements RequestedChangesTemplate {
+  # Name of the requested changes template for quorum authorization.
+  templateName: String!
 }
 # Input for restoring volume group snapshot files.
 input RestoreVolumeGroupSnapshotFilesInput {
@@ -215828,6 +217219,131 @@ type ScvmmInfo {
   # Version of the SCVMM.
   version: String!
 }
+# Schedule for sensitive data discovery on a workload. Not specific to any
+# workload type, so every object type that supports scheduled discovery
+# shares this definition.
+# 
+# Which day and month fields a schedule may set depends on its frequency type.
+# A value outside this table is rejected rather than normalized:
+# 
+# frequencyType      | when                    | startMonth
+# -------------------+-------------------------+-----------
+# HOURLY, DAILY      | 0                       | 0
+# WEEKLY             | 0-6, Sunday is 0        | 0
+# MONTHLY            | 1-31, or -1 for last    | 1-12
+# QUARTERLY, YEARLY  | 1 or -1 only            | 1-12
+# 
+# For QUARTERLY and YEARLY, startMonth is the month each period opens in, and
+# when picks the period's first day (1) or last day (-1). The last day falls in
+# the month before the next period opens: YEARLY with startMonth 3 and when -1
+# runs on the last day of February, and QUARTERLY with startMonth 1 and when -1
+# on the last day of March, June, September and December.
+# 
+# Quarterly and yearly frequencies support only the first or last day of the
+# month.
+type SddSchedule {
+  # Time the schedule's recurrence is computed from. The first run is only
+  # guaranteed to fall after it, not on or near it. Required: a zero timestamp
+  # is rejected.
+  beginTime: DateTime
+
+  # Rate at which the scan recurs. Required.
+  frequency: SddScheduleFrequency
+
+  # Month the recurrence cycle is anchored to: 1-12 for MONTHLY, QUARTERLY and
+  # YEARLY, and 0 for the shorter frequencies, which have no month to anchor.
+  # See the table above.
+  startMonth: Int!
+
+  # Day the scan runs on, as a day-of-week or a day-of-month depending on the
+  # frequency type. See the table above for the range each type allows.
+  when: Int!
+}
+# A recurrence rate, expressed as a unit of time and a multiple of that unit.
+# For example, frequencyType WEEKLY with interval 2 recurs every two weeks.
+type SddScheduleFrequency {
+  # Time unit the recurrence is measured in, such as DAILY or WEEKLY.
+  # FREQUENCY_TYPE_UNSPECIFIED is rejected.
+  frequencyType: SddScheduleFrequencyType!
+
+  # How many of those units pass between occurrences. Must be greater than
+  # zero: interval 3 with frequencyType DAILY recurs every third day.
+  interval: Int!
+}
+# A recurrence rate, expressed as a unit of time and a multiple of that unit.
+# For example, frequencyType WEEKLY with interval 2 recurs every two weeks.
+input SddScheduleFrequencyInput {
+  # Time unit the recurrence is measured in, such as DAILY or WEEKLY.
+  # FREQUENCY_TYPE_UNSPECIFIED is rejected.
+  frequencyType: SddScheduleFrequencyType!
+
+  # How many of those units pass between occurrences. Must be greater than
+  # zero: interval 3 with frequencyType DAILY recurs every third day.
+  interval: Int!
+}
+# Unit of time a recurrence is counted in.
+enum SddScheduleFrequencyType {
+  # Recurs on a daily cycle.
+  DAILY
+
+  # Unspecified frequency type.
+  FREQUENCY_TYPE_UNSPECIFIED
+
+  # Recurs on an hourly cycle.
+  HOURLY
+
+  # Recurs on a monthly cycle.
+  MONTHLY
+
+  # Recurs on a quarterly cycle.
+  QUARTERLY
+
+  # Recurs on a weekly cycle.
+  WEEKLY
+
+  # Recurs on a yearly cycle.
+  YEARLY
+}
+# Schedule for sensitive data discovery on a workload. Not specific to any
+# workload type, so every object type that supports scheduled discovery
+# shares this definition.
+# 
+# Which day and month fields a schedule may set depends on its frequency type.
+# A value outside this table is rejected rather than normalized:
+# 
+# frequencyType      | when                    | startMonth
+# -------------------+-------------------------+-----------
+# HOURLY, DAILY      | 0                       | 0
+# WEEKLY             | 0-6, Sunday is 0        | 0
+# MONTHLY            | 1-31, or -1 for last    | 1-12
+# QUARTERLY, YEARLY  | 1 or -1 only            | 1-12
+# 
+# For QUARTERLY and YEARLY, startMonth is the month each period opens in, and
+# when picks the period's first day (1) or last day (-1). The last day falls in
+# the month before the next period opens: YEARLY with startMonth 3 and when -1
+# runs on the last day of February, and QUARTERLY with startMonth 1 and when -1
+# on the last day of March, June, September and December.
+# 
+# Quarterly and yearly frequencies support only the first or last day of the
+# month.
+input SddScheduleInput {
+  # Time the schedule's recurrence is computed from. The first run is only
+  # guaranteed to fall after it, not on or near it. Required: a zero timestamp
+  # is rejected.
+  beginTime: DateTime!
+
+  # Rate at which the scan recurs. Required.
+  frequency: SddScheduleFrequencyInput!
+
+  # Month the recurrence cycle is anchored to: 1-12 for MONTHLY, QUARTERLY and
+  # YEARLY, and 0 for the shorter frequencies, which have no month to anchor.
+  # See the table above.
+  startMonth: Int!
+
+  # Day the scan runs on, as a day-of-week or a day-of-month depending on the
+  # frequency type. See the table above for the range each type allows.
+  when: Int!
+}
 # Supported in v9.2+.
 input SddUserCredentialsInput {
   # Required. Supported in v9.2+
@@ -217121,6 +218637,37 @@ input SetPrivateContainerRegistryInput {
 
   # URL of user's Private Container Registry.
   registryUrl: String!
+}
+# Schedule to store for one workload.
+input SetSddScheduleInput {
+  # Cluster the workload is protected by.
+  clusterUuid: String!
+
+  # Schedule that replaces whatever the workload has today.
+  schedule: SddScheduleInput!
+
+  # Workload the schedule applies to, identified by its unique identifier. The
+  # object type is not accepted here: the server derives it from the workload.
+  workloadId: String!
+}
+# Result of storing one workload's sensitive data discovery schedule.
+type SetSddScheduleResult {
+  # Schedule now stored for the workload.
+  schedule: SddSchedule!
+
+  # Workload the schedule was stored for, identified by its unique identifier.
+  workloadId: String!
+}
+# Schedules to store in one call.
+input SetSddSchedulesInput {
+  # Schedules to store, at most 100, one per workload. A workload may appear
+  # only once. Either every schedule is stored or none is.
+  schedules: [SetSddScheduleInput!]!
+}
+# Result of storing sensitive data discovery schedules.
+type SetSddSchedulesReply {
+  # One result per requested schedule, in request order.
+  results: [SetSddScheduleResult!]!
 }
 # Request for SetSelfServeRollingUpgrade.
 input SetSelfServeRollingUpgradeInput {
@@ -221241,7 +222788,7 @@ enum SnapshotLocationView {
   # Exclude locations where snapshot is expired or is going to expire.
   EXCLUDE_EXPIRED_AND_TO_EXPIRE
 
-  # Include all locations including the ones where snapshot is already expired. Requires CDM 9.6.1+ on the source cluster - older CDMs do not emit expired per-location entries, so the response will contain only alive locations (the same set as EXCLUDE_EXPIRED), with no error. This view is gated on a per-account feature flag; if the account is not enabled, the request is rejected with an error.
+  # Include locations where the snapshot is no longer present, with isSnapshotPresent=false (the RSC UI labels these locations Purged). For CDM snapshots this requires CDM 9.7 or later on the source cluster and covers locations that are expired, corrupt, or marked for expiry and not held by a legal hold; a held location stays present. Older clusters return only the EXCLUDE_EXPIRED locations, with no error. Gated by a per-account feature flag; rejected if the account is not enabled.
   INCLUDE_EXPIRED
 }
 # The snapshot management type.
@@ -223073,6 +224620,9 @@ input StartEc2InstanceSnapshotExportJobInput {
   # Name of the exported instance.
   instanceName: String!
 
+  # EC2 instance properties to apply to the exported instance. Each unset field keeps the value captured with the snapshot, or the AWS default when the snapshot predates property capture. Termination protection cannot be enabled together with shouldResurrectSnapshot.
+  instanceProperties: AwsNativeEc2InstancePropertiesInput
+
   # Deprecated, use ec2InstanceType instead. Instance class of EC2 instance.
   instanceType: AwsNativeEc2InstanceType
 
@@ -223084,6 +224634,9 @@ input StartEc2InstanceSnapshotExportJobInput {
 
   # Purpose of the recovery operation. Set to SURGICAL_RECOVERY to automatically exclude quarantined files from the exported instance (subject to feature availability for the account). Defaults to RECOVERY_PURPOSE_UNSPECIFIED, which preserves prior behavior.
   recoveryPurpose: RecoveryPurpose
+
+  # Native IDs of the source EBS volumes to export, as recorded in the snapshot (not the volumes attached to the instance today). When empty, every volume in the snapshot is exported. The root volume is always exported, whether or not it is listed. Not supported for application-consistent snapshots or for snapshots whose volumes cannot be identified individually. Requires the EC2 recovery enhancements to be enabled for the account.
+  recoveryVolumeIds: [String!]
 
   # AWS Glacier retrieval tier to use when hydrating archived objects for this export. Only meaningful when exporting from a Glacier-tier archival location.
   retrievalTier: AwsRetrievalTier
@@ -223164,9 +224717,10 @@ input StartExportAwsNativeEbsVolumeSnapshotJobInput {
 }
 # Configuration for exporting an Azure Local Arc virtual machine snapshot into Azure.
 input StartExportAzureLocalVirtualMachineJobInput {
-  # RSC object ID of the destination Azure Local cluster. Identifies where the virtual
-  # machine is exported to; its subscription, region, and custom location are derived
-  # from the cluster.
+  # RSC object ID of the destination Azure Local cluster. Identifies where the
+  # virtual machine is exported to. Its region and custom location are always
+  # derived from the cluster; its subscription is too, unless
+  # target_subscription_native_id names another one.
   hypervClusterId: UUID!
 
   # Memory in MB for the exported virtual machine.
@@ -223761,11 +225315,23 @@ input StartRestoreAwsNativeEc2InstanceSnapshotJobInput {
   # Tags to apply to the restored EC2 Instance and to every resource Rubrik creates for the restore (recovered volumes, and the image and snapshots copied for a cross-region restore), in addition to the tags Rubrik manages and any tags restored from the snapshot. These tags apply only to this restore. The request is rejected if any tag uses the key Name, a key reserved by Rubrik (rk_) or AWS (aws:), a key or value AWS will not accept, or a key more than once, or if there are more than 41 tags.
   customTags: TagsInput
 
+  # Number of hours to wait after the restore before deleting the original EBS volumes. 0 deletes them immediately. Maximum 720 (30 days). Only valid when shouldDeleteOriginalVolumes is true.
+  originalVolumesDeletionDelayHours: Int
+
   # Purpose of the recovery operation. Set to SURGICAL_RECOVERY to automatically exclude quarantined files from the restored instance (subject to feature availability for the account). Defaults to RECOVERY_PURPOSE_UNSPECIFIED, which preserves prior behavior.
   recoveryPurpose: RecoveryPurpose
 
+  # Native IDs of the source EBS volumes to restore, as recorded in the snapshot (not the volumes attached to the instance today). When empty, every volume in the snapshot is restored. The root volume is always restored, whether or not it is listed. Not supported for application-consistent snapshots or for snapshots whose volumes cannot be identified individually. Requires the EC2 recovery enhancements to be enabled for the account.
+  recoveryVolumeIds: [String!]
+
   # AWS Glacier retrieval tier to use when hydrating archived objects for this restore. Only meaningful when restoring from a Glacier-tier archival location.
   retrievalTier: AwsRetrievalTier
+
+  # Specifies whether to delete the original EBS volumes that this restore replaces, after the restore succeeds. Defaults to false, which keeps the original volumes detached in the account, as before. Requires the EC2 recovery enhancements to be enabled for the account.
+  shouldDeleteOriginalVolumes: Boolean
+
+  # Specifies whether the volumes not selected in recoveryVolumeIds stay attached to the instance, unchanged. When true, the restore detaches and replaces only the selected volumes. Defaults to false, which detaches every volume and attaches only the restored ones. Only valid with recoveryVolumeIds. Requires the EC2 recovery enhancements to be enabled for the account.
+  shouldKeepUnselectedVolumesAttached: Boolean
 
   # Specifies the power status of the restored EC2 Instance. When true, the
   # EC2 Instance is powered-on after completion of the restore.
@@ -226612,6 +228178,12 @@ type TaskDetail {
 
   # Protected volume of the task.
   protectedVolume: String!
+
+  # Where the recovered data was delivered. Empty for tasks that ran before this
+  # field was added, for workloads or cluster versions that do not report a
+  # destination, and when the Recovery Destination feature is not enabled for
+  # the account.
+  recoveryDestination: String
 
   # The recovery point of a recovery task.
   recoveryPoint: String!
@@ -231976,6 +233548,17 @@ input UpdateFusionComputeVrmInput {
 type UpdateFusionComputeVrmReply {
   # Summary information for a FusionCompute Virtual Resource Management (VRM) instance.
   output: FusionComputeVrmSummary!
+}
+# Input to update an existing Cloud Account-provisioned GCP KMS.
+input UpdateGcpKmsWithCloudAccountInput {
+  # Optional description of the GCP KMS connection. You can update it to null.
+  description: String
+
+  # Optional instance name of the GCP KMS connection.
+  instanceName: String
+
+  # ID of the GCP KMS connection.
+  kmsKeyVaultId: String!
 }
 # Input for editing the GCP Target.
 input UpdateGcpTargetInput {
